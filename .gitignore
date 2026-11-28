@@ -30,3 +30,11 @@ web/*.tsbuildinfo
 # Backend de negocio (demo): BBDD local
 business_backend/business.db
 evals/stress/fixtures/*.pdf
+
+# Sesión 6 · corpus: lo regenerable y lo descargado no se versiona
+data/corpus/proposals_docx/
+data/corpus/signed_contracts_pdf/
+data/corpus/rate_cards/
+data/corpus/effort_benchmarks/
+data/corpus/public_tenders/raw/
+data/ingestion/

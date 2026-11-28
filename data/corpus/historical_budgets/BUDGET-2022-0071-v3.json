@@ -1,0 +1,157 @@
+{
+  "budget_id": "BUDGET-2022-0071",
+  "version": 3,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Daniel Medina",
+    "code": "CLI-1014",
+    "kind": "freelancer",
+    "contact_name": "Daniel Medina",
+    "contact_email": "daniel.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector educación con 15 clientes recurrentes",
+  "sector": "educacion",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de campus virtual",
+  "summary": "Desarrollo de un cuadro de mando para analizar campus virtual. Condicionante principal: accesibilidad WCAG.",
+  "currency": "EUR",
+  "signed_at": "2022-09-02",
+  "technologies": [
+    "dbt",
+    "Python",
+    "Keycloak"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "Back-End",
+          "quantity": 776,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 1036,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 212,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 656,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "UI/UX",
+          "quantity": 236,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 300,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "DevOps",
+          "quantity": 532,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": "29,0",
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "back",
+      "count": 3,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 31,
+    "max": 37
+  },
+  "total_amount": 231100,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.22,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2022-0071"
+  ]
+}

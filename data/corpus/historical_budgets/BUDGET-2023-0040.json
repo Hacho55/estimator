@@ -1,0 +1,152 @@
+{
+  "budget_id": "BUDGET-2023-0040",
+  "version": 1,
+  "authority": "proposal",
+  "status": "cancelled",
+  "client": {
+    "name": "Cooperativa Vega Baja SL",
+    "code": "CLI-1056",
+    "kind": "company",
+    "contact_name": "Raquel Ortega",
+    "contact_email": "raquel.ortega@cooperativ.test"
+  },
+  "client_profile": "Cooperativa agrícola con 36 socios",
+  "sector": "agro",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para riego inteligente",
+  "summary": "Desarrollo de un modelo predictivo aplicado a riego inteligente. Condicionante principal: trabajo sin cobertura en campo.",
+  "currency": "EUR",
+  "signed_at": "2023-05-20",
+  "technologies": [
+    "MLflow",
+    "PyTorch",
+    "LoRaWAN"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 336,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "back",
+          "quantity": 292,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 216,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "Frontend",
+          "quantity": 188,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "tester",
+          "quantity": 192,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "sysadmin cloud",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 25,
+    "max": 30
+  },
+  "total_amount": 92160,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.16,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0040"
+  ]
+}

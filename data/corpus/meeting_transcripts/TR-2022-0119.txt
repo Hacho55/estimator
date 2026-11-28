@@ -1,0 +1,9 @@
+# TR-2022-0119 · turismo · 2022-09-17
+
+Reunión de toma de requisitos con Inés Marín, de Inés Marín. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Inés Marín explica que profesional autónomo del sector turismo con 23 clientes recurrentes y que necesitan mantener y evolucionar el sistema actual de check-in online. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar multidioma y que el plazo deseado es de 2 a 3 semanas. Se barajan Laravel, Jenkins, Booking API.
+
+Javier Moreno propone un equipo de 2 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: ines.marin@correo.test, teléfono +34 618 212 358.

@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2024-0024",
+  "version": 1,
+  "authority": "proposal",
+  "status": "cancelled",
+  "client": {
+    "name": "Rutas del Camino SL",
+    "code": "CLI-1047",
+    "kind": "company",
+    "contact_name": "Cristian Navarro",
+    "contact_email": "cristian.navarro@rutasdelca.test"
+  },
+  "client_profile": "Grupo hotelero con 6 hoteles",
+  "sector": "turismo",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de check-in online con ERP y CRM",
+  "summary": "Desarrollo de integrar check-in online con nuestro ERP y CRM. Condicionante principal: integración con el channel manager.",
+  "currency": "EUR",
+  "signed_at": "2024-03-01",
+  "technologies": [
+    "SAP",
+    "RabbitMQ",
+    "Booking API"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 52,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 36,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "desarrollador front",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "DevOps",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "infra",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 14470,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0024"
+  ]
+}

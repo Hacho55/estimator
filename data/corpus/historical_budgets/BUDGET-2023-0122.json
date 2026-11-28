@@ -1,0 +1,149 @@
+{
+  "budget_id": "BUDGET-2023-0122",
+  "version": 1,
+  "authority": "proposal",
+  "status": "cancelled",
+  "client": {
+    "name": "Emilio Cruz",
+    "code": "CLI-1029",
+    "kind": "freelancer",
+    "contact_name": "Emilio Cruz",
+    "contact_email": "emilio.cruz@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector retail y e-commerce con 13 clientes recurrentes",
+  "sector": "retail",
+  "project_type": "web",
+  "title": "Portal web de click and collect",
+  "summary": "Desarrollo de una plataforma web para click and collect. Condicionante principal: pagos con Redsys.",
+  "currency": "EUR",
+  "signed_at": "2023-05-26",
+  "technologies": [
+    "Vue.js",
+    "Django",
+    "PostgreSQL",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "frontend",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "Backend",
+          "quantity": 88,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack dev",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 15,
+    "max": 18
+  },
+  "total_amount": 29700,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Dependencia de un tercero para la integración.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.0,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0122"
+  ]
+}

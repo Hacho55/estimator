@@ -1,0 +1,12 @@
+# TR-2024-0089 · energia · 2024-05-15
+
+[00:00:09] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de lectura de contadores para poder preparar una propuesta.
+[00:01:34] Sergio Medina (cliente): Comercializadora con 43 mil clientes. Necesitamos un producto mínimo viable para validar lectura de contadores.
+[00:02:02] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:43] Sergio Medina (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:33] Andrés Villalba (responsable técnico): Pensamos en Vercel, Next.js, MQTT. ¿Hay alguna restricción técnica?
+[00:05:01] Sergio Medina (cliente): Sí: integración con SCADA.
+[00:06:06] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:00] Laura Fernández (cliente): Yo también estaré en las demos, así que contad conmigo.
+[00:07:22] Sergio Medina (cliente): Perfecto. Mi correo es sergio.medina@energiasde.test y mi teléfono +34 642 724 945.
+[00:08:05] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

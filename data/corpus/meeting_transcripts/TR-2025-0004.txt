@@ -1,0 +1,11 @@
+# TR-2025-0004 · banca · 2025-03-01
+
+[00:00:08] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de scoring de riesgo para poder preparar una propuesta.
+[00:01:28] Julián Méndez (cliente): Entidad financiera regional con 15 oficinas. Necesitamos un cuadro de mando para analizar scoring de riesgo.
+[00:02:57] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:04:20] Julián Méndez (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 19 a 23 semanas.
+[00:05:05] Andrés Villalba (responsable técnico): Pensamos en Power BI, Apache Airflow, Kafka. ¿Hay alguna restricción técnica?
+[00:05:56] Julián Méndez (cliente): Sí: auditoría completa de accesos.
+[00:06:24] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:57] Julián Méndez (cliente): Perfecto. Mi correo es julian.mendez@cajarurald.test y mi teléfono 693 71 40 04.
+[00:07:23] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

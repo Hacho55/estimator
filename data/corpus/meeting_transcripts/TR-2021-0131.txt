@@ -1,0 +1,11 @@
+# TR-2021-0131 · energia · 2021-01-28
+
+[00:00:05] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:31] Sergio Medina (cliente): Comercializadora con 43 mil clientes. Necesitamos mantener y evolucionar el sistema actual de autoconsumo solar.
+[00:01:05] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:01:56] Sergio Medina (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:10] Andrés Villalba (responsable técnico): Pensamos en .NET, Laravel, PHP. ¿Hay alguna restricción técnica?
+[00:03:59] Sergio Medina (cliente): Sí: integración con SCADA.
+[00:05:08] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:11] Sergio Medina (cliente): Perfecto. Mi correo es sergio.medina@energiasde.test y mi teléfono +34 642 724 945.
+[00:07:05] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

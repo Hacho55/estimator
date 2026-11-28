@@ -1,0 +1,11 @@
+# TR-2025-0143 · ong · 2025-03-31
+
+[00:00:09] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:04] Teresa Prieto (cliente): Fundación con 53 empleados. Necesitamos una aplicación móvil para voluntariado.
+[00:02:11] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:12] Teresa Prieto (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 26 a 31 semanas.
+[00:04:21] Andrés Villalba (responsable técnico): Pensamos en Swift, React Native, Flutter. ¿Hay alguna restricción técnica?
+[00:05:23] Teresa Prieto (cliente): Sí: cumplimiento del RGPD con datos de donantes.
+[00:06:47] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:08:17] Teresa Prieto (cliente): Perfecto. Mi correo es teresa.prieto@cruzdelcam.test y mi teléfono 687 81 59 34.
+[00:09:18] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

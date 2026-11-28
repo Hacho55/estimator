@@ -1,0 +1,121 @@
+{
+  "budget_id": "BUDGET-2024-0089",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Energías del Guadiana SL",
+    "code": "CLI-1036",
+    "kind": "company",
+    "contact_name": "Sergio Medina",
+    "contact_email": "sergio.medina@energiasde.test"
+  },
+  "client_profile": "Comercializadora con 43 mil clientes",
+  "sector": "energia",
+  "project_type": "mvp",
+  "title": "MVP de lectura de contadores",
+  "summary": "Desarrollo de un producto mínimo viable para validar lectura de contadores. Condicionante principal: integración con SCADA.",
+  "currency": "EUR",
+  "signed_at": "2024-06-11",
+  "technologies": [
+    "Vercel",
+    "Next.js",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "diseñador UX",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 52,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "DevOps",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 7910,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Complejidad de la migración de datos heredados.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.23,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2024-0089"
+  ]
+}

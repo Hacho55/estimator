@@ -1,0 +1,130 @@
+{
+  "budget_id": "BUDGET-2021-0048",
+  "version": 3,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "EMILIO CRUZ",
+    "code": "CLI-1029",
+    "kind": "freelancer",
+    "contact_name": "Emilio Cruz",
+    "contact_email": "emilio.cruz@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector retail y e-commerce con 13 clientes recurrentes",
+  "sector": "retail",
+  "project_type": "mvp",
+  "title": "MVP de click and collect",
+  "summary": "Desarrollo de un producto mínimo viable para validar click and collect. Condicionante principal: pagos con Redsys.",
+  "currency": "EUR",
+  "signed_at": "08/04/2021",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Shopify"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "diseño",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 140,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "diseño",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 23840,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0048"
+  ]
+}

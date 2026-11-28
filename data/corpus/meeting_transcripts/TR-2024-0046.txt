@@ -1,0 +1,11 @@
+# TR-2024-0046 · banca · 2024-07-20
+
+[00:00:10] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de tarjetas para poder preparar una propuesta.
+[00:00:35] Pablo Navarro (cliente): Profesional autónomo del sector banca con 6 clientes recurrentes. Necesitamos migrar a la nube nuestro sistema de gestión de tarjetas.
+[00:01:22] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:51] Pablo Navarro (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:03:50] Marta Cordero Núñez (responsable técnico): Pensamos en Terraform, Kubernetes, Redsys. ¿Hay alguna restricción técnica?
+[00:04:57] Pablo Navarro (cliente): Sí: auditoría completa de accesos.
+[00:05:47] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:07] Pablo Navarro (cliente): Perfecto. Mi correo es pablo.navarro@correo.test y mi teléfono 656 75 91 54.
+[00:08:20] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

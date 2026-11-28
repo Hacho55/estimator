@@ -1,0 +1,149 @@
+{
+  "budget_id": "BUDGET-2025-0012",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Marcos Ibáñez Ruiz",
+    "code": "CLI-1059",
+    "kind": "freelancer",
+    "contact_name": "Marcos Ibáñez Ruiz",
+    "contact_email": "marcos.ibanez@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector agroalimentario con 15 clientes recurrentes",
+  "sector": "agro",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de riego inteligente",
+  "summary": "Desarrollo de un cuadro de mando para analizar riego inteligente. Condicionante principal: cuaderno de explotación oficial.",
+  "currency": "EUR",
+  "signed_at": "2025-07-19",
+  "technologies": [
+    "Tableau",
+    "dbt",
+    "QGIS"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "Backend",
+          "quantity": 168,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 248,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "Backend",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 324,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 132,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 164,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 168,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 124,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 34,
+    "max": 40
+  },
+  "total_amount": 81960,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.24,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0012",
+    "TR-2022-0026",
+    "TR-2022-0105",
+    "TR-2022-0142"
+  ]
+}

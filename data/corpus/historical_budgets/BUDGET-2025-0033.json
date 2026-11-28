@@ -1,0 +1,149 @@
+{
+  "budget_id": "BUDGET-2025-0033",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Mutua Tramontana, S.L.",
+    "code": "CLI-1023",
+    "kind": "company",
+    "contact_name": "Sofía Torres",
+    "contact_email": "sofia.torres@mutuatramo.test"
+  },
+  "client_profile": "Aseguradora con 34 mediadores",
+  "sector": "seguros",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de tramitación de siniestros",
+  "summary": "Desarrollo de un cuadro de mando para analizar tramitación de siniestros. Condicionante principal: trazabilidad regulatoria.",
+  "currency": "EUR",
+  "signed_at": "2025-09-09",
+  "technologies": [
+    "Snowflake",
+    "Power BI",
+    "Apache Airflow",
+    "Camunda"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend dev",
+          "quantity": 108,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "QA",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 22030,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las dudas funcionales se envían a nuria.lozano@mutuatramo.test."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.11,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0033",
+    "TR-2022-0124"
+  ]
+}

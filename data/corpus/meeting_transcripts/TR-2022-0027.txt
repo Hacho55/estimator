@@ -1,0 +1,12 @@
+# TR-2022-0027 · medios · 2022-08-19
+
+[00:00:07] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:43] Adrián Martín (cliente): Productora audiovisual con 53 estudios. Necesitamos un modelo predictivo aplicado a gestor de contenidos.
+[00:01:37] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:31] Adrián Martín (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:03:29] Andrés Villalba (responsable técnico): Pensamos en FastAPI, MLflow, Stripe. ¿Hay alguna restricción técnica?
+[00:04:29] Adrián Martín (cliente): Sí: publicación en varios canales.
+[00:04:51] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:06:02] Elena Sanz Prieto (cliente): Yo también estaré en las demos, así que contad conmigo.
+[00:07:12] Adrián Martín (cliente): Perfecto. Mi correo es adrian.martin@radiohoriz.test y mi teléfono 608 03 65 69.
+[00:08:36] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

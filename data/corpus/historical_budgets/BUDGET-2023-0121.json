@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2023-0121",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "SOLAR LEVANTE",
+    "code": "CLI-1037",
+    "kind": "company",
+    "contact_name": "Patricia Sánchez",
+    "contact_email": "patricia.sanchez@solarlevan.test"
+  },
+  "client_profile": "Comercializadora con 32 mil clientes",
+  "sector": "energia",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para gestión de incidencias de red",
+  "summary": "Desarrollo de un modelo predictivo aplicado a gestión de incidencias de red. Condicionante principal: integración con SCADA.",
+  "currency": "EUR",
+  "signed_at": "2023-05-09",
+  "technologies": [
+    "scikit-learn",
+    "PyTorch",
+    "FastAPI",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "Backend",
+          "quantity": 92,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "Backend",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": "3,0",
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "desarrollador front",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 25150,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0114",
+    "TR-2023-0121"
+  ]
+}

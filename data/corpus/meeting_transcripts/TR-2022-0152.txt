@@ -1,0 +1,9 @@
+# TR-2022-0152 · aeroespacial · 2022-02-25
+
+Reunión de toma de requisitos con Nuria Torres, de Aeroestructuras del Tajo. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Nuria Torres explica que empresa del sector aeroespacial con 294 empleados y que necesitan una aplicación móvil para trazabilidad de piezas de satélite. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar certificación de seguridad y que el plazo deseado es de 10 a 14 semanas. Se barajan Firebase, Flutter.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: nuria.torres@aeroestr.test, teléfono 625 08 86 13.

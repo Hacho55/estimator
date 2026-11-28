@@ -1,0 +1,151 @@
+{
+  "budget_id": "BUDGET-2022-0026",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Consejería de Agricultura de la Mancha Alta",
+    "code": "CLI-1060",
+    "kind": "public",
+    "contact_name": "Sofía Martín",
+    "contact_email": "sofia.martin@gob.test"
+  },
+  "client_profile": "Organismo público del sector agroalimentario con 52 empleados",
+  "sector": "agro",
+  "project_type": "movil",
+  "title": "App móvil de riego inteligente",
+  "summary": "Desarrollo de una aplicación móvil para riego inteligente. Condicionante principal: trabajo sin cobertura en campo.",
+  "currency": "EUR",
+  "signed_at": "2022-10-01",
+  "technologies": [
+    "Swift",
+    "Flutter",
+    "React Native",
+    "QGIS"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 288,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 580,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "full stack",
+          "quantity": 112,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 312,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "tester",
+          "quantity": 208,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "infra",
+          "quantity": 136,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend dev",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 23,
+    "max": 28
+  },
+  "total_amount": "111530",
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2022-0026",
+    "TR-2022-0054",
+    "TR-2024-0099"
+  ]
+}

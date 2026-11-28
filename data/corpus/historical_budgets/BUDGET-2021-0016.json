@@ -1,0 +1,125 @@
+{
+  "budget_id": "BUDGET-2021-0016",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "LABORATORIOS VALLES",
+    "code": "CLI-1007",
+    "kind": "company",
+    "contact_name": "Julián Castro",
+    "contact_email": "julian.castro@laboratori.test"
+  },
+  "client_profile": "Laboratorio con 26 sedes",
+  "sector": "salud",
+  "project_type": "mvp",
+  "title": "MVP de historia clínica",
+  "summary": "Desarrollo de un producto mínimo viable para validar historia clínica. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2021-08-21",
+  "technologies": [
+    "Supabase",
+    "TypeScript",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 152,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "Full-Stack",
+          "quantity": 488,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "testing",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 132,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "UX",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 21,
+    "max": 25
+  },
+  "total_amount": 72010,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.27,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0016"
+  ]
+}

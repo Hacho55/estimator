@@ -1,0 +1,114 @@
+{
+  "budget_id": "BUDGET-2022-0119",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Inés Marín",
+    "code": "CLI-1049",
+    "kind": "freelancer",
+    "contact_name": "Inés Marín",
+    "contact_email": "ines.marin@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector turismo con 23 clientes recurrentes",
+  "sector": "turismo",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de check-in online",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de check-in online. Condicionante principal: multidioma.",
+  "currency": "EUR",
+  "signed_at": "2022-10-25",
+  "technologies": [
+    "Laravel",
+    "Jenkins",
+    "Booking API"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "full stack",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Refactorización",
+          "role": "backend",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "tester",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 7290,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.27,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2022-0119"
+  ]
+}

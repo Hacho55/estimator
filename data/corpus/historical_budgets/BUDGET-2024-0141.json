@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2024-0141",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "RUTAS DEL CAMINO",
+    "code": "CLI-1047",
+    "kind": "company",
+    "contact_name": "Cristian Navarro",
+    "contact_email": "cristian.navarro@rutasdelca.test"
+  },
+  "client_profile": "Grupo hotelero con 6 hoteles",
+  "sector": "turismo",
+  "project_type": "movil",
+  "title": "App móvil de check-in online",
+  "summary": "Desarrollo de una aplicación móvil para check-in online. Condicionante principal: integración con el channel manager. Referencia de cliente CLI-1047.",
+  "currency": "EUR",
+  "signed_at": "2024-07-12",
+  "technologies": [
+    "React Native",
+    "Flutter",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "diseño",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "Frontend",
+          "quantity": 176,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "Full-Stack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 116,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 34380,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0141"
+  ]
+}

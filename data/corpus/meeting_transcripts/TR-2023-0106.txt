@@ -1,0 +1,9 @@
+# TR-2023-0106 · logistica · 2023-06-26
+
+Reunión de toma de requisitos con Tomás Lozano, de TransIberia Cargo, S.L.. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Tomás Lozano explica que distribuidor con 12 centros de reparto y que necesitan un producto mínimo viable para validar inventario multi-almacén. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar integración con el WMS actual y que el plazo deseado es de 5 a 6 semanas. Se barajan Next.js, TypeScript, Vercel.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: tomas.lozano@transiberi.test, teléfono +34 635 114 241.

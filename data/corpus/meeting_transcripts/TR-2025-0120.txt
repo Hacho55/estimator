@@ -1,0 +1,11 @@
+# TR-2025-0120 · administracion_publica · 2025-10-02
+
+[00:00:10] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:39] Natalia Cruz (cliente): Diputación con 31 servicios. Necesitamos un producto mínimo viable para validar cita previa.
+[00:01:59] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:21] Natalia Cruz (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:03:51] Andrés Villalba (responsable técnico): Pensamos en Stripe, Next.js, Supabase. ¿Hay alguna restricción técnica?
+[00:04:21] Natalia Cruz (cliente): Sí: cumplimiento del ENS.
+[00:05:51] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:41] Natalia Cruz (cliente): Perfecto. Mi correo es natalia.cruz@gestionloc.test y mi teléfono +34 659 174 803.
+[00:07:20] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

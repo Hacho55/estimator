@@ -1,0 +1,155 @@
+{
+  "budget_id": "BUDGET-2025-0004",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "CAJA RURAL DEL DUERO",
+    "code": "CLI-1016",
+    "kind": "company",
+    "contact_name": "Julián Méndez",
+    "contact_email": "julian.mendez@cajarurald.test"
+  },
+  "client_profile": "Entidad financiera regional con 15 oficinas",
+  "sector": "banca",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de scoring de riesgo",
+  "summary": "Desarrollo de un cuadro de mando para analizar scoring de riesgo. Condicionante principal: auditoría completa de accesos.",
+  "currency": "EUR",
+  "signed_at": "2025-07-09",
+  "technologies": [
+    "Power BI",
+    "Apache Airflow",
+    "Kafka"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 248,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 276,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 324,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "sysadmin cloud",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 19,
+    "max": 23
+  },
+  "total_amount": 87670,
+  "estimated_hours": 1156,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Picos de carga no previstos en producción."
+  ],
+  "materialized_risks": [
+    "Picos de carga no previstos en producción.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.16,
+  "payment_terms": "30 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2025-0004",
+    "TR-2022-0091"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "budget_id": "BUDGET-2024-0003",
+  "version": 1,
+  "authority": "signed",
+  "status": "cancelled",
+  "client": {
+    "name": "Cliente BUDGET-2024-0003",
+    "code": "CLI-1",
+    "kind": "company",
+    "contact_name": "Laura Fernández",
+    "contact_email": "laura@x.test"
+  },
+  "title": "Plataforma BUDGET-2024-0003",
+  "summary": "Plataforma de inventario con alertas",
+  "currency": "eur",
+  "signed_at": "15/03/2024",
+  "technologies": [
+    "React",
+    "Node.js"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "UX",
+          "role": "ux",
+          "quantity": 40,
+          "unit": "hours"
+        },
+        {
+          "name": "API",
+          "role": "Back-End",
+          "quantity": "7,5",
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 2,
+      "dedication": 1
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 8
+  },
+  "total_amount": "26400",
+  "margin_pct": 0.18,
+  "internal_notes": "nota interna",
+  "materialized_risks": [
+    "N/A"
+  ]
+}

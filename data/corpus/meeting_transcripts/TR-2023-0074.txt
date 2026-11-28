@@ -1,0 +1,12 @@
+# TR-2023-0074 · turismo · 2023-08-12
+
+[00:00:08] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:35] Sofía Domínguez (cliente): Grupo hotelero con 37 hoteles. Necesitamos migrar a la nube nuestro sistema de check-in online.
+[00:01:01] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:01:49] Sofía Domínguez (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:02:17] Marta Cordero Núñez (responsable técnico): Pensamos en Docker, Terraform, Booking API. ¿Hay alguna restricción técnica?
+[00:03:16] Sofía Domínguez (cliente): Sí: multidioma.
+[00:03:40] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:04:47] Marcos Ibáñez Ruiz (cliente): Yo también estaré en las demos, así que contad conmigo.
+[00:05:25] Sofía Domínguez (cliente): Perfecto. Mi correo es sofia.dominguez@hotelescos.test y mi teléfono 681 15 75 40.
+[00:06:18] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2024-0019 · seguros · 2024-03-18
+
+[00:00:17] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de tramitación de siniestros para poder preparar una propuesta.
+[00:01:25] Fernando López (cliente): Correduría con 22 oficinas. Necesitamos un cuadro de mando para analizar tramitación de siniestros.
+[00:01:48] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:08] Fernando López (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:04:04] Andrés Villalba (responsable técnico): Pensamos en Snowflake, Python, Tableau. ¿Hay alguna restricción técnica?
+[00:04:41] Fernando López (cliente): Sí: integración con el core de pólizas.
+[00:05:40] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:06:59] Fernando López (cliente): Perfecto. Mi correo es fernando.lopez@correduria.test y mi teléfono +34 669 348 510.
+[00:07:30] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

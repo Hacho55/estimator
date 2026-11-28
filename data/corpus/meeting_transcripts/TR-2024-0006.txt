@@ -1,0 +1,11 @@
+# TR-2024-0006 · retail · 2024-08-26
+
+[00:00:06] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:30] Beatriz Castro (cliente): Tienda online con 20 referencias activas. Necesitamos migrar a la nube nuestro sistema de click and collect.
+[00:01:57] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:51] Beatriz Castro (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 13 a 16 semanas.
+[00:04:19] Marta Cordero Núñez (responsable técnico): Pensamos en Terraform, AWS, Shopify. ¿Hay alguna restricción técnica?
+[00:04:43] Beatriz Castro (cliente): Sí: sincronización de stock con tienda.
+[00:05:56] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:50] Beatriz Castro (cliente): Perfecto. Mi correo es beatriz.castro@modacallem.test y mi teléfono 656 60 53 72.
+[00:08:06] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

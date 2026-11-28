@@ -1,0 +1,11 @@
+# TR-2022-0130 · retail · 2022-08-13
+
+[00:00:20] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de catálogo omnicanal para poder preparar una propuesta.
+[00:00:48] Silvia Molina (cliente): Organismo público del sector retail y e-commerce con 539 empleados. Necesitamos mantener y evolucionar el sistema actual de catálogo omnicanal.
+[00:01:39] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:28] Silvia Molina (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:03:01] Marta Cordero Núñez (responsable técnico): Pensamos en Java, PHP, Shopify. ¿Hay alguna restricción técnica?
+[00:03:28] Silvia Molina (cliente): Sí: sincronización de stock con tienda.
+[00:03:59] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:04:29] Silvia Molina (cliente): Perfecto. Mi correo es silvia.molina@gob.test y mi teléfono 697 88 57 45.
+[00:05:49] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

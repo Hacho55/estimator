@@ -1,0 +1,139 @@
+{
+  "budget_id": "BUDGET-2022-0124",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Seguros Albatros SL",
+    "code": "CLI-1021",
+    "kind": "company",
+    "contact_name": "Óscar Prieto",
+    "contact_email": "oscar.prieto@segurosalb.test"
+  },
+  "client_profile": "Correduría con 56 oficinas",
+  "sector": "seguros",
+  "project_type": "movil",
+  "title": "App móvil de emisión de pólizas",
+  "summary": "Desarrollo de una aplicación móvil para emisión de pólizas. Condicionante principal: trazabilidad regulatoria.",
+  "currency": "EUR",
+  "signed_at": "2022-06-21",
+  "technologies": [
+    "Kotlin",
+    "React Native",
+    "Firebase",
+    "Guidewire"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "full stack",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 36,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "back",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "DevOps",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend dev",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 11730,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.24,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2022-0047",
+    "TR-2022-0124"
+  ]
+}

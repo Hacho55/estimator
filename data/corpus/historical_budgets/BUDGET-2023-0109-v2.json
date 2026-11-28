@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2023-0109",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Álvaro Medina",
+    "code": "CLI-1039",
+    "kind": "freelancer",
+    "contact_name": "Álvaro Medina",
+    "contact_email": "alvaro.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector energía con 18 clientes recurrentes",
+  "sector": "energia",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de autoconsumo solar",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de autoconsumo solar. Condicionante principal: integración con SCADA.",
+  "currency": "EUR",
+  "signed_at": "2023-03-17",
+  "technologies": [
+    "Kubernetes",
+    "Azure",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 276,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "sysadmin cloud",
+          "quantity": 424,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 760,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "Backend",
+          "quantity": 396,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 268,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 240,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 208,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "jefe de proyecto",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 40,
+    "max": 40
+  },
+  "total_amount": 167310,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.27,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2021-0050",
+    "TR-2023-0109"
+  ]
+}

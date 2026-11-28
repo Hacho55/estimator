@@ -1,0 +1,11 @@
+# TR-2021-0020 · retail · 2021-03-23
+
+[00:00:17] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:49] Óscar Rubio (cliente): Tienda online con 27 referencias activas. Necesitamos una plataforma web para click and collect.
+[00:02:13] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:04] Óscar Rubio (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:55] Marta Cordero Núñez (responsable técnico): Pensamos en React, Angular, Shopify. ¿Hay alguna restricción técnica?
+[00:04:41] Óscar Rubio (cliente): Sí: sincronización de stock con tienda.
+[00:05:33] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:58] Óscar Rubio (cliente): Perfecto. Mi correo es oscar.rubio@hogarbella.test y mi teléfono +34 666 038 090.
+[00:07:02] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

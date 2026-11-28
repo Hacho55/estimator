@@ -1,0 +1,11 @@
+# TR-2021-0098 · administracion_publica · 2021-02-17
+
+[00:00:13] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:25] Iván Gil (cliente): Diputación con 7 servicios. Necesitamos un modelo predictivo aplicado a registro de expedientes.
+[00:02:01] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:24] Iván Gil (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:56] Andrés Villalba (responsable técnico): Pensamos en scikit-learn, Python, Cl@ve. ¿Hay alguna restricción técnica?
+[00:04:16] Iván Gil (cliente): Sí: identificación con Cl@ve.
+[00:04:47] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:41] Iván Gil (cliente): Perfecto. Mi correo es ivan.gil@consultora.test y mi teléfono 664 07 98 14.
+[00:06:03] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2022-0035 · industria · 2022-05-05
+
+[00:00:12] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de control de producción para poder preparar una propuesta.
+[00:01:14] Héctor Rubio (cliente): Fábrica de componentes con 15 líneas. Necesitamos mantener y evolucionar el sistema actual de control de producción.
+[00:01:34] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:39] Héctor Rubio (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:04:08] Marta Cordero Núñez (responsable técnico): Pensamos en .NET, PHP, OPC UA. ¿Hay alguna restricción técnica?
+[00:05:18] Héctor Rubio (cliente): Sí: integración con el MES.
+[00:06:23] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:07:50] Héctor Rubio (cliente): Perfecto. Mi correo es hector.rubio@talleressi.test y mi teléfono +34 679 154 819.
+[00:09:03] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

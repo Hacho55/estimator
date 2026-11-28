@@ -1,0 +1,150 @@
+{
+  "budget_id": "BUDGET-2025-0011",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "BUFETE ALCANTARA",
+    "code": "CLI-1051",
+    "kind": "company",
+    "contact_name": "Carmen Navarro",
+    "contact_email": "carmen.navarro@bufetealca.test"
+  },
+  "client_profile": "Asesoría jurídica con 14 profesionales",
+  "sector": "legal",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de firma de documentos con ERP y CRM",
+  "summary": "Desarrollo de integrar firma de documentos con nuestro ERP y CRM. Condicionante principal: firma electrónica con certificado.",
+  "currency": "EUR",
+  "signed_at": "2025-04-20",
+  "technologies": [
+    "Dynamics 365",
+    "Salesforce",
+    "MuleSoft",
+    "LexNET"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": "19,5",
+          "unit": "days"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 108,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "tester",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "DevOps",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 14,
+    "max": 17
+  },
+  "total_amount": 39910,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.27,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2025-0011"
+  ]
+}

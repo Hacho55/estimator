@@ -1,0 +1,718 @@
+version: 1
+seed: 6
+queries:
+- transcript_id: TR-2024-0001
+  relevant_budget_ids:
+  - BUDGET-2024-0001
+  sector: logistica
+- transcript_id: TR-2021-0002
+  relevant_budget_ids:
+  - BUDGET-2021-0002
+  - BUDGET-2021-0058
+  sector: salud
+- transcript_id: TR-2024-0003
+  relevant_budget_ids:
+  - BUDGET-2024-0003
+  - BUDGET-2021-0045
+  - BUDGET-2024-0059
+  sector: educacion
+- transcript_id: TR-2025-0004
+  relevant_budget_ids:
+  - BUDGET-2025-0004
+  sector: banca
+- transcript_id: TR-2023-0005
+  relevant_budget_ids:
+  - BUDGET-2023-0005
+  - BUDGET-2025-0079
+  - BUDGET-2024-0019
+  sector: seguros
+- transcript_id: TR-2024-0006
+  relevant_budget_ids:
+  - BUDGET-2024-0006
+  sector: retail
+- transcript_id: TR-2024-0007
+  relevant_budget_ids:
+  - BUDGET-2024-0007
+  - BUDGET-2024-0063
+  - BUDGET-2024-0072
+  sector: industria
+- transcript_id: TR-2024-0008
+  relevant_budget_ids:
+  - BUDGET-2024-0008
+  sector: energia
+- transcript_id: TR-2022-0009
+  relevant_budget_ids:
+  - BUDGET-2022-0009
+  sector: administracion_publica
+- transcript_id: TR-2024-0010
+  relevant_budget_ids:
+  - BUDGET-2024-0010
+  sector: turismo
+- transcript_id: TR-2025-0011
+  relevant_budget_ids:
+  - BUDGET-2025-0011
+  - BUDGET-2024-0039
+  - BUDGET-2021-0139
+  sector: legal
+- transcript_id: TR-2025-0012
+  relevant_budget_ids:
+  - BUDGET-2025-0012
+  - BUDGET-2022-0142
+  - BUDGET-2022-0054
+  sector: agro
+- transcript_id: TR-2025-0013
+  relevant_budget_ids:
+  - BUDGET-2025-0013
+  sector: medios
+- transcript_id: TR-2023-0014
+  relevant_budget_ids:
+  - BUDGET-2023-0014
+  - BUDGET-2021-0144
+  - BUDGET-2024-0042
+  sector: ong
+- transcript_id: TR-2023-0015
+  relevant_budget_ids:
+  - BUDGET-2023-0015
+  sector: logistica
+- transcript_id: TR-2021-0016
+  relevant_budget_ids:
+  - BUDGET-2021-0016
+  - BUDGET-2021-0044
+  - BUDGET-2023-0147
+  sector: salud
+- transcript_id: TR-2021-0017
+  relevant_budget_ids:
+  - BUDGET-2021-0017
+  sector: educacion
+- transcript_id: TR-2023-0018
+  relevant_budget_ids:
+  - BUDGET-2023-0018
+  sector: banca
+- transcript_id: TR-2024-0019
+  relevant_budget_ids:
+  - BUDGET-2024-0019
+  sector: seguros
+- transcript_id: TR-2021-0020
+  relevant_budget_ids:
+  - BUDGET-2021-0020
+  - BUDGET-2022-0084
+  sector: retail
+- transcript_id: TR-2025-0021
+  relevant_budget_ids:
+  - BUDGET-2025-0021
+  - BUDGET-2021-0134
+  - BUDGET-2025-0125
+  sector: industria
+- transcript_id: TR-2022-0022
+  relevant_budget_ids:
+  - BUDGET-2022-0022
+  sector: energia
+- transcript_id: TR-2023-0023
+  relevant_budget_ids:
+  - BUDGET-2023-0023
+  - BUDGET-2022-0009
+  - BUDGET-2021-0148
+  sector: administracion_publica
+- transcript_id: TR-2024-0024
+  relevant_budget_ids:
+  - BUDGET-2024-0024
+  sector: turismo
+- transcript_id: TR-2024-0025
+  relevant_budget_ids:
+  - BUDGET-2024-0025
+  - BUDGET-2024-0138
+  - BUDGET-2024-0112
+  sector: legal
+- transcript_id: TR-2022-0026
+  relevant_budget_ids:
+  - BUDGET-2022-0026
+  - BUDGET-2025-0012
+  sector: agro
+- transcript_id: TR-2022-0027
+  relevant_budget_ids:
+  - BUDGET-2022-0027
+  - BUDGET-2021-0150
+  - BUDGET-2025-0140
+  sector: medios
+- transcript_id: TR-2024-0028
+  relevant_budget_ids:
+  - BUDGET-2024-0028
+  sector: ong
+- transcript_id: TR-2023-0029
+  relevant_budget_ids:
+  - BUDGET-2023-0029
+  sector: logistica
+- transcript_id: TR-2021-0030
+  relevant_budget_ids:
+  - BUDGET-2021-0030
+  - BUDGET-2023-0147
+  sector: salud
+- transcript_id: TR-2023-0031
+  relevant_budget_ids:
+  - BUDGET-2023-0031
+  sector: educacion
+- transcript_id: TR-2021-0032
+  relevant_budget_ids:
+  - BUDGET-2021-0032
+  sector: banca
+- transcript_id: TR-2025-0033
+  relevant_budget_ids:
+  - BUDGET-2025-0033
+  sector: seguros
+- transcript_id: TR-2023-0034
+  relevant_budget_ids:
+  - BUDGET-2023-0034
+  sector: retail
+- transcript_id: TR-2022-0035
+  relevant_budget_ids:
+  - BUDGET-2022-0035
+  - BUDGET-2024-0007
+  sector: industria
+- transcript_id: TR-2021-0036
+  relevant_budget_ids:
+  - BUDGET-2021-0036
+  - BUDGET-2024-0008
+  sector: energia
+- transcript_id: TR-2024-0037
+  relevant_budget_ids:
+  - BUDGET-2024-0037
+  sector: administracion_publica
+- transcript_id: TR-2025-0038
+  relevant_budget_ids:
+  - BUDGET-2025-0038
+  - BUDGET-2023-0077
+  sector: turismo
+- transcript_id: TR-2024-0039
+  relevant_budget_ids:
+  - BUDGET-2024-0039
+  sector: legal
+- transcript_id: TR-2023-0040
+  relevant_budget_ids:
+  - BUDGET-2023-0040
+  sector: agro
+- transcript_id: TR-2025-0041
+  relevant_budget_ids:
+  - BUDGET-2025-0041
+  sector: medios
+- transcript_id: TR-2024-0042
+  relevant_budget_ids:
+  - BUDGET-2024-0042
+  sector: ong
+- transcript_id: TR-2025-0043
+  relevant_budget_ids:
+  - BUDGET-2025-0043
+  sector: logistica
+- transcript_id: TR-2021-0044
+  relevant_budget_ids:
+  - BUDGET-2021-0044
+  sector: salud
+- transcript_id: TR-2021-0045
+  relevant_budget_ids:
+  - BUDGET-2021-0045
+  sector: educacion
+- transcript_id: TR-2024-0046
+  relevant_budget_ids:
+  - BUDGET-2024-0046
+  sector: banca
+- transcript_id: TR-2022-0047
+  relevant_budget_ids:
+  - BUDGET-2022-0047
+  - BUDGET-2025-0079
+  - BUDGET-2022-0124
+  sector: seguros
+- transcript_id: TR-2021-0048
+  relevant_budget_ids:
+  - BUDGET-2021-0048
+  sector: retail
+- transcript_id: TR-2025-0049
+  relevant_budget_ids:
+  - BUDGET-2025-0049
+  sector: industria
+- transcript_id: TR-2021-0050
+  relevant_budget_ids:
+  - BUDGET-2021-0050
+  - BUDGET-2021-0133
+  - BUDGET-2023-0109
+  sector: energia
+- transcript_id: TR-2025-0051
+  relevant_budget_ids:
+  - BUDGET-2025-0051
+  sector: administracion_publica
+- transcript_id: TR-2021-0052
+  relevant_budget_ids:
+  - BUDGET-2021-0052
+  sector: turismo
+- transcript_id: TR-2024-0053
+  relevant_budget_ids:
+  - BUDGET-2024-0053
+  - BUDGET-2022-0128
+  sector: legal
+- transcript_id: TR-2022-0054
+  relevant_budget_ids:
+  - BUDGET-2022-0054
+  - BUDGET-2022-0026
+  - BUDGET-2022-0105
+  sector: agro
+- transcript_id: TR-2024-0055
+  relevant_budget_ids:
+  - BUDGET-2024-0055
+  sector: medios
+- transcript_id: TR-2025-0056
+  relevant_budget_ids:
+  - BUDGET-2025-0056
+  sector: ong
+- transcript_id: TR-2022-0057
+  relevant_budget_ids:
+  - BUDGET-2022-0057
+  sector: logistica
+- transcript_id: TR-2021-0058
+  relevant_budget_ids:
+  - BUDGET-2021-0058
+  sector: salud
+- transcript_id: TR-2024-0059
+  relevant_budget_ids:
+  - BUDGET-2024-0059
+  sector: educacion
+- transcript_id: TR-2023-0060
+  relevant_budget_ids:
+  - BUDGET-2023-0060
+  sector: banca
+- transcript_id: TR-2024-0061
+  relevant_budget_ids:
+  - BUDGET-2024-0061
+  - BUDGET-2023-0117
+  sector: seguros
+- transcript_id: TR-2023-0062
+  relevant_budget_ids:
+  - BUDGET-2023-0062
+  - BUDGET-2024-0006
+  sector: retail
+- transcript_id: TR-2024-0063
+  relevant_budget_ids:
+  - BUDGET-2024-0063
+  - BUDGET-2024-0072
+  - BUDGET-2024-0007
+  sector: industria
+- transcript_id: TR-2025-0064
+  relevant_budget_ids:
+  - BUDGET-2025-0064
+  sector: energia
+- transcript_id: TR-2024-0065
+  relevant_budget_ids:
+  - BUDGET-2024-0065
+  - BUDGET-2025-0083
+  - BUDGET-2021-0137
+  sector: administracion_publica
+- transcript_id: TR-2022-0066
+  relevant_budget_ids:
+  - BUDGET-2022-0066
+  sector: turismo
+- transcript_id: TR-2022-0067
+  relevant_budget_ids:
+  - BUDGET-2022-0067
+  sector: legal
+- transcript_id: TR-2023-0068
+  relevant_budget_ids:
+  - BUDGET-2023-0068
+  sector: agro
+- transcript_id: TR-2021-0069
+  relevant_budget_ids:
+  - BUDGET-2021-0069
+  sector: medios
+- transcript_id: TR-2025-0070
+  relevant_budget_ids:
+  - BUDGET-2025-0070
+  sector: ong
+- transcript_id: TR-2022-0071
+  relevant_budget_ids:
+  - BUDGET-2022-0071
+  - BUDGET-2023-0031
+  sector: educacion
+- transcript_id: TR-2024-0072
+  relevant_budget_ids:
+  - BUDGET-2024-0072
+  - BUDGET-2022-0035
+  sector: industria
+- transcript_id: TR-2022-0073
+  relevant_budget_ids:
+  - BUDGET-2022-0073
+  - BUDGET-2023-0060
+  - BUDGET-2021-0032
+  sector: banca
+- transcript_id: TR-2023-0074
+  relevant_budget_ids:
+  - BUDGET-2023-0074
+  sector: turismo
+- transcript_id: TR-2021-0075
+  relevant_budget_ids:
+  - BUDGET-2021-0075
+  - BUDGET-2024-0055
+  - BUDGET-2023-0110
+  sector: medios
+- transcript_id: TR-2023-0076
+  relevant_budget_ids:
+  - BUDGET-2023-0076
+  sector: logistica
+- transcript_id: TR-2023-0077
+  relevant_budget_ids:
+  - BUDGET-2023-0077
+  sector: turismo
+- transcript_id: TR-2022-0078
+  relevant_budget_ids:
+  - BUDGET-2022-0078
+  sector: industria
+- transcript_id: TR-2025-0079
+  relevant_budget_ids:
+  - BUDGET-2025-0079
+  - BUDGET-2023-0005
+  - BUDGET-2024-0019
+  sector: seguros
+- transcript_id: TR-2022-0080
+  relevant_budget_ids:
+  - BUDGET-2022-0080
+  - BUDGET-2021-0045
+  sector: educacion
+- transcript_id: TR-2025-0081
+  relevant_budget_ids:
+  - BUDGET-2025-0081
+  - BUDGET-2025-0043
+  sector: logistica
+- transcript_id: TR-2024-0082
+  relevant_budget_ids:
+  - BUDGET-2024-0082
+  - BUDGET-2023-0106
+  sector: logistica
+- transcript_id: TR-2025-0083
+  relevant_budget_ids:
+  - BUDGET-2025-0083
+  - BUDGET-2024-0065
+  sector: administracion_publica
+- transcript_id: TR-2022-0084
+  relevant_budget_ids:
+  - BUDGET-2022-0084
+  sector: retail
+- transcript_id: TR-2021-0085
+  relevant_budget_ids:
+  - BUDGET-2021-0085
+  sector: salud
+- transcript_id: TR-2023-0086
+  relevant_budget_ids:
+  - BUDGET-2023-0086
+  - BUDGET-2024-0112
+  - BUDGET-2024-0138
+  sector: legal
+- transcript_id: TR-2022-0087
+  relevant_budget_ids:
+  - BUDGET-2022-0087
+  sector: logistica
+- transcript_id: TR-2021-0088
+  relevant_budget_ids:
+  - BUDGET-2021-0088
+  sector: seguros
+- transcript_id: TR-2024-0089
+  relevant_budget_ids:
+  - BUDGET-2024-0089
+  sector: energia
+- transcript_id: TR-2023-0090
+  relevant_budget_ids:
+  - BUDGET-2023-0090
+  sector: retail
+- transcript_id: TR-2022-0091
+  relevant_budget_ids:
+  - BUDGET-2022-0091
+  - BUDGET-2025-0004
+  - BUDGET-2022-0073
+  sector: banca
+- transcript_id: TR-2024-0092
+  relevant_budget_ids:
+  - BUDGET-2024-0092
+  - BUDGET-2025-0049
+  sector: industria
+- transcript_id: TR-2021-0093
+  relevant_budget_ids:
+  - BUDGET-2021-0093
+  sector: educacion
+- transcript_id: TR-2025-0094
+  relevant_budget_ids:
+  - BUDGET-2025-0094
+  - BUDGET-2024-0001
+  - BUDGET-2022-0057
+  sector: logistica
+- transcript_id: TR-2023-0095
+  relevant_budget_ids:
+  - BUDGET-2023-0095
+  - BUDGET-2022-0067
+  - BUDGET-2024-0138
+  sector: legal
+- transcript_id: TR-2023-0096
+  relevant_budget_ids:
+  - BUDGET-2023-0096
+  - BUDGET-2025-0051
+  - BUDGET-2023-0023
+  sector: administracion_publica
+- transcript_id: TR-2024-0097
+  relevant_budget_ids:
+  - BUDGET-2024-0097
+  sector: logistica
+- transcript_id: TR-2021-0098
+  relevant_budget_ids:
+  - BUDGET-2021-0098
+  - BUDGET-2025-0118
+  - BUDGET-2022-0009
+  sector: administracion_publica
+- transcript_id: TR-2024-0099
+  relevant_budget_ids:
+  - BUDGET-2024-0099
+  - BUDGET-2022-0054
+  - BUDGET-2022-0026
+  sector: agro
+- transcript_id: TR-2022-0100
+  relevant_budget_ids:
+  - BUDGET-2022-0100
+  - BUDGET-2021-0137
+  sector: administracion_publica
+- transcript_id: TR-2024-0101
+  relevant_budget_ids:
+  - BUDGET-2024-0101
+  - BUDGET-2022-0022
+  - BUDGET-2021-0131
+  sector: energia
+- transcript_id: TR-2025-0102
+  relevant_budget_ids:
+  - BUDGET-2025-0102
+  - BUDGET-2024-0101
+  sector: energia
+- transcript_id: TR-2025-0103
+  relevant_budget_ids:
+  - BUDGET-2025-0103
+  - BUDGET-2023-0147
+  sector: salud
+- transcript_id: TR-2021-0104
+  relevant_budget_ids:
+  - BUDGET-2021-0104
+  sector: retail
+- transcript_id: TR-2022-0105
+  relevant_budget_ids:
+  - BUDGET-2022-0105
+  - BUDGET-2022-0054
+  - BUDGET-2025-0012
+  sector: agro
+- transcript_id: TR-2023-0106
+  relevant_budget_ids:
+  - BUDGET-2023-0106
+  sector: logistica
+- transcript_id: TR-2023-0107
+  relevant_budget_ids:
+  - BUDGET-2023-0107
+  sector: medios
+- transcript_id: TR-2023-0108
+  relevant_budget_ids:
+  - BUDGET-2023-0108
+  sector: educacion
+- transcript_id: TR-2023-0109
+  relevant_budget_ids:
+  - BUDGET-2023-0109
+  - BUDGET-2021-0133
+  - BUDGET-2025-0064
+  sector: energia
+- transcript_id: TR-2023-0110
+  relevant_budget_ids:
+  - BUDGET-2023-0110
+  sector: medios
+- transcript_id: TR-2021-0111
+  relevant_budget_ids:
+  - BUDGET-2021-0111
+  - BUDGET-2025-0129
+  - BUDGET-2024-0037
+  sector: administracion_publica
+- transcript_id: TR-2024-0112
+  relevant_budget_ids:
+  - BUDGET-2024-0112
+  - BUDGET-2024-0138
+  sector: legal
+- transcript_id: TR-2025-0113
+  relevant_budget_ids:
+  - BUDGET-2025-0113
+  - BUDGET-2023-0014
+  sector: ong
+- transcript_id: TR-2024-0114
+  relevant_budget_ids:
+  - BUDGET-2024-0114
+  - BUDGET-2023-0121
+  - BUDGET-2021-0050
+  sector: energia
+- transcript_id: TR-2023-0115
+  relevant_budget_ids:
+  - BUDGET-2023-0115
+  sector: turismo
+- transcript_id: TR-2021-0116
+  relevant_budget_ids:
+  - BUDGET-2021-0116
+  sector: energia
+- transcript_id: TR-2023-0117
+  relevant_budget_ids:
+  - BUDGET-2023-0117
+  sector: seguros
+- transcript_id: TR-2025-0118
+  relevant_budget_ids:
+  - BUDGET-2025-0118
+  sector: administracion_publica
+- transcript_id: TR-2022-0119
+  relevant_budget_ids:
+  - BUDGET-2022-0119
+  sector: turismo
+- transcript_id: TR-2025-0120
+  relevant_budget_ids:
+  - BUDGET-2025-0120
+  sector: administracion_publica
+- transcript_id: TR-2023-0121
+  relevant_budget_ids:
+  - BUDGET-2023-0121
+  sector: energia
+- transcript_id: TR-2023-0122
+  relevant_budget_ids:
+  - BUDGET-2023-0122
+  sector: retail
+- transcript_id: TR-2024-0123
+  relevant_budget_ids:
+  - BUDGET-2024-0123
+  sector: medios
+- transcript_id: TR-2022-0124
+  relevant_budget_ids:
+  - BUDGET-2022-0124
+  - BUDGET-2025-0033
+  sector: seguros
+- transcript_id: TR-2025-0125
+  relevant_budget_ids:
+  - BUDGET-2025-0125
+  sector: industria
+- transcript_id: TR-2022-0126
+  relevant_budget_ids:
+  - BUDGET-2022-0126
+  sector: ong
+- transcript_id: TR-2021-0127
+  relevant_budget_ids:
+  - BUDGET-2021-0127
+  sector: logistica
+- transcript_id: TR-2022-0128
+  relevant_budget_ids:
+  - BUDGET-2022-0128
+  sector: legal
+- transcript_id: TR-2025-0129
+  relevant_budget_ids:
+  - BUDGET-2025-0129
+  - BUDGET-2021-0111
+  - BUDGET-2024-0037
+  sector: administracion_publica
+- transcript_id: TR-2022-0130
+  relevant_budget_ids:
+  - BUDGET-2022-0130
+  - BUDGET-2023-0034
+  sector: retail
+- transcript_id: TR-2021-0131
+  relevant_budget_ids:
+  - BUDGET-2021-0131
+  sector: energia
+- transcript_id: TR-2023-0132
+  relevant_budget_ids:
+  - BUDGET-2023-0132
+  sector: industria
+- transcript_id: TR-2021-0133
+  relevant_budget_ids:
+  - BUDGET-2021-0133
+  sector: energia
+- transcript_id: TR-2021-0134
+  relevant_budget_ids:
+  - BUDGET-2021-0134
+  sector: industria
+- transcript_id: TR-2025-0135
+  relevant_budget_ids:
+  - BUDGET-2025-0135
+  - BUDGET-2025-0038
+  sector: turismo
+- transcript_id: TR-2023-0136
+  relevant_budget_ids:
+  - BUDGET-2023-0136
+  sector: turismo
+- transcript_id: TR-2021-0137
+  relevant_budget_ids:
+  - BUDGET-2021-0137
+  - BUDGET-2022-0100
+  sector: administracion_publica
+- transcript_id: TR-2024-0138
+  relevant_budget_ids:
+  - BUDGET-2024-0138
+  sector: legal
+- transcript_id: TR-2021-0139
+  relevant_budget_ids:
+  - BUDGET-2021-0139
+  - BUDGET-2024-0039
+  - BUDGET-2023-0086
+  sector: legal
+- transcript_id: TR-2025-0140
+  relevant_budget_ids:
+  - BUDGET-2025-0140
+  sector: medios
+- transcript_id: TR-2024-0141
+  relevant_budget_ids:
+  - BUDGET-2024-0141
+  sector: turismo
+- transcript_id: TR-2022-0142
+  relevant_budget_ids:
+  - BUDGET-2022-0142
+  - BUDGET-2025-0012
+  - BUDGET-2022-0105
+  sector: agro
+- transcript_id: TR-2025-0143
+  relevant_budget_ids:
+  - BUDGET-2025-0143
+  sector: ong
+- transcript_id: TR-2021-0144
+  relevant_budget_ids:
+  - BUDGET-2021-0144
+  sector: ong
+- transcript_id: TR-2023-0145
+  relevant_budget_ids:
+  - BUDGET-2023-0145
+  - BUDGET-2025-0043
+  sector: logistica
+- transcript_id: TR-2022-0146
+  relevant_budget_ids:
+  - BUDGET-2022-0146
+  - BUDGET-2021-0093
+  - BUDGET-2021-0017
+  sector: educacion
+- transcript_id: TR-2023-0147
+  relevant_budget_ids:
+  - BUDGET-2023-0147
+  - BUDGET-2021-0044
+  sector: salud
+- transcript_id: TR-2021-0148
+  relevant_budget_ids:
+  - BUDGET-2021-0148
+  - BUDGET-2023-0023
+  sector: administracion_publica
+- transcript_id: TR-2023-0149
+  relevant_budget_ids:
+  - BUDGET-2023-0149
+  sector: salud
+- transcript_id: TR-2021-0150
+  relevant_budget_ids:
+  - BUDGET-2021-0150
+  sector: medios
+out_of_coverage:
+- transcript_id: TR-2022-0151
+  relevant_budget_ids: []
+  sector: aeroespacial
+- transcript_id: TR-2022-0152
+  relevant_budget_ids: []
+  sector: aeroespacial
+- transcript_id: TR-2022-0153
+  relevant_budget_ids: []
+  sector: aeroespacial
+- transcript_id: TR-2022-0154
+  relevant_budget_ids: []
+  sector: defensa
+- transcript_id: TR-2025-0155
+  relevant_budget_ids: []
+  sector: defensa

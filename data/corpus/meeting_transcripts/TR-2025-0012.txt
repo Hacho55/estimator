@@ -1,0 +1,11 @@
+# TR-2025-0012 · agro · 2025-07-05
+
+[00:00:13] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:14] Marcos Ibáñez Ruiz (cliente): Profesional autónomo del sector agroalimentario con 15 clientes recurrentes. Necesitamos un cuadro de mando para analizar riego inteligente.
+[00:02:02] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:43] Marcos Ibáñez Ruiz (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 34 a 40 semanas.
+[00:03:13] Andrés Villalba (responsable técnico): Pensamos en Tableau, dbt, QGIS. ¿Hay alguna restricción técnica?
+[00:04:15] Marcos Ibáñez Ruiz (cliente): Sí: cuaderno de explotación oficial.
+[00:05:34] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:49] Marcos Ibáñez Ruiz (cliente): Perfecto. Mi correo es marcos.ibanez@correo.test y mi teléfono +34 655 019 283.
+[00:08:03] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

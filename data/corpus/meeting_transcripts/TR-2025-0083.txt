@@ -1,0 +1,11 @@
+# TR-2025-0083 · administracion_publica · 2025-07-24
+
+[00:00:09] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de sede electrónica para poder preparar una propuesta.
+[00:01:23] Elena Sanz Prieto (cliente): Organismo público del sector administración pública con 770 empleados. Necesitamos integrar sede electrónica con nuestro ERP y CRM.
+[00:02:31] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:21] Elena Sanz Prieto (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:04:30] Andrés Villalba (responsable técnico): Pensamos en Salesforce, MuleSoft, Cl@ve. ¿Hay alguna restricción técnica?
+[00:05:35] Elena Sanz Prieto (cliente): Sí: cumplimiento del ENS.
+[00:06:49] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:07:42] Elena Sanz Prieto (cliente): Perfecto. Mi correo es elena.sanz@valdecastro.test y mi teléfono +34 91 555 01 42.
+[00:08:19] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

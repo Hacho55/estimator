@@ -1,0 +1,148 @@
+{
+  "budget_id": "BUDGET-2021-0050",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "ALVARO MEDINA",
+    "code": "CLI-1039",
+    "kind": "freelancer",
+    "contact_name": "Álvaro Medina",
+    "contact_email": "alvaro.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector energía con 18 clientes recurrentes",
+  "sector": "energia",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de gestión de incidencias de red",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de gestión de incidencias de red. Condicionante principal: datos horarios de consumo. Teléfono de contacto: 642 97 38 68.",
+  "currency": "EUR",
+  "signed_at": "2022-01-31",
+  "technologies": [
+    "Terraform",
+    "AWS",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 216,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 572,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "Back-End",
+          "quantity": 704,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "back",
+          "quantity": 400,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 216,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 312,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 184,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 5,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "jefe de proyecto",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 11,
+    "max": 13
+  },
+  "total_amount": 172780,
+  "estimated_hours": 2336,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "materialized_risks": [
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2021-0050",
+    "TR-2024-0114"
+  ]
+}

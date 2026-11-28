@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2025-0083",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Ayuntamiento de Valdecastro",
+    "code": "CLI-1045",
+    "kind": "public",
+    "contact_name": "Elena Sanz Prieto",
+    "contact_email": "elena.sanz@valdecastro.test"
+  },
+  "client_profile": "Organismo público del sector administración pública con 770 empleados",
+  "sector": "administracion_publica",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de sede electrónica con ERP y CRM",
+  "summary": "Desarrollo de integrar sede electrónica con nuestro ERP y CRM. Condicionante principal: cumplimiento del ENS.",
+  "currency": "EUR",
+  "signed_at": "2025-08-14",
+  "technologies": [
+    "Salesforce",
+    "MuleSoft",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 68,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "Back-End",
+          "quantity": 52,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack dev",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "testing",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "infra",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Front-End",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 16010,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.08,
+  "payment_terms": "60 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2024-0065",
+    "TR-2025-0083"
+  ]
+}

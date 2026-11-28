@@ -1,0 +1,11 @@
+# TR-2024-0010 · turismo · 2024-03-29
+
+[00:00:20] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:24] Sofía Domínguez (cliente): Grupo hotelero con 37 hoteles. Necesitamos una aplicación móvil para check-in online.
+[00:02:06] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:40] Sofía Domínguez (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 11 a 13 semanas.
+[00:03:41] Marta Cordero Núñez (responsable técnico): Pensamos en Firebase, Kotlin, Redsys. ¿Hay alguna restricción técnica?
+[00:04:53] Sofía Domínguez (cliente): Sí: multidioma.
+[00:06:18] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:07:08] Sofía Domínguez (cliente): Perfecto. Mi correo es sofia.dominguez@hotelescos.test y mi teléfono 681 15 75 40.
+[00:07:43] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

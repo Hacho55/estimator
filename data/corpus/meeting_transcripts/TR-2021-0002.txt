@@ -1,0 +1,11 @@
+# TR-2021-0002 · salud · 2021-07-20
+
+[00:00:14] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de citas para poder preparar una propuesta.
+[00:01:14] Patricia Guerrero (cliente): Cadena de clínicas con 54 centros. Necesitamos una aplicación móvil para gestión de citas.
+[00:02:06] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:58] Patricia Guerrero (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:03:39] Marta Cordero Núñez (responsable técnico): Pensamos en Firebase, React Native, Kotlin. ¿Hay alguna restricción técnica?
+[00:04:02] Patricia Guerrero (cliente): Sí: cumplimiento del RGPD en datos de salud.
+[00:05:01] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:09] Patricia Guerrero (cliente): Perfecto. Mi correo es patricia.guerrero@clinicasme.test y mi teléfono +34 697 829 683.
+[00:07:38] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

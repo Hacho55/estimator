@@ -1,0 +1,11 @@
+# TR-2024-0112 · legal · 2024-08-23
+
+[00:00:20] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:22] Sergio Santos (cliente): Asesoría jurídica con 11 profesionales. Necesitamos mantener y evolucionar el sistema actual de agenda de plazos.
+[00:02:30] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:06] Sergio Santos (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:04:03] Andrés Villalba (responsable técnico): Pensamos en .NET, Laravel, Java. ¿Hay alguna restricción técnica?
+[00:04:23] Sergio Santos (cliente): Sí: secreto profesional y control de accesos.
+[00:05:52] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 1 personas y enviaros la propuesta esta semana.
+[00:06:33] Sergio Santos (cliente): Perfecto. Mi correo es sergio.santos@notariadig.test y mi teléfono 675 70 64 72.
+[00:07:31] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,9 @@
+# TR-2023-0060 · banca · 2023-09-23
+
+Reunión de toma de requisitos con Alicia Domínguez, de Instituto de Crédito Territorial. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Alicia Domínguez explica que organismo público del sector banca con 865 empleados y que necesitan mantener y evolucionar el sistema actual de gestión de tarjetas. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar auditoría completa de accesos y que el plazo deseado es de 2 a 3 semanas. Se barajan Java, Jenkins, Kafka.
+
+Javier Moreno propone un equipo de 2 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: alicia.dominguez@gob.test, teléfono 611 95 30 42.

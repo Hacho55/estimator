@@ -1,0 +1,128 @@
+{
+  "budget_id": "BUDGET-2025-0049",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "BEATRIZ MEDINA",
+    "code": "CLI-1034",
+    "kind": "freelancer",
+    "contact_name": "Beatriz Medina",
+    "contact_email": "beatriz.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector industria con 5 clientes recurrentes",
+  "sector": "industria",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de mantenimiento predictivo con ERP y CRM",
+  "summary": "Desarrollo de integrar mantenimiento predictivo con nuestro ERP y CRM. Condicionante principal: conexión con PLC en planta.",
+  "currency": "EUR",
+  "signed_at": "2025-03-03",
+  "technologies": [
+    "API REST",
+    "RabbitMQ",
+    "Salesforce",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 36,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend dev",
+          "quantity": 40,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "sysadmin cloud",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 10480,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.12,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0049",
+    "TR-2024-0092"
+  ]
+}

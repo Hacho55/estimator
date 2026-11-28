@@ -1,0 +1,98 @@
+{
+  "budget_id": "BUDGET-2025-0056",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Beatriz Iglesias",
+    "code": "CLI-1069",
+    "kind": "freelancer",
+    "contact_name": "Beatriz Iglesias",
+    "contact_email": "beatriz.iglesias@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector tercer sector con 19 clientes recurrentes",
+  "sector": "ong",
+  "project_type": "movil",
+  "title": "App móvil de gestión de donantes",
+  "summary": "Desarrollo de una aplicación móvil para gestión de donantes. Condicionante principal: cumplimiento del RGPD con datos de donantes.",
+  "currency": "€",
+  "signed_at": "2025-11-11",
+  "technologies": [
+    "React Native",
+    "Flutter",
+    "CiviCRM"
+  ],
+  "phases": [
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 28,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 4,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 8,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 8,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 2760,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.19,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0056"
+  ]
+}

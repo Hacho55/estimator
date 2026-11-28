@@ -1,0 +1,11 @@
+# TR-2021-0069 · medios · 2021-03-09
+
+[00:00:10] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:05] Rocío Garrido (cliente): Organismo público del sector medios de comunicación con 488 empleados. Necesitamos una plataforma web para archivo audiovisual.
+[00:02:28] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:50] Rocío Garrido (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:03:59] Andrés Villalba (responsable técnico): Pensamos en Node.js, Vue.js, Stripe. ¿Hay alguna restricción técnica?
+[00:04:52] Rocío Garrido (cliente): Sí: picos de tráfico en eventos.
+[00:06:10] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:31] Rocío Garrido (cliente): Perfecto. Mi correo es rocio.garrido@gob.test y mi teléfono 616 11 39 64.
+[00:07:12] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

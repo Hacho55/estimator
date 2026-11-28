@@ -1,0 +1,159 @@
+{
+  "budget_id": "BUDGET-2025-0140",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Corporación Autonómica de Radio y Televisión",
+    "code": "CLI-1065",
+    "kind": "public",
+    "contact_name": "Rocío Garrido",
+    "contact_email": "rocio.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector medios de comunicación con 488 empleados",
+  "sector": "medios",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para gestor de contenidos",
+  "summary": "Desarrollo de un modelo predictivo aplicado a gestor de contenidos. Condicionante principal: picos de tráfico en eventos.",
+  "currency": "EUR",
+  "signed_at": "2025-04-13",
+  "technologies": [
+    "scikit-learn",
+    "Python",
+    "Elasticsearch"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 564,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 668,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 276,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 220,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 184,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 200,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": "188,0",
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend dev",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 15,
+    "max": 18
+  },
+  "total_amount": 135460,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Cambios normativos durante el proyecto.",
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "60 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2022-0027",
+    "TR-2025-0140"
+  ]
+}

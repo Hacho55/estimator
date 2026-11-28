@@ -1,0 +1,11 @@
+# TR-2022-0066 · turismo · 2022-09-29
+
+[00:00:09] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:40] Sofía Romero (cliente): Organismo público del sector turismo con 115 empleados. Necesitamos mantener y evolucionar el sistema actual de gestión de excursiones.
+[00:01:40] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:11] Sofía Romero (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:02:31] Andrés Villalba (responsable técnico): Pensamos en Java, Laravel, Redsys. ¿Hay alguna restricción técnica?
+[00:03:01] Sofía Romero (cliente): Sí: multidioma.
+[00:04:21] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:04:51] Sofía Romero (cliente): Perfecto. Mi correo es sofia.romero@gob.test y mi teléfono 647 03 01 27.
+[00:06:20] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

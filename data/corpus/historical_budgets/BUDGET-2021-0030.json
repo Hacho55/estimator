@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2021-0030",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "CENTRO MEDICO AURORA",
+    "code": "CLI-1008",
+    "kind": "company",
+    "contact_name": "Fernando Gil",
+    "contact_email": "fernando.gil@centromedi.test"
+  },
+  "client_profile": "Cadena de clínicas con 51 centros",
+  "sector": "salud",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de historia clínica con ERP y CRM",
+  "summary": "Desarrollo de integrar historia clínica con nuestro ERP y CRM. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2021-05-11",
+  "technologies": [
+    "API REST",
+    "MuleSoft",
+    "Salesforce",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 96,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 108,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "sysadmin cloud",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "fullstack dev",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 11,
+    "max": 13
+  },
+  "total_amount": 27670,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.23,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0030"
+  ]
+}

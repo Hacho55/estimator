@@ -1,0 +1,11 @@
+# TR-2024-0061 · seguros · 2024-04-15
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de emisión de pólizas para poder preparar una propuesta.
+[00:01:23] Beatriz Delgado (cliente): Organismo público del sector seguros con 502 empleados. Necesitamos integrar emisión de pólizas con nuestro ERP y CRM.
+[00:02:06] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:28] Beatriz Delgado (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:13] Marta Cordero Núñez (responsable técnico): Pensamos en MuleSoft, RabbitMQ, Guidewire. ¿Hay alguna restricción técnica?
+[00:04:12] Beatriz Delgado (cliente): Sí: integración con el core de pólizas.
+[00:04:53] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:14] Beatriz Delgado (cliente): Perfecto. Mi correo es beatriz.delgado@gob.test y mi teléfono 644 21 67 06.
+[00:06:29] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

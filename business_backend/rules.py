@@ -34,7 +34,9 @@ def similarity(project: dict, *, technologies: list[str], scope_summary: str) ->
 
 def public_metrics(project: dict, score: float) -> dict:
     """Lo que sale de la BBDD: métricas agregadas. Ni cliente ni margen."""
-    deviation = (project["actual_hours"] - project["estimated_hours"]) / project["estimated_hours"]
+    estimated = project["estimated_hours"]
+    # Sin estimación utilizable no hay desviación que calcular (evita dividir por cero).
+    deviation_pct = round((project["actual_hours"] - estimated) / estimated * 100, 1) if estimated and estimated > 0 else None
     return {
         "project_id": project["id"],
         "title": project["title"],
@@ -43,7 +45,7 @@ def public_metrics(project: dict, score: float) -> dict:
         "team_size": project["team_size"],
         "estimated_hours": project["estimated_hours"],
         "actual_hours": project["actual_hours"],
-        "deviation_pct": round(deviation * 100, 1),
+        "deviation_pct": deviation_pct,
         "duration_weeks": project["duration_weeks"],
         "materialized_risks": project["materialized_risks"],
     }

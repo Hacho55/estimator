@@ -1,0 +1,137 @@
+{
+  "budget_id": "BUDGET-2022-0057",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "AUTORIDAD PORTUARIA DE VALDEMAR",
+    "code": "CLI-1005",
+    "kind": "public",
+    "contact_name": "Iván Garrido",
+    "contact_email": "ivan.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector logística con 136 empleados",
+  "sector": "logistica",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de seguimiento de envíos",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de seguimiento de envíos. Condicionante principal: integración con el WMS actual.",
+  "currency": "EUR",
+  "signed_at": "2022-09-23",
+  "technologies": [
+    "Jenkins",
+    "PHP",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 172,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "backend",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 36690,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2022-0057",
+    "TR-2025-0094"
+  ]
+}

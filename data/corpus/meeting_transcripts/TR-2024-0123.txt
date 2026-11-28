@@ -1,0 +1,11 @@
+# TR-2024-0123 · medios · 2024-05-13
+
+[00:00:10] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:45] Rocío Garrido (cliente): Organismo público del sector medios de comunicación con 488 empleados. Necesitamos mantener y evolucionar el sistema actual de suscripciones digitales.
+[00:01:50] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:26] Rocío Garrido (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:02:47] Andrés Villalba (responsable técnico): Pensamos en Jenkins, .NET, Elasticsearch. ¿Hay alguna restricción técnica?
+[00:03:24] Rocío Garrido (cliente): Sí: picos de tráfico en eventos.
+[00:04:25] Javier Moreno (comercial): Con eso podemos plantear un equipo de 1 personas y enviaros la propuesta esta semana.
+[00:05:10] Rocío Garrido (cliente): Perfecto. Mi correo es rocio.garrido@gob.test y mi teléfono 616 11 39 64.
+[00:05:51] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

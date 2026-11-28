@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2021-0137",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Servicios Públicos Digitales SL",
+    "code": "CLI-1043",
+    "kind": "company",
+    "contact_name": "Héctor Vázquez",
+    "contact_email": "hector.vazquez@serviciosp.test"
+  },
+  "client_profile": "Diputación con 8 servicios",
+  "sector": "administracion_publica",
+  "project_type": "mvp",
+  "title": "MVP de registro de expedientes",
+  "summary": "Desarrollo de un producto mínimo viable para validar registro de expedientes. Condicionante principal: cumplimiento del ENS.",
+  "currency": "EUR",
+  "signed_at": "2021-11-12",
+  "technologies": [
+    "Vercel",
+    "Supabase",
+    "Facturae"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "project manager",
+          "quantity": 124,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "UI/UX",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "Full-Stack",
+          "quantity": 408,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "testing",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 10,
+    "max": 12
+  },
+  "total_amount": 58580,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Cambios normativos durante el proyecto.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.16,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0065",
+    "TR-2022-0100",
+    "TR-2021-0137"
+  ]
+}

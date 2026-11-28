@@ -1,0 +1,99 @@
+{
+  "budget_id": "BUDGET-2024-0082",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "ALMACENES DEL EBRO",
+    "code": "CLI-1003",
+    "kind": "company",
+    "contact_name": "Mónica Castillo",
+    "contact_email": "monica.castillo@almacenesd.test"
+  },
+  "client_profile": "Distribuidor con 4 centros de reparto",
+  "sector": "logistica",
+  "project_type": "mvp",
+  "title": "MVP de planificación de rutas",
+  "summary": "Desarrollo de un producto mínimo viable para validar planificación de rutas. Condicionante principal: trazabilidad por lote. Teléfono de contacto: 681 19 62 38.",
+  "currency": "EUR",
+  "signed_at": "2024-07-22",
+  "technologies": [
+    "TypeScript",
+    "Next.js",
+    "Spring Boot"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "Full-Stack",
+          "quantity": 44,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 5500,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0082"
+  ]
+}

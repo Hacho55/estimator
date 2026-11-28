@@ -1,0 +1,127 @@
+{
+  "budget_id": "BUDGET-2023-0107",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Radio Horizonte, S.L.",
+    "code": "CLI-1062",
+    "kind": "company",
+    "contact_name": "Adrián Martín",
+    "contact_email": "adrian.martin@radiohoriz.test"
+  },
+  "client_profile": "Productora audiovisual con 53 estudios",
+  "sector": "medios",
+  "project_type": "mvp",
+  "title": "MVP de gestor de contenidos",
+  "summary": "Desarrollo de un producto mínimo viable para validar gestor de contenidos. Condicionante principal: publicación en varios canales.",
+  "currency": "€",
+  "signed_at": "2023-08-18",
+  "technologies": [
+    "Next.js",
+    "Supabase",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 184,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "full stack",
+          "quantity": 396,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "testing",
+          "quantity": 132,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 19,
+    "max": 23
+  },
+  "total_amount": 60600,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2023-0107"
+  ]
+}

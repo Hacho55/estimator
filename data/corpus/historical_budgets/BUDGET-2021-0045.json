@@ -1,0 +1,158 @@
+{
+  "budget_id": "BUDGET-2021-0045",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Daniel Medina",
+    "code": "CLI-1014",
+    "kind": "freelancer",
+    "contact_name": "Daniel Medina",
+    "contact_email": "daniel.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector educación con 15 clientes recurrentes",
+  "sector": "educacion",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de evaluación continua con ERP y CRM",
+  "summary": "Desarrollo de integrar evaluación continua con nuestro ERP y CRM. Condicionante principal: accesibilidad WCAG.",
+  "currency": "EUR",
+  "signed_at": "2021-09-19",
+  "technologies": [
+    "Odoo",
+    "RabbitMQ",
+    "Keycloak"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 308,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 544,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 416,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 216,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 192,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "testing",
+          "quantity": 248,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "devops",
+          "quantity": 148,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 196,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 21,
+    "max": 25
+  },
+  "total_amount": 131410,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.3,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0003",
+    "TR-2021-0045",
+    "TR-2022-0080"
+  ]
+}

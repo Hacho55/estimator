@@ -1,0 +1,152 @@
+{
+  "budget_id": "BUDGET-2024-0010",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Hoteles Costa Brava Plus SL",
+    "code": "CLI-1046",
+    "kind": "company",
+    "contact_name": "Sofía Domínguez",
+    "contact_email": "sofia.dominguez@hotelescos.test"
+  },
+  "client_profile": "Grupo hotelero con 37 hoteles",
+  "sector": "turismo",
+  "project_type": "movil",
+  "title": "App móvil de check-in online",
+  "summary": "Desarrollo de una aplicación móvil para check-in online. Condicionante principal: multidioma.",
+  "currency": "EUR",
+  "signed_at": "2024-04-14",
+  "technologies": [
+    "Firebase",
+    "Kotlin",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 272,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 184,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 164,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "desarrollador front",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "QA",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 11,
+    "max": 13
+  },
+  "total_amount": 59420,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0010"
+  ]
+}

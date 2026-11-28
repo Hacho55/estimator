@@ -1,0 +1,11 @@
+# TR-2022-0026 · agro · 2022-08-30
+
+[00:00:20] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:47] Sofía Martín (cliente): Organismo público del sector agroalimentario con 52 empleados. Necesitamos una aplicación móvil para riego inteligente.
+[00:03:12] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:04:38] Sofía Martín (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 23 a 28 semanas.
+[00:06:05] Marta Cordero Núñez (responsable técnico): Pensamos en Swift, Flutter, React Native. ¿Hay alguna restricción técnica?
+[00:06:56] Sofía Martín (cliente): Sí: trabajo sin cobertura en campo.
+[00:07:47] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:08:13] Sofía Martín (cliente): Perfecto. Mi correo es sofia.martin@gob.test y mi teléfono +34 605 351 454.
+[00:08:53] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

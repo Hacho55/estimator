@@ -1,0 +1,11 @@
+# TR-2024-0138 · legal · 2024-10-13
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de expedientes para poder preparar una propuesta.
+[00:00:41] Inés Torres (cliente): Organismo público del sector legal con 818 empleados. Necesitamos mantener y evolucionar el sistema actual de gestión de expedientes.
+[00:01:28] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:51] Inés Torres (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:04:00] Andrés Villalba (responsable técnico): Pensamos en Laravel, PHP, .NET. ¿Hay alguna restricción técnica?
+[00:05:23] Inés Torres (cliente): Sí: secreto profesional y control de accesos.
+[00:05:50] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:07:15] Inés Torres (cliente): Perfecto. Mi correo es ines.torres@gob.test y mi teléfono 643 65 60 79.
+[00:07:51] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

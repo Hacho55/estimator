@@ -1,0 +1,9 @@
+# TR-2022-0154 · defensa · 2022-09-18
+
+Reunión de toma de requisitos con Paula Serrano, de Sistemas Tácticos Ibéricos. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Paula Serrano explica que empresa del sector defensa con 167 empleados y que necesitan un cuadro de mando para analizar inventario de material. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar trazabilidad documental y que el plazo deseado es de 10 a 14 semanas. Se barajan Tableau, Power BI.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: paula.serrano@sistemas.test, teléfono 612 71 44 49.

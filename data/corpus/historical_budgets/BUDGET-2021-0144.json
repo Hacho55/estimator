@@ -1,0 +1,99 @@
+{
+  "budget_id": "BUDGET-2021-0144",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Fundación Horizonte Solidario SL",
+    "code": "CLI-1066",
+    "kind": "company",
+    "contact_name": "Pablo Garrido",
+    "contact_email": "pablo.garrido@fundacionh.test"
+  },
+  "client_profile": "Única empresa de tercer sector de Huesca con 12 empleados, cliente nuevo en 2021",
+  "sector": "ong",
+  "project_type": "mvp",
+  "title": "MVP de voluntariado",
+  "summary": "Desarrollo de un producto mínimo viable para validar voluntariado. Condicionante principal: presupuesto muy ajustado.",
+  "currency": "EUR",
+  "signed_at": "2021-09-20",
+  "technologies": [
+    "Supabase",
+    "Stripe",
+    "CiviCRM"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "jefe de proyecto",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "DevOps",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 1
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 6080,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2023-0014",
+    "TR-2021-0144"
+  ]
+}

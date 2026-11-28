@@ -1,0 +1,149 @@
+{
+  "budget_id": "BUDGET-2021-0052",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "INES MARIN",
+    "code": "CLI-1049",
+    "kind": "freelancer",
+    "contact_name": "Inés Marín",
+    "contact_email": "ines.marin@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector turismo con 23 clientes recurrentes",
+  "sector": "turismo",
+  "project_type": "movil",
+  "title": "App móvil de gestión de excursiones",
+  "summary": "Desarrollo de una aplicación móvil para gestión de excursiones. Condicionante principal: multidioma.",
+  "currency": "EUR",
+  "signed_at": "2021-05-09",
+  "technologies": [
+    "Firebase",
+    "Swift",
+    "React Native",
+    "Booking API"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "Front-End",
+          "quantity": 168,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "back",
+          "quantity": 156,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 92,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "sysadmin cloud",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 35210,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.08,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2021-0052"
+  ]
+}

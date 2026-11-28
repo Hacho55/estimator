@@ -1,0 +1,160 @@
+{
+  "budget_id": "BUDGET-2022-0126",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Asociación Manos Unidas del Sur SL",
+    "code": "CLI-1067",
+    "kind": "company",
+    "contact_name": "Silvia Santos",
+    "contact_email": "silvia.santos@asociacion.test"
+  },
+  "client_profile": "Fundación con 17 empleados",
+  "sector": "ong",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de memoria de impacto",
+  "summary": "Desarrollo de un cuadro de mando para analizar memoria de impacto. Condicionante principal: cumplimiento del RGPD con datos de donantes.",
+  "currency": "EUR",
+  "signed_at": "2022-08-08",
+  "technologies": [
+    "Snowflake",
+    "Power BI",
+    "Tableau",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 240,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "Backend",
+          "quantity": 380,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend dev",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "Front-End",
+          "quantity": 176,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "diseño",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "testing",
+          "quantity": "108,0",
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "sysadmin cloud",
+          "quantity": 140,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 82720,
+  "estimated_hours": 1312,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "materialized_risks": [],
+  "margin_pct": 0.22,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2022-0126"
+  ]
+}

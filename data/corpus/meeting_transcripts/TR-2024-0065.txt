@@ -1,0 +1,11 @@
+# TR-2024-0065 · administracion_publica · 2024-04-24
+
+[00:00:10] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de sede electrónica para poder preparar una propuesta.
+[00:01:06] Beatriz Gil (cliente): Profesional autónomo del sector administración pública con 4 clientes recurrentes. Necesitamos un cuadro de mando para analizar sede electrónica.
+[00:01:27] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:09] Beatriz Gil (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 12 a 14 semanas.
+[00:03:01] Andrés Villalba (responsable técnico): Pensamos en Snowflake, Python, Power BI. ¿Hay alguna restricción técnica?
+[00:03:34] Beatriz Gil (cliente): Sí: cumplimiento del ENS.
+[00:04:13] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:05:06] Beatriz Gil (cliente): Perfecto. Mi correo es beatriz.gil@correo.test y mi teléfono +34 663 498 413.
+[00:06:07] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

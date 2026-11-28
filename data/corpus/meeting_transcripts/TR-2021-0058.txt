@@ -1,0 +1,9 @@
+# TR-2021-0058 · salud · 2021-05-12
+
+Reunión de toma de requisitos con Rocío Torres, de Servicio de Salud del Alto Tajo. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Rocío Torres explica que organismo público del sector salud con 887 empleados y que necesitan una aplicación móvil para historia clínica. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar cumplimiento del RGPD en datos de salud y que el plazo deseado es de 14 a 17 semanas. Se barajan React Native, Flutter, Kotlin.
+
+Javier Moreno propone un equipo de 7 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: rocio.torres@gob.test, teléfono 687 96 68 34.

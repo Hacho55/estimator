@@ -1,0 +1,11 @@
+# TR-2024-0082 · logistica · 2024-06-16
+
+[00:00:10] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de planificación de rutas para poder preparar una propuesta.
+[00:01:22] Mónica Castillo (cliente): Distribuidor con 4 centros de reparto. Necesitamos un producto mínimo viable para validar planificación de rutas.
+[00:01:50] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:17] Mónica Castillo (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:33] Andrés Villalba (responsable técnico): Pensamos en TypeScript, Next.js, Spring Boot. ¿Hay alguna restricción técnica?
+[00:04:55] Mónica Castillo (cliente): Sí: trazabilidad por lote.
+[00:06:09] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:10] Mónica Castillo (cliente): Perfecto. Mi correo es monica.castillo@almacenesd.test y mi teléfono +34 650 084 737.
+[00:08:30] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

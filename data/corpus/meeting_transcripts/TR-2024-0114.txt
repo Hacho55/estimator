@@ -1,0 +1,11 @@
+# TR-2024-0114 · energia · 2024-08-13
+
+[00:00:15] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:42] Patricia García (cliente): Organismo público del sector energía con 850 empleados. Necesitamos un modelo predictivo aplicado a autoconsumo solar.
+[00:03:07] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:04:32] Patricia García (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 22 a 26 semanas.
+[00:05:56] Andrés Villalba (responsable técnico): Pensamos en PyTorch, Python, FastAPI. ¿Hay alguna restricción técnica?
+[00:07:11] Patricia García (cliente): Sí: integración con SCADA.
+[00:08:32] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:09:06] Patricia García (cliente): Perfecto. Mi correo es patricia.garcia@gob.test y mi teléfono +34 685 556 988.
+[00:10:03] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

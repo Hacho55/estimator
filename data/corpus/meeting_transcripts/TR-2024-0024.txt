@@ -1,0 +1,11 @@
+# TR-2024-0024 · turismo · 2024-01-23
+
+[00:00:06] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:51] Cristian Navarro (cliente): Grupo hotelero con 6 hoteles. Necesitamos integrar check-in online con nuestro ERP y CRM.
+[00:01:44] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:10] Cristian Navarro (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:02:46] Marta Cordero Núñez (responsable técnico): Pensamos en SAP, RabbitMQ, Booking API. ¿Hay alguna restricción técnica?
+[00:03:19] Cristian Navarro (cliente): Sí: integración con el channel manager.
+[00:03:43] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:04:17] Cristian Navarro (cliente): Perfecto. Mi correo es cristian.navarro@rutasdelca.test y mi teléfono +34 645 148 291.
+[00:04:49] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

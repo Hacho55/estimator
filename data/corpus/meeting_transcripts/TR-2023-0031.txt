@@ -1,0 +1,9 @@
+# TR-2023-0031 · educacion · 2023-05-02
+
+Reunión de toma de requisitos con Nuria Sánchez, de Formación Cierzo SL. Por parte de la agencia asisten Javier Moreno y Marta Cordero Núñez.
+
+Nuria Sánchez explica que red de colegios con 46 centros y que necesitan migrar a la nube nuestro sistema de matrícula online. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar accesibilidad WCAG y que el plazo deseado es de 2 a 3 semanas. Se barajan AWS, Terraform, Moodle.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: nuria.sanchez@formacionc.test, teléfono 612 03 76 47.

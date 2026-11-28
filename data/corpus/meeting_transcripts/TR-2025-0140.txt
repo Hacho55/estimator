@@ -1,0 +1,11 @@
+# TR-2025-0140 · medios · 2025-03-11
+
+[00:00:19] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:46] Rocío Garrido (cliente): Organismo público del sector medios de comunicación con 488 empleados. Necesitamos un modelo predictivo aplicado a gestor de contenidos.
+[00:02:08] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:45] Rocío Garrido (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 15 a 18 semanas.
+[00:03:54] Andrés Villalba (responsable técnico): Pensamos en scikit-learn, Python, Elasticsearch. ¿Hay alguna restricción técnica?
+[00:04:21] Rocío Garrido (cliente): Sí: picos de tráfico en eventos.
+[00:05:22] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:06:15] Rocío Garrido (cliente): Perfecto. Mi correo es rocio.garrido@gob.test y mi teléfono 616 11 39 64.
+[00:07:14] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

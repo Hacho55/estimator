@@ -1,0 +1,148 @@
+{
+  "budget_id": "BUDGET-2021-0148",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "Beatriz Gil",
+    "code": "CLI-1044",
+    "kind": "freelancer",
+    "contact_name": "Beatriz Gil",
+    "contact_email": "beatriz.gil@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector administración pública con 4 clientes recurrentes",
+  "sector": "administracion_publica",
+  "project_type": "web",
+  "title": "Portal web de registro de expedientes",
+  "summary": "Desarrollo de una plataforma web para registro de expedientes. Condicionante principal: cumplimiento del ENS.",
+  "currency": "EUR",
+  "signed_at": "2021-05-24",
+  "technologies": [
+    "Django",
+    "Vue.js",
+    "Facturae"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "frontend",
+          "quantity": 148,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend dev",
+          "quantity": 156,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack dev",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 12,
+    "max": 14
+  },
+  "total_amount": 33650,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "60 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2023-0023",
+    "TR-2021-0148"
+  ]
+}

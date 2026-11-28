@@ -1,0 +1,11 @@
+# TR-2023-0122 · retail · 2023-04-22
+
+[00:00:08] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de click and collect para poder preparar una propuesta.
+[00:00:57] Emilio Cruz (cliente): Profesional autónomo del sector retail y e-commerce con 13 clientes recurrentes. Necesitamos una plataforma web para click and collect.
+[00:02:08] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:28] Emilio Cruz (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 15 a 18 semanas.
+[00:04:06] Marta Cordero Núñez (responsable técnico): Pensamos en Vue.js, Django, PostgreSQL. ¿Hay alguna restricción técnica?
+[00:04:59] Emilio Cruz (cliente): Sí: pagos con Redsys.
+[00:05:39] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:22] Emilio Cruz (cliente): Perfecto. Mi correo es emilio.cruz@correo.test y mi teléfono +34 683 140 201.
+[00:07:51] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

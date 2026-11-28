@@ -1,0 +1,9 @@
+# TR-2021-0144 · ong · 2021-08-31
+
+Reunión de toma de requisitos con Pablo Garrido, de Fundación Horizonte Solidario SL. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Pablo Garrido explica que asociación con 46 voluntarios activos y que necesitan un producto mínimo viable para validar voluntariado. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar presupuesto muy ajustado y que el plazo deseado es de 5 a 6 semanas. Se barajan Supabase, Stripe, CiviCRM.
+
+Lucía Prieto Calvo propone un equipo de 1 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: pablo.garrido@fundacionh.test, teléfono 604 07 85 90.

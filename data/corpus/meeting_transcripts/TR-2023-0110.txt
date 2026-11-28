@@ -1,0 +1,11 @@
+# TR-2023-0110 · medios · 2023-08-18
+
+[00:00:08] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestor de contenidos para poder preparar una propuesta.
+[00:01:11] Sergio Lozano (cliente): Grupo editorial con 21 cabeceras. Necesitamos un producto mínimo viable para validar gestor de contenidos.
+[00:01:45] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:31] Sergio Lozano (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:09] Marta Cordero Núñez (responsable técnico): Pensamos en Vercel, TypeScript, Stripe. ¿Hay alguna restricción técnica?
+[00:04:38] Sergio Lozano (cliente): Sí: picos de tráfico en eventos.
+[00:04:58] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:29] Sergio Lozano (cliente): Perfecto. Mi correo es sergio.lozano@estudioslu.test y mi teléfono 675 87 41 64.
+[00:06:44] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

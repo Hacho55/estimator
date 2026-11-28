@@ -1,0 +1,148 @@
+{
+  "budget_id": "BUDGET-2024-0097",
+  "version": 2,
+  "authority": "signed",
+  "status": "in_progress",
+  "client": {
+    "name": "Autoridad Portuaria de Valdemar",
+    "code": "CLI-1005",
+    "kind": "public",
+    "contact_name": "Iván Garrido",
+    "contact_email": "ivan.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector logística con 136 empleados",
+  "sector": "logistica",
+  "project_type": "web",
+  "title": "Portal web de seguimiento de envíos",
+  "summary": "Desarrollo de una plataforma web para seguimiento de envíos. Condicionante principal: integración con el WMS actual. Teléfono de contacto: +34 620 166 751.",
+  "currency": "EUR",
+  "signed_at": "2024-11-10",
+  "technologies": [
+    "Spring Boot",
+    "Django",
+    "PostgreSQL",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "frontend",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "DevOps",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "tester",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 22070,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Una única divisa (EUR).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.23,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0097"
+  ]
+}

@@ -1,0 +1,9 @@
+# TR-2023-0132 · industria · 2023-06-08
+
+Reunión de toma de requisitos con Daniel Blanco, de CENTRO TECNOLOGICO INDUSTRIAL DEL SUR. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Daniel Blanco explica que organismo público del sector industria con 410 empleados y que necesitan un producto mínimo viable para validar mantenimiento predictivo. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar conexión con PLC en planta y que el plazo deseado es de 9 a 11 semanas. Se barajan Next.js, Supabase, TypeScript.
+
+Lucía Prieto Calvo propone un equipo de 5 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: daniel.blanco@gob.test, teléfono 619 45 60 17.

@@ -1,0 +1,150 @@
+{
+  "budget_id": "BUDGET-2022-0084",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Moda Calle Mayor, S.L.",
+    "code": "CLI-1026",
+    "kind": "company",
+    "contact_name": "Beatriz Castro",
+    "contact_email": "beatriz.castro@modacallem.test"
+  },
+  "client_profile": "Tienda online con 20 referencias activas",
+  "sector": "retail",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para click and collect",
+  "summary": "Desarrollo de un modelo predictivo aplicado a click and collect. Condicionante principal: pagos con Redsys.",
+  "currency": "EUR",
+  "signed_at": "2022-09-17",
+  "technologies": [
+    "PyTorch",
+    "Python",
+    "MLflow",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 172,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 252,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "Full-Stack",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "tester",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 10,
+    "max": 12
+  },
+  "total_amount": 57310,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2021-0020",
+    "TR-2022-0084"
+  ]
+}

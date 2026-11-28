@@ -1,0 +1,158 @@
+{
+  "budget_id": "BUDGET-2022-0080",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Campus Atlántico SL",
+    "code": "CLI-1012",
+    "kind": "company",
+    "contact_name": "Silvia Blanco",
+    "contact_email": "silvia.blanco@campusatla.test"
+  },
+  "client_profile": "Academia de formación con 22 aulas",
+  "sector": "educacion",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para matrícula online",
+  "summary": "Desarrollo de un modelo predictivo aplicado a matrícula online. Condicionante principal: accesibilidad WCAG.",
+  "currency": "EUR",
+  "signed_at": "2022-10-20",
+  "technologies": [
+    "Python",
+    "scikit-learn",
+    "Keycloak"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 376,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 312,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "data scientist",
+          "quantity": 228,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "Front-End",
+          "quantity": 140,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "Full-Stack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "tester",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "infra",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "PM",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 82190,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Cambios normativos durante el proyecto.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.21,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Contacto recomendado por Laura Fernández.",
+  "related_transcript_ids": [
+    "TR-2022-0080"
+  ]
+}

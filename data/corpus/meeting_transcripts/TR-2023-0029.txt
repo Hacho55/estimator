@@ -1,0 +1,11 @@
+# TR-2023-0029 · logistica · 2023-08-22
+
+[00:00:10] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de seguimiento de envíos para poder preparar una propuesta.
+[00:00:30] Mónica Castillo (cliente): Distribuidor con 4 centros de reparto. Necesitamos migrar a la nube nuestro sistema de seguimiento de envíos.
+[00:01:46] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:44] Mónica Castillo (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:33] Marta Cordero Núñez (responsable técnico): Pensamos en Terraform, Azure, SAP EWM. ¿Hay alguna restricción técnica?
+[00:04:58] Mónica Castillo (cliente): Sí: integración con el WMS actual.
+[00:05:27] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:54] Mónica Castillo (cliente): Perfecto. Mi correo es monica.castillo@almacenesd.test y mi teléfono +34 650 084 737.
+[00:07:50] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,145 @@
+{
+  "budget_id": "BUDGET-2024-0059",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Consorcio Universitario de Levante",
+    "code": "CLI-1015",
+    "kind": "public",
+    "contact_name": "Tomás Domínguez",
+    "contact_email": "tomas.dominguez@gob.test"
+  },
+  "client_profile": "Organismo público del sector educación con 181 empleados",
+  "sector": "educacion",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de matrícula online con ERP y CRM",
+  "summary": "Desarrollo de integrar matrícula online con nuestro ERP y CRM. Condicionante principal: inicio de sesión único con el centro.",
+  "currency": "eur",
+  "signed_at": "2024-06-26",
+  "technologies": [
+    "Odoo",
+    "SAP",
+    "Salesforce",
+    "Moodle"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 128,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "Front-End",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "tester",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 29680,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español).",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0003",
+    "TR-2024-0059"
+  ]
+}

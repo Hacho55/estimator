@@ -1,0 +1,137 @@
+{
+  "budget_id": "BUDGET-2022-0027",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Radio Horizonte SL",
+    "code": "CLI-1062",
+    "kind": "company",
+    "contact_name": "Adrián Martín",
+    "contact_email": "adrian.martin@radiohoriz.test"
+  },
+  "client_profile": "Productora audiovisual con 53 estudios",
+  "sector": "medios",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para gestor de contenidos",
+  "summary": "Desarrollo de un modelo predictivo aplicado a gestor de contenidos. Condicionante principal: publicación en varios canales.",
+  "currency": "EUR",
+  "signed_at": "Sep 5 2022",
+  "technologies": [
+    "FastAPI",
+    "MLflow",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "testing",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "sysadmin cloud",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 15700,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Contacto recomendado por Marcos Ibáñez Ruiz.",
+  "related_transcript_ids": [
+    "TR-2022-0027"
+  ]
+}

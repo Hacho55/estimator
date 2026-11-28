@@ -1,0 +1,157 @@
+{
+  "budget_id": "BUDGET-2022-0142",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Cooperativa Vega Baja SL",
+    "code": "CLI-1056",
+    "kind": "company",
+    "contact_name": "Raquel Ortega",
+    "contact_email": "raquel.ortega@cooperativ.test"
+  },
+  "client_profile": "Cooperativa agrícola con 36 socios",
+  "sector": "agro",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de gestión de cooperativa",
+  "summary": "Desarrollo de un cuadro de mando para analizar gestión de cooperativa. Condicionante principal: trabajo sin cobertura en campo. Referencia de cliente CLI-1056.",
+  "currency": "EUR",
+  "signed_at": "2022-09-02",
+  "technologies": [
+    "dbt",
+    "Python",
+    "QGIS"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "Backend",
+          "quantity": 376,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 384,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "Front-End",
+          "quantity": 328,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 176,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 244,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 12,
+    "max": 14
+  },
+  "total_amount": 110520,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2025-0012",
+    "TR-2022-0142"
+  ]
+}

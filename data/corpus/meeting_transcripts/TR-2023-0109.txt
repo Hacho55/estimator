@@ -1,0 +1,11 @@
+# TR-2023-0109 · energia · 2023-02-11
+
+[00:00:16] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de autoconsumo solar para poder preparar una propuesta.
+[00:01:34] Álvaro Medina (cliente): Profesional autónomo del sector energía con 18 clientes recurrentes. Necesitamos migrar a la nube nuestro sistema de autoconsumo solar.
+[00:02:25] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:52] Álvaro Medina (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 40 a 40 semanas.
+[00:04:24] Marta Cordero Núñez (responsable técnico): Pensamos en Kubernetes, Azure, InfluxDB. ¿Hay alguna restricción técnica?
+[00:05:18] Álvaro Medina (cliente): Sí: integración con SCADA.
+[00:06:39] Javier Moreno (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:07:47] Álvaro Medina (cliente): Perfecto. Mi correo es alvaro.medina@correo.test y mi teléfono 684 71 53 01.
+[00:08:59] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

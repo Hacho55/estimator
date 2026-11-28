@@ -1,0 +1,148 @@
+{
+  "budget_id": "BUDGET-2021-0133",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Álvaro Medina",
+    "code": "CLI-1039",
+    "kind": "freelancer",
+    "contact_name": "Álvaro Medina",
+    "contact_email": "alvaro.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector energía con 18 clientes recurrentes",
+  "sector": "energia",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de gestión de incidencias de red",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de gestión de incidencias de red. Condicionante principal: integración con SCADA. Reunión inicial con Sofía Iglesias, responsable de sistemas.",
+  "currency": "EUR",
+  "signed_at": "2022-02-20",
+  "technologies": [
+    "Azure",
+    "Terraform",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "DevOps",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "Backend",
+          "quantity": 108,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 92,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "sysadmin cloud",
+          "quantity": 84,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 35190,
+  "estimated_hours": 496,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "materialized_risks": [
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.14,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2021-0050",
+    "TR-2023-0109",
+    "TR-2021-0133"
+  ]
+}

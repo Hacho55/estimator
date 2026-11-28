@@ -1,0 +1,128 @@
+{
+  "budget_id": "BUDGET-2021-0111",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Gestión Local Integral, S.L.",
+    "code": "CLI-1041",
+    "kind": "company",
+    "contact_name": "Natalia Cruz",
+    "contact_email": "natalia.cruz@gestionloc.test"
+  },
+  "client_profile": "Diputación con 31 servicios",
+  "sector": "administracion_publica",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de registro de expedientes",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de registro de expedientes. Condicionante principal: identificación con Cl@ve.",
+  "currency": "EUR",
+  "signed_at": "2021-12-30",
+  "technologies": [
+    "Jenkins",
+    "Java",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 168,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "Back-End",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "project manager",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 28370,
+  "estimated_hours": 356,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Una única divisa (EUR).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "materialized_risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.11,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0111",
+    "TR-2025-0129"
+  ]
+}

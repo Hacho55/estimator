@@ -1,0 +1,11 @@
+# TR-2022-0022 · energia · 2022-04-28
+
+[00:00:05] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:00:47] Patricia Sánchez (cliente): Comercializadora con 32 mil clientes. Necesitamos mantener y evolucionar el sistema actual de gestión de incidencias de red.
+[00:01:39] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:04] Patricia Sánchez (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:52] Andrés Villalba (responsable técnico): Pensamos en Laravel, Java, Jenkins. ¿Hay alguna restricción técnica?
+[00:04:12] Patricia Sánchez (cliente): Sí: integración con SCADA.
+[00:04:54] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:47] Patricia Sánchez (cliente): Perfecto. Mi correo es patricia.sanchez@solarlevan.test y mi teléfono 606 07 53 91.
+[00:06:09] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

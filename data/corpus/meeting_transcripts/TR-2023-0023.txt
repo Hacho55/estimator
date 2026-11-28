@@ -1,0 +1,11 @@
+# TR-2023-0023 · administracion_publica · 2023-04-20
+
+[00:00:11] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de cita previa para poder preparar una propuesta.
+[00:01:21] Natalia Cruz (cliente): Diputación con 31 servicios. Necesitamos una plataforma web para cita previa.
+[00:02:13] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:18] Natalia Cruz (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:55] Marta Cordero Núñez (responsable técnico): Pensamos en Angular, Django, React. ¿Hay alguna restricción técnica?
+[00:04:32] Natalia Cruz (cliente): Sí: identificación con Cl@ve.
+[00:05:23] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:04] Natalia Cruz (cliente): Perfecto. Mi correo es natalia.cruz@gestionloc.test y mi teléfono +34 659 174 803.
+[00:06:35] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

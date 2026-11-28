@@ -1,0 +1,9 @@
+# TR-2021-0030 · salud · 2021-04-17
+
+Reunión de toma de requisitos con Fernando Gil, de CENTRO MEDICO AURORA. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Fernando Gil explica que cadena de clínicas con 51 centros y que necesitan integrar historia clínica con nuestro ERP y CRM. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar cumplimiento del RGPD en datos de salud y que el plazo deseado es de 11 a 13 semanas. Se barajan API REST, MuleSoft, Salesforce.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: fernando.gil@centromedi.test, teléfono 659 75 53 98.

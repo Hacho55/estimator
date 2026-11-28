@@ -1,0 +1,11 @@
+# TR-2025-0155 · defensa · 2025-08-13
+
+[00:00:10] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de gestión documental restringida para poder preparar una propuesta.
+[00:01:31] Paula Serrano (cliente): Empresa del sector defensa con 167 empleados. Necesitamos un modelo predictivo aplicado a gestión documental restringida.
+[00:02:13] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:29] Paula Serrano (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 14 semanas.
+[00:04:06] Marta Cordero Núñez (responsable técnico): Pensamos en FastAPI, MLflow. ¿Hay alguna restricción técnica?
+[00:05:04] Paula Serrano (cliente): Sí: certificación de seguridad.
+[00:06:27] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:07:22] Paula Serrano (cliente): Perfecto. Mi correo es paula.serrano@sistemas.test y mi teléfono 612 71 44 49.
+[00:07:48] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

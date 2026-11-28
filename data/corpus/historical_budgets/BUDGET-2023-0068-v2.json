@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2023-0068",
+  "version": 2,
+  "authority": "signed",
+  "status": "cancelled",
+  "client": {
+    "name": "Frutas Huerta Real, S.L.",
+    "code": "CLI-1058",
+    "kind": "company",
+    "contact_name": "Beatriz Garrido",
+    "contact_email": "beatriz.garrido@frutashuer.test"
+  },
+  "client_profile": "Cooperativa agrícola con 13 socios",
+  "sector": "agro",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de riego inteligente",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de riego inteligente. Condicionante principal: cuaderno de explotación oficial.",
+  "currency": "EUR",
+  "signed_at": "2023-09-01",
+  "technologies": [
+    "AWS",
+    "Docker",
+    "Terraform",
+    "QGIS"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 18260,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Contacto recomendado por Marcos Ibáñez Ruiz.",
+  "related_transcript_ids": [
+    "TR-2023-0068"
+  ]
+}

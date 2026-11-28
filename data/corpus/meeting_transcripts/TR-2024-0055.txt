@@ -1,0 +1,11 @@
+# TR-2024-0055 · medios · 2024-07-15
+
+[00:00:07] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:15] Tomás López (cliente): Profesional autónomo del sector medios de comunicación con 8 clientes recurrentes. Necesitamos un cuadro de mando para analizar gestor de contenidos.
+[00:01:42] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:09] Tomás López (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:02:29] Marta Cordero Núñez (responsable técnico): Pensamos en dbt, Snowflake, Stripe. ¿Hay alguna restricción técnica?
+[00:03:38] Tomás López (cliente): Sí: picos de tráfico en eventos.
+[00:04:38] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:04:59] Tomás López (cliente): Perfecto. Mi correo es tomas.lopez@correo.test y mi teléfono 697 19 35 43.
+[00:06:02] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2025-0118 · administracion_publica · 2025-10-29
+
+[00:00:08] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de sede electrónica para poder preparar una propuesta.
+[00:01:19] Elena Sanz Prieto (cliente): Organismo público del sector administración pública con 770 empleados. Necesitamos un modelo predictivo aplicado a sede electrónica.
+[00:02:05] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:03] Elena Sanz Prieto (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:03:59] Andrés Villalba (responsable técnico): Pensamos en PyTorch, FastAPI, Python. ¿Hay alguna restricción técnica?
+[00:04:44] Elena Sanz Prieto (cliente): Sí: identificación con Cl@ve.
+[00:05:21] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:34] Elena Sanz Prieto (cliente): Perfecto. Mi correo es elena.sanz@valdecastro.test y mi teléfono +34 91 555 01 42.
+[00:07:18] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

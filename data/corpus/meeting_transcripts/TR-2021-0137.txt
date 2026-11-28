@@ -1,0 +1,11 @@
+# TR-2021-0137 · administracion_publica · 2021-10-18
+
+[00:00:07] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:36] Héctor Vázquez (cliente): Diputación con 8 servicios. Necesitamos un producto mínimo viable para validar registro de expedientes.
+[00:01:10] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:26] Héctor Vázquez (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:21] Andrés Villalba (responsable técnico): Pensamos en Vercel, Supabase, Facturae. ¿Hay alguna restricción técnica?
+[00:04:32] Héctor Vázquez (cliente): Sí: cumplimiento del ENS.
+[00:05:07] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:05:43] Héctor Vázquez (cliente): Perfecto. Mi correo es hector.vazquez@serviciosp.test y mi teléfono 648 33 74 18.
+[00:07:13] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,9 @@
+# TR-2023-0077 · turismo · 2023-03-19
+
+Reunión de toma de requisitos con Cristian Navarro, de Rutas del Camino SL. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Cristian Navarro explica que grupo hotelero con 6 hoteles y que necesitan mantener y evolucionar el sistema actual de reservas de hotel. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar multidioma y que el plazo deseado es de 8 a 10 semanas. Se barajan .NET, Laravel, Java.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: cristian.navarro@rutasdelca.test, teléfono +34 645 148 291.

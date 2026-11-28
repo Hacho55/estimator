@@ -1,0 +1,104 @@
+{
+  "budget_id": "BUDGET-2023-0110",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Estudios Luna Nueva, S.L.",
+    "code": "CLI-1063",
+    "kind": "company",
+    "contact_name": "Sergio Lozano",
+    "contact_email": "sergio.lozano@estudioslu.test"
+  },
+  "client_profile": "Grupo editorial con 21 cabeceras",
+  "sector": "medios",
+  "project_type": "mvp",
+  "title": "MVP de gestor de contenidos",
+  "summary": "Desarrollo de un producto mínimo viable para validar gestor de contenidos. Condicionante principal: picos de tráfico en eventos. Reunión inicial con Iván Garrido, responsable de sistemas.",
+  "currency": "EUR",
+  "signed_at": "2023-09-25",
+  "technologies": [
+    "Vercel",
+    "TypeScript",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "UI/UX",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack dev",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "tester",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 4480,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.17,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0075",
+    "TR-2023-0110"
+  ]
+}

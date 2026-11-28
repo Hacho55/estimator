@@ -1,0 +1,157 @@
+{
+  "budget_id": "BUDGET-2025-0043",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "TOMAS GUERRERO",
+    "code": "CLI-1004",
+    "kind": "freelancer",
+    "contact_name": "Tomás Guerrero",
+    "contact_email": "tomas.guerrero@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector logística con 20 clientes recurrentes",
+  "sector": "logistica",
+  "project_type": "movil",
+  "title": "App móvil de planificación de rutas",
+  "summary": "Desarrollo de una aplicación móvil para planificación de rutas. Condicionante principal: trazabilidad por lote.",
+  "currency": "EUR",
+  "signed_at": "2025-07-23",
+  "technologies": [
+    "Flutter",
+    "Swift",
+    "Firebase",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "diseño",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 212,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 152,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend dev",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 92,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": "40,0",
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Front-End",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 39140,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Complejidad de la migración de datos heredados.",
+    "Picos de carga no previstos en producción.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2025-0043",
+    "TR-2025-0081",
+    "TR-2023-0145"
+  ]
+}

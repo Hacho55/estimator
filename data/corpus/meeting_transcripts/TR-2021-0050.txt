@@ -1,0 +1,9 @@
+# TR-2021-0050 · energia · 2021-10-08
+
+Reunión de toma de requisitos con Álvaro Medina, de ALVARO MEDINA. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Álvaro Medina explica que profesional autónomo del sector energía con 18 clientes recurrentes y que necesitan migrar a la nube nuestro sistema de gestión de incidencias de red. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar datos horarios de consumo y que el plazo deseado es de 11 a 13 semanas. Se barajan Terraform, AWS, MQTT.
+
+Lucía Prieto Calvo propone un equipo de 8 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: alvaro.medina@correo.test, teléfono 684 71 53 01.

@@ -1,0 +1,11 @@
+# TR-2021-0048 · retail · 2021-02-11
+
+[00:00:09] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:34] Emilio Cruz (cliente): Profesional autónomo del sector retail y e-commerce con 13 clientes recurrentes. Necesitamos un producto mínimo viable para validar click and collect.
+[00:02:30] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:05] Emilio Cruz (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:03:41] Marta Cordero Núñez (responsable técnico): Pensamos en Next.js, TypeScript, Shopify. ¿Hay alguna restricción técnica?
+[00:05:01] Emilio Cruz (cliente): Sí: pagos con Redsys.
+[00:05:26] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:17] Emilio Cruz (cliente): Perfecto. Mi correo es emilio.cruz@correo.test y mi teléfono +34 683 140 201.
+[00:07:34] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2023-0014",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "FUNDACION HORIZONTE SOLIDARIO",
+    "code": "CLI-1066",
+    "kind": "company",
+    "contact_name": "Pablo Garrido",
+    "contact_email": "pablo.garrido@fundacionh.test"
+  },
+  "client_profile": "Asociación con 46 voluntarios activos",
+  "sector": "ong",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de memoria de impacto",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de memoria de impacto. Condicionante principal: cumplimiento del RGPD con datos de donantes.",
+  "currency": "EUR",
+  "signed_at": "25/08/2023",
+  "technologies": [
+    "Azure",
+    "AWS",
+    "Terraform",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 22980,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.2,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2023-0014",
+    "TR-2025-0113"
+  ]
+}

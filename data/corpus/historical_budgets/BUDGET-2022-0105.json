@@ -1,0 +1,147 @@
+{
+  "budget_id": "BUDGET-2022-0105",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "CONSEJERIA DE AGRICULTURA DE LA MANCHA ALTA",
+    "code": "CLI-1060",
+    "kind": "public",
+    "contact_name": "Sofía Martín",
+    "contact_email": "sofia.martin@gob.test"
+  },
+  "client_profile": "Organismo público del sector agroalimentario con 52 empleados",
+  "sector": "agro",
+  "project_type": "web",
+  "title": "Portal web de gestión de cooperativa",
+  "summary": "Desarrollo de una plataforma web para gestión de cooperativa. Condicionante principal: cuaderno de explotación oficial. Referencia de cliente CLI-1060.",
+  "currency": "EUR",
+  "signed_at": "2022-03-14",
+  "technologies": [
+    "Vue.js",
+    "Node.js",
+    "Angular",
+    "LoRaWAN"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "Backend",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "front",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend",
+          "quantity": 44,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "testing",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "sysadmin cloud",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 13060,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.17,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2022-0054",
+    "TR-2022-0105",
+    "TR-2022-0142"
+  ]
+}

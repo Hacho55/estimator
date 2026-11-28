@@ -1,0 +1,133 @@
+{
+  "budget_id": "BUDGET-2025-0102",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Energías del Guadiana, S.L.",
+    "code": "CLI-1036",
+    "kind": "company",
+    "contact_name": "Sergio Medina",
+    "contact_email": "sergio.medina@energiasde.test"
+  },
+  "client_profile": "Comercializadora con 43 mil clientes",
+  "sector": "energia",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de gestión de incidencias de red",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de gestión de incidencias de red. Condicionante principal: datos horarios de consumo. Teléfono de contacto: +34 604 608 299.",
+  "currency": "EUR",
+  "signed_at": "2025-03-10",
+  "technologies": [
+    ".NET",
+    "PHP",
+    "Java",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "Full-Stack",
+          "quantity": 116,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "backend",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "sysadmin cloud",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "tester",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "project manager",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "testing",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 26800,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0102"
+  ]
+}

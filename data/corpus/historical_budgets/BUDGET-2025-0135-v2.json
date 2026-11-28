@@ -1,0 +1,120 @@
+{
+  "budget_id": "BUDGET-2025-0135",
+  "version": 2,
+  "authority": "signed",
+  "status": "in_progress",
+  "client": {
+    "name": "PATRONATO PROVINCIAL DE TURISMO",
+    "code": "CLI-1050",
+    "kind": "public",
+    "contact_name": "Sofía Romero",
+    "contact_email": "sofia.romero@gob.test"
+  },
+  "client_profile": "Organismo público del sector turismo con 115 empleados",
+  "sector": "turismo",
+  "project_type": "mvp",
+  "title": "MVP de check-in online",
+  "summary": "Desarrollo de un producto mínimo viable para validar check-in online. Condicionante principal: multidioma.",
+  "currency": "EUR",
+  "signed_at": "2025-05-25",
+  "technologies": [
+    "Vercel",
+    "Stripe",
+    "Next.js",
+    "Booking API"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "PM",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "Full-Stack",
+          "quantity": 84,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "full stack",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 11610,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2025-0135"
+  ]
+}

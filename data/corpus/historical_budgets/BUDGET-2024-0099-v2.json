@@ -1,0 +1,121 @@
+{
+  "budget_id": "BUDGET-2024-0099",
+  "version": 2,
+  "authority": "signed",
+  "status": "in_progress",
+  "client": {
+    "name": "MARCOS IBANEZ RUIZ",
+    "code": "CLI-1059",
+    "kind": "freelancer",
+    "contact_name": "Marcos Ibáñez Ruiz",
+    "contact_email": "marcos.ibanez@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector agroalimentario con 15 clientes recurrentes",
+  "sector": "agro",
+  "project_type": "mvp",
+  "title": "MVP de trazabilidad de cosechas",
+  "summary": "Desarrollo de un producto mínimo viable para validar trazabilidad de cosechas. Condicionante principal: trabajo sin cobertura en campo.",
+  "currency": "EUR",
+  "signed_at": "2024-03-28",
+  "technologies": [
+    "Next.js",
+    "Vercel",
+    "Stripe",
+    "QGIS"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 144,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Full-Stack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 20520,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.25,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0099"
+  ]
+}

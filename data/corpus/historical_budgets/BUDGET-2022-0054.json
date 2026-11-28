@@ -1,0 +1,139 @@
+{
+  "budget_id": "BUDGET-2022-0054",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Aceites del Alto Aragón, S.L.",
+    "code": "CLI-1057",
+    "kind": "company",
+    "contact_name": "Patricia Domínguez",
+    "contact_email": "patricia.dominguez@aceitesdel.test"
+  },
+  "client_profile": "Productor de aceite con 50 fincas",
+  "sector": "agro",
+  "project_type": "mvp",
+  "title": "MVP de trazabilidad de cosechas",
+  "summary": "Desarrollo de un producto mínimo viable para validar trazabilidad de cosechas. Condicionante principal: trabajo sin cobertura en campo.",
+  "currency": "EUR",
+  "signed_at": "2022-11-18",
+  "technologies": [
+    "TypeScript",
+    "Supabase",
+    "LoRaWAN"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "UX",
+          "quantity": 112,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 204,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack dev",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "DevOps",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 35420,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0012",
+    "TR-2022-0054",
+    "TR-2024-0099",
+    "TR-2022-0105"
+  ]
+}

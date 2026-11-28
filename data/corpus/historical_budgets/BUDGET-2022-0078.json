@@ -1,0 +1,136 @@
+{
+  "budget_id": "BUDGET-2022-0078",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Plásticos del Segura, S.L.",
+    "code": "CLI-1032",
+    "kind": "company",
+    "contact_name": "Carmen Medina",
+    "contact_email": "carmen.medina@plasticosd.test"
+  },
+  "client_profile": "Fabricante con 48 plantas",
+  "sector": "industria",
+  "project_type": "mvp",
+  "title": "MVP de trazabilidad de piezas",
+  "summary": "Desarrollo de un producto mínimo viable para validar trazabilidad de piezas. Condicionante principal: integración con el MES.",
+  "currency": "EUR",
+  "signed_at": "16/10/2022",
+  "technologies": [
+    "Stripe",
+    "Supabase",
+    "TypeScript",
+    "OPC UA"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 152,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "UI/UX",
+          "quantity": 236,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 432,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 140,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "testing",
+          "quantity": 160,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "sysadmin cloud",
+          "quantity": 136,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "project manager",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 11,
+    "max": 13
+  },
+  "total_amount": 73570,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.17,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2022-0078"
+  ]
+}

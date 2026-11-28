@@ -1,0 +1,11 @@
+# TR-2025-0051 · administracion_publica · 2025-08-16
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de cita previa para poder preparar una propuesta.
+[00:01:14] Héctor Vázquez (cliente): Diputación con 8 servicios. Necesitamos una aplicación móvil para cita previa.
+[00:01:44] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:36] Héctor Vázquez (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:55] Andrés Villalba (responsable técnico): Pensamos en Firebase, Kotlin, React Native. ¿Hay alguna restricción técnica?
+[00:04:18] Héctor Vázquez (cliente): Sí: cumplimiento del ENS.
+[00:05:03] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:01] Héctor Vázquez (cliente): Perfecto. Mi correo es hector.vazquez@serviciosp.test y mi teléfono 648 33 74 18.
+[00:06:26] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,10 +1,18 @@
 # Convenciones del estimador
 
-Arquitectura CAG: tarifas y estimaciones históricas viajan en cada llamada. No hay base de datos ni retrieval.
+Arquitectura híbrida (ADR 0006): lo estable (rol, formato, tarifas, plantillas, reglas) viaja como CAG en cada llamada; el histórico pasa a RAG. Desde la sesión 6 hay un pipeline offline de ingesta que deja el corpus auditado, limpio y seudonimizado en Postgres/JSONL; el retrieval llega en la sesión 7.
 
 ## Referencia del curso (LIDR)
 
 Material de enseñanza en `/Users/horaciosuarez/DEVS/AI-Eng/lidr-ai-engineering` (`LIDR-academy-temp/ai-engineering`). Consulta para ideas y conceptos; no obliga a paridad. Ver `CONSULTA.md` allí y la regla `.cursor/rules/lidr-curso-referencia.mdc`. Ramas `session_N` / `session_N_live`.
+
+## Forma de trabajo
+
+- El modelo principal (Opus) dirige y asesora: decisiones de arquitectura, definición del proyecto, plan por fases (`docs/plan-session-N.md`) y tareas complejas.
+- Exploración, interpretación, código y tareas operativas se delegan a modelos menos capaces, con un brief cerrado (archivos, criterio de hecho, comandos de verificación). El director revisa lo que vuelve.
+- El trabajo de la sesión N queda en la rama `session-N`.
+- `docs/insights.md` es un checklist breve de buenas prácticas. Cada idea útil de las capturas o de los repos de referencia entra ahí en dos líneas.
+- `memory/` (fuera de git) guarda el conocimiento genérico del curso, un archivo por tema. Consúltalo (`memory/README.md`) antes de decidir arquitectura de contexto, datos, memoria, evals u orquestación.
 
 ## Qué archivo se toca
 
@@ -22,6 +30,7 @@ Material de enseñanza en `/Users/horaciosuarez/DEVS/AI-Eng/lidr-ai-engineering`
 - Perfiles (tiers): configuración en `app/tiers.py` (plantilla, schemas, herramientas y revisión por tier); schemas en `app/schemas/tiers.py` (borrador del modelo y vista del cliente); del borrador a la vista, sin LLM, en `app/services/tier_views.py`; plantillas `system_<tier>.j2` con parciales en la carpeta de versión. El tier llega por `app/security/caller.py` (JWT del backend de negocio o `AUTH_MODE=off`), nunca del cuerpo de la petición.
 - Revisión Actor-Critic-Boss: contrato en `app/schemas/review.py`; crítico en dos capas (propiedades + LLM) en `app/services/critic.py` con su prompt en `app/prompts/critic/<versión>/`; decisión en `app/services/boss.py` (código, sin LLM); bucle con tope en `app/services/review_loop.py`. Se activa por tier en `app/tiers.py`.
 - Backend de negocio simulado: `business_backend/` (otro servicio, puerto 8100, SQLite propia). Guarda `users.tier`, emite el JWT y decide qué es un proyecto similar. `app/` nunca lo importa ni abre su BBDD: le habla por HTTP (hay un test que lo comprueba).
+- Ingesta offline (sesión 6, ADR 0007): contratos en `app/schemas/ingestion.py`; catálogo de fuentes en `data/catalog/catalog.yaml` (`app/ingestion/catalog.py`, informe `docs/data-audit.md` generado); loaders, parsers, normalizer y orquestador en `app/ingestion/`; limpieza y política reparar/cuarentena/descartar en `app/ingestion/cleaning/` (pandas y Pandera solo aquí, nunca en el camino online); seudonimización, HMAC y olvido en `app/ingestion/pii/`; persistencia (Postgres + pgvector, Alembic, repositorios como `Protocol`) en `app/persistence/`; API `POST /api/v2/ingestion/runs` en `app/routers/ingestion.py`. Corpus sintético: `scripts/seed_corpus.py` → `data/corpus/`. Presidio: una sola configuración en `app/services/guardrails.py`.
 - Pydantic va en `app/schemas/`. `app/models/` queda reservado para el ORM de más adelante.
 
 ## Contexto
@@ -42,7 +51,7 @@ La conclusión del experimento de contexto está en `experiments/CONCLUSIONES.md
 
 `tests/` prueba el código con el modelo simulado; `evals/` prueba el sistema con el modelo real sobre el golden dataset (`evals/golden_dataset.yaml`), cuesta dinero y no corre en el job principal. Las propiedades que comprueban las evals viven en `app/evaluation/properties.py`. Ver `docs/evals.md`.
 
-Antes de dar un cambio por terminado: `uv run python scripts/check_structure.py`, `uv run ruff check .`, `uv run pytest`. Si cambió el prompt o los ejemplos, `uv run python scripts/run_experiment.py --dry-run` y, con credenciales, `uv run pytest evals -m "eval and not slow"`.
+Antes de dar un cambio por terminado: `uv run python scripts/check_structure.py`, `uv run ruff check .`, `uv run pytest`. Si tocas ingesta, PII o persistencia: `uv run python scripts/preflight_s06.py`, `uv run pytest -m presidio` y, con `docker compose up -d estimator-postgres`, `uv run alembic upgrade head && uv run pytest -m postgres`. Si cambió el prompt o los ejemplos, `uv run python scripts/run_experiment.py --dry-run` y, con credenciales, `uv run pytest evals -m "eval and not slow"`.
 
 Cada cambio se anota en `CHANGELOG.md`, en `[Unreleased]`. Un cambio de prompt incluye su `prompt_version`.
 

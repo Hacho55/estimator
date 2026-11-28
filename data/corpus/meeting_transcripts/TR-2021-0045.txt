@@ -1,0 +1,11 @@
+# TR-2021-0045 · educacion · 2021-09-01
+
+[00:00:05] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de evaluación continua para poder preparar una propuesta.
+[00:00:46] Daniel Medina (cliente): Profesional autónomo del sector educación con 15 clientes recurrentes. Necesitamos integrar evaluación continua con nuestro ERP y CRM.
+[00:01:21] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:02] Daniel Medina (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 21 a 25 semanas.
+[00:02:32] Andrés Villalba (responsable técnico): Pensamos en Odoo, RabbitMQ, Keycloak. ¿Hay alguna restricción técnica?
+[00:03:16] Daniel Medina (cliente): Sí: accesibilidad WCAG.
+[00:04:32] Javier Moreno (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:05:06] Daniel Medina (cliente): Perfecto. Mi correo es daniel.medina@correo.test y mi teléfono +34 688 951 614.
+[00:06:18] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

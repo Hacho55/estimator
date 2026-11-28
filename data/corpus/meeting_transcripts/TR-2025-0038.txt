@@ -1,0 +1,11 @@
+# TR-2025-0038 · turismo · 2025-04-16
+
+[00:00:17] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de reservas de hotel para poder preparar una propuesta.
+[00:00:51] Patricia Castro (cliente): Grupo hotelero con 13 hoteles. Necesitamos un producto mínimo viable para validar reservas de hotel.
+[00:01:46] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:07] Patricia Castro (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:04:21] Marta Cordero Núñez (responsable técnico): Pensamos en Supabase, TypeScript, Stripe. ¿Hay alguna restricción técnica?
+[00:05:42] Patricia Castro (cliente): Sí: multidioma.
+[00:06:05] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:13] Patricia Castro (cliente): Perfecto. Mi correo es patricia.castro@viajesisla.test y mi teléfono 646 10 08 51.
+[00:07:34] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

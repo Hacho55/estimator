@@ -1,0 +1,11 @@
+# TR-2024-0097 · logistica · 2024-09-18
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de seguimiento de envíos para poder preparar una propuesta.
+[00:00:39] Iván Garrido (cliente): Organismo público del sector logística con 136 empleados. Necesitamos una plataforma web para seguimiento de envíos.
+[00:01:49] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:25] Iván Garrido (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:39] Andrés Villalba (responsable técnico): Pensamos en Spring Boot, Django, PostgreSQL. ¿Hay alguna restricción técnica?
+[00:04:57] Iván Garrido (cliente): Sí: integración con el WMS actual.
+[00:05:34] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:07:00] Iván Garrido (cliente): Perfecto. Mi correo es ivan.garrido@gob.test y mi teléfono 625 90 19 91.
+[00:07:34] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

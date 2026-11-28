@@ -1,0 +1,156 @@
+{
+  "budget_id": "BUDGET-2025-0079",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "Seguros Albatros, S.L.",
+    "code": "CLI-1021",
+    "kind": "company",
+    "contact_name": "Óscar Prieto",
+    "contact_email": "oscar.prieto@segurosalb.test"
+  },
+  "client_profile": "Correduría con 56 oficinas",
+  "sector": "seguros",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para tramitación de siniestros",
+  "summary": "Desarrollo de un modelo predictivo aplicado a tramitación de siniestros. Condicionante principal: trazabilidad regulatoria.",
+  "currency": "EUR",
+  "signed_at": "2025-03-05",
+  "technologies": [
+    "FastAPI",
+    "scikit-learn",
+    "PyTorch",
+    "Guidewire"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 84,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "QA",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "sysadmin cloud",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 10,
+    "max": 12
+  },
+  "total_amount": 29290,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Complejidad de la migración de datos heredados.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2023-0005",
+    "TR-2022-0047",
+    "TR-2025-0079"
+  ]
+}

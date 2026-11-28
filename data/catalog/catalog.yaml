@@ -1,0 +1,266 @@
+# Catálogo de fuentes (sesión 6). Es código: lo valida DataCatalog (app/schemas/ingestion.py).
+# Los dueños son roles, nunca personas. Las localizaciones son relativas a INGESTION_DATA_ROOT
+# salvo las del repo (evals/, data/transcripciones) y las de tipo http, python_module y runtime.
+version: "1.0.0"
+last_audited: 2026-11-28
+
+sources:
+  - name: historical_budgets
+    description: Presupuestos históricos sintéticos con versiones draft, proposal, signed y actual; con defectos sembrados.
+    kind: filesystem
+    location: historical_budgets
+    format: json
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: rag
+    decision: include
+    authority: mixed
+    source_id_field: budget_id
+    coverage: &sectors [logistica, salud, educacion, banca, seguros, retail, industria, energia, administracion_publica, turismo, legal, agro, medios, ong]
+    volume: {records: 150, note: "unos 220 ficheros con versiones"}
+    refresh: {declared: "semanal (CRM)", observed_note: "datos sintéticos generados de una vez; no se actualizan solos"}
+    quality: {completeness: 4, consistency: 3, actuality: 4, reliability: 4}
+    sensitivity: {contains_pii: true, pii_types: [persona, email, telefono, dni, codigo_cliente], access_level: confidential}
+    lineage:
+      upstream: "scripts/seed_corpus.py, calibrado con las distribuciones de horas de PROMISE"
+      transformations: [limpieza por registro, minimización de identificativos, pseudonimización]
+    notes: Fuente de verdad del histórico. El backend de negocio carga sus versiones signed y actual.
+
+  - name: meeting_transcripts
+    description: Transcripciones sintéticas de reuniones de requisitos, emparejadas cada una con un presupuesto.
+    kind: filesystem
+    location: meeting_transcripts
+    format: txt
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: rag
+    decision: include
+    authority: n/a
+    coverage: *sectors
+    volume: {records: 150}
+    refresh: {declared: "por proyecto nuevo", observed_note: "generadas una vez junto con los presupuestos"}
+    quality: {completeness: 3, consistency: 3, actuality: 4, reliability: 3}
+    sensitivity: {contains_pii: true, pii_types: [persona, email, telefono], access_level: confidential}
+    lineage:
+      upstream: "scripts/seed_corpus.py, una por presupuesto"
+      transformations: [normalización de formato etiquetado y heredado, pseudonimización]
+    notes: Mezcla formato etiquetado [hh:mm:ss] Hablante y formato heredado sin etiquetas.
+
+  - name: proposals_docx
+    description: Propuestas comerciales con secciones Alcance, Entregables, Cronograma y Riesgos.
+    kind: filesystem
+    location: proposals_docx
+    format: docx
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: rag
+    decision: include
+    authority: proposal
+    coverage: [logistica, salud, banca, retail, industria, administracion_publica]
+    volume: {records: 30}
+    refresh: {declared: "por propuesta emitida", observed_note: "regenerable; no se versiona"}
+    quality: {completeness: 4, consistency: 4, actuality: 4, reliability: 4}
+    sensitivity: {contains_pii: true, pii_types: [persona, email], access_level: internal}
+    lineage:
+      upstream: "scripts/seed_corpus.py"
+      transformations: [extracción por secciones]
+
+  - name: signed_contracts_pdf
+    description: Contratos firmados en PDF; uno lleva tablas y existe un PDF escaneado.
+    kind: filesystem
+    location: signed_contracts_pdf
+    format: pdf
+    owner_technical: plataforma-ia
+    owner_business: finanzas
+    layer: rag
+    decision: review
+    decision_reason: Existe un PDF escaneado y la estrategia por clase de PDF sigue pendiente.
+    authority: signed
+    pdf_class: digital_with_tables
+    coverage: [banca, seguros, administracion_publica, legal]
+    volume: {records: 10}
+    refresh: {declared: "por contrato firmado"}
+    quality: {completeness: 4, consistency: 4, actuality: 4, reliability: 3}
+    sensitivity: {contains_pii: true, pii_types: [persona, iban, dni], access_level: confidential}
+    lineage:
+      upstream: "scripts/seed_corpus.py (reportlab)"
+      transformations: [extracción de texto y tablas]
+    notes: PII contractual; el escaneado se rechaza hasta tener OCR.
+
+  - name: rate_cards
+    description: Tarifas por rol en versiones 2023, 2024 y 2025.
+    kind: filesystem
+    location: rate_cards
+    format: xlsx
+    owner_technical: plataforma-ia
+    owner_business: finanzas
+    layer: cag
+    decision: include
+    authority: signed
+    coverage: [todos los sectores]
+    volume: {records: 3, note: "tres ficheros, uno por año"}
+    refresh: {declared: "anual", observed_note: "las versiones de años anteriores están caducadas"}
+    quality: {completeness: 5, consistency: 5, actuality: 4, reliability: 4}
+    sensitivity: {contains_pii: false, access_level: internal}
+    lineage:
+      upstream: "scripts/seed_corpus.py"
+      transformations: [lectura por año, validación de roles contra RATE_CARD]
+    notes: Solo la del año en curso es válida; las anteriores están caducadas y no deben entrar en el prompt.
+
+  - name: public_tenders
+    description: Anuncios y pliegos de la Plataforma de Contratación del Sector Público (CPV 72*).
+    kind: filesystem
+    location: public_tenders/sample
+    format: json
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: rag
+    decision: review
+    decision_reason: La licencia de reutilización de los datos aún no está confirmada.
+    authority: n/a
+    coverage: [administracion_publica]
+    volume: {records: 200, note: "unos 20 pliegos en PDF aparte"}
+    refresh: {declared: "mensual (ZIP de PLACSP)"}
+    quality: {completeness: 3, consistency: 4, actuality: 4, reliability: 4}
+    sensitivity: {contains_pii: true, pii_types: [contacto_publico], access_level: public}
+    lineage:
+      upstream: "PLACSP, ATOM/XML CODICE"
+      transformations: [XML a JSON, filtro CPV 72*]
+    notes: Antes de usarlo hay que comprobar el aviso legal (Ley 37/2007) y la PII de contactos.
+
+  - name: effort_benchmarks
+    description: Conjuntos PROMISE (Desharnais, Maxwell, China) con esfuerzo en horas.
+    kind: filesystem
+    location: effort_benchmarks
+    format: csv
+    owner_technical: plataforma-ia
+    owner_business: delivery
+    layer: none
+    decision: exclude
+    decision_reason: Solo calibración del generador; es numérico y no aporta texto que recuperar.
+    authority: n/a
+    coverage: []
+    volume: {records: 600}
+    refresh: {declared: "estático"}
+    quality: {completeness: 3, consistency: 4, actuality: 2, reliability: 4}
+    sensitivity: {contains_pii: false, access_level: public}
+    lineage:
+      upstream: "repositorio PROMISE"
+      transformations: []
+
+  - name: historical_estimates_cag
+    description: Estimaciones históricas que viajan en cada llamada del CAG.
+    kind: python_module
+    location: app.context.examples
+    format: python
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: cag
+    decision: include
+    authority: proposal
+    coverage: [logistica, retail, industria]
+    volume: {records: 6}
+    refresh: {declared: "ninguna", observed_note: "un único commit; semillas de demostración, nunca refrescadas"}
+    quality: {completeness: 4, consistency: 2, actuality: 3, reliability: 2}
+    sensitivity: {contains_pii: false, access_level: internal}
+    lineage:
+      upstream: "escritas a mano"
+      transformations: [anonimización y cálculo de totales en app/context/preprocessing.py]
+    notes: Semilla estable del CAG. Es el núcleo estático del híbrido, no el histórico completo.
+
+  - name: completed_projects_backend
+    description: Proyectos cerrados que el backend de negocio expone como proyectos similares.
+    kind: http
+    location: "http://localhost:8100/api/internal/similar_projects"
+    format: json
+    owner_technical: plataforma-ia
+    owner_business: delivery
+    layer: rag
+    decision: review
+    decision_reason: Deriva de historical_budgets y no debe indexarse dos veces.
+    authority: actual
+    coverage: [logistica, retail, industria]
+    volume: {records: 9, note: "8 completed y 1 cancelled"}
+    refresh: {declared: "bajo demanda"}
+    quality: {completeness: 4, consistency: 4, actuality: 4, reliability: 4}
+    sensitivity: {contains_pii: false, access_level: internal}
+    lineage:
+      upstream: "historical_budgets (versiones signed y actual)"
+      transformations: [carga en la SQLite del backend]
+
+  - name: golden_dataset
+    description: Casos de evaluación con el modelo real.
+    kind: filesystem
+    location: evals/golden_dataset.yaml
+    format: yaml
+    owner_technical: plataforma-ia
+    owner_business: delivery
+    layer: eval
+    decision: exclude
+    decision_reason: Es para evaluar; indexarlo contaminaría las evals.
+    authority: n/a
+    coverage: []
+    volume: {records: 12}
+    refresh: {declared: "por caso nuevo"}
+    quality: {completeness: 5, consistency: 5, actuality: 5, reliability: 5}
+    sensitivity: {contains_pii: false, access_level: internal}
+    lineage:
+      upstream: "escrito a mano"
+
+  - name: demo_transcripts
+    description: Transcripciones de demostración del front y de las evals.
+    kind: filesystem
+    location: data/transcripciones
+    format: md
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: eval
+    decision: exclude
+    decision_reason: La cabecera lleva las etiquetas esperadas de las evals y no hay estimación cerrada.
+    authority: n/a
+    coverage: []
+    volume: {records: 6}
+    refresh: {declared: "ninguna"}
+    quality: {completeness: 3, consistency: 3, actuality: 4, reliability: 2}
+    sensitivity: {contains_pii: false, access_level: internal}
+    lineage:
+      upstream: "escritas a mano"
+
+  - name: session_attachments
+    description: Adjuntos que el usuario sube en una sesión.
+    kind: runtime
+    location: "memoria del proceso (/sessions)"
+    format: mixed
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: runtime
+    decision: exclude
+    decision_reason: RAG efímero por sesión queda para la sesión 7.
+    authority: n/a
+    coverage: []
+    volume: {note: "hasta 40.000 caracteres por turno"}
+    refresh: {declared: "por sesión"}
+    quality: {completeness: 3, consistency: 3, actuality: 3, reliability: 3}
+    sensitivity: {contains_pii: true, pii_types: [persona, email, telefono], access_level: confidential}
+    lineage:
+      upstream: "subida del usuario"
+      transformations: [extracción de texto, truncado]
+    notes: No valorada, fuente en tiempo de ejecución.
+
+  - name: web_search
+    description: Búsqueda web por herramienta.
+    kind: runtime
+    location: "Tavily, por herramienta"
+    format: mixed
+    owner_technical: plataforma-ia
+    owner_business: comercial
+    layer: runtime
+    decision: exclude
+    decision_reason: Es una herramienta, no corpus; sigue disponible como function calling.
+    authority: n/a
+    coverage: []
+    refresh: {declared: "en cada llamada"}
+    quality: {completeness: 3, consistency: 3, actuality: 5, reliability: 2}
+    sensitivity: {contains_pii: false, access_level: public}
+    lineage:
+      upstream: "API externa"

@@ -1,0 +1,131 @@
+{
+  "budget_id": "BUDGET-2021-0036",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "Eólica Pirineos, S.L.",
+    "code": "CLI-1038",
+    "kind": "company",
+    "contact_name": "Silvia García",
+    "contact_email": "silvia.garcia@eolicapiri.test"
+  },
+  "client_profile": "Comercializadora con 42 mil clientes",
+  "sector": "energia",
+  "project_type": "mvp",
+  "title": "MVP de gestión de incidencias de red",
+  "summary": "Desarrollo de un producto mínimo viable para validar gestión de incidencias de red. Condicionante principal: datos horarios de consumo.",
+  "currency": "EUR",
+  "signed_at": "2021-07-04",
+  "technologies": [
+    "TypeScript",
+    "Next.js",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 124,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 15140,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Dependencia de un tercero para la integración.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0036"
+  ]
+}

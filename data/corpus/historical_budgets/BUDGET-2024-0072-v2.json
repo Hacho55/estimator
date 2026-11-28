@@ -1,0 +1,133 @@
+{
+  "budget_id": "BUDGET-2024-0072",
+  "version": 2,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "Talleres Sierra Nevada, S.L.",
+    "code": "CLI-1033",
+    "kind": "company",
+    "contact_name": "Héctor Rubio",
+    "contact_email": "hector.rubio@talleressi.test"
+  },
+  "client_profile": "Fábrica de componentes con 15 líneas",
+  "sector": "industria",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de control de producción",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de control de producción. Condicionante principal: conexión con PLC en planta.",
+  "currency": "EUR",
+  "signed_at": "2024-11-05",
+  "technologies": [
+    "Laravel",
+    ".NET",
+    "Jenkins",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 180,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 144,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "backend",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "sysadmin cloud",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "project manager",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "tester",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 13,
+    "max": 16
+  },
+  "total_amount": 42790,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.21,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0007",
+    "TR-2024-0063",
+    "TR-2024-0072"
+  ]
+}

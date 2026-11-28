@@ -1,0 +1,11 @@
+# TR-2025-0079 · seguros · 2025-02-06
+
+[00:00:20] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:49] Óscar Prieto (cliente): Correduría con 56 oficinas. Necesitamos un modelo predictivo aplicado a tramitación de siniestros.
+[00:02:13] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:48] Óscar Prieto (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:22] Marta Cordero Núñez (responsable técnico): Pensamos en FastAPI, scikit-learn, PyTorch. ¿Hay alguna restricción técnica?
+[00:04:12] Óscar Prieto (cliente): Sí: trazabilidad regulatoria.
+[00:05:11] Javier Moreno (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:06:33] Óscar Prieto (cliente): Perfecto. Mi correo es oscar.prieto@segurosalb.test y mi teléfono +34 659 876 193.
+[00:07:36] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

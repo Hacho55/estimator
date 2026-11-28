@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2024-0055",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Tomás López",
+    "code": "CLI-1064",
+    "kind": "freelancer",
+    "contact_name": "Tomás López",
+    "contact_email": "tomas.lopez@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector medios de comunicación con 8 clientes recurrentes",
+  "sector": "medios",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de gestor de contenidos",
+  "summary": "Desarrollo de un cuadro de mando para analizar gestor de contenidos. Condicionante principal: picos de tráfico en eventos.",
+  "currency": "EUR",
+  "signed_at": "2024-08-05",
+  "technologies": [
+    "dbt",
+    "Snowflake",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 44,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "QA",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": "16580",
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Una única divisa (EUR).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.08,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0055",
+    "TR-2021-0075"
+  ]
+}

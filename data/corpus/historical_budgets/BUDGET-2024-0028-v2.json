@@ -1,0 +1,147 @@
+{
+  "budget_id": "BUDGET-2024-0028",
+  "version": 2,
+  "authority": "signed",
+  "status": "in_progress",
+  "client": {
+    "name": "Asociación Manos Unidas del Sur SL",
+    "code": "CLI-1067",
+    "kind": "company",
+    "contact_name": "Silvia Santos",
+    "contact_email": "silvia.santos@asociacion.test"
+  },
+  "client_profile": "Fundación con 17 empleados",
+  "sector": "ong",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para memoria de impacto",
+  "summary": "Desarrollo de un modelo predictivo aplicado a memoria de impacto. Condicionante principal: cumplimiento del RGPD con datos de donantes.",
+  "currency": "EUR",
+  "signed_at": "2024-04-22",
+  "technologies": [
+    "Python",
+    "PyTorch",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "Backend",
+          "quantity": 124,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "Full-Stack",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "Frontend",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "back",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 27620,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados.",
+    "Cambios normativos durante el proyecto.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0028"
+  ]
+}

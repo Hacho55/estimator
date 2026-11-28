@@ -1,0 +1,135 @@
+{
+  "budget_id": "BUDGET-2023-0106",
+  "version": 4,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "TransIberia Cargo, S.L.",
+    "code": "CLI-1002",
+    "kind": "company",
+    "contact_name": "Tomás Lozano",
+    "contact_email": "tomas.lozano@transiberi.test"
+  },
+  "client_profile": "Distribuidor con 12 centros de reparto",
+  "sector": "logistica",
+  "project_type": "mvp",
+  "title": "MVP de inventario multi-almacén",
+  "summary": "Desarrollo de un producto mínimo viable para validar inventario multi-almacén. Condicionante principal: integración con el WMS actual.",
+  "currency": "EUR",
+  "signed_at": "2024-02-05",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Vercel",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "diseñador UX",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 204,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "sysadmin cloud",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 28720,
+  "estimated_hours": 368,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las dudas funcionales se envían a nuria.lozano@transiberi.test."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "materialized_risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0082",
+    "TR-2023-0106"
+  ]
+}

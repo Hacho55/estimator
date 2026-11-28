@@ -1,0 +1,9 @@
+# TR-2022-0084 · retail · 2022-08-09
+
+Reunión de toma de requisitos con Beatriz Castro, de Moda Calle Mayor, S.L.. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Beatriz Castro explica que tienda online con 20 referencias activas y que necesitan un modelo predictivo aplicado a click and collect. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar pagos con Redsys y que el plazo deseado es de 10 a 12 semanas. Se barajan PyTorch, Python, MLflow.
+
+Javier Moreno propone un equipo de 4 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: beatriz.castro@modacallem.test, teléfono 656 60 53 72.

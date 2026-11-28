@@ -1,0 +1,11 @@
+# TR-2025-0125 · industria · 2025-05-11
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de control de producción para poder preparar una propuesta.
+[00:01:09] Beatriz Medina (cliente): Profesional autónomo del sector industria con 5 clientes recurrentes. Necesitamos una aplicación móvil para control de producción.
+[00:02:20] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:19] Beatriz Medina (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:04:42] Marta Cordero Núñez (responsable técnico): Pensamos en React Native, Swift, InfluxDB. ¿Hay alguna restricción técnica?
+[00:05:06] Beatriz Medina (cliente): Sí: integración con el MES.
+[00:06:25] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:07:05] Beatriz Medina (cliente): Perfecto. Mi correo es beatriz.medina@correo.test y mi teléfono +34 601 989 595.
+[00:07:56] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

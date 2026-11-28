@@ -1,0 +1,11 @@
+# TR-2024-0099 · agro · 2024-02-02
+
+[00:00:06] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de trazabilidad de cosechas para poder preparar una propuesta.
+[00:01:12] Marcos Ibáñez Ruiz (cliente): Profesional autónomo del sector agroalimentario con 15 clientes recurrentes. Necesitamos un producto mínimo viable para validar trazabilidad de cosechas.
+[00:02:18] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:41] Marcos Ibáñez Ruiz (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:03:43] Marta Cordero Núñez (responsable técnico): Pensamos en Next.js, Vercel, Stripe. ¿Hay alguna restricción técnica?
+[00:04:59] Marcos Ibáñez Ruiz (cliente): Sí: trabajo sin cobertura en campo.
+[00:06:11] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:06:45] Marcos Ibáñez Ruiz (cliente): Perfecto. Mi correo es marcos.ibanez@correo.test y mi teléfono +34 655 019 283.
+[00:07:54] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

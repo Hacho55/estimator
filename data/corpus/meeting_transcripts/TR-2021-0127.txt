@@ -1,0 +1,9 @@
+# TR-2021-0127 · logistica · 2021-07-19
+
+Reunión de toma de requisitos con Mónica Castillo, de ALMACENES DEL EBRO. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Mónica Castillo explica que distribuidor con 4 centros de reparto y que necesitan mantener y evolucionar el sistema actual de planificación de rutas. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar trazabilidad por lote y que el plazo deseado es de 4 a 5 semanas. Se barajan .NET, PHP, SAP EWM.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: monica.castillo@almacenesd.test, teléfono +34 650 084 737.

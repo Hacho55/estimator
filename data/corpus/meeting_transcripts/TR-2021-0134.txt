@@ -1,0 +1,11 @@
+# TR-2021-0134 · industria · 2021-09-24
+
+[00:00:12] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:32] Daniel Blanco (cliente): Organismo público del sector industria con 410 empleados. Necesitamos una aplicación móvil para mantenimiento predictivo.
+[00:01:26] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:49] Daniel Blanco (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:39] Andrés Villalba (responsable técnico): Pensamos en React Native, Kotlin, InfluxDB. ¿Hay alguna restricción técnica?
+[00:05:08] Daniel Blanco (cliente): Sí: integración con el MES.
+[00:05:54] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:24] Daniel Blanco (cliente): Perfecto. Mi correo es daniel.blanco@gob.test y mi teléfono 619 45 60 17.
+[00:07:56] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

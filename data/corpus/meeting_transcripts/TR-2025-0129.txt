@@ -1,0 +1,11 @@
+# TR-2025-0129 · administracion_publica · 2025-09-27
+
+[00:00:15] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:03] Iván Gil (cliente): Diputación con 7 servicios. Necesitamos mantener y evolucionar el sistema actual de sede electrónica.
+[00:01:47] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:39] Iván Gil (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:41] Marta Cordero Núñez (responsable técnico): Pensamos en PHP, Jenkins, Cl@ve. ¿Hay alguna restricción técnica?
+[00:04:17] Iván Gil (cliente): Sí: cumplimiento del ENS.
+[00:05:39] Javier Moreno (comercial): Con eso podemos plantear un equipo de 1 personas y enviaros la propuesta esta semana.
+[00:06:28] Iván Gil (cliente): Perfecto. Mi correo es ivan.gil@consultora.test y mi teléfono 664 07 98 14.
+[00:07:57] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

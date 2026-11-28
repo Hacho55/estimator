@@ -1,0 +1,11 @@
+# TR-2022-0087 · logistica · 2022-09-12
+
+[00:00:20] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de planificación de rutas para poder preparar una propuesta.
+[00:01:13] Tomás Guerrero (cliente): Profesional autónomo del sector logística con 20 clientes recurrentes. Necesitamos un producto mínimo viable para validar planificación de rutas.
+[00:01:53] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:53] Tomás Guerrero (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:04:14] Andrés Villalba (responsable técnico): Pensamos en Next.js, Vercel, SAP EWM. ¿Hay alguna restricción técnica?
+[00:05:15] Tomás Guerrero (cliente): Sí: trazabilidad por lote.
+[00:06:39] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:08:09] Tomás Guerrero (cliente): Perfecto. Mi correo es tomas.guerrero@correo.test y mi teléfono 626 58 94 60.
+[00:09:32] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

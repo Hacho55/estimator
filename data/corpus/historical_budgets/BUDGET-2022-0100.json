@@ -1,0 +1,104 @@
+{
+  "budget_id": "BUDGET-2022-0100",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Gestión Local Integral, S.L.",
+    "code": "CLI-1041",
+    "kind": "company",
+    "contact_name": "Natalia Cruz",
+    "contact_email": "natalia.cruz@gestionloc.test"
+  },
+  "client_profile": "Diputación con 31 servicios",
+  "sector": "administracion_publica",
+  "project_type": "mvp",
+  "title": "MVP de cita previa",
+  "summary": "Desarrollo de un producto mínimo viable para validar cita previa. Condicionante principal: identificación con Cl@ve.",
+  "currency": "EUR",
+  "signed_at": "2022-08-13",
+  "technologies": [
+    "Vercel",
+    "Stripe",
+    "TypeScript",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack dev",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "diseñador UX",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 5980,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.25,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2022-0100",
+    "TR-2021-0137"
+  ]
+}

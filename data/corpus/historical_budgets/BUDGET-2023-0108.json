@@ -1,0 +1,141 @@
+{
+  "budget_id": "BUDGET-2023-0108",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "DANIEL MEDINA",
+    "code": "CLI-1014",
+    "kind": "freelancer",
+    "contact_name": "Daniel Medina",
+    "contact_email": "daniel.medina@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector educación con 15 clientes recurrentes",
+  "sector": "educacion",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de campus virtual",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de campus virtual. Condicionante principal: accesibilidad WCAG.",
+  "currency": "EUR",
+  "signed_at": "2023-10-09",
+  "technologies": [
+    "Terraform",
+    "AWS",
+    "Moodle"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "DevOps",
+          "quantity": 380,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "DevOps",
+          "quantity": 700,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 936,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 564,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 448,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "sysadmin cloud",
+          "quantity": 632,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 320,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 5,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 38,
+    "max": 40
+  },
+  "total_amount": 263920,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Picos de carga no previstos en producción.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0108"
+  ]
+}

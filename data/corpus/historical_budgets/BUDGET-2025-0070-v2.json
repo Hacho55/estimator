@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2025-0070",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Instituto de la Juventud de Extremadura",
+    "code": "CLI-1070",
+    "kind": "public",
+    "contact_name": "Sofía Iglesias",
+    "contact_email": "sofia.iglesias@gob.test"
+  },
+  "client_profile": "Organismo público del sector tercer sector con 649 empleados",
+  "sector": "ong",
+  "project_type": "movil",
+  "title": "App móvil de gestión de donantes",
+  "summary": "Desarrollo de una aplicación móvil para gestión de donantes. Condicionante principal: presupuesto muy ajustado.",
+  "currency": "EUR",
+  "signed_at": "2025-06-14",
+  "technologies": [
+    "React Native",
+    "Flutter",
+    "CiviCRM"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "diseño",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "Front-End",
+          "quantity": 92,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "Full-Stack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "Backend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend dev",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 16400,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.12,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2025-0070"
+  ]
+}

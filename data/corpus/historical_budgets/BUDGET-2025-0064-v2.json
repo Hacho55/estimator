@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2025-0064",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "AGENCIA REGIONAL DE LA ENERGIA DE CASTILLA",
+    "code": "CLI-1040",
+    "kind": "public",
+    "contact_name": "Patricia García",
+    "contact_email": "patricia.garcia@gob.test"
+  },
+  "client_profile": "Organismo público del sector energía con 850 empleados",
+  "sector": "energia",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de lectura de contadores",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de lectura de contadores. Condicionante principal: datos horarios de consumo.",
+  "currency": "EUR",
+  "signed_at": "2025-05-28",
+  "technologies": [
+    "Azure",
+    "Docker",
+    "Terraform",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 124,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "sysadmin cloud",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "Back-End",
+          "quantity": 196,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "Back-End",
+          "quantity": 192,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "infra",
+          "quantity": 144,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "Back-End",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 13,
+    "max": 16
+  },
+  "total_amount": 61500,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.2,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0064",
+    "TR-2023-0109"
+  ]
+}

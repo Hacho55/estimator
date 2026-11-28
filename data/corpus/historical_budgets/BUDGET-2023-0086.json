@@ -1,0 +1,137 @@
+{
+  "budget_id": "BUDGET-2023-0086",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "PATRICIA NAVARRO",
+    "code": "CLI-1054",
+    "kind": "freelancer",
+    "contact_name": "Patricia Navarro",
+    "contact_email": "patricia.navarro@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector legal con 21 clientes recurrentes",
+  "sector": "legal",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de firma de documentos",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de firma de documentos. Condicionante principal: secreto profesional y control de accesos.",
+  "currency": "EUR",
+  "signed_at": "2023-06-16",
+  "technologies": [
+    "Java",
+    "Jenkins",
+    "LexNET"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack dev",
+          "quantity": 152,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "Full-Stack",
+          "quantity": 152,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "back",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "sysadmin cloud",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 38520,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.24,
+  "payment_terms": "30 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0086",
+    "TR-2021-0139"
+  ]
+}

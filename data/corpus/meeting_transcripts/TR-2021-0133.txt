@@ -1,0 +1,11 @@
+# TR-2021-0133 · energia · 2021-08-16
+
+[00:00:07] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:01:23] Álvaro Medina (cliente): Profesional autónomo del sector energía con 18 clientes recurrentes. Necesitamos migrar a la nube nuestro sistema de gestión de incidencias de red.
+[00:02:17] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:46] Álvaro Medina (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:49] Andrés Villalba (responsable técnico): Pensamos en Azure, Terraform, MQTT. ¿Hay alguna restricción técnica?
+[00:05:14] Álvaro Medina (cliente): Sí: integración con SCADA.
+[00:05:41] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:34] Álvaro Medina (cliente): Perfecto. Mi correo es alvaro.medina@correo.test y mi teléfono 684 71 53 01.
+[00:07:39] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

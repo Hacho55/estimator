@@ -1,0 +1,11 @@
+# TR-2024-0001 · logistica · 2024-06-11
+
+[00:00:18] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de inventario multi-almacén para poder preparar una propuesta.
+[00:01:36] Laura Fernández (cliente): SaaS B2B de logística, unos 200 almacenes. Necesitamos una plataforma web para inventario multi-almacén.
+[00:02:07] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:57] Laura Fernández (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:03:30] Marta Cordero Núñez (responsable técnico): Pensamos en React, Node.js, PostgreSQL. ¿Hay alguna restricción técnica?
+[00:04:16] Laura Fernández (cliente): Sí: integración con el WMS actual.
+[00:04:42] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:07] Laura Fernández (cliente): Perfecto. Mi correo es laura@lognorte.test y mi teléfono +34 612 345 678.
+[00:06:11] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

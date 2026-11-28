@@ -1,0 +1,11 @@
+# TR-2025-0064 · energia · 2025-04-30
+
+[00:00:05] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de lectura de contadores para poder preparar una propuesta.
+[00:01:17] Patricia García (cliente): Organismo público del sector energía con 850 empleados. Necesitamos migrar a la nube nuestro sistema de lectura de contadores.
+[00:02:37] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:29] Patricia García (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 13 a 16 semanas.
+[00:04:18] Andrés Villalba (responsable técnico): Pensamos en Azure, Docker, Terraform. ¿Hay alguna restricción técnica?
+[00:04:50] Patricia García (cliente): Sí: datos horarios de consumo.
+[00:06:10] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:06:49] Patricia García (cliente): Perfecto. Mi correo es patricia.garcia@gob.test y mi teléfono +34 685 556 988.
+[00:07:30] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

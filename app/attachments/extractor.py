@@ -174,3 +174,72 @@ def _walk_docx(container, budget: _TextBudget) -> None:
                     _walk_docx(cell, budget)
         else:
             budget.add(item.text)
+
+
+# --------------------------------------------------------------------------- por páginas y secciones
+# Ayudantes de la ingesta offline (sesión 6): misma lectura, pero conservando la estructura.
+# No cambian ``extract_text``, que sigue siendo el camino online con su presupuesto de caracteres.
+
+
+class _Collector:
+    """Presupuesto sin límite: recoge los textos que ``_walk_docx`` va añadiendo."""
+
+    full = False
+
+    def __init__(self) -> None:
+        self.texts: list[str] = []
+
+    def add(self, text: str, *, marker: str = "") -> None:
+        if text.strip():
+            self.texts.append(text.strip())
+
+
+def pdf_pages(data: bytes) -> list[tuple[int, str]]:
+    """Texto de cada página de un PDF como ``(número, texto)``. Las páginas sin texto se omiten."""
+    from pypdf import PdfReader
+
+    reader = PdfReader(BytesIO(data))
+    pages = [(number, (page.extract_text() or "").strip()) for number, page in enumerate(reader.pages, start=1)]
+    return [(number, text) for number, text in pages if text]
+
+
+def docx_sections(data: bytes) -> tuple[str | None, list[tuple[str | None, str]]]:
+    """Título del documento y secciones ``(título de Heading 1, texto)`` en orden.
+
+    El texto previo al primer Heading 1 va en una sección sin título. Las tablas se recorren
+    como en el camino online (celdas combinadas una sola vez).
+    """
+    from docx import Document
+    from docx.table import Table
+
+    _require_bounded_docx(data)
+    document = Document(BytesIO(data))
+    doc_title: str | None = None
+    sections: list[tuple[str | None, list[str]]] = [(None, [])]
+    for item in document.iter_inner_content():
+        if isinstance(item, Table):
+            collector = _Collector()
+            _walk_docx(_TableHolder(item), collector)
+            sections[-1][1].extend(collector.texts)
+            continue
+        style = (item.style.name if item.style is not None else "") or ""
+        text = item.text.strip()
+        if not text:
+            continue
+        if style == "Title":
+            doc_title = doc_title or text
+        elif style == "Heading 1":
+            sections.append((text, []))
+        else:
+            sections[-1][1].append(text)
+    return doc_title, [(title, "\n".join(parts)) for title, parts in sections if parts]
+
+
+class _TableHolder:
+    """Envuelve una tabla para reutilizar ``_walk_docx``, que espera un contenedor con ``iter_inner_content``."""
+
+    def __init__(self, table) -> None:
+        self._table = table
+
+    def iter_inner_content(self):
+        yield self._table

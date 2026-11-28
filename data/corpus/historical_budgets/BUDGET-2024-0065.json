@@ -1,0 +1,149 @@
+{
+  "budget_id": "BUDGET-2024-0065",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "BEATRIZ GIL",
+    "code": "CLI-1044",
+    "kind": "freelancer",
+    "contact_name": "Beatriz Gil",
+    "contact_email": "beatriz.gil@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector administración pública con 4 clientes recurrentes",
+  "sector": "administracion_publica",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de sede electrónica",
+  "summary": "Desarrollo de un cuadro de mando para analizar sede electrónica. Condicionante principal: cumplimiento del ENS.",
+  "currency": "EUR",
+  "signed_at": "2024-05-08",
+  "technologies": [
+    "Snowflake",
+    "Python",
+    "Power BI",
+    "Facturae"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 120,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "backend",
+          "quantity": 188,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "front",
+          "quantity": 140,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "jefe de proyecto",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 12,
+    "max": 14
+  },
+  "total_amount": 40120,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0065",
+    "TR-2025-0083"
+  ]
+}

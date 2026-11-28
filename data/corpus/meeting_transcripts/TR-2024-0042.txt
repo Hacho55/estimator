@@ -1,0 +1,12 @@
+# TR-2024-0042 · ong · 2024-04-09
+
+[00:00:08] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:26] Teresa Prieto (cliente): Fundación con 53 empleados. Necesitamos una aplicación móvil para gestión de donantes.
+[00:02:04] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:09] Teresa Prieto (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:32] Andrés Villalba (responsable técnico): Pensamos en Kotlin, Swift, Firebase. ¿Hay alguna restricción técnica?
+[00:04:49] Teresa Prieto (cliente): Sí: presupuesto muy ajustado.
+[00:05:09] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:44] Laura Fernández (cliente): Yo también estaré en las demos, así que contad conmigo.
+[00:06:31] Teresa Prieto (cliente): Perfecto. Mi correo es teresa.prieto@cruzdelcam.test y mi teléfono 687 81 59 34.
+[00:06:54] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

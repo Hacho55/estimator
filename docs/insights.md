@@ -1,8 +1,9 @@
 # Insights para otros proyectos con LLMs
 
-Prácticas aprendidas en las sesiones 2–5 del estimador, ordenadas por tema. Cada una sigue la
+Prácticas aprendidas en las sesiones 2–6 del estimador, ordenadas por tema. Cada una sigue la
 plantilla **principio · por qué · cuándo no**: el «cuándo no» es lo que la hace útil en otro
-proyecto. Entre paréntesis, la sesión de origen.
+proyecto. Entre paréntesis, la sesión de origen. Es una lista de comprobación rápida: cada
+elemento se mantiene en dos líneas.
 
 ## Contexto y prompt
 
@@ -115,30 +116,18 @@ proyecto. Entre paréntesis, la sesión de origen.
 - **El golden dataset lleva sus criterios de éxito y se revisa cada trimestre** (5). Por qué:
   una lista de entradas sin criterios no evalúa nada y el tráfico real cambia. Mientras un caso
   sea borrador, sus umbrales avisan pero no bloquean. Cuándo no: no hay excepción.
-- **Los presupuestos de latencia y coste son tests, no dashboards** (pre-6). Por qué: un SLA
-  escrito como métrica con umbral (`LatencyBudgetMetric`, `CostBudgetMetric`) da un porcentaje
-  en cumplimiento por escenario, y un coste desconocido no cumple, porque no es gratis.
-  Cuándo no: sin un SLA acordado, el umbral es arbitrario; primero se mide.
-- **Un fallo duro aguas arriba se convierte en degradación silenciosa aguas abajo** (pre-6).
-  Por qué: en el stress test, un 502 por salida truncada se salta el extractor, los hechos de
-  ese turno no entran en la memoria y la sesión sigue con el estado viejo (React tras el
-  pivote). Toda la deriva medida venía de ahí, no del olvido. Hay que atribuir cada pérdida a
-  su causa antes de culpar a la memoria. Cuándo no: flujos de un solo turno.
-- **Las tres curvas del stress test se leen contra la variable que de verdad empuja** (pre-6).
-  Por qué: la latencia y el coste siguieron a `tokens_out` (r = 0,55 y 0,87), no a `tokens_in`,
-  que la ventana acota. Una curva plana frente a `tokens_in` no es una buena noticia si la salida
-  es la que se rompe. Cuándo no: modelos con salida corta y fija, donde manda la entrada.
-- **Antes de culpar al contexto, comprueba que tus topes no lo acotan** (pre-6). Por qué: la
-  primera corrida no pasó de 37 k tokens por el tope de adjuntos y la ventana de turnos; la
-  curva plana no decía nada del contexto. Mide en tokens, no en KB: el texto repetitivo
-  tokeniza a la cuarta parte. Cuándo no: cuando el tope es el comportamiento que se mide.
-- **El límite del CAG es la selección y el coste, no la capacidad** (pre-6). Por qué: el modelo
-  encontró lo que buscaba con 230 k tokens, pero con un tope por orden de lista el ejemplo
-  pertinente quedó fuera sin aviso, y sin tope el coste creció con el corpus. Es lo que resuelve
-  RAG. Cuándo no: corpus pequeños y estables, que caben enteros con caché del prefijo.
-- **La caché del prefijo se mide, no se supone** (pre-6). Por qué: es la defensa económica del
-  CAG (6,5 veces más barato a 108 k tokens), pero el proveedor la sirvió en 7 de 18 llamadas
-  calientes. Cuándo no: proveedores que garantizan el acierto de caché.
+- **Presupuestos de latencia y coste como tests, no dashboards** (pre-6). Por qué: un umbral cumple
+  o no por escenario y un coste desconocido no cumple. Cuándo no: sin SLA acordado.
+- **Atribuye cada pérdida a su causa antes de culpar a la memoria** (pre-6). Por qué: un 502 por
+  salida truncada saltaba el extractor y la sesión seguía con el estado viejo. Cuándo no: un turno.
+- **Lee las curvas contra la variable que empuja** (pre-6). Por qué: latencia y coste siguieron a
+  `tokens_out` (r = 0,55 y 0,87), no a `tokens_in`. Cuándo no: salida corta y fija.
+- **Comprueba que tus topes no acotan el contexto; mide en tokens** (pre-6). Por qué: la primera
+  corrida no pasó de 37 k tokens por los topes. Cuándo no: si el tope es lo medido.
+- **El límite del CAG es selección y coste, no capacidad** (pre-6). Por qué: cupieron 230 k tokens,
+  pero el tope por orden dejó fuera el ejemplo pertinente. Cuándo no: corpus pequeño y estable.
+- **Mide la caché del prefijo, no la supongas** (pre-6). Por qué: es 6,5 veces más barata a 108 k
+  tokens, pero se sirvió en 7 de 18 llamadas. Cuándo no: acierto garantizado.
 - **Observabilidad desde el día uno** (3). Por qué: sin trazas ni scores no se itera con datos.
   Cuándo no: no hay excepción.
 
@@ -161,3 +150,106 @@ proyecto. Entre paréntesis, la sesión de origen.
 - **Mide la latencia real antes de prometerla** (5). Por qué: el plan suponía < 25 s y la primera
   medición dio ~105 s: el tamaño de la salida manda más que el número de llamadas. Cuándo no:
   no hay excepción.
+
+## Arquitectura: CAG, RAG e híbrido
+
+- **Evalúa el CAG con cuatro restricciones, como código** (6). Por qué: fallan por separado;
+  cupieron 230 k y fallaron coste y selección. Cuándo no: sin SLA.
+- **Antes de culpar a *lost in the middle*, mira si el modelo vio el dato** (6). Por qué: lo quitó
+  nuestro truncado. Cuándo no: contexto ya controlado.
+- **Defiende RAG con tus números y etiqueta el contrafactual de coste** (6). Por qué: aquí mandaba
+  la salida, y «0,05 USD» ignora embeddings e índice. Cuándo no: sistema ya medido.
+- **El CAG no muere, cambia de papel** (6). Por qué: lo pequeño y estable (tarifas, reglas) sigue en
+  el prompt; lo grande o cambiante, a RAG. Cuándo no: lo «estático» cambia cada semana.
+- **Separa el pipeline offline (indexar) del online (consultar)** (6). Por qué: mezclarlos bloquea
+  al usuario durante la ingesta. Cuándo no: pocos documentos cargados al arrancar.
+- **Audita las fuentes antes de elegir embeddings** (6). Por qué: ningún reranker arregla ruido ni
+  duplicados; el histórico estaba en dos sitios. Cuándo no: nunca.
+- **Audita: el script mide hechos, una persona valora, y no se promedia** (6). Por qué: una
+  dimensión baja veta la fuente. Cuándo no: para priorizar arreglos sí vale una puntuación.
+- **Compara la periodicidad declarada con la observada** (6). Por qué: una fuente «mensual» sin
+  cambios en siete meses está abandonada; las nuestras son semillas. Cuándo no: históricos cerrados.
+- **Un concepto en dos fuentes exige fuente de verdad y resolución de entidades** (6). Por qué: 175
+  h frente a 480/505 h; el id no lo detecta. Cuándo no: copias derivadas con origen declarado.
+- **Cada registro lleva su autoridad; «el último» solo entre la misma** (6). Por qué: propuesta y
+  horas reales son hechos distintos, no versiones. Cuándo no: un solo tipo de documento.
+- **El catálogo declara capa y cobertura de cada fuente** (6). Por qué: las evals no contaminan el
+  índice y se ven los gaps (estiba sin precedentes). Cuándo no: una capa o corpus generalista.
+- **Excluir una fuente es una decisión con motivo escrito** (6). Por qué: sin motivo, alguien la
+  vuelve a añadir. Cuándo no: nunca.
+- **Limpia una vez en la ingesta, no en cada petición** (6). Por qué: en RAG lo que no se limpia
+  queda en el índice. Cuándo no: transformaciones que dependen de la petición.
+- **Limpia, valida y enruta (reparar, cuarentena, descartar) en pasos separados; el informe es
+  telemetría** (6). Por qué: se testean aislados. Cuándo no: pipelines desechables.
+- **Forma y contenido son contratos distintos; estricto desde el día uno** (6). Por qué: «ACME
+  Corp.» y «Acme Corp» pasan la forma. Cuándo no: origen que ya valida.
+- **Siembra defectos conocidos con su test y revisa el front matter de las demos** (6). Por qué:
+  semillas limpias no ejercitan nada y una llevaba las horas esperadas. Cuándo no: datos reales.
+- **Contrato de ingesta: `Document` plano, catálogo tras el parser, ids deterministas** (6). Por
+  qué: la cita sale de los metadatos y reindexar es *upsert*. Cuándo no: una fuente y un formato.
+- **Parsers nativos y un solo extractor para online y offline** (6). Por qué: la librería universal
+  cuesta latencia e imagen, y dos extractores divergen. Cuándo no: docenas de formatos.
+- **Indexa el texto semántico e inyecta aparte; la clave de cruce no es el valor mostrado** (6). Por
+  qué: importes ensucian vectores y pasar a minúsculas borra señal. Cuándo no: cita literal.
+- **Escribe qué estructura se pierde en cada fuente** (6). Por qué: perder por descuido no se
+  distingue de perder por diseño. Cuándo no: nunca.
+- **Un valor por defecto puede ser un nulo disfrazado** (6). Por qué: un rol sin tarifa acababa en
+  `None` y coste 0 sin aviso. Cuándo no: defaults documentados.
+- **Define los invariantes de negocio una vez, para entrada y salida** (6). Por qué: definidos dos
+  veces divergen. Cuándo no: reglas de un solo lado.
+- **Con registros anidados, valida por registro antes de aplanar** (6). Por qué: Pandera exigiría
+  dos esquemas; Pydantic estricto da el mismo informe. Cuándo no: corpus tabular.
+- **Protege antes del embedding y minimiza antes de seudonimizar** (6). Por qué: el índice lo
+  recupera cualquier consulta. Cuándo no: la identidad es el dato.
+- **En vivo se tacha sin vuelta; el corpus pide consistencia y reversibilidad** (6). Por qué: el
+  corpus se recupera y está sujeto al olvido. Cuándo no: corpus públicos o contrato irreversible.
+- **La tabla de correspondencias vive fuera del índice; prueba el olvido antes de indexar** (6). Por
+  qué: es dato personal y sin ella no se borra a nadie. Cuándo no: anonimización irreversible.
+- **Tachar el token no basta: generaliza el contexto** (6). Por qué: sector, año y tamaño
+  identifican sin nombre. Cuándo no: corpus grandes y homogéneos.
+- **Cita con ids opacos** (6). Por qué: `PRJ-1044` revela numeración y volumen de proyectos. Cuándo
+  no: ids ya públicos.
+- **Canario al arrancar, alerta si el respaldo manda y CI de seguridad obligatorio** (6). Por qué:
+  Presidio falló en español, solo actuaban regex y el job rojo se ignoró. Cuándo no: nunca.
+- **Mide falsos positivos y pérdida de señal con tu vocabulario** (6). Por qué: spaCy tachó 18 de 94
+  tecnologías. Cuándo no: falsos positivos baratos.
+- **Comprueba la dependencia antes de arrancar: no todo fallo es una excepción** (6). Por qué: spaCy
+  salía con `SystemExit`, que `except Exception` no captura. Cuándo no: dependencia imprescindible.
+
+- **Guarda el HMAC del dato personal, no el dato** (6, en vivo). Mismo original, mismo seudónimo; el
+  olvido recalcula el HMAC y borra. Cuándo no: si hay que revertir de verdad (entonces cifrado).
+- **La ingesta responde 202 con `job_id` y estado consultable** (6, en vivo). Por qué: el backend la
+  dispara y no espera; la consulta online nunca carga con ella. Cuándo no: cargas de segundos.
+- **El catálogo se comprueba en la API y en el orquestador** (6, en vivo). Por qué: una fuente
+  `exclude` no entra aunque alguien llame al orquestador directamente. Cuándo no: nunca.
+- **Almacenes detrás de un `Protocol`, con versión en memoria para tests** (6, en vivo). Por qué: la
+  PII y los jobs se prueban sin BBDD. Cuándo no: lógica que depende del motor (transacciones).
+- **Un `preflight` antes de empezar: dependencias, modelo que detecta un nombre, catálogo, BBDD** (6, en
+  vivo). Por qué: el fallo de Presidio se habría visto en el minuto uno. Cuándo no: nunca.
+- **Lee la referencia como código, no como verdad** (6, en vivo). Por qué: documentaba una regla entre
+  columnas sin implementarla y llamaba "reversible" a un hash. Cuándo no: nunca.
+
+- **Corpus mixto: datos reales donde existen y sintéticos calibrados donde no** (6). Por qué: no hay
+  presupuestos ni reuniones públicas en español; licitaciones, sí. Cuándo no: datos propios.
+- **Al generar datos sintéticos, genera también el golden de recuperación** (6). Cada transcripción
+  sabe de qué proyectos salió: recall@k gratis. Cuándo no: corpus reales sin etiquetas.
+
+- **Los tests de BBDD van contra una BBDD `_test` y se niegan a vaciar otra** (6). Por qué: la suite
+  hacía TRUNCATE en desarrollo y borró la tabla de correspondencias real. Cuándo no: nunca.
+- **Un desacuerdo entre generador y política es un `xfail` con motivo, no un ajuste silencioso** (6).
+  Por qué: los 25 xfail destaparon reglas demasiado amplias. Cuándo no: fallos reales, que se arreglan.
+- **Mismo cliente y tipo con meses de diferencia es un encargo recurrente, no un duplicado** (6).
+  Por qué: sin ventana temporal, 80 de 225 presupuestos iban a cuarentena. Cuándo no: datos sin fecha.
+- **Si un servidor bloquea la descarga automática, no se esquiva: se documenta el paso manual** (6).
+  Por qué: el WAF es una decisión del dueño del dato. Cuándo no: nunca.
+- **Fija el contrato antes de repartir el trabajo entre agentes en paralelo** (6). Por qué: siete
+  subagentes encajaron porque el director escribió esquemas e interfaces. Cuándo no: un solo agente.
+
+## Forma de trabajo con agentes
+
+- **El agente más capaz dirige y delega la implementación con briefs cerrados** (6). Por qué: el
+  juicio caro va donde cambia la decisión. Cuándo no: cambios de pocas líneas.
+- **Antes de construir lo que propone el material, inventaría lo que ya tienes** (6). Por qué: la
+  capa de PII ya existía y Presidio llevaba tiempo roto. Cuándo no: proyectos nuevos.
+- **Planifica por fases y no implementes hasta cerrar el plan** (6). Por qué: cada bloque nuevo
+  reordena candidatos y obliga a deshacer. Cuándo no: paso independiente que desbloquea.

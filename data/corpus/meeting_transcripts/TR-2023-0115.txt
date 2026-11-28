@@ -1,0 +1,9 @@
+# TR-2023-0115 · turismo · 2023-07-05
+
+Reunión de toma de requisitos con Patricia Castro, de Viajes Isla Bonita SL. Por parte de la agencia asisten Javier Moreno y Marta Cordero Núñez.
+
+Patricia Castro explica que grupo hotelero con 13 hoteles y que necesitan mantener y evolucionar el sistema actual de reservas de hotel. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar multidioma y que el plazo deseado es de 17 a 20 semanas. Se barajan Jenkins, Java, .NET.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: patricia.castro@viajesisla.test, teléfono 646 10 08 51.

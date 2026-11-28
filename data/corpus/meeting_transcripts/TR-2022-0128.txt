@@ -1,0 +1,9 @@
+# TR-2022-0128 · legal · 2022-02-13
+
+Reunión de toma de requisitos con Patricia Navarro, de PATRICIA NAVARRO. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Patricia Navarro explica que profesional autónomo del sector legal con 21 clientes recurrentes y que necesitan migrar a la nube nuestro sistema de firma de documentos. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar secreto profesional y control de accesos y que el plazo deseado es de 4 a 5 semanas. Se barajan Terraform, Kubernetes, LexNET.
+
+Lucía Prieto Calvo propone un equipo de 4 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: patricia.navarro@correo.test, teléfono 642 47 97 46.

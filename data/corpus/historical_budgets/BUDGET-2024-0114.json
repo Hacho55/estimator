@@ -1,0 +1,157 @@
+{
+  "budget_id": "BUDGET-2024-0114",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Agencia Regional de la Energía de Castilla",
+    "code": "CLI-1040",
+    "kind": "public",
+    "contact_name": "Patricia García",
+    "contact_email": "patricia.garcia@gob.test"
+  },
+  "client_profile": "Organismo público del sector energía con 850 empleados",
+  "sector": "energia",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para autoconsumo solar",
+  "summary": "Desarrollo de un modelo predictivo aplicado a autoconsumo solar. Condicionante principal: integración con SCADA.",
+  "currency": "EUR",
+  "signed_at": "2024-09-19",
+  "technologies": [
+    "PyTorch",
+    "Python",
+    "FastAPI",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 472,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend dev",
+          "quantity": 468,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 180,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "Front-End",
+          "quantity": 180,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "QA",
+          "quantity": 200,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 168,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "fullstack dev",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 22,
+    "max": 26
+  },
+  "total_amount": 110850,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.08,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0114"
+  ]
+}

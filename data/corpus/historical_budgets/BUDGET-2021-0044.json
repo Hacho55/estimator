@@ -1,0 +1,129 @@
+{
+  "budget_id": "BUDGET-2021-0044",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "PATRICIA CORTES",
+    "code": "CLI-1009",
+    "kind": "freelancer",
+    "contact_name": "Patricia Cortés",
+    "contact_email": "patricia.cortes@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector salud con 21 clientes recurrentes",
+  "sector": "salud",
+  "project_type": "mvp",
+  "title": "MVP de historia clínica",
+  "summary": "Desarrollo de un producto mínimo viable para validar historia clínica. Condicionante principal: integración con el sistema HIS.",
+  "currency": "EUR",
+  "signed_at": "2021-11-12",
+  "technologies": [
+    "TypeScript",
+    "Stripe",
+    "Supabase",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "full stack",
+          "quantity": 76,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "tester",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 11620,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Una única divisa (EUR).",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0016",
+    "TR-2021-0044",
+    "TR-2023-0147"
+  ]
+}

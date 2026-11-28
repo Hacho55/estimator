@@ -1,0 +1,11 @@
+# TR-2024-0101 · energia · 2024-03-07
+
+[00:00:18] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:00:56] Patricia Sánchez (cliente): Comercializadora con 32 mil clientes. Necesitamos mantener y evolucionar el sistema actual de gestión de incidencias de red.
+[00:01:57] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:16] Patricia Sánchez (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:43] Marta Cordero Núñez (responsable técnico): Pensamos en Laravel, Jenkins, MQTT. ¿Hay alguna restricción técnica?
+[00:04:13] Patricia Sánchez (cliente): Sí: datos horarios de consumo.
+[00:05:06] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:30] Patricia Sánchez (cliente): Perfecto. Mi correo es patricia.sanchez@solarlevan.test y mi teléfono 606 07 53 91.
+[00:07:29] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

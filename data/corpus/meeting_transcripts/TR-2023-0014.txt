@@ -1,0 +1,11 @@
+# TR-2023-0014 · ong · 2023-07-17
+
+[00:00:20] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:06] Pablo Garrido (cliente): Asociación con 46 voluntarios activos. Necesitamos migrar a la nube nuestro sistema de memoria de impacto.
+[00:02:12] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:53] Pablo Garrido (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:17] Andrés Villalba (responsable técnico): Pensamos en Azure, AWS, Terraform. ¿Hay alguna restricción técnica?
+[00:04:05] Pablo Garrido (cliente): Sí: cumplimiento del RGPD con datos de donantes.
+[00:04:45] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:38] Pablo Garrido (cliente): Perfecto. Mi correo es pablo.garrido@fundacionh.test y mi teléfono 604 07 85 90.
+[00:06:24] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

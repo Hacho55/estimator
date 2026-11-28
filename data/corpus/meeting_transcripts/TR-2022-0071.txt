@@ -1,0 +1,9 @@
+# TR-2022-0071 · educacion · 2022-06-20
+
+Reunión de toma de requisitos con Daniel Medina, de Daniel Medina. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Daniel Medina explica que profesional autónomo del sector educación con 15 clientes recurrentes y que necesitan un cuadro de mando para analizar campus virtual. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar accesibilidad WCAG y que el plazo deseado es de 31 a 37 semanas. Se barajan dbt, Python, Keycloak.
+
+Lucía Prieto Calvo propone un equipo de 8 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: daniel.medina@correo.test, teléfono +34 688 951 614.

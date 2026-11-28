@@ -1,0 +1,141 @@
+{
+  "budget_id": "BUDGET-2025-0013",
+  "version": 1,
+  "authority": "signed",
+  "status": "in_progress",
+  "client": {
+    "name": "Prensa Ibérica del Norte SL",
+    "code": "CLI-1061",
+    "kind": "company",
+    "contact_name": "Pablo Sánchez",
+    "contact_email": "pablo.sanchez@prensaiber.test"
+  },
+  "client_profile": "Productora audiovisual con 9 estudios",
+  "sector": "medios",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para suscripciones digitales",
+  "summary": "Desarrollo de un modelo predictivo aplicado a suscripciones digitales. Condicionante principal: publicación en varios canales.",
+  "currency": "EUR",
+  "signed_at": "2025-04-19",
+  "technologies": [
+    "scikit-learn",
+    "Python",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend dev",
+          "quantity": 180,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "back",
+          "quantity": 276,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "full stack",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 18,
+    "max": 22
+  },
+  "total_amount": 51810,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.12,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0013"
+  ]
+}

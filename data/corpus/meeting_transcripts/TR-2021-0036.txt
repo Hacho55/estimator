@@ -1,0 +1,11 @@
+# TR-2021-0036 · energia · 2021-05-28
+
+[00:00:06] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:00:45] Silvia García (cliente): Comercializadora con 42 mil clientes. Necesitamos un producto mínimo viable para validar gestión de incidencias de red.
+[00:02:02] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:26] Silvia García (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:03:03] Andrés Villalba (responsable técnico): Pensamos en TypeScript, Next.js, MQTT. ¿Hay alguna restricción técnica?
+[00:03:37] Silvia García (cliente): Sí: datos horarios de consumo.
+[00:04:43] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:05:09] Silvia García (cliente): Perfecto. Mi correo es silvia.garcia@eolicapiri.test y mi teléfono 694 13 63 50.
+[00:05:32] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

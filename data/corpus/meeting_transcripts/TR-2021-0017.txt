@@ -1,0 +1,9 @@
+# TR-2021-0017 · educacion · 2021-07-04
+
+Reunión de toma de requisitos con Silvia Blanco, de Campus Atlántico, S.L.. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Silvia Blanco explica que academia de formación con 22 aulas y que necesitan un producto mínimo viable para validar matrícula online. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar inicio de sesión único con el centro y que el plazo deseado es de 9 a 11 semanas. Se barajan Vercel, Supabase, Next.js.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: silvia.blanco@campusatla.test, teléfono 632 86 93 45.

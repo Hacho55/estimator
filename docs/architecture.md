@@ -82,3 +82,11 @@ la revisión, `repair-estimate` si hubo que reparar el JSON) · `postprocess` ·
 Los objetivos del plan eran < 12 s (developer) y < 25 s (pm). La primera medición los supera
 con creces porque el actor genera unos 5.000 tokens de salida: es lo primero que hay que
 revisar (`docs/evals.md`).
+
+## Pipeline offline de ingesta (sesión 6)
+
+Separado del turno online: no comparte petición ni latencia. Lo dispara el backend de negocio
+(`POST /api/v2/ingestion/runs`, 202) y corre en segundo plano: catálogo (doble puerta) → loader →
+parser → limpieza y validación (Pydantic por registro, Pandera por conjunto) → normalizer →
+seudonimización (Presidio + HMAC) → `Document` en JSONL, cuarentena e informe en el job (Postgres).
+pandas y Pandera solo se importan aquí. Mapa de piezas y dónde ajustar: [`session-6.md`](session-6.md).

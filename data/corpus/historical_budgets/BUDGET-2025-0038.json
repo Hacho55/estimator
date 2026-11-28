@@ -1,0 +1,106 @@
+{
+  "budget_id": "BUDGET-2025-0038",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "VIAJES ISLA BONITA",
+    "code": "CLI-1048",
+    "kind": "company",
+    "contact_name": "Patricia Castro",
+    "contact_email": "patricia.castro@viajesisla.test"
+  },
+  "client_profile": "Grupo hotelero con 13 hoteles",
+  "sector": "turismo",
+  "project_type": "mvp",
+  "title": "MVP de reservas de hotel",
+  "summary": "Desarrollo de un producto mínimo viable para validar reservas de hotel. Condicionante principal: multidioma.",
+  "currency": "EUR",
+  "signed_at": "2025-05-08",
+  "technologies": [
+    "Supabase",
+    "TypeScript",
+    "Stripe",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 4380,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados.",
+    "Picos de carga no previstos en producción.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2025-0038",
+    "TR-2025-0135"
+  ]
+}

@@ -1,0 +1,11 @@
+# TR-2024-0003 · educacion · 2024-09-02
+
+[00:00:14] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de evaluación continua para poder preparar una propuesta.
+[00:00:36] Tomás Cruz (cliente): Red de colegios con 44 centros. Necesitamos integrar evaluación continua con nuestro ERP y CRM.
+[00:01:26] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:45] Tomás Cruz (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 26 a 31 semanas.
+[00:03:46] Marta Cordero Núñez (responsable técnico): Pensamos en SAP, RabbitMQ, Salesforce. ¿Hay alguna restricción técnica?
+[00:04:35] Tomás Cruz (cliente): Sí: accesibilidad WCAG.
+[00:06:02] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:36] Tomás Cruz (cliente): Perfecto. Mi correo es tomas.cruz@colegiosva.test y mi teléfono 626 00 10 63.
+[00:07:08] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

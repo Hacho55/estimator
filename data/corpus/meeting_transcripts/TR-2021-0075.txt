@@ -1,0 +1,11 @@
+# TR-2021-0075 · medios · 2021-03-16
+
+[00:00:17] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de gestor de contenidos para poder preparar una propuesta.
+[00:01:14] Sergio Lozano (cliente): Grupo editorial con 21 cabeceras. Necesitamos una aplicación móvil para gestor de contenidos.
+[00:02:31] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:52] Sergio Lozano (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 40 a 40 semanas.
+[00:05:14] Marta Cordero Núñez (responsable técnico): Pensamos en Kotlin, Swift, Stripe. ¿Hay alguna restricción técnica?
+[00:05:38] Sergio Lozano (cliente): Sí: picos de tráfico en eventos.
+[00:06:41] Javier Moreno (comercial): Con eso podemos plantear un equipo de 7 personas y enviaros la propuesta esta semana.
+[00:07:43] Sergio Lozano (cliente): Perfecto. Mi correo es sergio.lozano@estudioslu.test y mi teléfono 675 87 41 64.
+[00:09:01] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

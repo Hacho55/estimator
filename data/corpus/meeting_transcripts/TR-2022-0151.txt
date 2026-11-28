@@ -1,0 +1,9 @@
+# TR-2022-0151 · aeroespacial · 2022-09-04
+
+Reunión de toma de requisitos con Nuria Torres, de Aeroestructuras del Tajo. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Nuria Torres explica que empresa del sector aeroespacial con 294 empleados y que necesitan una plataforma web para mantenimiento de aeronaves. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar trazabilidad documental y que el plazo deseado es de 10 a 14 semanas. Se barajan Vue.js, React.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: nuria.torres@aeroestr.test, teléfono 625 08 86 13.

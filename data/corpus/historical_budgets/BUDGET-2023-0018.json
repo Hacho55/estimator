@@ -1,0 +1,136 @@
+{
+  "budget_id": "BUDGET-2023-0018",
+  "version": 1,
+  "authority": "draft",
+  "status": "cancelled",
+  "client": {
+    "name": "Finanzas Meridiano, S.L.",
+    "code": "CLI-1017",
+    "kind": "company",
+    "contact_name": "Carmen Cortés",
+    "contact_email": "carmen.cortes@finanzasme.test"
+  },
+  "client_profile": "Cooperativa de crédito con 45 sucursales",
+  "sector": "banca",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de gestión de tarjetas",
+  "summary": "Desarrollo de un cuadro de mando para analizar gestión de tarjetas. Condicionante principal: auditoría completa de accesos.",
+  "currency": "EUR",
+  "signed_at": "2023-05-16",
+  "technologies": [
+    "Tableau",
+    "dbt",
+    "Apache Airflow",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend dev",
+          "quantity": 212,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "Back-End",
+          "quantity": 400,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "Backend",
+          "quantity": 136,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 456,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "ux_ui",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 208,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Back-End",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 24,
+    "max": 29
+  },
+  "total_amount": 105470,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.19,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0018"
+  ]
+}

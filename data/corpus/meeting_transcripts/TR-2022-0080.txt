@@ -1,0 +1,11 @@
+# TR-2022-0080 · educacion · 2022-09-26
+
+[00:00:09] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:35] Silvia Blanco (cliente): Academia de formación con 22 aulas. Necesitamos un modelo predictivo aplicado a matrícula online.
+[00:01:56] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:36] Silvia Blanco (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:03:36] Andrés Villalba (responsable técnico): Pensamos en Python, scikit-learn, Keycloak. ¿Hay alguna restricción técnica?
+[00:04:59] Silvia Blanco (cliente): Sí: accesibilidad WCAG.
+[00:06:24] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 7 personas y enviaros la propuesta esta semana.
+[00:07:45] Silvia Blanco (cliente): Perfecto. Mi correo es silvia.blanco@campusatla.test y mi teléfono 632 86 93 45.
+[00:08:12] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

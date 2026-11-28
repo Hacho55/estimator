@@ -1,0 +1,11 @@
+# TR-2022-0057 · logistica · 2022-08-27
+
+[00:00:09] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de seguimiento de envíos para poder preparar una propuesta.
+[00:01:36] Iván Garrido (cliente): Organismo público del sector logística con 136 empleados. Necesitamos mantener y evolucionar el sistema actual de seguimiento de envíos.
+[00:02:53] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:29] Iván Garrido (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:03:55] Marta Cordero Núñez (responsable técnico): Pensamos en Jenkins, PHP, SAP EWM. ¿Hay alguna restricción técnica?
+[00:05:12] Iván Garrido (cliente): Sí: integración con el WMS actual.
+[00:06:04] Javier Moreno (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:07:01] Iván Garrido (cliente): Perfecto. Mi correo es ivan.garrido@gob.test y mi teléfono 625 90 19 91.
+[00:08:24] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2025-0113 · ong · 2025-03-09
+
+[00:00:13] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:50] Pablo Garrido (cliente): Asociación con 46 voluntarios activos. Necesitamos un modelo predictivo aplicado a voluntariado.
+[00:01:28] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:41] Pablo Garrido (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:03:13] Marta Cordero Núñez (responsable técnico): Pensamos en Python, scikit-learn, PyTorch. ¿Hay alguna restricción técnica?
+[00:04:08] Pablo Garrido (cliente): Sí: presupuesto muy ajustado.
+[00:05:11] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:45] Pablo Garrido (cliente): Perfecto. Mi correo es pablo.garrido@fundacionh.test y mi teléfono 604 07 85 90.
+[00:06:06] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,128 @@
+{
+  "budget_id": "BUDGET-2024-0101",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Solar Levante, S.L.",
+    "code": "CLI-1037",
+    "kind": "company",
+    "contact_name": "Patricia Sánchez",
+    "contact_email": "patricia.sanchez@solarlevan.test"
+  },
+  "client_profile": "Comercializadora con 32 mil clientes",
+  "sector": "energia",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de gestión de incidencias de red",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de gestión de incidencias de red. Condicionante principal: datos horarios de consumo.",
+  "currency": "EUR",
+  "signed_at": "2024-04-07",
+  "technologies": [
+    "Laravel",
+    "Jenkins",
+    "MQTT"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 84,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "Backend",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": "4,5",
+          "unit": "days"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 15580,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Picos de carga no previstos en producción.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.23,
+  "payment_terms": "60 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0101",
+    "TR-2025-0102"
+  ]
+}

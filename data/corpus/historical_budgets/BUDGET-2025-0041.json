@@ -1,0 +1,115 @@
+{
+  "budget_id": "BUDGET-2025-0041",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Estudios Luna Nueva, S.L.",
+    "code": "CLI-1063",
+    "kind": "company",
+    "contact_name": "Sergio Lozano",
+    "contact_email": "sergio.lozano@estudioslu.test"
+  },
+  "client_profile": "Grupo editorial con 21 cabeceras",
+  "sector": "medios",
+  "project_type": "mvp",
+  "title": "MVP de archivo audiovisual",
+  "summary": "Desarrollo de un producto mínimo viable para validar archivo audiovisual. Condicionante principal: publicación en varios canales.",
+  "currency": "EUR",
+  "signed_at": "2025-09-12",
+  "technologies": [
+    "TypeScript",
+    "Vercel",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "PM",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "UX",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 56,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "Full-Stack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": "7290",
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2025-0041"
+  ]
+}

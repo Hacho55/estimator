@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2021-0150",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "CORPORACION AUTONOMICA DE RADIO Y TELEVISION",
+    "code": "CLI-1065",
+    "kind": "public",
+    "contact_name": "Rocío Garrido",
+    "contact_email": "rocio.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector medios de comunicación con 488 empleados",
+  "sector": "medios",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para suscripciones digitales",
+  "summary": "Desarrollo de un modelo predictivo aplicado a suscripciones digitales. Condicionante principal: publicación en varios canales.",
+  "currency": "EUR",
+  "signed_at": "Apr 11 2021",
+  "technologies": [
+    "MLflow",
+    "Python",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 17870,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Complejidad de la migración de datos heredados.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.13,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2022-0027",
+    "TR-2021-0150"
+  ]
+}

@@ -1,0 +1,9 @@
+# TR-2022-0142 · agro · 2022-08-10
+
+Reunión de toma de requisitos con Raquel Ortega, de Cooperativa Vega Baja SL. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Raquel Ortega explica que cooperativa agrícola con 36 socios y que necesitan un cuadro de mando para analizar gestión de cooperativa. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar trabajo sin cobertura en campo y que el plazo deseado es de 12 a 14 semanas. Se barajan dbt, Python, QGIS.
+
+Javier Moreno propone un equipo de 7 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: raquel.ortega@cooperativ.test, teléfono +34 601 298 478.

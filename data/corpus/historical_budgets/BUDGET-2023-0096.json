@@ -1,0 +1,114 @@
+{
+  "budget_id": "BUDGET-2023-0096",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "CONSULTORA MUNICIPAL IBERICA",
+    "code": "CLI-1042",
+    "kind": "company",
+    "contact_name": "Iván Gil",
+    "contact_email": "ivan.gil@consultora.test"
+  },
+  "client_profile": "Diputación con 7 servicios",
+  "sector": "administracion_publica",
+  "project_type": "movil",
+  "title": "App móvil de registro de expedientes",
+  "summary": "Desarrollo de una aplicación móvil para registro de expedientes. Condicionante principal: identificación con Cl@ve. Teléfono de contacto: +34 668 107 266.",
+  "currency": "EUR",
+  "signed_at": "2023-04-05",
+  "technologies": [
+    "React Native",
+    "Swift",
+    "Flutter",
+    "FACe"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 48,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "QA",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 7470,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "60 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2023-0096"
+  ]
+}

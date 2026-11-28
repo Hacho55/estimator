@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2023-0136",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Viajes Isla Bonita SL",
+    "code": "CLI-1048",
+    "kind": "company",
+    "contact_name": "Patricia Castro",
+    "contact_email": "patricia.castro@viajesisla.test"
+  },
+  "client_profile": "Grupo hotelero con 13 hoteles",
+  "sector": "turismo",
+  "project_type": "web",
+  "title": "Portal web de reservas de hotel",
+  "summary": "Desarrollo de una plataforma web para reservas de hotel. Condicionante principal: multidioma. El firmante actúa con DNI 72489095H.",
+  "currency": "EUR",
+  "signed_at": "2023-04-17",
+  "technologies": [
+    "PostgreSQL",
+    "Vue.js",
+    "Angular",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "Front-End",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend dev",
+          "quantity": 88,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "tester",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 10,
+    "max": 12
+  },
+  "total_amount": 24310,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.22,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0136"
+  ]
+}

@@ -1,0 +1,62 @@
+people:
+- key: laura
+  name: Laura Fernández
+  email: laura@lognorte.test
+  phone: +34 612 345 678
+  dni: null
+  identifiers:
+  - Laura Fernández
+  - laura@lognorte.test
+  - +34 612 345 678
+  files:
+  - historical_budgets/BUDGET-2022-0057-v2.json
+  - historical_budgets/BUDGET-2022-0080.json
+  - historical_budgets/BUDGET-2023-0076.json
+  - historical_budgets/BUDGET-2023-0147.json
+  - historical_budgets/BUDGET-2024-0001.json
+  - meeting_transcripts/TR-2023-0034.txt
+  - meeting_transcripts/TR-2023-0076.txt
+  - meeting_transcripts/TR-2024-0001.txt
+  - meeting_transcripts/TR-2024-0042.txt
+  - meeting_transcripts/TR-2024-0089.txt
+- key: marcos
+  name: Marcos Ibáñez Ruiz
+  email: marcos.ibanez@correo.test
+  phone: +34 655 019 283
+  dni: 12345678Z
+  identifiers:
+  - Marcos Ibáñez Ruiz
+  - marcos.ibanez@correo.test
+  - +34 655 019 283
+  - 12345678Z
+  files:
+  - historical_budgets/BUDGET-2021-0137-v2.json
+  - historical_budgets/BUDGET-2022-0027.json
+  - historical_budgets/BUDGET-2023-0068-v2.json
+  - historical_budgets/BUDGET-2024-0099-v2.json
+  - historical_budgets/BUDGET-2024-0099.json
+  - historical_budgets/BUDGET-2025-0012.json
+  - meeting_transcripts/TR-2023-0074.txt
+  - meeting_transcripts/TR-2024-0099.txt
+  - meeting_transcripts/TR-2025-0012.txt
+- key: elena
+  name: Elena Sanz Prieto
+  email: elena.sanz@valdecastro.test
+  phone: +34 91 555 01 42
+  dni: null
+  identifiers:
+  - Elena Sanz Prieto
+  - elena.sanz@valdecastro.test
+  - +34 91 555 01 42
+  files:
+  - historical_budgets/BUDGET-2022-0009.json
+  - historical_budgets/BUDGET-2023-0117.json
+  - historical_budgets/BUDGET-2024-0072-v3.json
+  - historical_budgets/BUDGET-2025-0083.json
+  - historical_budgets/BUDGET-2025-0118.json
+  - historical_budgets/BUDGET-2025-0120-v3.json
+  - meeting_transcripts/TR-2022-0009.txt
+  - meeting_transcripts/TR-2022-0027.txt
+  - meeting_transcripts/TR-2025-0043.txt
+  - meeting_transcripts/TR-2025-0083.txt
+  - meeting_transcripts/TR-2025-0118.txt

@@ -1,0 +1,11 @@
+# TR-2024-0072 · industria · 2024-10-01
+
+[00:00:15] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:20] Héctor Rubio (cliente): Fábrica de componentes con 15 líneas. Necesitamos mantener y evolucionar el sistema actual de control de producción.
+[00:02:40] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:52] Héctor Rubio (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 13 a 16 semanas.
+[00:04:38] Andrés Villalba (responsable técnico): Pensamos en Laravel, .NET, Jenkins. ¿Hay alguna restricción técnica?
+[00:05:20] Héctor Rubio (cliente): Sí: conexión con PLC en planta.
+[00:05:57] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:55] Héctor Rubio (cliente): Perfecto. Mi correo es hector.rubio@talleressi.test y mi teléfono +34 679 154 819.
+[00:08:14] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

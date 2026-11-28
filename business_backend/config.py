@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +17,15 @@ class BusinessSettings(BaseSettings):
     AI_SERVICE_SECRET: SecretStr = SecretStr("")
     # Token de servicio a servicio para la API interna. No es el token de un usuario.
     BUSINESS_INTERNAL_TOKEN: SecretStr = SecretStr("")
+    # Presupuestos históricos: carpeta a cargar al arrancar (opcional) y raíz permitida al importar.
+    BUSINESS_BUDGETS_DIR: str = ""
+    BUSINESS_CORPUS_ROOT: str = str(Path(__file__).resolve().parents[1] / "data" / "corpus")
+    # Importación por HTTP: solo desarrollo.
+    BUSINESS_ALLOW_IMPORT: bool = False
+    # Estimador al que se le pide lanzar ingestas.
+    ESTIMATOR_URL: str = "http://localhost:8000"
+    # Token de servicio de la API de ingesta del estimador (= INGESTION_SERVICE_TOKEN allí).
+    ESTIMATOR_INGESTION_TOKEN: SecretStr = SecretStr("")
     USER_TOKEN_MINUTES: int = Field(15, gt=0)
 
     @model_validator(mode="after")

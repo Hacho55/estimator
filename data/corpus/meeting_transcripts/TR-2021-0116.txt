@@ -1,0 +1,11 @@
+# TR-2021-0116 · energia · 2021-07-23
+
+[00:00:10] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:39] Sergio Medina (cliente): Comercializadora con 43 mil clientes. Necesitamos un cuadro de mando para analizar autoconsumo solar.
+[00:01:43] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:55] Sergio Medina (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:59] Andrés Villalba (responsable técnico): Pensamos en Snowflake, Tableau, InfluxDB. ¿Hay alguna restricción técnica?
+[00:04:41] Sergio Medina (cliente): Sí: integración con SCADA.
+[00:06:02] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:07:04] Sergio Medina (cliente): Perfecto. Mi correo es sergio.medina@energiasde.test y mi teléfono +34 642 724 945.
+[00:07:41] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

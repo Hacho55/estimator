@@ -1,0 +1,9 @@
+# TR-2021-0032 · banca · 2021-05-05
+
+Reunión de toma de requisitos con Héctor Molina, de BANCO CANTABRICO DIGITAL. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Héctor Molina explica que cooperativa de crédito con 11 sucursales y que necesitan migrar a la nube nuestro sistema de onboarding digital. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar auditoría completa de accesos y que el plazo deseado es de 3 a 4 semanas. Se barajan AWS, Docker, Terraform.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: hector.molina@bancocanta.test, teléfono +34 670 782 917.

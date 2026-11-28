@@ -1,0 +1,11 @@
+# TR-2023-0136 · turismo · 2023-02-23
+
+[00:00:08] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de reservas de hotel para poder preparar una propuesta.
+[00:01:12] Patricia Castro (cliente): Grupo hotelero con 13 hoteles. Necesitamos una plataforma web para reservas de hotel.
+[00:02:16] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:55] Patricia Castro (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:26] Marta Cordero Núñez (responsable técnico): Pensamos en PostgreSQL, Vue.js, Angular. ¿Hay alguna restricción técnica?
+[00:04:14] Patricia Castro (cliente): Sí: multidioma.
+[00:05:33] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:06:31] Patricia Castro (cliente): Perfecto. Mi correo es patricia.castro@viajesisla.test y mi teléfono 646 10 08 51.
+[00:07:31] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

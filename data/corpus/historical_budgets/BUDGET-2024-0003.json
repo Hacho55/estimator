@@ -1,0 +1,144 @@
+{
+  "budget_id": "BUDGET-2024-0003",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "COLEGIOS VALDELUZ",
+    "code": "CLI-1011",
+    "kind": "company",
+    "contact_name": "Tomás Cruz",
+    "contact_email": "tomas.cruz@colegiosva.test"
+  },
+  "client_profile": "Red de colegios con 44 centros",
+  "sector": "educacion",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de evaluación continua con ERP y CRM",
+  "summary": "Desarrollo de integrar evaluación continua con nuestro ERP y CRM. Condicionante principal: accesibilidad WCAG.",
+  "currency": "EUR",
+  "signed_at": "2024-10-12",
+  "technologies": [
+    "SAP",
+    "RabbitMQ",
+    "Salesforce",
+    "Moodle"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 144,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 360,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 152,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "full stack",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "QA",
+          "quantity": 164,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "devops",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 26,
+    "max": 31
+  },
+  "total_amount": 66110,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Picos de carga no previstos en producción.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "60 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0003"
+  ]
+}

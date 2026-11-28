@@ -1,0 +1,11 @@
+# TR-2023-0095 · legal · 2023-05-16
+
+[00:00:19] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:20] Patricia Navarro (cliente): Profesional autónomo del sector legal con 21 clientes recurrentes. Necesitamos una aplicación móvil para firma de documentos.
+[00:01:43] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:32] Patricia Navarro (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:04:01] Andrés Villalba (responsable técnico): Pensamos en Swift, React Native, LexNET. ¿Hay alguna restricción técnica?
+[00:05:15] Patricia Navarro (cliente): Sí: firma electrónica con certificado.
+[00:06:19] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:49] Patricia Navarro (cliente): Perfecto. Mi correo es patricia.navarro@correo.test y mi teléfono 642 47 97 46.
+[00:07:55] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

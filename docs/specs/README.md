@@ -14,3 +14,10 @@ página en el mismo commit. Los que dependen del modelo real están en `evals/`.
 | Revisión Actor-Critic-Boss | [revision.md](revision.md) |
 | Evaluación | [evaluacion.md](evaluacion.md) |
 | Observación por turno | [observacion.md](observacion.md) |
+| Privacidad: detección de PII | [privacidad.md](privacidad.md) |
+| Backend de negocio: presupuestos históricos | [backend-negocio.md](backend-negocio.md) |
+| Catálogo de fuentes y arquitectura | [catalogo.md](catalogo.md) |
+| Persistencia: jobs y pseudónimos | [persistencia.md](persistencia.md) |
+| Limpieza, normalización y validación | [limpieza.md](limpieza.md) |
+| Seudonimización y derecho al olvido | [seudonimizacion.md](seudonimizacion.md) |
+| Ingesta: pipeline y API | [ingesta.md](ingesta.md) |

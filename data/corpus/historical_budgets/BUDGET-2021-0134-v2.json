@@ -1,0 +1,102 @@
+{
+  "budget_id": "BUDGET-2021-0134",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "CENTRO TECNOLOGICO INDUSTRIAL DEL SUR",
+    "code": "CLI-1035",
+    "kind": "public",
+    "contact_name": "Daniel Blanco",
+    "contact_email": "daniel.blanco@gob.test"
+  },
+  "client_profile": "Organismo público del sector industria con 410 empleados",
+  "sector": "industria",
+  "project_type": "movil",
+  "title": "App móvil de mantenimiento predictivo",
+  "summary": "Desarrollo de una aplicación móvil para mantenimiento predictivo. Condicionante principal: integración con el MES.",
+  "currency": "EUR",
+  "signed_at": "2022-03-01",
+  "technologies": [
+    "React Native",
+    "Kotlin",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "Backend",
+          "quantity": 32,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "Back-End",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 6130,
+  "estimated_hours": 100,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Cambios normativos durante el proyecto.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "materialized_risks": [],
+  "margin_pct": 0.17,
+  "payment_terms": "60 días",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0021",
+    "TR-2021-0134"
+  ]
+}

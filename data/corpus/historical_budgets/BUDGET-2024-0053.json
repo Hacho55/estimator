@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2024-0053",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "PATRICIA NAVARRO",
+    "code": "CLI-1054",
+    "kind": "freelancer",
+    "contact_name": "Patricia Navarro",
+    "contact_email": "patricia.navarro@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector legal con 21 clientes recurrentes",
+  "sector": "legal",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de agenda de plazos",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de agenda de plazos. Condicionante principal: secreto profesional y control de accesos.",
+  "currency": "EUR",
+  "signed_at": "2024-06-18",
+  "technologies": [
+    "Kubernetes",
+    "AWS",
+    "DocuSign"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "infra",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "Backend",
+          "quantity": 84,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 23360,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Dependencia de un tercero para la integración.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0053"
+  ]
+}

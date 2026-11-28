@@ -1,0 +1,111 @@
+{
+  "budget_id": "BUDGET-2024-0001",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Logística Norte SL",
+    "code": "CLI-1001",
+    "kind": "company",
+    "contact_name": "Laura Fernández",
+    "contact_email": "laura@lognorte.test"
+  },
+  "client_profile": "SaaS B2B de logística, unos 200 almacenes",
+  "sector": "logistica",
+  "project_type": "web",
+  "title": "Plataforma web de inventario",
+  "summary": "El cliente necesita una plataforma web para gestionar stock por almacén, con roles de operario y supervisor, alertas de rotura y un panel de métricas. El diseño de pantallas todavía no existe.",
+  "currency": "EUR",
+  "signed_at": "2024-07-02",
+  "technologies": [
+    "React",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño UI",
+          "role": "ux_ui",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API de inventario",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Roles y acceso",
+          "role": "backend",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de métricas",
+          "role": "Frontend",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas",
+          "role": "qa",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 11430,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2024-0001",
+    "TR-2025-0094"
+  ]
+}

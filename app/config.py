@@ -43,6 +43,19 @@ class Settings(BaseSettings):
     # Guardrails: log registra sin bloquear las políticas exception; enforce las aplica.
     GUARDRAILS_MODE: Literal["log", "enforce"] = "log"
     PII_SCORE_THRESHOLD: float = Field(0.5, ge=0, le=1)
+    # Sesión 6 · ingesta offline (ADR 0006/0007). Postgres con pgvector, servicio estimator-postgres.
+    DATABASE_URL: str = "postgresql+psycopg://estimador:estimador@localhost:5433/estimador"
+    CATALOG_PATH: str = "data/catalog/catalog.yaml"
+    INGESTION_DATA_ROOT: str = "data/corpus"
+    INGESTION_QUARANTINE_DIR: str = "data/ingestion/quarantine"
+    INGESTION_DOCUMENTS_DIR: str = "data/ingestion/documents"
+    # Token de servicio de la API de ingesta (/api/v2/ingestion). Sin él (o con menos de 32 caracteres) responde 503.
+    INGESTION_SERVICE_TOKEN: SecretStr = SecretStr("")
+    # Sal del HMAC de la tabla de correspondencias y de los ids opacos. Es un secreto.
+    PSEUDONYM_HASH_SALT: SecretStr = SecretStr("dev-only-salt-change-me-0123456789")
+    PSEUDONYM_FAKER_LOCALE: str = "es_ES"
+    # Modelo spaCy en español para Presidio. Sin él, Presidio no detecta nombres (fase 5, §5.2).
+    PRESIDIO_SPACY_MODEL: str = "es_core_news_md"
 
     # Caché semántica. log mide sin servir; on sirve aciertos; off la apaga.
     REDIS_URL: str = ""

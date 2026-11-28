@@ -1,0 +1,11 @@
+# TR-2023-0015 · logistica · 2023-04-28
+
+[00:00:10] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de inventario multi-almacén para poder preparar una propuesta.
+[00:00:39] Tomás Lozano (cliente): Distribuidor con 12 centros de reparto. Necesitamos mantener y evolucionar el sistema actual de inventario multi-almacén.
+[00:02:00] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:28] Tomás Lozano (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:04:00] Andrés Villalba (responsable técnico): Pensamos en PHP, Laravel, Spring Boot. ¿Hay alguna restricción técnica?
+[00:05:09] Tomás Lozano (cliente): Sí: integración con el WMS actual.
+[00:05:40] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:21] Tomás Lozano (cliente): Perfecto. Mi correo es tomas.lozano@transiberi.test y mi teléfono +34 635 114 241.
+[00:07:18] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

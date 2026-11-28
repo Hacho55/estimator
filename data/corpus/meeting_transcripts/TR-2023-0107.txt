@@ -1,0 +1,9 @@
+# TR-2023-0107 · medios · 2023-08-03
+
+Reunión de toma de requisitos con Adrián Martín, de Radio Horizonte, S.L.. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Adrián Martín explica que productora audiovisual con 53 estudios y que necesitan un producto mínimo viable para validar gestor de contenidos. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar publicación en varios canales y que el plazo deseado es de 19 a 23 semanas. Se barajan Next.js, Supabase, Stripe.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: adrian.martin@radiohoriz.test, teléfono 608 03 65 69.

@@ -1,0 +1,158 @@
+{
+  "budget_id": "BUDGET-2025-0081",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "TransIberia Cargo, S.L.",
+    "code": "CLI-1002",
+    "kind": "company",
+    "contact_name": "Tomás Lozano",
+    "contact_email": "tomas.lozano@transiberi.test"
+  },
+  "client_profile": "Distribuidor con 12 centros de reparto",
+  "sector": "logistica",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de planificación de rutas con ERP y CRM",
+  "summary": "Desarrollo de integrar planificación de rutas con nuestro ERP y CRM. Condicionante principal: integración con el WMS actual.",
+  "currency": "eur",
+  "signed_at": "2025-08-13",
+  "technologies": [
+    "API REST",
+    "SAP",
+    "Spring Boot"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 132,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 316,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 204,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "Full-Stack",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "desarrollador front",
+          "quantity": 112,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 160,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "sysadmin cloud",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 13,
+    "max": 16
+  },
+  "total_amount": 69250,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR).",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.27,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2025-0081"
+  ]
+}

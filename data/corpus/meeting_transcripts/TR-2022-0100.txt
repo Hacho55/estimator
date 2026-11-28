@@ -1,0 +1,9 @@
+# TR-2022-0100 · administracion_publica · 2022-07-17
+
+Reunión de toma de requisitos con Natalia Cruz, de Gestión Local Integral, S.L.. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Natalia Cruz explica que diputación con 31 servicios y que necesitan un producto mínimo viable para validar cita previa. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar identificación con Cl@ve y que el plazo deseado es de 4 a 5 semanas. Se barajan Vercel, Stripe, TypeScript.
+
+Javier Moreno propone un equipo de 2 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: natalia.cruz@gestionloc.test, teléfono +34 659 174 803.

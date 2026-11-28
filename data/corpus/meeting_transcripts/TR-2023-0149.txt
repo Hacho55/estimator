@@ -1,0 +1,11 @@
+# TR-2023-0149 · salud · 2023-05-28
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de citas para poder preparar una propuesta.
+[00:01:33] Patricia Cortés (cliente): Profesional autónomo del sector salud con 21 clientes recurrentes. Necesitamos mantener y evolucionar el sistema actual de gestión de citas.
+[00:02:09] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:38] Patricia Cortés (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:41] Andrés Villalba (responsable técnico): Pensamos en Jenkins, .NET, Laravel. ¿Hay alguna restricción técnica?
+[00:04:53] Patricia Cortés (cliente): Sí: cumplimiento del RGPD en datos de salud.
+[00:06:23] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:07:49] Patricia Cortés (cliente): Perfecto. Mi correo es patricia.cortes@correo.test y mi teléfono +34 639 081 996.
+[00:09:06] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

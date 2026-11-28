@@ -1,0 +1,146 @@
+{
+  "budget_id": "BUDGET-2023-0095",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "Patricia Navarro",
+    "code": "CLI-1054",
+    "kind": "freelancer",
+    "contact_name": "Patricia Navarro",
+    "contact_email": "patricia.navarro@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector legal con 21 clientes recurrentes",
+  "sector": "legal",
+  "project_type": "movil",
+  "title": "App móvil de firma de documentos",
+  "summary": "Desarrollo de una aplicación móvil para firma de documentos. Condicionante principal: firma electrónica con certificado.",
+  "currency": "EUR",
+  "signed_at": "2023-06-16",
+  "technologies": [
+    "Swift",
+    "React Native",
+    "LexNET"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "Frontend",
+          "quantity": 180,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 128,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "Back-End",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "tester",
+          "quantity": 92,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 38840,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "60 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2023-0095"
+  ]
+}

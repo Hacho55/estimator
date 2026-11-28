@@ -1,0 +1,9 @@
+# TR-2022-0067 · legal · 2022-10-23
+
+Reunión de toma de requisitos con Inés Torres, de Colegio de Abogados de Valdemar. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Inés Torres explica que organismo público del sector legal con 818 empleados y que necesitan una aplicación móvil para gestión de expedientes. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar firma electrónica con certificado y que el plazo deseado es de 15 a 18 semanas. Se barajan Swift, React Native, LexNET.
+
+Javier Moreno propone un equipo de 4 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: ines.torres@gob.test, teléfono 643 65 60 79.

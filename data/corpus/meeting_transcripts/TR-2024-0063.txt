@@ -1,0 +1,11 @@
+# TR-2024-0063 · industria · 2024-03-09
+
+[00:00:09] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de trazabilidad de piezas para poder preparar una propuesta.
+[00:00:40] Daniel Blanco (cliente): Organismo público del sector industria con 410 empleados. Necesitamos mantener y evolucionar el sistema actual de trazabilidad de piezas.
+[00:01:52] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:29] Daniel Blanco (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 11 a 13 semanas.
+[00:02:57] Marta Cordero Núñez (responsable técnico): Pensamos en PHP, Java, InfluxDB. ¿Hay alguna restricción técnica?
+[00:04:02] Daniel Blanco (cliente): Sí: conexión con PLC en planta.
+[00:04:35] Javier Moreno (comercial): Con eso podemos plantear un equipo de 8 personas y enviaros la propuesta esta semana.
+[00:05:22] Daniel Blanco (cliente): Perfecto. Mi correo es daniel.blanco@gob.test y mi teléfono 619 45 60 17.
+[00:06:04] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

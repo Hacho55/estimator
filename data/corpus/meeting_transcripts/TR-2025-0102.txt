@@ -1,0 +1,11 @@
+# TR-2025-0102 · energia · 2025-02-04
+
+[00:00:09] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:01:02] Sergio Medina (cliente): Comercializadora con 43 mil clientes. Necesitamos mantener y evolucionar el sistema actual de gestión de incidencias de red.
+[00:01:36] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:01:58] Sergio Medina (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 9 a 11 semanas.
+[00:02:18] Andrés Villalba (responsable técnico): Pensamos en .NET, PHP, Java. ¿Hay alguna restricción técnica?
+[00:02:52] Sergio Medina (cliente): Sí: datos horarios de consumo.
+[00:04:03] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:04:31] Sergio Medina (cliente): Perfecto. Mi correo es sergio.medina@energiasde.test y mi teléfono +34 642 724 945.
+[00:05:10] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -15,6 +15,11 @@ os.environ["LOG_LEVEL"] = "WARNING"
 os.environ["LOG_PROMPTS"] = "false"
 os.environ.setdefault("SEMANTIC_CACHE_MODE", "off")
 os.environ.setdefault("REDIS_URL", "")
+# Los tests nunca tocan la BBDD de desarrollo: TRUNCATE en ella borraría la tabla de
+# correspondencias real (y con ella el olvido y la consistencia de los seudónimos).
+os.environ["DATABASE_URL"] = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql+psycopg://estimador:estimador@localhost:5433/estimador_test"
+)
 
 import pytest
 from fastapi.testclient import TestClient
@@ -73,3 +78,48 @@ def fake_llm(monkeypatch):
 
     monkeypatch.setattr("app.services.llm_client.complete", complete)
     return {"scripts": scripts, "calls": calls}
+
+
+TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log"
+
+
+def truncate_test_tables(session) -> None:
+    """Vacía las tablas solo si la BBDD es de test (nombre terminado en ``_test``)."""
+    from sqlalchemy import text
+
+    database = session.execute(text("SELECT current_database()")).scalar_one()
+    assert database.endswith("_test"), f"TRUNCATE rechazado fuera de una BBDD de test: {database}"
+    session.execute(text(f"TRUNCATE {TEST_TABLES} RESTART IDENTITY"))
+    session.commit()
+
+
+@pytest.fixture(scope="session")
+def postgres_test_database():
+    """Crea ``*_test`` si falta y aplica las migraciones. Salta si Postgres no responde."""
+    from alembic.config import Config
+    from sqlalchemy import create_engine, text
+    from sqlalchemy.engine import make_url
+
+    from alembic import command
+
+    url = make_url(os.environ["DATABASE_URL"])
+    assert url.database and url.database.endswith("_test")
+    try:
+        admin = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+        with admin.connect() as conn:
+            exists = conn.execute(text("SELECT 1 FROM pg_database WHERE datname = :n"), {"n": url.database}).first()
+            if not exists:
+                conn.execute(text(f'CREATE DATABASE "{url.database}"'))
+        admin.dispose()
+    except Exception as exc:  # noqa: BLE001
+        pytest.skip(f"Postgres no disponible: {exc}")
+    get_settings.cache_clear()
+    command.upgrade(Config("alembic.ini"), "head")
+    return url
+
+
+@pytest.fixture(autouse=True)
+def _postgres_marked(request):
+    if "postgres" in request.keywords:
+        request.getfixturevalue("postgres_test_database")
+    yield

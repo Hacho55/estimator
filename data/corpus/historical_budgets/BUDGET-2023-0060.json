@@ -1,0 +1,103 @@
+{
+  "budget_id": "BUDGET-2023-0060",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Instituto de Crédito Territorial",
+    "code": "CLI-1020",
+    "kind": "public",
+    "contact_name": "Alicia Domínguez",
+    "contact_email": "alicia.dominguez@gob.test"
+  },
+  "client_profile": "Organismo público del sector banca con 865 empleados",
+  "sector": "banca",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de gestión de tarjetas",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de gestión de tarjetas. Condicionante principal: auditoría completa de accesos.",
+  "currency": "EUR",
+  "signed_at": "2023-10-18",
+  "technologies": [
+    "Java",
+    "Jenkins",
+    "Kafka"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack dev",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "DevOps",
+          "quantity": 8,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 5680,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2023-0060",
+    "TR-2022-0073"
+  ]
+}

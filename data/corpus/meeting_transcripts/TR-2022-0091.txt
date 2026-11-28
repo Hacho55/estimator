@@ -1,0 +1,9 @@
+# TR-2022-0091 · banca · 2022-09-24
+
+Reunión de toma de requisitos con Alicia Domínguez, de INSTITUTO DE CREDITO TERRITORIAL. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Alicia Domínguez explica que organismo público del sector banca con 865 empleados y que necesitan una aplicación móvil para scoring de riesgo. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar auditoría completa de accesos y que el plazo deseado es de 7 a 8 semanas. Se barajan Kotlin, React Native, Redsys.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: alicia.dominguez@gob.test, teléfono 611 95 30 42.

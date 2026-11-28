@@ -1,0 +1,152 @@
+{
+  "budget_id": "BUDGET-2025-0143",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Cruz del Camino ONG, S.L.",
+    "code": "CLI-1068",
+    "kind": "company",
+    "contact_name": "Teresa Prieto",
+    "contact_email": "teresa.prieto@cruzdelcam.test"
+  },
+  "client_profile": "Fundación con 53 empleados",
+  "sector": "ong",
+  "project_type": "movil",
+  "title": "App móvil de voluntariado",
+  "summary": "Desarrollo de una aplicación móvil para voluntariado. Condicionante principal: cumplimiento del RGPD con datos de donantes.",
+  "currency": "EUR",
+  "signed_at": "2025-04-14",
+  "technologies": [
+    "Swift",
+    "React Native",
+    "Flutter",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 240,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 404,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "full stack",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 388,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "tester",
+          "quantity": 192,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 124,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 100,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 26,
+    "max": 31
+  },
+  "total_amount": 90180,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2025-0143"
+  ]
+}

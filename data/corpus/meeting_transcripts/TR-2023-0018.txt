@@ -1,0 +1,11 @@
+# TR-2023-0018 · banca · 2023-04-16
+
+[00:00:19] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de gestión de tarjetas para poder preparar una propuesta.
+[00:00:50] Carmen Cortés (cliente): Cooperativa de crédito con 45 sucursales. Necesitamos un cuadro de mando para analizar gestión de tarjetas.
+[00:01:30] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:15] Carmen Cortés (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 24 a 29 semanas.
+[00:03:06] Marta Cordero Núñez (responsable técnico): Pensamos en Tableau, dbt, Apache Airflow. ¿Hay alguna restricción técnica?
+[00:04:31] Carmen Cortés (cliente): Sí: auditoría completa de accesos.
+[00:05:21] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:06:37] Carmen Cortés (cliente): Perfecto. Mi correo es carmen.cortes@finanzasme.test y mi teléfono 644 68 27 00.
+[00:07:44] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

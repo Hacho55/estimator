@@ -1,0 +1,11 @@
+# TR-2022-0009 · administracion_publica · 2022-07-10
+
+[00:00:07] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de cita previa para poder preparar una propuesta.
+[00:00:57] Elena Sanz Prieto (cliente): Organismo público del sector administración pública con 770 empleados. Necesitamos una plataforma web para cita previa.
+[00:01:24] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:09] Elena Sanz Prieto (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 40 a 40 semanas.
+[00:03:26] Andrés Villalba (responsable técnico): Pensamos en Node.js, Vue.js, PostgreSQL. ¿Hay alguna restricción técnica?
+[00:04:38] Elena Sanz Prieto (cliente): Sí: identificación con Cl@ve.
+[00:05:22] Javier Moreno (comercial): Con eso podemos plantear un equipo de 8 personas y enviaros la propuesta esta semana.
+[00:06:07] Elena Sanz Prieto (cliente): Perfecto. Mi correo es elena.sanz@valdecastro.test y mi teléfono +34 91 555 01 42.
+[00:07:20] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

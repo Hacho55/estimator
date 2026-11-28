@@ -1,0 +1,11 @@
+# TR-2025-0049 · industria · 2025-01-29
+
+[00:00:13] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:09] Beatriz Medina (cliente): Profesional autónomo del sector industria con 5 clientes recurrentes. Necesitamos integrar mantenimiento predictivo con nuestro ERP y CRM.
+[00:02:16] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:43] Beatriz Medina (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:03:57] Marta Cordero Núñez (responsable técnico): Pensamos en API REST, RabbitMQ, Salesforce. ¿Hay alguna restricción técnica?
+[00:04:30] Beatriz Medina (cliente): Sí: conexión con PLC en planta.
+[00:04:52] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:23] Beatriz Medina (cliente): Perfecto. Mi correo es beatriz.medina@correo.test y mi teléfono +34 601 989 595.
+[00:06:27] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

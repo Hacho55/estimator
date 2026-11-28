@@ -1,0 +1,11 @@
+# TR-2022-0073 · banca · 2022-07-28
+
+[00:00:17] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:40] Julián Méndez (cliente): Entidad financiera regional con 15 oficinas. Necesitamos integrar onboarding digital con nuestro ERP y CRM.
+[00:01:08] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:01:35] Julián Méndez (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 17 a 20 semanas.
+[00:01:56] Marta Cordero Núñez (responsable técnico): Pensamos en Odoo, Salesforce, Kafka. ¿Hay alguna restricción técnica?
+[00:03:15] Julián Méndez (cliente): Sí: auditoría completa de accesos.
+[00:04:02] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:04:39] Julián Méndez (cliente): Perfecto. Mi correo es julian.mendez@cajarurald.test y mi teléfono 693 71 40 04.
+[00:05:13] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

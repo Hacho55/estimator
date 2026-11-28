@@ -1,0 +1,11 @@
+# TR-2023-0062 · retail · 2023-03-04
+
+[00:00:15] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de fidelización de clientes para poder preparar una propuesta.
+[00:00:39] Silvia Molina (cliente): Organismo público del sector retail y e-commerce con 539 empleados. Necesitamos integrar fidelización de clientes con nuestro ERP y CRM.
+[00:01:03] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:01:27] Silvia Molina (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:02:10] Marta Cordero Núñez (responsable técnico): Pensamos en Odoo, Salesforce, Dynamics 365. ¿Hay alguna restricción técnica?
+[00:02:34] Silvia Molina (cliente): Sí: pagos con Redsys.
+[00:04:01] Javier Moreno (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:05:29] Silvia Molina (cliente): Perfecto. Mi correo es silvia.molina@gob.test y mi teléfono 697 88 57 45.
+[00:05:52] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

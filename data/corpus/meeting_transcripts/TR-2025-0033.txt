@@ -1,0 +1,11 @@
+# TR-2025-0033 · seguros · 2025-08-05
+
+[00:00:18] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de tramitación de siniestros para poder preparar una propuesta.
+[00:00:57] Sofía Torres (cliente): Aseguradora con 34 mediadores. Necesitamos un cuadro de mando para analizar tramitación de siniestros.
+[00:01:40] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:08] Sofía Torres (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:04:32] Andrés Villalba (responsable técnico): Pensamos en Snowflake, Power BI, Apache Airflow. ¿Hay alguna restricción técnica?
+[00:05:17] Sofía Torres (cliente): Sí: trazabilidad regulatoria.
+[00:05:55] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:07:14] Sofía Torres (cliente): Perfecto. Mi correo es sofia.torres@mutuatramo.test y mi teléfono +34 691 292 175.
+[00:08:24] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

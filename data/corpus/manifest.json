@@ -1,0 +1,1007 @@
+{
+  "seed": 6,
+  "small": false,
+  "counts": {
+    "projects": 150,
+    "historical_budgets_files": 225,
+    "meeting_transcripts": 155,
+    "transcripts_legacy": 35,
+    "proposals_docx": 30,
+    "signed_contracts_pdf": 10,
+    "rate_cards": 3,
+    "status": {
+      "completed": 136,
+      "cancelled": 8,
+      "in_progress": 6
+    },
+    "by_type": {
+      "web": 13,
+      "movil": 23,
+      "integracion_erp_crm": 15,
+      "datos_bi": 13,
+      "ia_ml": 17,
+      "migracion_cloud": 16,
+      "mantenimiento_evolutivo": 28,
+      "mvp": 25
+    }
+  },
+  "sectors_covered": {
+    "logistica": 14,
+    "salud": 9,
+    "educacion": 10,
+    "banca": 7,
+    "seguros": 9,
+    "retail": 10,
+    "industria": 11,
+    "energia": 14,
+    "administracion_publica": 15,
+    "turismo": 12,
+    "legal": 11,
+    "agro": 8,
+    "medios": 11,
+    "ong": 9
+  },
+  "sectors_uncovered": [
+    "aeroespacial",
+    "defensa"
+  ],
+  "hours_stats": {
+    "projects_measured": 136,
+    "hours_median": 468.0,
+    "hours_p90": 1751.6,
+    "hours_min": 48.0,
+    "hours_max": 3980.0,
+    "overrun_mean": 0.103,
+    "overrun_min": -0.111,
+    "overrun_max": 0.453,
+    "actual_versions": 29,
+    "team_min": 1,
+    "team_max": 8,
+    "weeks_min": 2,
+    "weeks_max": 40
+  },
+  "role_aliases": {
+    "frontend": [
+      "front",
+      "Front-End",
+      "Frontend",
+      "desarrollador front"
+    ],
+    "backend": [
+      "back",
+      "Back-End",
+      "backend dev",
+      "Backend"
+    ],
+    "fullstack": [
+      "full stack",
+      "Full-Stack",
+      "fullstack dev"
+    ],
+    "ux_ui": [
+      "UX",
+      "UI/UX",
+      "diseñador UX",
+      "diseño"
+    ],
+    "qa": [
+      "QA",
+      "tester",
+      "testing"
+    ],
+    "devops": [
+      "DevOps",
+      "sysadmin cloud",
+      "infra"
+    ],
+    "pm": [
+      "PM",
+      "jefe de proyecto",
+      "project manager"
+    ]
+  },
+  "defect_counts": {
+    "duplicate_of_example_inv_2024": 1,
+    "placeholder_client_name": 2,
+    "role_outside_rate_card": 3,
+    "negative_amount": 1,
+    "cancelled_zero_margin": 1,
+    "version_same_authority": 2,
+    "version_different_authority": 3,
+    "currency_lower": 6,
+    "currency_symbol": 6,
+    "date_dmy": 6,
+    "date_text": 6,
+    "amount_string": 4,
+    "placeholder_client_profile": 2,
+    "days_unit": 8,
+    "hours_comma": 4,
+    "materialized_risks_empty": 2,
+    "materialized_risks_na": 2,
+    "materialized_risks_null": 2,
+    "pii_person_name": 8,
+    "pii_email": 6,
+    "pii_phone": 6,
+    "pii_dni": 4,
+    "pii_client_code": 4,
+    "client_profile_inference": 1,
+    "scanned_pdf": 1,
+    "expired_rate_card": 2
+  },
+  "defects": [
+    {
+      "defect": "duplicate_of_example_inv_2024",
+      "file": "historical_budgets/BUDGET-2024-0001.json",
+      "field": "title",
+      "expected_destination": "quarantine",
+      "value": "inv-2024",
+      "detail": "mismo proyecto que el ejemplo inv-2024 del CAG con otro id y otras horas: possible_duplicate"
+    },
+    {
+      "defect": "placeholder_client_name",
+      "file": "historical_budgets/BUDGET-2023-0117.json",
+      "field": "client.name",
+      "expected_destination": "quarantine",
+      "value": "TBD",
+      "detail": "nulo disfrazado: sin cliente no hay client_key"
+    },
+    {
+      "defect": "placeholder_client_name",
+      "file": "historical_budgets/BUDGET-2021-0085.json",
+      "field": "client.name",
+      "expected_destination": "quarantine",
+      "value": "TBD",
+      "detail": "nulo disfrazado: sin cliente no hay client_key"
+    },
+    {
+      "defect": "role_outside_rate_card",
+      "file": "historical_budgets/BUDGET-2022-0080.json",
+      "field": "phases[2].tasks[0].role",
+      "expected_destination": "quarantine",
+      "value": "data scientist",
+      "detail": "rol fuera de RATE_CARD"
+    },
+    {
+      "defect": "role_outside_rate_card",
+      "file": "historical_budgets/BUDGET-2024-0072-v3.json",
+      "field": "phases[3].tasks[0].role",
+      "expected_destination": "quarantine",
+      "value": "data scientist",
+      "detail": "rol fuera de RATE_CARD"
+    },
+    {
+      "defect": "role_outside_rate_card",
+      "file": "historical_budgets/BUDGET-2022-0057-v2.json",
+      "field": "phases[1].tasks[1].role",
+      "expected_destination": "quarantine",
+      "value": "data scientist",
+      "detail": "rol fuera de RATE_CARD"
+    },
+    {
+      "defect": "negative_amount",
+      "file": "historical_budgets/BUDGET-2022-0066.json",
+      "field": "total_amount",
+      "expected_destination": "discard",
+      "value": -343,
+      "detail": "nota de crédito"
+    },
+    {
+      "defect": "cancelled_zero_margin",
+      "file": "historical_budgets/BUDGET-2023-0122.json",
+      "field": "margin_pct",
+      "expected_destination": "discard",
+      "value": 0.0,
+      "detail": "proyecto cancelado con margen 0,0"
+    },
+    {
+      "defect": "version_same_authority",
+      "file": "historical_budgets/BUDGET-2023-0086.json",
+      "field": "version",
+      "expected_destination": "discard",
+      "value": 1,
+      "detail": "v1 y v2 (BUDGET-2023-0086-v2.json) con la misma autoridad 'signed': se queda la última, esta se descarta"
+    },
+    {
+      "defect": "version_same_authority",
+      "file": "historical_budgets/BUDGET-2024-0008.json",
+      "field": "version",
+      "expected_destination": "discard",
+      "value": 1,
+      "detail": "v1 y v2 (BUDGET-2024-0008-v2.json) con la misma autoridad 'signed': se queda la última, esta se descarta"
+    },
+    {
+      "defect": "version_different_authority",
+      "file": "historical_budgets/BUDGET-2021-0148.json",
+      "field": "authority",
+      "expected_destination": "repaired",
+      "value": "proposal",
+      "detail": "versión de menor autoridad que otra del mismo proyecto: gana la de mayor autoridad"
+    },
+    {
+      "defect": "version_different_authority",
+      "file": "historical_budgets/BUDGET-2022-0091.json",
+      "field": "authority",
+      "expected_destination": "repaired",
+      "value": "proposal",
+      "detail": "versión de menor autoridad que otra del mismo proyecto: gana la de mayor autoridad"
+    },
+    {
+      "defect": "version_different_authority",
+      "file": "historical_budgets/BUDGET-2021-0048.json",
+      "field": "authority",
+      "expected_destination": "repaired",
+      "value": "draft",
+      "detail": "versión de menor autoridad que otra del mismo proyecto: gana la de mayor autoridad"
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2024-0007.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2023-0147.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2021-0036-v3.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2021-0032.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2025-0081.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_lower",
+      "file": "historical_budgets/BUDGET-2024-0059.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "eur",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2025-0051.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2023-0107.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2024-0063.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2025-0056.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2022-0009.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "currency_symbol",
+      "file": "historical_budgets/BUDGET-2022-0022-v2.json",
+      "field": "currency",
+      "expected_destination": "repaired",
+      "value": "€",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2023-0005-v2.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "12/07/2023",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2021-0088.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "05/05/2021",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2022-0078.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "16/10/2022",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2025-0079-v2.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "13/03/2025",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2023-0014.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "25/08/2023",
+      "detail": ""
+    },
+    {
+      "defect": "date_dmy",
+      "file": "historical_budgets/BUDGET-2021-0048-v3.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "08/04/2021",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2024-0019-v2.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "May 6 2024",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2021-0150.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "Apr 11 2021",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2022-0027.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "Sep 5 2022",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2023-0145.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "Mar 4 2023",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2024-0123-v2.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "Sep 9 2024",
+      "detail": ""
+    },
+    {
+      "defect": "date_text",
+      "file": "historical_budgets/BUDGET-2022-0128.json",
+      "field": "signed_at",
+      "expected_destination": "repaired",
+      "value": "Mar 8 2022",
+      "detail": ""
+    },
+    {
+      "defect": "amount_string",
+      "file": "historical_budgets/BUDGET-2022-0026.json",
+      "field": "total_amount",
+      "expected_destination": "repaired",
+      "value": "111530",
+      "detail": ""
+    },
+    {
+      "defect": "amount_string",
+      "file": "historical_budgets/BUDGET-2024-0055.json",
+      "field": "total_amount",
+      "expected_destination": "repaired",
+      "value": "16580",
+      "detail": ""
+    },
+    {
+      "defect": "amount_string",
+      "file": "historical_budgets/BUDGET-2025-0041.json",
+      "field": "total_amount",
+      "expected_destination": "repaired",
+      "value": "7290",
+      "detail": ""
+    },
+    {
+      "defect": "amount_string",
+      "file": "historical_budgets/BUDGET-2021-0052-v2.json",
+      "field": "total_amount",
+      "expected_destination": "repaired",
+      "value": "34080",
+      "detail": ""
+    },
+    {
+      "defect": "placeholder_client_profile",
+      "file": "historical_budgets/BUDGET-2021-0139.json",
+      "field": "client_profile",
+      "expected_destination": "field_unknown",
+      "value": "N/A",
+      "detail": "nulo disfrazado"
+    },
+    {
+      "defect": "placeholder_client_profile",
+      "file": "historical_budgets/BUDGET-2023-0115.json",
+      "field": "client_profile",
+      "expected_destination": "field_unknown",
+      "value": "N/A",
+      "detail": "nulo disfrazado"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2021-0075.json",
+      "field": "phases[0].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "67,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2023-0121.json",
+      "field": "phases[6].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "3,0",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2024-0101.json",
+      "field": "phases[3].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "4,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2022-0071-v3.json",
+      "field": "phases[5].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "29,0",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2024-0003-v2.json",
+      "field": "phases[5].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "16,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2021-0069.json",
+      "field": "phases[6].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "5,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2021-0002-v3.json",
+      "field": "phases[5].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "2,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "days_unit",
+      "file": "historical_budgets/BUDGET-2025-0011.json",
+      "field": "phases[1].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "19,5",
+      "detail": "días (8 h) con coma decimal"
+    },
+    {
+      "defect": "hours_comma",
+      "file": "historical_budgets/BUDGET-2025-0140.json",
+      "field": "phases[6].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "188,0",
+      "detail": "horas con coma decimal"
+    },
+    {
+      "defect": "hours_comma",
+      "file": "historical_budgets/BUDGET-2022-0067-v2.json",
+      "field": "phases[3].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "96,0",
+      "detail": "horas con coma decimal"
+    },
+    {
+      "defect": "hours_comma",
+      "file": "historical_budgets/BUDGET-2025-0043.json",
+      "field": "phases[4].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "40,0",
+      "detail": "horas con coma decimal"
+    },
+    {
+      "defect": "hours_comma",
+      "file": "historical_budgets/BUDGET-2022-0126-v2.json",
+      "field": "phases[3].tasks[0].quantity",
+      "expected_destination": "repaired",
+      "value": "108,0",
+      "detail": "horas con coma decimal"
+    },
+    {
+      "defect": "materialized_risks_empty",
+      "file": "historical_budgets/BUDGET-2024-0053-v2.json",
+      "field": "materialized_risks",
+      "expected_destination": "repaired",
+      "value": [],
+      "detail": "[] = ningún riesgo materializado"
+    },
+    {
+      "defect": "materialized_risks_empty",
+      "file": "historical_budgets/BUDGET-2023-0060-v2.json",
+      "field": "materialized_risks",
+      "expected_destination": "repaired",
+      "value": [],
+      "detail": "[] = ningún riesgo materializado"
+    },
+    {
+      "defect": "materialized_risks_na",
+      "file": "historical_budgets/BUDGET-2022-0119-v2.json",
+      "field": "materialized_risks",
+      "expected_destination": "field_unknown",
+      "value": [
+        "N/A"
+      ],
+      "detail": "desconocido, no ninguno"
+    },
+    {
+      "defect": "materialized_risks_na",
+      "file": "historical_budgets/BUDGET-2021-0093-v2.json",
+      "field": "materialized_risks",
+      "expected_destination": "field_unknown",
+      "value": [
+        "N/A"
+      ],
+      "detail": "desconocido, no ninguno"
+    },
+    {
+      "defect": "materialized_risks_null",
+      "file": "historical_budgets/BUDGET-2023-0108-v2.json",
+      "field": "materialized_risks",
+      "expected_destination": "field_unknown",
+      "value": null,
+      "detail": "desconocido, no ninguno"
+    },
+    {
+      "defect": "materialized_risks_null",
+      "file": "historical_budgets/BUDGET-2025-0064-v3.json",
+      "field": "materialized_risks",
+      "expected_destination": "field_unknown",
+      "value": null,
+      "detail": "desconocido, no ninguno"
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2021-0133-v2.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Sofía Iglesias",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2022-0047.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Cristian Cortés",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2023-0031.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Nuria Castro",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2023-0090.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Álvaro Ortega",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2025-0113.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Paula Rubio",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2025-0021.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Rubén Serrano",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2025-0038-v2.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Alicia Navarro",
+      "detail": ""
+    },
+    {
+      "defect": "pii_person_name",
+      "file": "historical_budgets/BUDGET-2023-0110.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "Iván Garrido",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2023-0106-v4.json",
+      "field": "assumptions[3]",
+      "expected_destination": "pii_removed",
+      "value": "nuria.lozano@transiberi.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2021-0116.json",
+      "field": "assumptions[2]",
+      "expected_destination": "pii_removed",
+      "value": "emilio.lopez@energiasde.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2025-0033.json",
+      "field": "assumptions[2]",
+      "expected_destination": "pii_removed",
+      "value": "nuria.lozano@mutuatramo.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2024-0039-v3.json",
+      "field": "assumptions[3]",
+      "expected_destination": "pii_removed",
+      "value": "rocio.ortega@notariadig.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2023-0034-v2.json",
+      "field": "assumptions[2]",
+      "expected_destination": "pii_removed",
+      "value": "monica.torres@deportescu.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_email",
+      "file": "historical_budgets/BUDGET-2024-0037.json",
+      "field": "assumptions[3]",
+      "expected_destination": "pii_removed",
+      "value": "julian.cortes@consultora.test",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2024-0061.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "669 98 04 10",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2021-0050-v2.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "642 97 38 68",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2025-0102.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "+34 604 608 299",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2023-0096.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "+34 668 107 266",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2024-0097-v2.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "+34 620 166 751",
+      "detail": ""
+    },
+    {
+      "defect": "pii_phone",
+      "file": "historical_budgets/BUDGET-2024-0082.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "681 19 62 38",
+      "detail": ""
+    },
+    {
+      "defect": "pii_dni",
+      "file": "historical_budgets/BUDGET-2023-0136-v2.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "72489095H",
+      "detail": ""
+    },
+    {
+      "defect": "pii_dni",
+      "file": "historical_budgets/BUDGET-2024-0025.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "65366753V",
+      "detail": ""
+    },
+    {
+      "defect": "pii_dni",
+      "file": "historical_budgets/BUDGET-2021-0020.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "57625632Y",
+      "detail": ""
+    },
+    {
+      "defect": "pii_dni",
+      "file": "historical_budgets/BUDGET-2023-0062.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "37650434D",
+      "detail": ""
+    },
+    {
+      "defect": "pii_client_code",
+      "file": "historical_budgets/BUDGET-2022-0142.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "CLI-1056",
+      "detail": ""
+    },
+    {
+      "defect": "pii_client_code",
+      "file": "historical_budgets/BUDGET-2024-0141.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "CLI-1047",
+      "detail": ""
+    },
+    {
+      "defect": "pii_client_code",
+      "file": "historical_budgets/BUDGET-2022-0105.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "CLI-1060",
+      "detail": ""
+    },
+    {
+      "defect": "pii_client_code",
+      "file": "historical_budgets/BUDGET-2022-0073.json",
+      "field": "summary",
+      "expected_destination": "pii_removed",
+      "value": "CLI-1016",
+      "detail": ""
+    },
+    {
+      "defect": "client_profile_inference",
+      "file": "historical_budgets/BUDGET-2021-0144.json",
+      "field": "client_profile",
+      "expected_destination": "pii_removed",
+      "value": "Única empresa de tercer sector de Huesca con 12 empleados, cliente nuevo en 2021",
+      "detail": "combinación única sector=ong, año=2021, tamaño=12: identificable por inferencia"
+    },
+    {
+      "defect": "scanned_pdf",
+      "file": "signed_contracts_pdf/CONTRATO-2024-0141-escaneado.pdf",
+      "field": "content",
+      "expected_destination": "quarantine",
+      "value": null,
+      "detail": "PDF escaneado sin capa de texto: se rechaza (sin OCR)"
+    },
+    {
+      "defect": "expired_rate_card",
+      "file": "rate_cards/rate_card_2023.xlsx",
+      "field": "valid_from",
+      "expected_destination": "discard",
+      "value": "2023-01-01",
+      "detail": "tarifa caducada: se excluye con motivo"
+    },
+    {
+      "defect": "expired_rate_card",
+      "file": "rate_cards/rate_card_2024.xlsx",
+      "field": "valid_from",
+      "expected_destination": "discard",
+      "value": "2024-01-01",
+      "detail": "tarifa caducada: se excluye con motivo"
+    }
+  ],
+  "pdfs": [
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2025-0004.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2025-0004",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2023-0029.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2023-0029",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2025-0033.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2025-0033",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2024-0092.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2024-0092",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2025-0102.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2025-0102",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2023-0110.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2023-0110",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2024-0112.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2024-0112",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2023-0117.pdf",
+      "pdf_class": "digital",
+      "budget_id": "BUDGET-2023-0117",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2022-0130.pdf",
+      "pdf_class": "digital_with_tables",
+      "budget_id": "BUDGET-2022-0130",
+      "should_reject": false
+    },
+    {
+      "file": "signed_contracts_pdf/CONTRATO-2024-0141-escaneado.pdf",
+      "pdf_class": "scanned",
+      "budget_id": "BUDGET-2024-0141",
+      "should_reject": true
+    }
+  ],
+  "rate_cards": [
+    {
+      "file": "rate_cards/rate_card_2023.xlsx",
+      "valid_from": "2023-01-01",
+      "current": false
+    },
+    {
+      "file": "rate_cards/rate_card_2024.xlsx",
+      "valid_from": "2024-01-01",
+      "current": false
+    },
+    {
+      "file": "rate_cards/rate_card_2025.xlsx",
+      "valid_from": "2025-01-01",
+      "current": true
+    }
+  ],
+  "seeded_people": [
+    {
+      "key": "laura",
+      "files": [
+        "historical_budgets/BUDGET-2022-0057-v2.json",
+        "historical_budgets/BUDGET-2022-0080.json",
+        "historical_budgets/BUDGET-2023-0076.json",
+        "historical_budgets/BUDGET-2023-0147.json",
+        "historical_budgets/BUDGET-2024-0001.json",
+        "meeting_transcripts/TR-2023-0034.txt",
+        "meeting_transcripts/TR-2023-0076.txt",
+        "meeting_transcripts/TR-2024-0001.txt",
+        "meeting_transcripts/TR-2024-0042.txt",
+        "meeting_transcripts/TR-2024-0089.txt"
+      ]
+    },
+    {
+      "key": "marcos",
+      "files": [
+        "historical_budgets/BUDGET-2021-0137-v2.json",
+        "historical_budgets/BUDGET-2022-0027.json",
+        "historical_budgets/BUDGET-2023-0068-v2.json",
+        "historical_budgets/BUDGET-2024-0099-v2.json",
+        "historical_budgets/BUDGET-2024-0099.json",
+        "historical_budgets/BUDGET-2025-0012.json",
+        "meeting_transcripts/TR-2023-0074.txt",
+        "meeting_transcripts/TR-2024-0099.txt",
+        "meeting_transcripts/TR-2025-0012.txt"
+      ]
+    },
+    {
+      "key": "elena",
+      "files": [
+        "historical_budgets/BUDGET-2022-0009.json",
+        "historical_budgets/BUDGET-2023-0117.json",
+        "historical_budgets/BUDGET-2024-0072-v3.json",
+        "historical_budgets/BUDGET-2025-0083.json",
+        "historical_budgets/BUDGET-2025-0118.json",
+        "historical_budgets/BUDGET-2025-0120-v3.json",
+        "meeting_transcripts/TR-2022-0009.txt",
+        "meeting_transcripts/TR-2022-0027.txt",
+        "meeting_transcripts/TR-2025-0043.txt",
+        "meeting_transcripts/TR-2025-0083.txt",
+        "meeting_transcripts/TR-2025-0118.txt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# TR-2023-0147 · salud · 2023-09-10
+
+Reunión de toma de requisitos con Rocío Torres, de SERVICIO DE SALUD DEL ALTO TAJO. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Rocío Torres explica que organismo público del sector salud con 887 empleados y que necesitan un modelo predictivo aplicado a historia clínica. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar cumplimiento del RGPD en datos de salud y que el plazo deseado es de 8 a 10 semanas. Se barajan scikit-learn, FastAPI, Keycloak.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: rocio.torres@gob.test, teléfono 687 96 68 34.

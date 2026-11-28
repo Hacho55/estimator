@@ -1,0 +1,170 @@
+{
+  "budget_id": "BUDGET-2022-0009",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Ayuntamiento de Valdecastro",
+    "code": "CLI-1045",
+    "kind": "public",
+    "contact_name": "Elena Sanz Prieto",
+    "contact_email": "elena.sanz@valdecastro.test"
+  },
+  "client_profile": "Organismo público del sector administración pública con 770 empleados",
+  "sector": "administracion_publica",
+  "project_type": "web",
+  "title": "Portal web de cita previa",
+  "summary": "Desarrollo de una plataforma web para cita previa. Condicionante principal: identificación con Cl@ve.",
+  "currency": "€",
+  "signed_at": "2022-08-13",
+  "technologies": [
+    "Node.js",
+    "Vue.js",
+    "PostgreSQL",
+    "Facturae"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "Backend",
+          "quantity": 272,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "UI/UX",
+          "quantity": 436,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "frontend",
+          "quantity": 952,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend",
+          "quantity": 936,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 352,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 400,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 276,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 356,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 2,
+      "dedication": 1
+    },
+    {
+      "role": "Front-End",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "UX",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "project manager",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 40,
+    "max": 40
+  },
+  "total_amount": 230210,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Una única divisa (EUR).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.25,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2022-0009",
+    "TR-2023-0023",
+    "TR-2021-0098"
+  ]
+}

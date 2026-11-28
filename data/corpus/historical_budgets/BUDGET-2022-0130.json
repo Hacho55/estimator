@@ -1,0 +1,103 @@
+{
+  "budget_id": "BUDGET-2022-0130",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Mercados Municipales de Valdecastro",
+    "code": "CLI-1030",
+    "kind": "public",
+    "contact_name": "Silvia Molina",
+    "contact_email": "silvia.molina@gob.test"
+  },
+  "client_profile": "Organismo público del sector retail y e-commerce con 539 empleados",
+  "sector": "retail",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de catálogo omnicanal",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de catálogo omnicanal. Condicionante principal: sincronización de stock con tienda.",
+  "currency": "EUR",
+  "signed_at": "2022-09-20",
+  "technologies": [
+    "Java",
+    "PHP",
+    "Shopify"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack dev",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 4,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "project manager",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack dev",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 3080,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.12,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2022-0130"
+  ]
+}

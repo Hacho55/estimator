@@ -1,0 +1,106 @@
+{
+  "budget_id": "BUDGET-2025-0120",
+  "version": 1,
+  "authority": "draft",
+  "status": "completed",
+  "client": {
+    "name": "GESTION LOCAL INTEGRAL",
+    "code": "CLI-1041",
+    "kind": "company",
+    "contact_name": "Natalia Cruz",
+    "contact_email": "natalia.cruz@gestionloc.test"
+  },
+  "client_profile": "Diputación con 31 servicios",
+  "sector": "administracion_publica",
+  "project_type": "mvp",
+  "title": "MVP de cita previa",
+  "summary": "Desarrollo de un producto mínimo viable para validar cita previa. Condicionante principal: cumplimiento del ENS.",
+  "currency": "EUR",
+  "signed_at": "2025-10-21",
+  "technologies": [
+    "Stripe",
+    "Next.js",
+    "Supabase",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 28,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 8,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 8,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack dev",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "diseño",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 3520,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "60 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2025-0120"
+  ]
+}

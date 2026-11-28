@@ -1,0 +1,11 @@
+# TR-2024-0037 · administracion_publica · 2024-06-07
+
+[00:00:16] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:06] Iván Gil (cliente): Diputación con 7 servicios. Necesitamos mantener y evolucionar el sistema actual de registro de expedientes.
+[00:02:17] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:14] Iván Gil (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:04:07] Andrés Villalba (responsable técnico): Pensamos en PHP, Laravel, Java. ¿Hay alguna restricción técnica?
+[00:05:30] Iván Gil (cliente): Sí: cumplimiento del ENS.
+[00:06:23] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:12] Iván Gil (cliente): Perfecto. Mi correo es ivan.gil@consultora.test y mi teléfono 664 07 98 14.
+[00:07:52] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,127 @@
+{
+  "budget_id": "BUDGET-2023-0034",
+  "version": 1,
+  "authority": "proposal",
+  "status": "completed",
+  "client": {
+    "name": "DEPORTES CUMBRE",
+    "code": "CLI-1028",
+    "kind": "company",
+    "contact_name": "Rubén Cortés",
+    "contact_email": "ruben.cortes@deportescu.test"
+  },
+  "client_profile": "Cadena de tiendas con 45 locales",
+  "sector": "retail",
+  "project_type": "mvp",
+  "title": "MVP de click and collect",
+  "summary": "Desarrollo de un producto mínimo viable para validar click and collect. Condicionante principal: pagos con Redsys.",
+  "currency": "EUR",
+  "signed_at": "2023-03-04",
+  "technologies": [
+    "Supabase",
+    "Stripe",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "full stack",
+          "quantity": 320,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "testing",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 28,
+    "max": 34
+  },
+  "total_amount": 50110,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Cambios normativos durante el proyecto.",
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2023-0034",
+    "TR-2022-0130"
+  ]
+}

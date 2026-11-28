@@ -1,0 +1,11 @@
+# TR-2024-0141 · turismo · 2024-06-24
+
+[00:00:05] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:34] Cristian Navarro (cliente): Grupo hotelero con 6 hoteles. Necesitamos una aplicación móvil para check-in online.
+[00:02:17] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:04] Cristian Navarro (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:03:31] Marta Cordero Núñez (responsable técnico): Pensamos en React Native, Flutter, Redsys. ¿Hay alguna restricción técnica?
+[00:04:49] Cristian Navarro (cliente): Sí: integración con el channel manager.
+[00:06:02] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:26] Cristian Navarro (cliente): Perfecto. Mi correo es cristian.navarro@rutasdelca.test y mi teléfono +34 645 148 291.
+[00:06:56] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

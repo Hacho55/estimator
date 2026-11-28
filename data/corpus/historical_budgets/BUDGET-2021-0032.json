@@ -1,0 +1,137 @@
+{
+  "budget_id": "BUDGET-2021-0032",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "BANCO CANTABRICO DIGITAL",
+    "code": "CLI-1018",
+    "kind": "company",
+    "contact_name": "Héctor Molina",
+    "contact_email": "hector.molina@bancocanta.test"
+  },
+  "client_profile": "Cooperativa de crédito con 11 sucursales",
+  "sector": "banca",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de onboarding digital",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de onboarding digital. Condicionante principal: auditoría completa de accesos.",
+  "currency": "eur",
+  "signed_at": "2021-05-20",
+  "technologies": [
+    "AWS",
+    "Docker",
+    "Terraform",
+    "Kafka"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "DevOps",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "infra",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 60,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "tester",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "infra",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 3,
+    "max": 4
+  },
+  "total_amount": 16250,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0032",
+    "TR-2022-0073"
+  ]
+}

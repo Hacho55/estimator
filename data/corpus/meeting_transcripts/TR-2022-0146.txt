@@ -1,0 +1,11 @@
+# TR-2022-0146 · educacion · 2022-02-26
+
+[00:00:09] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de matrícula online para poder preparar una propuesta.
+[00:00:46] Tomás Domínguez (cliente): Organismo público del sector educación con 181 empleados. Necesitamos mantener y evolucionar el sistema actual de matrícula online.
+[00:01:45] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:59] Tomás Domínguez (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:03:55] Andrés Villalba (responsable técnico): Pensamos en PHP, Laravel, Java. ¿Hay alguna restricción técnica?
+[00:05:14] Tomás Domínguez (cliente): Sí: accesibilidad WCAG.
+[00:06:05] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:07:04] Tomás Domínguez (cliente): Perfecto. Mi correo es tomas.dominguez@gob.test y mi teléfono +34 680 174 046.
+[00:07:54] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

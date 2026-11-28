@@ -1,0 +1,9 @@
+# TR-2021-0093 · educacion · 2021-11-04
+
+Reunión de toma de requisitos con Tomás Domínguez, de CONSORCIO UNIVERSITARIO DE LEVANTE. Por parte de la agencia asisten Javier Moreno y Marta Cordero Núñez.
+
+Tomás Domínguez explica que organismo público del sector educación con 181 empleados y que necesitan una plataforma web para campus virtual. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar inicio de sesión único con el centro y que el plazo deseado es de 13 a 16 semanas. Se barajan Node.js, Django, React.
+
+Javier Moreno propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: tomas.dominguez@gob.test, teléfono +34 680 174 046.

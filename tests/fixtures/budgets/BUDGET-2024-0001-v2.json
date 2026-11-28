@@ -1,0 +1,50 @@
+{
+  "budget_id": "BUDGET-2024-0001",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Cliente BUDGET-2024-0001",
+    "code": "CLI-1",
+    "kind": "company",
+    "contact_name": "Laura Fernández",
+    "contact_email": "laura@x.test"
+  },
+  "title": "Plataforma BUDGET-2024-0001",
+  "summary": "Plataforma de inventario con alertas",
+  "currency": "eur",
+  "signed_at": "15/03/2024",
+  "technologies": [
+    "React",
+    "Node.js"
+  ],
+  "phases": [
+    {
+      "name": "Todo",
+      "tasks": [
+        {
+          "name": "x",
+          "role": "front",
+          "quantity": 150,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 2,
+      "dedication": 1
+    }
+  ],
+  "duration_weeks": 9,
+  "total_amount": "26400",
+  "margin_pct": 0.18,
+  "internal_notes": "nota interna",
+  "materialized_risks": [
+    "Migración lenta",
+    "N/A"
+  ],
+  "estimated_hours": 100
+}

@@ -1,0 +1,117 @@
+{
+  "budget_id": "BUDGET-2023-0106",
+  "version": 1,
+  "authority": "draft",
+  "status": "completed",
+  "client": {
+    "name": "TransIberia Cargo, S.L.",
+    "code": "CLI-1002",
+    "kind": "company",
+    "contact_name": "Tomás Lozano",
+    "contact_email": "tomas.lozano@transiberi.test"
+  },
+  "client_profile": "Distribuidor con 12 centros de reparto",
+  "sector": "logistica",
+  "project_type": "mvp",
+  "title": "MVP de inventario multi-almacén",
+  "summary": "Desarrollo de un producto mínimo viable para validar inventario multi-almacén. Condicionante principal: integración con el WMS actual.",
+  "currency": "EUR",
+  "signed_at": "2023-07-19",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Vercel",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack",
+          "quantity": 184,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "devops",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 22120,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Cambios normativos durante el proyecto."
+  ],
+  "margin_pct": 0.29,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0082",
+    "TR-2023-0106"
+  ]
+}

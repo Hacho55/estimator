@@ -1,0 +1,11 @@
+# TR-2022-0126 · ong · 2022-04-12
+
+[00:00:20] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:50] Silvia Santos (cliente): Fundación con 17 empleados. Necesitamos un cuadro de mando para analizar memoria de impacto.
+[00:02:41] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:04:11] Silvia Santos (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:05:28] Marta Cordero Núñez (responsable técnico): Pensamos en Snowflake, Power BI, Tableau. ¿Hay alguna restricción técnica?
+[00:06:52] Silvia Santos (cliente): Sí: cumplimiento del RGPD con datos de donantes.
+[00:08:11] Javier Moreno (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:09:41] Silvia Santos (cliente): Perfecto. Mi correo es silvia.santos@asociacion.test y mi teléfono +34 638 524 039.
+[00:10:36] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

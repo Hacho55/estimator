@@ -1,0 +1,11 @@
+# TR-2024-0053 · legal · 2024-05-11
+
+[00:00:11] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:36] Patricia Navarro (cliente): Profesional autónomo del sector legal con 21 clientes recurrentes. Necesitamos migrar a la nube nuestro sistema de agenda de plazos.
+[00:02:06] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:13] Patricia Navarro (cliente): Calculamos unos 300 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:38] Marta Cordero Núñez (responsable técnico): Pensamos en Kubernetes, AWS, DocuSign. ¿Hay alguna restricción técnica?
+[00:04:14] Patricia Navarro (cliente): Sí: secreto profesional y control de accesos.
+[00:04:57] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:17] Patricia Navarro (cliente): Perfecto. Mi correo es patricia.navarro@correo.test y mi teléfono 642 47 97 46.
+[00:06:45] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

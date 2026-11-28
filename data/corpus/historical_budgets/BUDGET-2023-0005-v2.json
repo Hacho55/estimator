@@ -1,0 +1,151 @@
+{
+  "budget_id": "BUDGET-2023-0005",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Seguros Albatros, S.L.",
+    "code": "CLI-1021",
+    "kind": "company",
+    "contact_name": "Óscar Prieto",
+    "contact_email": "oscar.prieto@segurosalb.test"
+  },
+  "client_profile": "Correduría con 56 oficinas",
+  "sector": "seguros",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para tramitación de siniestros",
+  "summary": "Desarrollo de un modelo predictivo aplicado a tramitación de siniestros. Condicionante principal: integración con el core de pólizas.",
+  "currency": "EUR",
+  "signed_at": "12/07/2023",
+  "technologies": [
+    "PyTorch",
+    "FastAPI",
+    "Camunda"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 136,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend dev",
+          "quantity": 108,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack dev",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "front",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 72,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "sysadmin cloud",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "sysadmin cloud",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 8,
+    "max": 10
+  },
+  "total_amount": 33040,
+  "estimated_hours": 500,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "materialized_risks": [
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.13,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2023-0005",
+    "TR-2025-0079"
+  ]
+}

@@ -1,0 +1,9 @@
+# TR-2023-0040 · agro · 2023-04-15
+
+Reunión de toma de requisitos con Raquel Ortega, de Cooperativa Vega Baja SL. Por parte de la agencia asisten Lucía Prieto Calvo y Andrés Villalba.
+
+Raquel Ortega explica que cooperativa agrícola con 36 socios y que necesitan un modelo predictivo aplicado a riego inteligente. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar trabajo sin cobertura en campo y que el plazo deseado es de 25 a 30 semanas. Se barajan MLflow, PyTorch, LoRaWAN.
+
+Lucía Prieto Calvo propone un equipo de 5 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: raquel.ortega@cooperativ.test, teléfono +34 601 298 478.

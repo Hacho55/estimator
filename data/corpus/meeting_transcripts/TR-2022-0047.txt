@@ -1,0 +1,11 @@
+# TR-2022-0047 · seguros · 2022-06-01
+
+[00:00:17] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:17] Carmen García (cliente): Profesional autónomo del sector seguros con 9 clientes recurrentes. Necesitamos una plataforma web para portal de mediadores.
+[00:01:39] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:53] Carmen García (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:50] Marta Cordero Núñez (responsable técnico): Pensamos en React, Node.js, Guidewire. ¿Hay alguna restricción técnica?
+[00:05:04] Carmen García (cliente): Sí: integración con el core de pólizas.
+[00:06:20] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:06:51] Carmen García (cliente): Perfecto. Mi correo es carmen.garcia@correo.test y mi teléfono +34 672 201 391.
+[00:07:56] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2024-0039",
+  "version": 3,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Notaría Digital Ibérica SL",
+    "code": "CLI-1053",
+    "kind": "company",
+    "contact_name": "Sergio Santos",
+    "contact_email": "sergio.santos@notariadig.test"
+  },
+  "client_profile": "Asesoría jurídica con 11 profesionales",
+  "sector": "legal",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de firma de documentos con ERP y CRM",
+  "summary": "Desarrollo de integrar firma de documentos con nuestro ERP y CRM. Condicionante principal: firma electrónica con certificado.",
+  "currency": "EUR",
+  "signed_at": "2024-12-02",
+  "technologies": [
+    "API REST",
+    "Dynamics 365",
+    "Odoo",
+    "LexNET"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "Backend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 48,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "fullstack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "Frontend",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 15,
+    "max": 18
+  },
+  "total_amount": 18930,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Una única divisa (EUR).",
+    "Las dudas funcionales se envían a rocio.ortega@notariadig.test."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.3,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2025-0011",
+    "TR-2024-0039",
+    "TR-2021-0139"
+  ]
+}

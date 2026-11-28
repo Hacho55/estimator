@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2024-0006",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Moda Calle Mayor, S.L.",
+    "code": "CLI-1026",
+    "kind": "company",
+    "contact_name": "Beatriz Castro",
+    "contact_email": "beatriz.castro@modacallem.test"
+  },
+  "client_profile": "Tienda online con 20 referencias activas",
+  "sector": "retail",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de click and collect",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de click and collect. Condicionante principal: sincronización de stock con tienda.",
+  "currency": "EUR",
+  "signed_at": "2024-09-21",
+  "technologies": [
+    "Terraform",
+    "AWS",
+    "Shopify"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 144,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "Back-End",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 13,
+    "max": 16
+  },
+  "total_amount": 43600,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.2,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0006",
+    "TR-2023-0062"
+  ]
+}

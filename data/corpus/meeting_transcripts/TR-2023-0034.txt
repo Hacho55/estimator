@@ -1,0 +1,12 @@
+# TR-2023-0034 · retail · 2023-02-03
+
+[00:00:12] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de click and collect para poder preparar una propuesta.
+[00:01:31] Rubén Cortés (cliente): Cadena de tiendas con 45 locales. Necesitamos un producto mínimo viable para validar click and collect.
+[00:02:13] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:50] Rubén Cortés (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 28 a 34 semanas.
+[00:03:55] Andrés Villalba (responsable técnico): Pensamos en Supabase, Stripe, Redsys. ¿Hay alguna restricción técnica?
+[00:05:08] Rubén Cortés (cliente): Sí: pagos con Redsys.
+[00:05:34] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:44] Laura Fernández (cliente): Yo también estaré en las demos, así que contad conmigo.
+[00:07:46] Rubén Cortés (cliente): Perfecto. Mi correo es ruben.cortes@deportescu.test y mi teléfono +34 662 714 739.
+[00:08:19] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

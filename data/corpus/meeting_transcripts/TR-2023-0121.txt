@@ -1,0 +1,11 @@
+# TR-2023-0121 · energia · 2023-03-30
+
+[00:00:12] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de gestión de incidencias de red para poder preparar una propuesta.
+[00:01:25] Patricia Sánchez (cliente): Comercializadora con 32 mil clientes. Necesitamos un modelo predictivo aplicado a gestión de incidencias de red.
+[00:02:30] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:36] Patricia Sánchez (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 5 a 6 semanas.
+[00:04:00] Marta Cordero Núñez (responsable técnico): Pensamos en scikit-learn, PyTorch, FastAPI. ¿Hay alguna restricción técnica?
+[00:04:29] Patricia Sánchez (cliente): Sí: integración con SCADA.
+[00:05:39] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:28] Patricia Sánchez (cliente): Perfecto. Mi correo es patricia.sanchez@solarlevan.test y mi teléfono 606 07 53 91.
+[00:07:44] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

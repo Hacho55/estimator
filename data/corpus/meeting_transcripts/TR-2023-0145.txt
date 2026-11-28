@@ -1,0 +1,9 @@
+# TR-2023-0145 · logistica · 2023-02-04
+
+Reunión de toma de requisitos con Tomás Guerrero, de TOMAS GUERRERO. Por parte de la agencia asisten Javier Moreno y Marta Cordero Núñez.
+
+Tomás Guerrero explica que profesional autónomo del sector logística con 20 clientes recurrentes y que necesitan una aplicación móvil para inventario multi-almacén. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar trazabilidad por lote y que el plazo deseado es de 8 a 10 semanas. Se barajan Flutter, Kotlin, React Native.
+
+Javier Moreno propone un equipo de 6 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: tomas.guerrero@correo.test, teléfono 626 58 94 60.

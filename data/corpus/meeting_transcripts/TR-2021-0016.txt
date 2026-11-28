@@ -1,0 +1,9 @@
+# TR-2021-0016 · salud · 2021-07-23
+
+Reunión de toma de requisitos con Julián Castro, de LABORATORIOS VALLES. Por parte de la agencia asisten Lucía Prieto Calvo y Marta Cordero Núñez.
+
+Julián Castro explica que laboratorio con 26 sedes y que necesitan un producto mínimo viable para validar historia clínica. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar cumplimiento del RGPD en datos de salud y que el plazo deseado es de 21 a 25 semanas. Se barajan Supabase, TypeScript, HL7 FHIR.
+
+Lucía Prieto Calvo propone un equipo de 3 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: julian.castro@laboratori.test, teléfono 645 04 10 55.

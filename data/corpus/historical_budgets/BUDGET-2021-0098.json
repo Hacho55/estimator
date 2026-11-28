@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2021-0098",
+  "version": 1,
+  "authority": "proposal",
+  "status": "cancelled",
+  "client": {
+    "name": "CONSULTORA MUNICIPAL IBERICA",
+    "code": "CLI-1042",
+    "kind": "company",
+    "contact_name": "Iván Gil",
+    "contact_email": "ivan.gil@consultora.test"
+  },
+  "client_profile": "Diputación con 7 servicios",
+  "sector": "administracion_publica",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para registro de expedientes",
+  "summary": "Desarrollo de un modelo predictivo aplicado a registro de expedientes. Condicionante principal: identificación con Cl@ve.",
+  "currency": "EUR",
+  "signed_at": "2021-03-07",
+  "technologies": [
+    "scikit-learn",
+    "Python",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend dev",
+          "quantity": 48,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "testing",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 11570,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.25,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2021-0098"
+  ]
+}

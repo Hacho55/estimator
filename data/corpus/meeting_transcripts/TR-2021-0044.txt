@@ -1,0 +1,11 @@
+# TR-2021-0044 · salud · 2021-10-25
+
+[00:00:20] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:10] Patricia Cortés (cliente): Profesional autónomo del sector salud con 21 clientes recurrentes. Necesitamos un producto mínimo viable para validar historia clínica.
+[00:01:35] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:12] Patricia Cortés (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 3 a 4 semanas.
+[00:03:40] Marta Cordero Núñez (responsable técnico): Pensamos en TypeScript, Stripe, Supabase. ¿Hay alguna restricción técnica?
+[00:04:48] Patricia Cortés (cliente): Sí: integración con el sistema HIS.
+[00:05:19] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:39] Patricia Cortés (cliente): Perfecto. Mi correo es patricia.cortes@correo.test y mi teléfono +34 639 081 996.
+[00:06:28] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

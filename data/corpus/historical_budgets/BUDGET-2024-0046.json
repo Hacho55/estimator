@@ -1,0 +1,132 @@
+{
+  "budget_id": "BUDGET-2024-0046",
+  "version": 1,
+  "authority": "proposal",
+  "status": "in_progress",
+  "client": {
+    "name": "Pablo Navarro",
+    "code": "CLI-1019",
+    "kind": "freelancer",
+    "contact_name": "Pablo Navarro",
+    "contact_email": "pablo.navarro@correo.test"
+  },
+  "client_profile": "Profesional autónomo del sector banca con 6 clientes recurrentes",
+  "sector": "banca",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de gestión de tarjetas",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de gestión de tarjetas. Condicionante principal: auditoría completa de accesos.",
+  "currency": "EUR",
+  "signed_at": "2024-08-04",
+  "technologies": [
+    "Terraform",
+    "Kubernetes",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "sysadmin cloud",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 44,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "jefe de proyecto",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 11390,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Cambios normativos durante el proyecto.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.13,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0046"
+  ]
+}

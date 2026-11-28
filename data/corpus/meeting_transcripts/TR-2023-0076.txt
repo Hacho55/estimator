@@ -1,0 +1,11 @@
+# TR-2023-0076 · logistica · 2023-03-27
+
+[00:00:19] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:27] Laura Fernández (cliente): Operador logístico con 53 almacenes. Necesitamos un cuadro de mando para analizar seguimiento de envíos.
+[00:01:59] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:26] Laura Fernández (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 10 a 12 semanas.
+[00:03:11] Marta Cordero Núñez (responsable técnico): Pensamos en dbt, Power BI, Snowflake. ¿Hay alguna restricción técnica?
+[00:03:48] Laura Fernández (cliente): Sí: trazabilidad por lote.
+[00:04:38] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:04:59] Laura Fernández (cliente): Perfecto. Mi correo es laura@lognorte.test y mi teléfono +34 612 345 678.
+[00:06:09] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

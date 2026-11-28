@@ -1,0 +1,11 @@
+# TR-2023-0068 · agro · 2023-07-01
+
+[00:00:05] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:00:41] Beatriz Garrido (cliente): Cooperativa agrícola con 13 socios. Necesitamos migrar a la nube nuestro sistema de riego inteligente.
+[00:01:21] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:10] Beatriz Garrido (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:38] Andrés Villalba (responsable técnico): Pensamos en AWS, Docker, Terraform. ¿Hay alguna restricción técnica?
+[00:04:16] Beatriz Garrido (cliente): Sí: cuaderno de explotación oficial.
+[00:04:38] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:02] Beatriz Garrido (cliente): Perfecto. Mi correo es beatriz.garrido@frutashuer.test y mi teléfono 624 85 03 47.
+[00:06:11] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2021-0088 · seguros · 2021-03-31
+
+[00:00:11] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de portal de mediadores para poder preparar una propuesta.
+[00:01:06] Beatriz Delgado (cliente): Organismo público del sector seguros con 502 empleados. Necesitamos mantener y evolucionar el sistema actual de portal de mediadores.
+[00:02:05] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:09] Beatriz Delgado (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 16 a 19 semanas.
+[00:04:12] Andrés Villalba (responsable técnico): Pensamos en Java, PHP, Laravel. ¿Hay alguna restricción técnica?
+[00:04:35] Beatriz Delgado (cliente): Sí: trazabilidad regulatoria.
+[00:05:43] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:06:22] Beatriz Delgado (cliente): Perfecto. Mi correo es beatriz.delgado@gob.test y mi teléfono 644 21 67 06.
+[00:07:35] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

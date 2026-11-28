@@ -1,0 +1,165 @@
+{
+  "budget_id": "BUDGET-2021-0058",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Servicio de Salud del Alto Tajo",
+    "code": "CLI-1010",
+    "kind": "public",
+    "contact_name": "Rocío Torres",
+    "contact_email": "rocio.torres@gob.test"
+  },
+  "client_profile": "Organismo público del sector salud con 887 empleados",
+  "sector": "salud",
+  "project_type": "movil",
+  "title": "App móvil de historia clínica",
+  "summary": "Desarrollo de una aplicación móvil para historia clínica. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2021-06-16",
+  "technologies": [
+    "React Native",
+    "Flutter",
+    "Kotlin",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 420,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 660,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 152,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 544,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 148,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "testing",
+          "quantity": 408,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "infra",
+          "quantity": 128,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 256,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "project manager",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 14,
+    "max": 17
+  },
+  "total_amount": 152070,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.11,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2021-0002",
+    "TR-2021-0058"
+  ]
+}

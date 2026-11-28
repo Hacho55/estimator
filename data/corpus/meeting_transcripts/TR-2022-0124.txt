@@ -1,0 +1,9 @@
+# TR-2022-0124 · seguros · 2022-05-15
+
+Reunión de toma de requisitos con Óscar Prieto, de Seguros Albatros SL. Por parte de la agencia asisten Javier Moreno y Marta Cordero Núñez.
+
+Óscar Prieto explica que correduría con 56 oficinas y que necesitan una aplicación móvil para emisión de pólizas. Todavía no tienen nada definido en cuanto a diseño.
+
+Marta Cordero Núñez pregunta por los sistemas actuales. El cliente indica que hay que respetar trazabilidad regulatoria y que el plazo deseado es de 7 a 8 semanas. Se barajan Kotlin, React Native, Firebase.
+
+Javier Moreno propone un equipo de 2 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: oscar.prieto@segurosalb.test, teléfono +34 659 876 193.

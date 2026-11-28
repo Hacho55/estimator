@@ -1,0 +1,158 @@
+{
+  "budget_id": "BUDGET-2021-0104",
+  "version": 2,
+  "authority": "proposal",
+  "status": "cancelled",
+  "client": {
+    "name": "Deportes Cumbre, S.L.",
+    "code": "CLI-1028",
+    "kind": "company",
+    "contact_name": "Rubén Cortés",
+    "contact_email": "ruben.cortes@deportescu.test"
+  },
+  "client_profile": "Cadena de tiendas con 45 locales",
+  "sector": "retail",
+  "project_type": "datos_bi",
+  "title": "Cuadro de mando de catálogo omnicanal",
+  "summary": "Desarrollo de un cuadro de mando para analizar catálogo omnicanal. Condicionante principal: pagos con Redsys.",
+  "currency": "EUR",
+  "signed_at": "2021-05-18",
+  "technologies": [
+    "Python",
+    "Apache Airflow",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Modelado del almacén de datos",
+          "role": "backend",
+          "quantity": 844,
+          "unit": "hours"
+        },
+        {
+          "name": "Pipelines de carga (ETL)",
+          "role": "back",
+          "quantity": 1040,
+          "unit": "hours"
+        },
+        {
+          "name": "Carga histórica",
+          "role": "backend",
+          "quantity": 252,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Visualización",
+      "tasks": [
+        {
+          "name": "Cuadros de mando",
+          "role": "frontend",
+          "quantity": 492,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de visualizaciones",
+          "role": "UX",
+          "quantity": 252,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de datos",
+          "role": "qa",
+          "quantity": 272,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Infraestructura de datos",
+          "role": "devops",
+          "quantity": 356,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 384,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 3,
+      "dedication": 1
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 32,
+    "max": 38
+  },
+  "total_amount": 234120,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Cambios normativos durante el proyecto.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.22,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0104"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "budget_id": "BUDGET-2023-0023",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Gestión Local Integral SL",
+    "code": "CLI-1041",
+    "kind": "company",
+    "contact_name": "Natalia Cruz",
+    "contact_email": "natalia.cruz@gestionloc.test"
+  },
+  "client_profile": "Diputación con 31 servicios",
+  "sector": "administracion_publica",
+  "project_type": "web",
+  "title": "Portal web de cita previa",
+  "summary": "Desarrollo de una plataforma web para cita previa. Condicionante principal: identificación con Cl@ve.",
+  "currency": "EUR",
+  "signed_at": "2023-05-12",
+  "technologies": [
+    "Angular",
+    "Django",
+    "React",
+    "Cl@ve"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend",
+          "quantity": 52,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 12,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "UI/UX",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 4,
+    "max": 5
+  },
+  "total_amount": 9310,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Picos de carga no previstos en producción."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2023-0023",
+    "TR-2023-0096",
+    "TR-2021-0148"
+  ]
+}

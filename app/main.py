@@ -10,15 +10,17 @@ from fastapi.responses import JSONResponse
 from app.attachments.upload_limit import UploadSizeLimit
 from app.config import APP_VERSION, get_settings
 from app.observability import flush_langfuse, setup_observability
-from app.routers import estimations, estimations_v2, sessions
+from app.routers import estimations, estimations_v2, ingestion, sessions
 from app.schemas.estimation import ErrorResponse
 from app.services.errors import ServiceError
+from app.services.guardrails import pii_engine_status, warm_up_pii
 
 VERSION = APP_VERSION
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    warm_up_pii()  # Carga spaCy y pasa el canario al arrancar, no en el primer turno.
     yield
     flush_langfuse()  # Observabilidad: manda las trazas pendientes al cerrar.
 
@@ -43,12 +45,18 @@ app.add_middleware(
 app.include_router(estimations.router)
 app.include_router(estimations_v2.router)
 app.include_router(sessions.router)
+app.include_router(ingestion.router)
 
 
 @app.exception_handler(ServiceError)
 async def handle_service_error(_request, exc: ServiceError) -> JSONResponse:
     body = ErrorResponse(error=exc.code, detail=exc.message)
     return JSONResponse(status_code=exc.status_code, content=body.model_dump())
+
+
+@app.exception_handler(ingestion.IngestionAuthError)
+async def handle_ingestion_auth(_request, exc: ingestion.IngestionAuthError) -> JSONResponse:
+    return JSONResponse(status_code=exc.status_code, content={"error": exc.error})
 
 
 @app.exception_handler(RequestValidationError)
@@ -66,4 +74,6 @@ async def handle_validation_error(_request, exc: RequestValidationError) -> JSON
 
 @app.get("/health", operation_id="health")
 async def health() -> dict:
-    return {"status": "healthy", "version": VERSION, "model": get_settings().LLM_MODEL}
+    pii = pii_engine_status()
+    status = "degraded" if pii["status"] == "degraded" else "healthy"
+    return {"status": status, "version": VERSION, "model": get_settings().LLM_MODEL, "pii": pii}

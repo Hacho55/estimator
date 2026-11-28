@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2023-0029",
+  "version": 2,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "ALMACENES DEL EBRO",
+    "code": "CLI-1003",
+    "kind": "company",
+    "contact_name": "Mónica Castillo",
+    "contact_email": "monica.castillo@almacenesd.test"
+  },
+  "client_profile": "Distribuidor con 4 centros de reparto",
+  "sector": "logistica",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de seguimiento de envíos",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de seguimiento de envíos. Condicionante principal: integración con el WMS actual.",
+  "currency": "EUR",
+  "signed_at": "2023-10-05",
+  "technologies": [
+    "Terraform",
+    "Azure",
+    "SAP EWM"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "sysadmin cloud",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "Backend",
+          "quantity": 160,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 84,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "project manager",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "DevOps",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 10,
+    "max": 12
+  },
+  "total_amount": 39240,
+  "assumptions": [
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente."
+  ],
+  "margin_pct": 0.23,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0029"
+  ]
+}

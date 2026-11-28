@@ -1,0 +1,11 @@
+# TR-2023-0090 · retail · 2023-06-19
+
+[00:00:07] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:32] Emilio Cruz (cliente): Profesional autónomo del sector retail y e-commerce con 13 clientes recurrentes. Necesitamos una aplicación móvil para catálogo omnicanal.
+[00:02:19] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:02] Emilio Cruz (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:04:05] Marta Cordero Núñez (responsable técnico): Pensamos en Firebase, Flutter, Shopify. ¿Hay alguna restricción técnica?
+[00:05:11] Emilio Cruz (cliente): Sí: pagos con Redsys.
+[00:05:48] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:55] Emilio Cruz (cliente): Perfecto. Mi correo es emilio.cruz@correo.test y mi teléfono +34 683 140 201.
+[00:07:49] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:cbc="urn:dgpe:names:draft:codice:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:dgpe:names:draft:codice:schema:xsd:CommonAggregateComponents-2" xmlns:cbc-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonBasicComponents-2" xmlns:cac-place-ext="urn:dgpe:names:draft:codice-place-ext:schema:xsd:CommonAggregateComponents-2">
+<title>Fixture sintetica</title>
+  <entry>
+    <id>https://example.invalid/sindicacion/1</id>
+    <title>Desarrollo de aplicacion de gestion</title>
+    <summary type="text">Servicio de desarrollo de software a medida.</summary>
+    <updated>2026-10-01T10:00:00.000+02:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-001/2026</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>ADJ</cbc-place-ext:ContractFolderStatusCode>
+      <cac-place-ext:LocatedContractingParty>
+        <cac:Party>
+          <cac:PartyName><cbc:Name>Ayuntamiento de Ejemplo</cbc:Name></cac:PartyName>
+          <cac:Contact>
+            <cbc:Name>Maria Responsable Ficticia</cbc:Name>
+            <cbc:Telephone>+34 900 000 000</cbc:Telephone>
+            <cbc:ElectronicMail>contacto@example.invalid</cbc:ElectronicMail>
+          </cac:Contact>
+        </cac:Party>
+      </cac-place-ext:LocatedContractingParty>
+      <cac:ProcurementProject>
+        <cbc:Name>Desarrollo de aplicacion de gestion</cbc:Name>
+        <cbc:Description>Descripcion ficticia de EXP-001/2026</cbc:Description>
+        <cac:BudgetAmount><cbc:TotalAmount currencyID="EUR">121000.00</cbc:TotalAmount><cbc:TaxExclusiveAmount currencyID="EUR">100000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+        <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>72212000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+        <cac:RealizedLocation><cbc:CountrySubentity>Madrid</cbc:CountrySubentity><cbc:CountrySubentityCode>ES300</cbc:CountrySubentityCode></cac:RealizedLocation>
+      </cac:ProcurementProject>
+      <cac:TenderingProcess><cbc:ProcedureCode>1</cbc:ProcedureCode></cac:TenderingProcess>
+      <cac:LegalDocumentReference>
+        <cbc:ID>PCAP</cbc:ID>
+        <cac:Attachment><cac:ExternalReference><cbc:URI>https://example.invalid/docs/pcap.pdf</cbc:URI></cac:ExternalReference></cac:Attachment>
+      </cac:LegalDocumentReference>
+      <cac:TechnicalDocumentReference>
+        <cbc:ID>PPT</cbc:ID>
+        <cac:Attachment><cac:ExternalReference><cbc:URI>https://example.invalid/docs/ppt.pdf</cbc:URI></cac:ExternalReference></cac:Attachment>
+      </cac:TechnicalDocumentReference>
+      <cac:TenderResult>
+        <cbc:AwardDate>2026-10-05</cbc:AwardDate>
+        <cac:WinningParty><cac:PartyName><cbc:Name>Tecnologias Ejemplo, S.L.</cbc:Name></cac:PartyName></cac:WinningParty>
+        <cac:AwardedTenderedProject><cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount currencyID="EUR">95000.00</cbc:TaxExclusiveAmount></cac:LegalMonetaryTotal></cac:AwardedTenderedProject>
+      </cac:TenderResult>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+  <entry>
+    <id>https://example.invalid/sindicacion/2</id>
+    <title>Suministro de mobiliario</title>
+    <summary type="text">Mesas y sillas.</summary>
+    <updated>2026-10-02T10:00:00.000+02:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-002/2026</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>PUB</cbc-place-ext:ContractFolderStatusCode>
+      <cac-place-ext:LocatedContractingParty>
+        <cac:Party>
+          <cac:PartyName><cbc:Name>Ayuntamiento de Ejemplo</cbc:Name></cac:PartyName>
+          <cac:Contact>
+            <cbc:Name>Maria Responsable Ficticia</cbc:Name>
+            <cbc:Telephone>+34 900 000 000</cbc:Telephone>
+            <cbc:ElectronicMail>contacto@example.invalid</cbc:ElectronicMail>
+          </cac:Contact>
+        </cac:Party>
+      </cac-place-ext:LocatedContractingParty>
+      <cac:ProcurementProject>
+        <cbc:Name>Suministro de mobiliario</cbc:Name>
+        <cbc:Description>Descripcion ficticia de EXP-002/2026</cbc:Description>
+        <cac:BudgetAmount><cbc:TotalAmount currencyID="EUR">121000.00</cbc:TotalAmount><cbc:TaxExclusiveAmount currencyID="EUR">100000.00</cbc:TaxExclusiveAmount></cac:BudgetAmount>
+        <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>39130000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+        <cac:RealizedLocation><cbc:CountrySubentity>Madrid</cbc:CountrySubentity><cbc:CountrySubentityCode>ES300</cbc:CountrySubentityCode></cac:RealizedLocation>
+      </cac:ProcurementProject>
+      <cac:TenderingProcess><cbc:ProcedureCode>1</cbc:ProcedureCode></cac:TenderingProcess>
+
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+  <entry>
+    <id>https://example.invalid/sindicacion/3</id>
+    <title>Mantenimiento de sistemas</title>
+    <summary type="text">Mantenimiento evolutivo.</summary>
+    <updated>2026-10-03T10:00:00.000+02:00</updated>
+    <cac-place-ext:ContractFolderStatus>
+      <cbc:ContractFolderID>EXP-003/2026</cbc:ContractFolderID>
+      <cbc-place-ext:ContractFolderStatusCode>ADJ</cbc-place-ext:ContractFolderStatusCode>
+      <cac-place-ext:LocatedContractingParty>
+        <cac:Party>
+          <cac:PartyName><cbc:Name>Ayuntamiento de Ejemplo</cbc:Name></cac:PartyName>
+          <cac:Contact>
+            <cbc:Name>Maria Responsable Ficticia</cbc:Name>
+            <cbc:Telephone>+34 900 000 000</cbc:Telephone>
+            <cbc:ElectronicMail>contacto@example.invalid</cbc:ElectronicMail>
+          </cac:Contact>
+        </cac:Party>
+      </cac-place-ext:LocatedContractingParty>
+      <cac:ProcurementProject>
+        <cbc:Name>Mantenimiento de sistemas</cbc:Name>
+        <cbc:Description>Descripcion ficticia de EXP-003/2026</cbc:Description>
+        
+        <cac:RequiredCommodityClassification><cbc:ItemClassificationCode>72267000</cbc:ItemClassificationCode></cac:RequiredCommodityClassification>
+        <cac:RealizedLocation><cbc:CountrySubentity>Madrid</cbc:CountrySubentity><cbc:CountrySubentityCode>ES300</cbc:CountrySubentityCode></cac:RealizedLocation>
+      </cac:ProcurementProject>
+      <cac:TenderingProcess><cbc:ProcedureCode>1</cbc:ProcedureCode></cac:TenderingProcess>
+      <cac:TenderResult>
+        <cbc:AwardDate>2026-10-05</cbc:AwardDate>
+        <cac:WinningParty><cac:PartyName><cbc:Name>Juan Perez Garcia</cbc:Name></cac:PartyName></cac:WinningParty>
+        <cac:AwardedTenderedProject><cac:LegalMonetaryTotal><cbc:TaxExclusiveAmount currencyID="EUR">40000.00</cbc:TaxExclusiveAmount></cac:LegalMonetaryTotal></cac:AwardedTenderedProject>
+      </cac:TenderResult>
+    </cac-place-ext:ContractFolderStatus>
+  </entry>
+</feed>

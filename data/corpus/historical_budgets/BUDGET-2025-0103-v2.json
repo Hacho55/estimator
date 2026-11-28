@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2025-0103",
+  "version": 2,
+  "authority": "signed",
+  "status": "cancelled",
+  "client": {
+    "name": "Servicio de Salud del Alto Tajo",
+    "code": "CLI-1010",
+    "kind": "public",
+    "contact_name": "Rocío Torres",
+    "contact_email": "rocio.torres@gob.test"
+  },
+  "client_profile": "Organismo público del sector salud con 887 empleados",
+  "sector": "salud",
+  "project_type": "ia_ml",
+  "title": "Modelo predictivo para telemedicina",
+  "summary": "Desarrollo de un modelo predictivo aplicado a telemedicina. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2025-06-25",
+  "technologies": [
+    "MLflow",
+    "FastAPI",
+    "Keycloak"
+  ],
+  "phases": [
+    {
+      "name": "Datos",
+      "tasks": [
+        {
+          "name": "Preparación y limpieza de datos",
+          "role": "backend",
+          "quantity": 88,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Modelo",
+      "tasks": [
+        {
+          "name": "Entrenamiento y evaluación del modelo",
+          "role": "backend",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Servicio",
+      "tasks": [
+        {
+          "name": "Servicio de inferencia (API)",
+          "role": "fullstack",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Interfaz de consulta",
+          "role": "frontend",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Validación de resultados",
+          "role": "qa",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "MLOps y despliegue",
+          "role": "DevOps",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 22610,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "No incluye hosting ni licencias de terceros."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Complejidad de la migración de datos heredados.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Los requisitos pueden crecer durante el desarrollo."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2025-0103"
+  ]
+}

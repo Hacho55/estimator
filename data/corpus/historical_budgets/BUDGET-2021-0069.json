@@ -1,0 +1,148 @@
+{
+  "budget_id": "BUDGET-2021-0069",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Corporación Autonómica de Radio y Televisión",
+    "code": "CLI-1065",
+    "kind": "public",
+    "contact_name": "Rocío Garrido",
+    "contact_email": "rocio.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector medios de comunicación con 488 empleados",
+  "sector": "medios",
+  "project_type": "web",
+  "title": "Portal web de archivo audiovisual",
+  "summary": "Desarrollo de una plataforma web para archivo audiovisual. Condicionante principal: picos de tráfico en eventos.",
+  "currency": "EUR",
+  "signed_at": "2021-03-25",
+  "technologies": [
+    "Node.js",
+    "Vue.js",
+    "Stripe"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "Back-End",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "ux_ui",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "Front-End",
+          "quantity": 96,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend",
+          "quantity": 116,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "Full-Stack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": "5,5",
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "project manager",
+      "count": 1,
+      "dedication": 0.3
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 26200,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Dependencia de un tercero para la integración.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0069"
+  ]
+}

@@ -1,0 +1,11 @@
+# TR-2025-0135 · turismo · 2025-04-18
+
+[00:00:05] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de check-in online para poder preparar una propuesta.
+[00:00:49] Sofía Romero (cliente): Organismo público del sector turismo con 115 empleados. Necesitamos un producto mínimo viable para validar check-in online.
+[00:02:12] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:37] Sofía Romero (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 4 a 5 semanas.
+[00:03:44] Marta Cordero Núñez (responsable técnico): Pensamos en Vercel, Stripe, Next.js. ¿Hay alguna restricción técnica?
+[00:04:22] Sofía Romero (cliente): Sí: multidioma.
+[00:05:35] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:06:41] Sofía Romero (cliente): Perfecto. Mi correo es sofia.romero@gob.test y mi teléfono 647 03 01 27.
+[00:07:27] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

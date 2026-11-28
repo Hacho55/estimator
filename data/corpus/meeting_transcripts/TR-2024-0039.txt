@@ -1,0 +1,11 @@
+# TR-2024-0039 · legal · 2024-09-14
+
+[00:00:16] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de firma de documentos para poder preparar una propuesta.
+[00:01:07] Sergio Santos (cliente): Asesoría jurídica con 11 profesionales. Necesitamos integrar firma de documentos con nuestro ERP y CRM.
+[00:02:15] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:10] Sergio Santos (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 15 a 18 semanas.
+[00:03:43] Marta Cordero Núñez (responsable técnico): Pensamos en API REST, Dynamics 365, Odoo. ¿Hay alguna restricción técnica?
+[00:04:35] Sergio Santos (cliente): Sí: firma electrónica con certificado.
+[00:05:55] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:20] Sergio Santos (cliente): Perfecto. Mi correo es sergio.santos@notariadig.test y mi teléfono 675 70 64 72.
+[00:08:28] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

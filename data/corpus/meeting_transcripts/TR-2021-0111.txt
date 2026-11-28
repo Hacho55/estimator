@@ -1,0 +1,11 @@
+# TR-2021-0111 · administracion_publica · 2021-06-05
+
+[00:00:15] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de registro de expedientes para poder preparar una propuesta.
+[00:01:03] Natalia Cruz (cliente): Diputación con 31 servicios. Necesitamos mantener y evolucionar el sistema actual de registro de expedientes.
+[00:02:26] Marta Cordero Núñez (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:53] Natalia Cruz (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:05:17] Marta Cordero Núñez (responsable técnico): Pensamos en Jenkins, Java, Cl@ve. ¿Hay alguna restricción técnica?
+[00:06:08] Natalia Cruz (cliente): Sí: identificación con Cl@ve.
+[00:06:50] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:07:23] Natalia Cruz (cliente): Perfecto. Mi correo es natalia.cruz@gestionloc.test y mi teléfono +34 659 174 803.
+[00:08:16] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

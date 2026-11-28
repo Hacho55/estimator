@@ -1,0 +1,147 @@
+{
+  "budget_id": "BUDGET-2022-0067",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Colegio de Abogados de Valdemar",
+    "code": "CLI-1055",
+    "kind": "public",
+    "contact_name": "Inés Torres",
+    "contact_email": "ines.torres@gob.test"
+  },
+  "client_profile": "Organismo público del sector legal con 818 empleados",
+  "sector": "legal",
+  "project_type": "movil",
+  "title": "App móvil de gestión de expedientes",
+  "summary": "Desarrollo de una aplicación móvil para gestión de expedientes. Condicionante principal: firma electrónica con certificado.",
+  "currency": "EUR",
+  "signed_at": "2022-11-24",
+  "technologies": [
+    "Swift",
+    "React Native",
+    "LexNET"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 112,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "frontend",
+          "quantity": 400,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "Backend",
+          "quantity": 264,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 104,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "qa",
+          "quantity": 112,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "devops",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "PM",
+          "quantity": 120,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Back-End",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.4
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 15,
+    "max": 18
+  },
+  "total_amount": 71610,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.24,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2022-0067",
+    "TR-2023-0095"
+  ]
+}

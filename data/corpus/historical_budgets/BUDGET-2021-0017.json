@@ -1,0 +1,128 @@
+{
+  "budget_id": "BUDGET-2021-0017",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Campus Atlántico, S.L.",
+    "code": "CLI-1012",
+    "kind": "company",
+    "contact_name": "Silvia Blanco",
+    "contact_email": "silvia.blanco@campusatla.test"
+  },
+  "client_profile": "Academia de formación con 22 aulas",
+  "sector": "educacion",
+  "project_type": "mvp",
+  "title": "MVP de matrícula online",
+  "summary": "Desarrollo de un producto mínimo viable para validar matrícula online. Condicionante principal: inicio de sesión único con el centro.",
+  "currency": "EUR",
+  "signed_at": "2021-07-18",
+  "technologies": [
+    "Vercel",
+    "Supabase",
+    "Next.js",
+    "Moodle"
+  ],
+  "phases": [
+    {
+      "name": "Definición",
+      "tasks": [
+        {
+          "name": "Definición del alcance mínimo",
+          "role": "pm",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Prototipo de interfaz",
+          "role": "ux_ui",
+          "quantity": 116,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Desarrollo",
+      "tasks": [
+        {
+          "name": "Desarrollo del núcleo",
+          "role": "fullstack dev",
+          "quantity": 320,
+          "unit": "hours"
+        },
+        {
+          "name": "Autenticación y cuentas",
+          "role": "fullstack",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas básicas",
+          "role": "qa",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Despliegue inicial",
+          "role": "sysadmin cloud",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.8
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 38750,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Complejidad de la migración de datos heredados.",
+    "Disponibilidad limitada del equipo del cliente para validaciones.",
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.1,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2021-0017",
+    "TR-2022-0146"
+  ]
+}

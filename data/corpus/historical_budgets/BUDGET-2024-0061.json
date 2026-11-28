@@ -1,0 +1,142 @@
+{
+  "budget_id": "BUDGET-2024-0061",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "CONSORCIO DE GARANTIAS ASEGURADORAS",
+    "code": "CLI-1025",
+    "kind": "public",
+    "contact_name": "Beatriz Delgado",
+    "contact_email": "beatriz.delgado@gob.test"
+  },
+  "client_profile": "Organismo público del sector seguros con 502 empleados",
+  "sector": "seguros",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de emisión de pólizas con ERP y CRM",
+  "summary": "Desarrollo de integrar emisión de pólizas con nuestro ERP y CRM. Condicionante principal: integración con el core de pólizas. Teléfono de contacto: 669 98 04 10.",
+  "currency": "EUR",
+  "signed_at": "2024-05-19",
+  "technologies": [
+    "MuleSoft",
+    "RabbitMQ",
+    "Guidewire"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "Back-End",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "Backend",
+          "quantity": 76,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "backend",
+          "quantity": 36,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "Full-Stack",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "sysadmin cloud",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 6,
+    "max": 7
+  },
+  "total_amount": 15160,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Cambios normativos durante el proyecto.",
+    "Complejidad de la migración de datos heredados."
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "30 días",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0061"
+  ]
+}

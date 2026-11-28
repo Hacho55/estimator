@@ -1,0 +1,11 @@
+# TR-2024-0008 · energia · 2024-11-02
+
+[00:00:11] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de autoconsumo solar para poder preparar una propuesta.
+[00:00:53] Sergio Medina (cliente): Comercializadora con 43 mil clientes. Necesitamos un producto mínimo viable para validar autoconsumo solar.
+[00:02:01] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:27] Sergio Medina (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 6 a 7 semanas.
+[00:03:55] Andrés Villalba (responsable técnico): Pensamos en Supabase, Vercel, InfluxDB. ¿Hay alguna restricción técnica?
+[00:04:19] Sergio Medina (cliente): Sí: datos horarios de consumo.
+[00:05:07] Javier Moreno (comercial): Con eso podemos plantear un equipo de 2 personas y enviaros la propuesta esta semana.
+[00:05:56] Sergio Medina (cliente): Perfecto. Mi correo es sergio.medina@energiasde.test y mi teléfono +34 642 724 945.
+[00:07:07] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

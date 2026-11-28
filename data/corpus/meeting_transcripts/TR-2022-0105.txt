@@ -1,0 +1,9 @@
+# TR-2022-0105 · agro · 2022-02-10
+
+Reunión de toma de requisitos con Sofía Martín, de CONSEJERIA DE AGRICULTURA DE LA MANCHA ALTA. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Sofía Martín explica que organismo público del sector agroalimentario con 52 empleados y que necesitan una plataforma web para gestión de cooperativa. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar cuaderno de explotación oficial y que el plazo deseado es de 5 a 6 semanas. Se barajan Vue.js, Node.js, Angular.
+
+Javier Moreno propone un equipo de 2 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: sofia.martin@gob.test, teléfono +34 605 351 454.

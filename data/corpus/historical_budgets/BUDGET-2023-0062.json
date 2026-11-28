@@ -1,0 +1,153 @@
+{
+  "budget_id": "BUDGET-2023-0062",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Mercados Municipales de Valdecastro",
+    "code": "CLI-1030",
+    "kind": "public",
+    "contact_name": "Silvia Molina",
+    "contact_email": "silvia.molina@gob.test"
+  },
+  "client_profile": "Organismo público del sector retail y e-commerce con 539 empleados",
+  "sector": "retail",
+  "project_type": "integracion_erp_crm",
+  "title": "Integración de fidelización de clientes con ERP y CRM",
+  "summary": "Desarrollo de integrar fidelización de clientes con nuestro ERP y CRM. Condicionante principal: pagos con Redsys. El firmante actúa con DNI 37650434D.",
+  "currency": "EUR",
+  "signed_at": "2023-03-18",
+  "technologies": [
+    "Odoo",
+    "Salesforce",
+    "Dynamics 365",
+    "Redsys"
+  ],
+  "phases": [
+    {
+      "name": "Análisis",
+      "tasks": [
+        {
+          "name": "Análisis de interfaces y mapeo",
+          "role": "backend",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "Conector con el ERP",
+          "role": "backend",
+          "quantity": 144,
+          "unit": "hours"
+        },
+        {
+          "name": "Transformación y mapeo de datos",
+          "role": "Backend",
+          "quantity": 96,
+          "unit": "hours"
+        },
+        {
+          "name": "Sincronización con el CRM",
+          "role": "Full-Stack",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Panel de incidencias",
+          "role": "frontend",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de contrato",
+          "role": "qa",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Monitorización y alertas",
+          "role": "devops",
+          "quantity": 56,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 52,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "infra",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "fullstack",
+      "count": 1,
+      "dedication": 0.3
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 35800,
+  "assumptions": [
+    "Entornos de preproducción proporcionados por el cliente.",
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables."
+  ],
+  "risks": [
+    "Dependencia de un tercero para la integración.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.21,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Posible ampliación en la siguiente fase.",
+  "related_transcript_ids": [
+    "TR-2023-0062"
+  ]
+}

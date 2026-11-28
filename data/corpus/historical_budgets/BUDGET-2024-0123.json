@@ -1,0 +1,98 @@
+{
+  "budget_id": "BUDGET-2024-0123",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Corporación Autonómica de Radio y Televisión",
+    "code": "CLI-1065",
+    "kind": "public",
+    "contact_name": "Rocío Garrido",
+    "contact_email": "rocio.garrido@gob.test"
+  },
+  "client_profile": "Organismo público del sector medios de comunicación con 488 empleados",
+  "sector": "medios",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de suscripciones digitales",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de suscripciones digitales. Condicionante principal: picos de tráfico en eventos.",
+  "currency": "EUR",
+  "signed_at": "2024-06-10",
+  "technologies": [
+    "Jenkins",
+    ".NET",
+    "Elasticsearch"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Refactorización",
+          "role": "backend dev",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    }
+  ],
+  "duration_weeks": {
+    "min": 9,
+    "max": 11
+  },
+  "total_amount": 5600,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.18,
+  "payment_terms": "50% al inicio y 50% a la entrega",
+  "internal_notes": "Renovación del acuerdo marco prevista.",
+  "related_transcript_ids": [
+    "TR-2024-0123"
+  ]
+}

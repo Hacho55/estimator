@@ -1,0 +1,11 @@
+# TR-2025-0094 · logistica · 2025-06-28
+
+[00:00:20] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de seguimiento de envíos para poder preparar una propuesta.
+[00:00:40] Iván Garrido (cliente): Organismo público del sector logística con 136 empleados. Necesitamos una plataforma web para seguimiento de envíos.
+[00:01:57] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:15] Iván Garrido (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 14 a 17 semanas.
+[00:04:41] Andrés Villalba (responsable técnico): Pensamos en React, PostgreSQL, Spring Boot. ¿Hay alguna restricción técnica?
+[00:05:49] Iván Garrido (cliente): Sí: trazabilidad por lote.
+[00:06:46] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:07:34] Iván Garrido (cliente): Perfecto. Mi correo es ivan.garrido@gob.test y mi teléfono 625 90 19 91.
+[00:08:09] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

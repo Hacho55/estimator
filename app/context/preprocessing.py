@@ -14,35 +14,12 @@ from functools import lru_cache
 
 from app.config import get_settings
 from app.context.examples import ESTIMATION_EXAMPLES, RATE_CARD
+from app.ingestion.cleaning import normalize
 from app.schemas.context import ContextBlock, Exclusion, HistoricalEstimate
 from app.tokens import count_tokens
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
 PHONE_RE = re.compile(r"(?:\+\d{1,3}[\s-]?)?(?:\d[\s-]?){8,}\d")
-
-ROLE_ALIASES = {
-    "frontend": "frontend",
-    "front": "frontend",
-    "front-end": "frontend",
-    "backend": "backend",
-    "back": "backend",
-    "back-end": "backend",
-    "fullstack": "fullstack",
-    "full-stack": "fullstack",
-    "full stack": "fullstack",
-    "ux_ui": "ux_ui",
-    "ux": "ux_ui",
-    "ui": "ux_ui",
-    "ux/ui": "ux_ui",
-    "diseñador ux": "ux_ui",
-    "diseñador de ux": "ux_ui",
-    "diseñador ui": "ux_ui",
-    "qa": "qa",
-    "calidad": "qa",
-    "devops": "devops",
-    "pm": "pm",
-    "product manager": "pm",
-}
 
 DETAIL_ORDER = ("full", "standard", "summary")
 
@@ -81,20 +58,12 @@ def load_estimates(raw_estimates: list[dict] | None = None) -> list[HistoricalEs
     return [HistoricalEstimate.model_validate(item) for item in source]
 
 
-def _parse_quantity(value: float | str) -> float:
-    if isinstance(value, (int, float)):
-        return float(value)
-    text = value.strip().replace(" ", "")
-    if "," in text and "." in text:
-        text = text.replace(".", "").replace(",", ".")
-    elif "," in text:
-        text = text.replace(",", ".")
-    return float(text)
-
-
 def canonical_role(role: str) -> str:
-    key = role.strip().lower()
-    return ROLE_ALIASES.get(key, key.replace(" ", "_"))
+    """Rol para el CAG: si no está en la tabla de tarifas devuelve el texto normalizado.
+
+    La versión estricta (``None`` si no existe) es la de ingesta, en ``cleaning.normalize``.
+    """
+    return normalize.canonical_role(role) or role.strip().lower().replace(" ", "_")
 
 
 def anonymize(text: str, client_name: str | None) -> str:
@@ -116,10 +85,7 @@ def prepare(estimate: HistoricalEstimate) -> PreparedEstimate:
     summary = anonymize(estimate.meeting_summary, estimate.client_name)
     tasks: list[PreparedTask] = []
     for task in estimate.tasks:
-        hours = _parse_quantity(task.quantity)
-        if task.unit == "days":
-            hours *= 8
-        hours = round(hours, 2)
+        hours = normalize.to_hours(task.quantity, task.unit)
         role = canonical_role(task.role)
         rate = RATE_CARD.get(role, {}).get("rate_eur_hour")
         cost = round(hours * rate, 2) if rate is not None else None

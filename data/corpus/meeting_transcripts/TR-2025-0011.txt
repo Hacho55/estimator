@@ -1,0 +1,11 @@
+# TR-2025-0011 · legal · 2025-03-23
+
+[00:00:10] Javier Moreno (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:33] Carmen Navarro (cliente): Asesoría jurídica con 14 profesionales. Necesitamos integrar firma de documentos con nuestro ERP y CRM.
+[00:02:59] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:56] Carmen Navarro (cliente): Calculamos unos 20 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 14 a 17 semanas.
+[00:05:03] Andrés Villalba (responsable técnico): Pensamos en Dynamics 365, Salesforce, MuleSoft. ¿Hay alguna restricción técnica?
+[00:06:21] Carmen Navarro (cliente): Sí: firma electrónica con certificado.
+[00:07:06] Javier Moreno (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:07:36] Carmen Navarro (cliente): Perfecto. Mi correo es carmen.navarro@bufetealca.test y mi teléfono 670 52 10 86.
+[00:08:54] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

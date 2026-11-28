@@ -1,0 +1,143 @@
+{
+  "budget_id": "BUDGET-2021-0085",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "TBD",
+    "code": "CLI-1006",
+    "kind": "company",
+    "contact_name": "Patricia Guerrero",
+    "contact_email": "patricia.guerrero@clinicasme.test"
+  },
+  "client_profile": "Cadena de clínicas con 54 centros",
+  "sector": "salud",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de gestión de citas",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de gestión de citas. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2021-03-13",
+  "technologies": [
+    "Docker",
+    "Azure",
+    "AWS",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "devops",
+          "quantity": 280,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 292,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 372,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 288,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "testing",
+          "quantity": 160,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 188,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 156,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 0.6
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 36,
+    "max": 40
+  },
+  "total_amount": 113010,
+  "assumptions": [
+    "El cliente aporta los datos iniciales en CSV.",
+    "Entornos de preproducción proporcionados por el cliente.",
+    "Un solo idioma (español)."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Retrasos en la entrega de accesos y credenciales por parte del cliente.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "margin_pct": 0.12,
+  "payment_terms": "30 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0085"
+  ]
+}

@@ -1,0 +1,11 @@
+# TR-2024-0092 · industria · 2024-06-21
+
+[00:00:19] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de trazabilidad de piezas para poder preparar una propuesta.
+[00:01:26] Héctor Rubio (cliente): Fábrica de componentes con 15 líneas. Necesitamos integrar trazabilidad de piezas con nuestro ERP y CRM.
+[00:02:05] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:27] Héctor Rubio (cliente): Calculamos unos 120 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 8 a 10 semanas.
+[00:03:11] Marta Cordero Núñez (responsable técnico): Pensamos en API REST, Salesforce, Dynamics 365. ¿Hay alguna restricción técnica?
+[00:04:33] Héctor Rubio (cliente): Sí: conexión con PLC en planta.
+[00:05:40] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:06:41] Héctor Rubio (cliente): Perfecto. Mi correo es hector.rubio@talleressi.test y mi teléfono +34 679 154 819.
+[00:07:09] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

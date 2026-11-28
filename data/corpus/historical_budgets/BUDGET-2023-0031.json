@@ -1,0 +1,126 @@
+{
+  "budget_id": "BUDGET-2023-0031",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "Formación Cierzo SL",
+    "code": "CLI-1013",
+    "kind": "company",
+    "contact_name": "Nuria Sánchez",
+    "contact_email": "nuria.sanchez@formacionc.test"
+  },
+  "client_profile": "Red de colegios con 46 centros",
+  "sector": "educacion",
+  "project_type": "migracion_cloud",
+  "title": "Migración a la nube de matrícula online",
+  "summary": "Desarrollo de migrar a la nube nuestro sistema de matrícula online. Condicionante principal: accesibilidad WCAG. Reunión inicial con Nuria Castro, responsable de sistemas.",
+  "currency": "EUR",
+  "signed_at": "2023-06-07",
+  "technologies": [
+    "AWS",
+    "Terraform",
+    "Moodle"
+  ],
+  "phases": [
+    {
+      "name": "Planificación",
+      "tasks": [
+        {
+          "name": "Inventario y plan de migración",
+          "role": "DevOps",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Infraestructura",
+      "tasks": [
+        {
+          "name": "Zona de aterrizaje y red",
+          "role": "devops",
+          "quantity": 24,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Migración",
+      "tasks": [
+        {
+          "name": "Migración de aplicaciones",
+          "role": "backend",
+          "quantity": 44,
+          "unit": "hours"
+        },
+        {
+          "name": "Migración de datos",
+          "role": "backend",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de rendimiento",
+          "role": "qa",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Corte y puesta en producción",
+          "role": "devops",
+          "quantity": 20,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "devops",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Backend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "qa",
+      "count": 1,
+      "dedication": 1.0
+    }
+  ],
+  "duration_weeks": {
+    "min": 2,
+    "max": 3
+  },
+  "total_amount": 9730,
+  "assumptions": [
+    "Una única divisa (EUR).",
+    "No incluye hosting ni licencias de terceros.",
+    "El cliente aporta los datos iniciales en CSV."
+  ],
+  "risks": [
+    "Picos de carga no previstos en producción.",
+    "Dependencia de un tercero para la integración."
+  ],
+  "margin_pct": 0.09,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2023-0031",
+    "TR-2022-0071"
+  ]
+}

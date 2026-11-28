@@ -69,25 +69,67 @@ jobs:
 
   presidio:
     runs-on: ubuntu-latest
+    env:
+      LITELLM_API_KEY: dummy
+      LITELLM_BASE_URL: https://example.invalid
+      LLM_MODEL: openrouter/openai/gpt-4o-mini
+      APP_ENV: development
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
           prune-cache: false
-      - name: Instalar dependencias y modelo spaCy
-        run: |
-          uv sync --locked
-          uv run python -m spacy download es_core_news_md
+      - name: Instalar dependencias (incluye es_core_news_md)
+        run: uv sync --locked
       - name: Tests Presidio
         run: uv run pytest -m presidio
+      - name: El servidor arranca con Presidio en español
+        run: |
+          uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          for _ in $(seq 1 60); do
+            curl --fail --silent http://127.0.0.1:8000/health > health.json && break
+            sleep 1
+          done
+          cat health.json
+          python3 -c "import json; h = json.load(open('health.json')); assert h['pii']['engine'] == 'presidio' and h['status'] == 'healthy', h"
+
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
         env:
-          LITELLM_API_KEY: dummy
-          LITELLM_BASE_URL: https://example.invalid
-          LLM_MODEL: openrouter/openai/gpt-4o-mini
-          APP_ENV: development
-          LANGFUSE_PUBLIC_KEY: ""
-          LANGFUSE_SECRET_KEY: ""
+          POSTGRES_USER: estimador
+          POSTGRES_PASSWORD: estimador
+          POSTGRES_DB: estimador
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U estimador -d estimador"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      LITELLM_API_KEY: dummy
+      LITELLM_BASE_URL: https://example.invalid
+      LLM_MODEL: openrouter/openai/gpt-4o-mini
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://estimador:estimador@127.0.0.1:5433/estimador
+      LANGFUSE_PUBLIC_KEY: ""
+      LANGFUSE_SECRET_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          prune-cache: false
+      - name: Instalar dependencias
+        run: uv sync --locked
+      - name: Migraciones
+        run: uv run alembic upgrade head
+      - name: Tests Postgres
+        run: uv run pytest -m postgres
 
   # Evals contra el modelo real (fase 4, D12). Cuestan dinero: hard en PR a main y a mano;
   # soft y juez solo a mano. Sin el secreto, el job no hace nada.

@@ -1,0 +1,11 @@
+# TR-2025-0041 · medios · 2025-08-04
+
+[00:00:06] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de archivo audiovisual para poder preparar una propuesta.
+[00:00:53] Sergio Lozano (cliente): Grupo editorial con 21 cabeceras. Necesitamos un producto mínimo viable para validar archivo audiovisual.
+[00:02:14] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:03:03] Sergio Lozano (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 2 a 3 semanas.
+[00:03:29] Andrés Villalba (responsable técnico): Pensamos en TypeScript, Vercel, Stripe. ¿Hay alguna restricción técnica?
+[00:04:11] Sergio Lozano (cliente): Sí: publicación en varios canales.
+[00:05:15] Javier Moreno (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:05:44] Sergio Lozano (cliente): Perfecto. Mi correo es sergio.lozano@estudioslu.test y mi teléfono 675 87 41 64.
+[00:06:58] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

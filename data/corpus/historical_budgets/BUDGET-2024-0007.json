@@ -1,0 +1,132 @@
+{
+  "budget_id": "BUDGET-2024-0007",
+  "version": 1,
+  "authority": "signed",
+  "status": "completed",
+  "client": {
+    "name": "METALURGICA GARONA",
+    "code": "CLI-1031",
+    "kind": "company",
+    "contact_name": "Emilio Cano",
+    "contact_email": "emilio.cano@metalurgic.test"
+  },
+  "client_profile": "Fabricante con 42 plantas",
+  "sector": "industria",
+  "project_type": "mantenimiento_evolutivo",
+  "title": "Mantenimiento evolutivo de control de producción",
+  "summary": "Desarrollo de mantener y evolucionar el sistema actual de control de producción. Condicionante principal: integración con el MES.",
+  "currency": "eur",
+  "signed_at": "2024-03-16",
+  "technologies": [
+    "Laravel",
+    "Java",
+    "Jenkins",
+    "InfluxDB"
+  ],
+  "phases": [
+    {
+      "name": "Mantenimiento",
+      "tasks": [
+        {
+          "name": "Corrección de errores",
+          "role": "fullstack",
+          "quantity": 76,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Evolutivo",
+      "tasks": [
+        {
+          "name": "Evolutivos funcionales",
+          "role": "fullstack",
+          "quantity": 108,
+          "unit": "hours"
+        },
+        {
+          "name": "Refactorización",
+          "role": "backend dev",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Actualización de dependencias",
+          "role": "devops",
+          "quantity": 32,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas de regresión",
+          "role": "qa",
+          "quantity": 64,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión de incidencias",
+          "role": "pm",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "fullstack dev",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "backend dev",
+      "count": 1,
+      "dedication": 1.0
+    },
+    {
+      "role": "testing",
+      "count": 1,
+      "dedication": 0.8
+    },
+    {
+      "role": "pm",
+      "count": 1,
+      "dedication": 0.5
+    }
+  ],
+  "duration_weeks": {
+    "min": 7,
+    "max": 8
+  },
+  "total_amount": 23970,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.26,
+  "payment_terms": "30 días",
+  "internal_notes": "Cliente exigente con los plazos.",
+  "related_transcript_ids": [
+    "TR-2024-0007",
+    "TR-2022-0035",
+    "TR-2024-0063"
+  ]
+}

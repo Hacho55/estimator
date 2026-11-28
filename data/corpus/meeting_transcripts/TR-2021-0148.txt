@@ -1,0 +1,11 @@
+# TR-2021-0148 · administracion_publica · 2021-05-06
+
+[00:00:17] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:34] Beatriz Gil (cliente): Profesional autónomo del sector administración pública con 4 clientes recurrentes. Necesitamos una plataforma web para registro de expedientes.
+[00:02:32] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:03:53] Beatriz Gil (cliente): Calculamos unos 800 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 12 a 14 semanas.
+[00:04:43] Andrés Villalba (responsable técnico): Pensamos en Django, Vue.js, Facturae. ¿Hay alguna restricción técnica?
+[00:06:11] Beatriz Gil (cliente): Sí: cumplimiento del ENS.
+[00:07:34] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 3 personas y enviaros la propuesta esta semana.
+[00:08:55] Beatriz Gil (cliente): Perfecto. Mi correo es beatriz.gil@correo.test y mi teléfono +34 663 498 413.
+[00:09:27] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

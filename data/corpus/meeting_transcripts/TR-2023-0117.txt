@@ -1,0 +1,11 @@
+# TR-2023-0117 · seguros · 2023-07-26
+
+[00:00:17] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de portal de mediadores para poder preparar una propuesta.
+[00:01:07] Sofía Torres (cliente): Aseguradora con 34 mediadores. Necesitamos integrar portal de mediadores con nuestro ERP y CRM.
+[00:02:20] Marta Cordero Núñez (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:02:45] Sofía Torres (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 15 a 18 semanas.
+[00:03:19] Marta Cordero Núñez (responsable técnico): Pensamos en API REST, RabbitMQ, Guidewire. ¿Hay alguna restricción técnica?
+[00:04:10] Sofía Torres (cliente): Sí: integración con el core de pólizas.
+[00:05:20] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 5 personas y enviaros la propuesta esta semana.
+[00:06:23] Sofía Torres (cliente): Perfecto. Mi correo es sofia.torres@mutuatramo.test y mi teléfono +34 691 292 175.
+[00:06:58] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

@@ -1,0 +1,11 @@
+# TR-2024-0007 · industria · 2024-02-22
+
+[00:00:07] Lucía Prieto Calvo (comercial): Hola a todos. Vamos a repasar el alcance de control de producción para poder preparar una propuesta.
+[00:00:49] Emilio Cano (cliente): Fabricante con 42 plantas. Necesitamos mantener y evolucionar el sistema actual de control de producción.
+[00:01:21] Andrés Villalba (responsable técnico): ¿Cuántos usuarios lo van a usar y con qué frecuencia?
+[00:01:44] Emilio Cano (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 7 a 8 semanas.
+[00:03:07] Andrés Villalba (responsable técnico): Pensamos en Laravel, Java, Jenkins. ¿Hay alguna restricción técnica?
+[00:04:00] Emilio Cano (cliente): Sí: integración con el MES.
+[00:04:22] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 4 personas y enviaros la propuesta esta semana.
+[00:05:24] Emilio Cano (cliente): Perfecto. Mi correo es emilio.cano@metalurgic.test y mi teléfono 639 02 91 41.
+[00:05:49] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

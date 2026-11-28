@@ -1,0 +1,147 @@
+{
+  "budget_id": "BUDGET-2021-0002",
+  "version": 3,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "Clínicas Mediterráneo, S.L.",
+    "code": "CLI-1006",
+    "kind": "company",
+    "contact_name": "Patricia Guerrero",
+    "contact_email": "patricia.guerrero@clinicasme.test"
+  },
+  "client_profile": "Cadena de clínicas con 54 centros",
+  "sector": "salud",
+  "project_type": "movil",
+  "title": "App móvil de gestión de citas",
+  "summary": "Desarrollo de una aplicación móvil para gestión de citas. Condicionante principal: cumplimiento del RGPD en datos de salud.",
+  "currency": "EUR",
+  "signed_at": "2022-02-27",
+  "technologies": [
+    "Firebase",
+    "React Native",
+    "Kotlin",
+    "HL7 FHIR"
+  ],
+  "phases": [
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Flujos y prototipo de la app",
+          "role": "ux_ui",
+          "quantity": 44,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "App cliente iOS y Android",
+          "role": "Front-End",
+          "quantity": 72,
+          "unit": "hours"
+        },
+        {
+          "name": "Integración con servicios nativos",
+          "role": "fullstack",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API móvil",
+          "role": "backend",
+          "quantity": 84,
+          "unit": "hours"
+        },
+        {
+          "name": "Notificaciones push",
+          "role": "backend",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas en dispositivos",
+          "role": "QA",
+          "quantity": 28,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Publicación en tiendas",
+          "role": "DevOps",
+          "quantity": 16,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": "2,5",
+          "unit": "days"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "frontend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.4
+    }
+  ],
+  "duration_weeks": {
+    "min": 5,
+    "max": 6
+  },
+  "total_amount": 16620,
+  "estimated_hours": 228,
+  "assumptions": [
+    "Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+    "Una única divisa (EUR)."
+  ],
+  "risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "materialized_risks": [
+    "La calidad de los datos de origen es inferior a la esperada.",
+    "Disponibilidad limitada del equipo del cliente para validaciones."
+  ],
+  "margin_pct": 0.28,
+  "payment_terms": "30 días",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0002"
+  ]
+}

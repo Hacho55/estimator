@@ -1,0 +1,11 @@
+# TR-2025-0081 · logistica · 2025-07-27
+
+[00:00:06] Javier Moreno (comercial): Hola a todos. Vamos a repasar el alcance de planificación de rutas para poder preparar una propuesta.
+[00:00:56] Tomás Lozano (cliente): Distribuidor con 12 centros de reparto. Necesitamos integrar planificación de rutas con nuestro ERP y CRM.
+[00:02:08] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:34] Tomás Lozano (cliente): Calculamos unos 2000 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 13 a 16 semanas.
+[00:03:43] Andrés Villalba (responsable técnico): Pensamos en API REST, SAP, Spring Boot. ¿Hay alguna restricción técnica?
+[00:04:34] Tomás Lozano (cliente): Sí: integración con el WMS actual.
+[00:06:01] Javier Moreno (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:06:56] Tomás Lozano (cliente): Perfecto. Mi correo es tomas.lozano@transiberi.test y mi teléfono +34 635 114 241.
+[00:08:24] Javier Moreno (comercial): Genial, quedamos así. Gracias a todos.

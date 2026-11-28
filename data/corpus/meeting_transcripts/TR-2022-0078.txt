@@ -1,0 +1,11 @@
+# TR-2022-0078 · industria · 2022-09-11
+
+[00:00:14] Lucía Prieto Calvo (comercial): Buenos días, gracias por reservar este rato. Empecemos por entender qué necesitáis.
+[00:01:21] Carmen Medina (cliente): Fabricante con 48 plantas. Necesitamos un producto mínimo viable para validar trazabilidad de piezas.
+[00:02:01] Andrés Villalba (responsable técnico): ¿Qué sistemas tenéis hoy y cuáles hay que mantener?
+[00:02:48] Carmen Medina (cliente): Calculamos unos 50 usuarios, la mayoría a diario. Nos gustaría tenerlo en unas 11 a 13 semanas.
+[00:03:26] Andrés Villalba (responsable técnico): Pensamos en Stripe, Supabase, TypeScript. ¿Hay alguna restricción técnica?
+[00:04:01] Carmen Medina (cliente): Sí: integración con el MES.
+[00:04:38] Lucía Prieto Calvo (comercial): Con eso podemos plantear un equipo de 6 personas y enviaros la propuesta esta semana.
+[00:05:33] Carmen Medina (cliente): Perfecto. Mi correo es carmen.medina@plasticosd.test y mi teléfono +34 676 473 232.
+[00:06:18] Lucía Prieto Calvo (comercial): Genial, quedamos así. Gracias a todos.

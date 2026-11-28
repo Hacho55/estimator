@@ -1,0 +1,153 @@
+{
+  "budget_id": "BUDGET-2021-0093",
+  "version": 2,
+  "authority": "actual",
+  "status": "completed",
+  "client": {
+    "name": "CONSORCIO UNIVERSITARIO DE LEVANTE",
+    "code": "CLI-1015",
+    "kind": "public",
+    "contact_name": "Tomás Domínguez",
+    "contact_email": "tomas.dominguez@gob.test"
+  },
+  "client_profile": "Organismo público del sector educación con 181 empleados",
+  "sector": "educacion",
+  "project_type": "web",
+  "title": "Portal web de campus virtual",
+  "summary": "Desarrollo de una plataforma web para campus virtual. Condicionante principal: inicio de sesión único con el centro.",
+  "currency": "EUR",
+  "signed_at": "2022-02-05",
+  "technologies": [
+    "Node.js",
+    "Django",
+    "React",
+    "Keycloak"
+  ],
+  "phases": [
+    {
+      "name": "Descubrimiento",
+      "tasks": [
+        {
+          "name": "Análisis y arquitectura",
+          "role": "backend",
+          "quantity": 60,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Diseño",
+      "tasks": [
+        {
+          "name": "Diseño de interfaz y prototipos",
+          "role": "UX",
+          "quantity": 80,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Frontend",
+      "tasks": [
+        {
+          "name": "Maquetación e interfaz de usuario",
+          "role": "front",
+          "quantity": 144,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "tasks": [
+        {
+          "name": "API y lógica de negocio",
+          "role": "backend dev",
+          "quantity": 140,
+          "unit": "hours"
+        },
+        {
+          "name": "Gestión de usuarios y permisos",
+          "role": "fullstack",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Calidad",
+      "tasks": [
+        {
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "quantity": 68,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Despliegue",
+      "tasks": [
+        {
+          "name": "Entornos y despliegue continuo",
+          "role": "devops",
+          "quantity": 36,
+          "unit": "hours"
+        }
+      ]
+    },
+    {
+      "name": "Gestión",
+      "tasks": [
+        {
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "quantity": 40,
+          "unit": "hours"
+        }
+      ]
+    }
+  ],
+  "team": [
+    {
+      "role": "backend",
+      "count": 1,
+      "dedication": 1
+    },
+    {
+      "role": "Frontend",
+      "count": 1,
+      "dedication": 0.5
+    },
+    {
+      "role": "ux_ui",
+      "count": 1,
+      "dedication": 0.6
+    }
+  ],
+  "duration_weeks": {
+    "min": 13,
+    "max": 16
+  },
+  "total_amount": 33560,
+  "estimated_hours": 532,
+  "assumptions": [
+    "Un solo idioma (español).",
+    "Entornos de preproducción proporcionados por el cliente."
+  ],
+  "risks": [
+    "Los requisitos pueden crecer durante el desarrollo.",
+    "Dependencia de un tercero para la integración.",
+    "La calidad de los datos de origen es inferior a la esperada."
+  ],
+  "materialized_risks": [
+    "N/A"
+  ],
+  "margin_pct": 0.15,
+  "payment_terms": "Mensual por hitos",
+  "internal_notes": "Sin observaciones.",
+  "related_transcript_ids": [
+    "TR-2021-0093",
+    "TR-2022-0146"
+  ]
+}

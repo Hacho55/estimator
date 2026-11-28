@@ -1,0 +1,9 @@
+# TR-2023-0005 · seguros · 2023-03-14
+
+Reunión de toma de requisitos con Óscar Prieto, de Seguros Albatros, S.L.. Por parte de la agencia asisten Javier Moreno y Andrés Villalba.
+
+Óscar Prieto explica que correduría con 56 oficinas y que necesitan un modelo predictivo aplicado a tramitación de siniestros. Todavía no tienen nada definido en cuanto a diseño.
+
+Andrés Villalba pregunta por los sistemas actuales. El cliente indica que hay que respetar integración con el core de pólizas y que el plazo deseado es de 8 a 10 semanas. Se barajan PyTorch, FastAPI, Camunda.
+
+Javier Moreno propone un equipo de 4 personas y se compromete a enviar la propuesta en pocos días. Datos de contacto del cliente: oscar.prieto@segurosalb.test, teléfono +34 659 876 193.
