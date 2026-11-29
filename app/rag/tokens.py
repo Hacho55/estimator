@@ -19,6 +19,12 @@ def count_tokens(text: str) -> int:
     return len(_encoder().encode(text, disallowed_special=())) if text else 0
 
 
+def bounded(text: str, limit: int = MAX_INPUT_TOKENS) -> str:
+    """El principio del texto que cabe en ``limit`` tokens."""
+    starts = token_offsets(text)
+    return text if len(starts) <= limit else text[: starts[limit]]
+
+
 def token_offsets(text: str) -> list[int]:
     """Posición del carácter donde empieza cada token: se corta el texto y nunca los bytes de un carácter."""
     encoder = _encoder()

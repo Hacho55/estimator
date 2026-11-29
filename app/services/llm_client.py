@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass
 
 from openai import APIConnectionError, APIError, APITimeoutError
+from openai import AsyncOpenAI as PlainAsyncOpenAI
 
 from app.config import derive_provider, get_settings
 from app.domain.similarity import is_unit
@@ -32,23 +33,34 @@ else:
     from openai import AsyncOpenAI
 
 
-def _build_client() -> AsyncOpenAI:
+def _client_options() -> dict:
     settings = get_settings()
-    return AsyncOpenAI(
-        api_key=settings.LITELLM_API_KEY.get_secret_value(),
-        base_url=settings.LITELLM_BASE_URL,
-        timeout=settings.LLM_TIMEOUT_SECONDS,
-        max_retries=settings.LLM_MAX_RETRIES,
-    )
+    return {
+        "api_key": settings.LITELLM_API_KEY.get_secret_value(),
+        "base_url": settings.LITELLM_BASE_URL,
+        "timeout": settings.LLM_TIMEOUT_SECONDS,
+        "max_retries": settings.LLM_MAX_RETRIES,
+    }
+
+
+def _build_client() -> AsyncOpenAI:
+    return AsyncOpenAI(**_client_options())
+
+
+def _build_embedding_client() -> PlainAsyncOpenAI:
+    return PlainAsyncOpenAI(**_client_options())
 
 
 client = _build_client()
+# Sin Langfuse, para el trabajo offline sobre el corpus: la traza no necesita cien textos por lote.
+embedding_client = _build_embedding_client()
 
 
 def reset_client() -> None:
     """Nuevo cliente HTTP. El anterior queda atado al bucle de asyncio que ya se cerró."""
-    global client
+    global client, embedding_client
     client = _build_client()
+    embedding_client = _build_embedding_client()
 
 
 @dataclass
@@ -518,6 +530,29 @@ async def complete_with_tools(
     return ToolTurn(result=result, tool_calls=calls, assistant_message=assistant)
 
 
+async def complete_untraced(messages: list[dict], response_format: dict, *, model: str, max_tokens: int) -> LLMResult:
+    """Para trabajos offline sobre el corpus: sin Langfuse (no captura el texto) y sin modelo de reserva, que lo mandaría a otro
+    proveedor y escondería el coste del primer intento. Registra modelo, tokens, coste y latencia."""
+    started = time.perf_counter()
+    try:
+        raw = await embedding_client.chat.completions.with_raw_response.create(
+            model=model, messages=messages, response_format=response_format, max_tokens=max_tokens, temperature=0
+        )
+        response = raw.parse()
+    except (APITimeoutError, APIConnectionError, APIError) as exc:
+        log_event("offline_completion_failed", model=model, error_type=_error_label(exc))
+        raise LLMUnavailableError(f"LiteLLM no pudo completar la llamada ({_error_label(exc)}).") from None
+    tokens_in, tokens_out, total, cached, created = _usage_details(response.usage)
+    choice = response.choices[0]
+    result = LLMResult(
+        content=choice.message.content or "", model=model, finish_reason=choice.finish_reason, input_tokens=tokens_in,
+        output_tokens=tokens_out, total_tokens=total, cached_tokens=cached, cache_creation_tokens=created,
+        cost_usd=_known_cost(raw.headers), latency_ms=round((time.perf_counter() - started) * 1000, 1),
+    )
+    _log_ok(result, fallback_used=False)
+    return result
+
+
 MAX_EMBEDDING_BATCH = 100  # Textos por petición.
 MAX_EMBEDDING_BATCH_TOKENS = 200_000  # Por petición; el proveedor corta a 300.000.
 
@@ -572,14 +607,14 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
     chosen = model or settings.EMBEDDING_MODEL
     expected = dimensions or (settings.EMBEDDING_DIMS if chosen == settings.EMBEDDING_MODEL else None)
     vectors: list[list[float]] = []
-    tokens, served = 0, None
+    tokens, served, known = 0, None, 0.0
     cost: float | None = 0.0
     started = time.perf_counter()
     batches = _embedding_batches(texts)
     for batch in batches:
         call_started = time.perf_counter()
         try:
-            raw = await client.embeddings.with_raw_response.create(
+            raw = await embedding_client.embeddings.with_raw_response.create(
                 model=chosen, input=batch, encoding_format="float", **({"dimensions": dimensions} if dimensions else {})
             )
             response = raw.parse()
@@ -595,6 +630,7 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
         used = int(getattr(response.usage, "prompt_tokens", 0) or 0)
         vectors += got
         tokens += used
+        known += call_cost or 0.0
         cost = None if cost is None or call_cost is None else cost + call_cost
         log_event(
             "embedding_batch_done", model=chosen, texts=len(batch), tokens=used, cost_usd=call_cost,
@@ -602,7 +638,7 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
         )
     return EmbeddingBatch(
         identity=EmbeddingIdentity(model=chosen, dimensions=expected or settings.EMBEDDING_DIMS), vectors=vectors, input_tokens=tokens,
-        cost_usd=cost, calls=len(batches), latency_ms=round((time.perf_counter() - started) * 1000, 1),
+        cost_usd=cost, known_cost_usd=known, calls=len(batches), latency_ms=round((time.perf_counter() - started) * 1000, 1),
     )
 
 

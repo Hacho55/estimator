@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable, Sequence
 
+from app.rag.chunking.source import NotExportable
 from app.rag.embedding.cache import VectorCache
 from app.schemas.chunking import Chunk
 from app.schemas.embedding import EmbeddedChunk, EmbeddingBatch, EmbeddingIdentity, EmbeddingRun
@@ -23,6 +24,8 @@ class Embedder:
         self._cache = cache
 
     async def embed(self, chunks: Sequence[Chunk]) -> EmbeddingRun:
+        if blocked := next((chunk for chunk in chunks if not chunk.metadata.exportable), None):
+            raise NotExportable(f"{blocked.chunk_id} no puede enviarse a un modelo externo")
         revision = self._cache.revision() if self._cache is not None else 0
         texts = list(dict.fromkeys(chunk.text for chunk in chunks))
         vectors = self._cache.get(self.identity, texts) if self._cache is not None else {}

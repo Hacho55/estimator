@@ -59,6 +59,11 @@ class SourceDocument:
     options: RenderOptions
     header_document_id: str | None = None  # De dónde salen cabecera y filtros: todo chunk depende también de él.
 
+    @property
+    def exportable(self) -> bool:
+        """Un texto con datos personales sin seudonimizar (o de terceros) no sale hacia ningún modelo."""
+        return self.metadata.pseudonymized or not self.metadata.contains_pii
+
     @cached_property
     def body(self) -> str:
         return "\n".join(block.text for block in self.blocks)
@@ -79,6 +84,10 @@ class SourceDocument:
     @property
     def document_ids(self) -> list[str]:
         return list(dict.fromkeys(block.document_id for block in self.blocks))
+
+
+class NotExportable(PermissionError):
+    """El documento no puede enviarse a un modelo externo."""
 
 
 class UnknownDocumentKind(ValueError):

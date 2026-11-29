@@ -73,7 +73,8 @@ def _require_version(version: str) -> None:
 _BLOCK_TAG = re.compile(
     r"<(/?)(project_description|user_message|attachments|attachment|tool_results|result|"
     r"project_metadata|critic_feedback|constraints|scope|reminder|"
-    r"current_memory|user_turn|assistant_turn|transcript|estimation|tier|previous_turns)\b",
+    r"current_memory|user_turn|assistant_turn|transcript|estimation|tier|previous_turns|"
+    r"chunk_document|chunk_header|chunk_fragment)\b",
     re.IGNORECASE,
 )
 
@@ -170,6 +171,19 @@ def render_metadata_prompt(*, previous: str, user_turn: str, assistant_turn: str
         .strip()
     )
     return system, user
+
+
+CHUNKING_PROMPT_VERSION = "v1"
+
+
+def render_chunking_prompt(kind: str, *, document: str, header: str, fragment: str) -> tuple[str, str]:
+    """Prompts de las estrategias de troceado con LLM (``propositions`` o ``context``). El texto viaja como dato."""
+    folder = f"chunking/{CHUNKING_PROMPT_VERSION}"
+    system = _env.get_template(f"{folder}/{kind}.j2").render().strip()
+    user = _env.get_template(f"{folder}/user.j2").render(
+        document=as_data(document) if document else "", header=as_data(header) if header else "", fragment=as_data(fragment)
+    )
+    return system, user.strip()
 
 
 def render_repair(version: str = "v1", *, error: str) -> str:

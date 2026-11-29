@@ -71,5 +71,19 @@ def recursive_spans(text: str, size: int, overlap: int = 0) -> list[Span]:
     return spans
 
 
+def sentence_spans(text: str) -> list[Span]:
+    """Frases con su posición, sin los espacios que las separan."""
+    spans: list[Span] = []
+    start = 0
+    for cut in [*_SENTENCE.finditer(text), None]:
+        end = cut.start() if cut else len(text)
+        piece = text[start:end]
+        if piece.strip():
+            lead = len(piece) - len(piece.lstrip())
+            spans.append((start + lead, start + lead + len(piece.strip())))
+        start = cut.end() if cut else end
+    return spans
+
+
 def sentences(text: str) -> list[str]:
-    return [part.strip() for part in _SENTENCE.split(text) if part and part.strip()]
+    return [text[a:b] for a, b in sentence_spans(text)]

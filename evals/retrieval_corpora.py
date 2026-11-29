@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import json
 import random
 import re
 import zipfile
@@ -48,9 +49,10 @@ class EvalCorpus:
     local_only: bool  # No puede enviarse a ningún servicio externo.
 
 
-def _metadata(source_id: str, title: str, name: str) -> DocumentMetadata:
+def _metadata(source_id: str, title: str, name: str, *, third_parties: bool = False) -> DocumentMetadata:
+    """``third_parties``: personas que no han dado permiso. El documento no es exportable y ningún modelo lo recibe."""
     return DocumentMetadata(
-        source_name=name, source_location="local", layer="eval", access_level="internal", contains_pii=True, catalog_version="eval",
+        source_name=name, source_location="local", layer="eval", access_level="internal", contains_pii=third_parties, catalog_version="eval",
         source_id=source_id, title=title, ingested_at=datetime(2026, 1, 1, tzinfo=UTC), parser_name="eval", parser_version="1",
     )
 
@@ -103,7 +105,8 @@ def load_classes(transcripts: Path = TRANSCRIPTS, notes: Path = NOTES, options: 
         blocks = tuple(Block(f"{start:.0f}s", text, f"{source_id}:{i:05d}") for i, (start, _, text) in enumerate(cues))
         sources.append(
             SourceDocument(
-                "classes", source_id, "meeting", f"Clase {position}.", blocks, _metadata(source_id, f"Clase {position}", "classes"),
+                "classes", source_id, "meeting", f"Clase {position}.", blocks,
+                _metadata(source_id, f"Clase {position}", "classes", third_parties=True),
                 options or RenderOptions(),
             )
         )
@@ -200,6 +203,38 @@ def load_tenders(folder: Path = TENDERS, options: RenderOptions | None = None, *
         for t in tenders
     ]
     return EvalCorpus("tenders", sources, tender_questions(tenders, sample=sample), local_only=False)
+
+
+# ----------------------------------------------------------------------------- curso
+
+COURSE = ROOT / "memory" / "_raw" / "course" / "budgets_sample.json"
+
+
+def load_course(path: Path = COURSE, options: RenderOptions | None = None) -> list[SourceDocument]:
+    """Presupuestos de muestra del curso (17, con 60 componentes), para reproducir su tabla. Se leen de una copia local."""
+    if not path.is_file():
+        raise CorpusMissing(f"no está la muestra del curso en {path}")
+    options = options or RenderOptions()
+    sources = []
+    for budget in json.loads(path.read_text(encoding="utf-8")):
+        year = f" Year: {budget['year']}." if options.figures else ""
+        header = (
+            f"{budget['project_summary']}\nClient sector: {budget['client_metadata']['sector']}. "
+            f"Main tech: {budget['main_technology']}.{year}"
+        )
+        blocks = []
+        for component in budget["components"]:
+            lines = [
+                f"Component: {component['name']}", f"Description: {component['description']}", f"Tech stack: {', '.join(component['tech_stack'])}",
+                f"Complexity: {component['complexity']}",
+            ]
+            if options.figures:
+                lines.append(f"Estimated hours: {component['estimated_hours']}")
+            uid = f"{budget['budget_id']}::{component['component_id']}"
+            blocks.append(Block(component["name"], "\n".join(lines), uid, component=True, hours=float(component["estimated_hours"])))
+        meta = _metadata(budget["budget_id"], budget["project_summary"], "course")
+        sources.append(SourceDocument("course", budget["budget_id"], "sections", header, tuple(blocks), meta, options))
+    return sources
 
 
 LOADERS = {"classes": load_classes, "tenders": load_tenders}

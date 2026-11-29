@@ -84,6 +84,8 @@ class Settings(BaseSettings):
     SESSION_MAX_TURNS: int = Field(6, gt=0)
     # Extractor de memoria: modelo barato. Vacío = LLM_MODEL.
     METADATA_MODEL: str = ""
+    # Troceado con LLM (sesión 7, F5): una llamada por unidad. Barato a propósito: nunca cae en LLM_MODEL por omisión.
+    CHUNKING_MODEL: str = Field("openrouter/openai/gpt-4o-mini", min_length=1)
     # Herramientas (fase 1). Se ofrecen por tier (app/tiers.py); esto las apaga o las configura.
     TOOLS_WEB_SEARCH: bool = True
     TOOLS_SIMILAR_PROJECTS: bool = True

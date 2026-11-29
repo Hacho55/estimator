@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from app.rag.chunking.base import ORPHAN_TOKENS, OVERSIZED_TOKENS
@@ -23,10 +24,11 @@ class ChunkingStats:
     orphans: int  # Por el cuerpo: la cabecera no rescata a un huérfano.
     oversized: int
     degraded: int
-    extra_cost_usd: float
+    extra_cost_usd: float | None
+    extra_api_calls: int
 
 
-def percentile(values: list[int], pct: float) -> float:
+def percentile(values: Sequence[float], pct: float) -> float:
     """Percentil con interpolación lineal. Lista vacía, 0."""
     if not 0 <= pct <= 100:
         raise ValueError("pct va de 0 a 100")
@@ -56,4 +58,5 @@ def chunking_stats(result: ChunkingResult) -> ChunkingStats:
         oversized=sum(count > OVERSIZED_TOKENS for count in counts),
         degraded=result.degraded,
         extra_cost_usd=result.extra_cost_usd,
+        extra_api_calls=result.extra_api_calls,
     )

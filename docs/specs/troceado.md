@@ -1,6 +1,7 @@
 # Troceado
 
-Código en `app/rag/chunking/` (puro, sin red); contratos en `app/schemas/chunking.py`; estadísticos en
+Código en `app/rag/chunking/` (puro; las estrategias con modelo lo reciben inyectado de
+`app/services/chunking_model.py`); contratos en `app/schemas/chunking.py`; estadísticos en
 `app/rag/analysis/stats.py`. La entrada son los `Document` de la ingesta, ya limpios y seudonimizados.
 Estrategia por tipo: `STRATEGY_BY_KIND` en `registry.py`. CLI: `scripts/compare_chunkers.py`.
 
@@ -32,3 +33,26 @@ Estrategia por tipo: `STRATEGY_BY_KIND` en `registry.py`. CLI: `scripts/compare_
 | la cabecera toma el título de otro documento | el chunk también depende de él | `tests/test_chunking.py::test_every_chunk_depends_on_the_document_that_gives_its_title` |
 | llega un lote mixto | cada documento va con las estrategias de su tipo | `tests/test_chunking.py::test_a_mixed_batch_is_routed_by_kind` |
 | un chunk mide justo el límite del modelo | se acepta; uno más, no | `tests/test_chunking.py::test_the_model_limit_is_inclusive` |
+| se segmenta por temas | el corte cae donde cambia el tema, sea cual sea la escala del modelo | `tests/test_model_chunking.py::test_the_cut_falls_where_the_topic_changes_whatever_the_scale` |
+| un segmento es corto o largo | el corto no se separa; el largo siempre se parte | `tests/test_model_chunking.py::test_short_segments_are_not_cut_and_long_ones_always_are` |
+| hay una respuesta corta en medio de un tema | las ventanas no la toman por un cambio | `tests/test_model_chunking.py::test_windows_ignore_a_short_reply_in_the_middle_of_a_topic` |
+| se usa `topic` o `topic_tiling` | un chunk por tema, con cabecera y sus turnos, sin huecos | `tests/test_model_chunking.py::test_topics_become_chunks_with_header_and_their_turns` |
+| se usa la semántica | corta entre frases y no pierde nada | `tests/test_model_chunking.py::test_semantic_cuts_between_sentences_and_loses_nothing` |
+| se usa la proposicional | se embebe la afirmación y se devuelve la unidad | `tests/test_model_chunking.py::test_propositions_are_embedded_and_the_unit_is_returned` |
+| se usa la contextual | el contexto va delante y no se devuelve | `tests/test_model_chunking.py::test_context_goes_before_the_unit_and_is_not_returned` |
+| falla una llamada | la unidad se conserva, se cuenta como degradada y el coste queda desconocido | `tests/test_model_chunking.py::test_a_failed_call_keeps_the_unit_and_is_counted` |
+| se lanza una estrategia de pago | hay tope de unidades y de dinero | `tests/test_model_chunking.py::test_spending_has_a_cap_in_units_and_in_money` |
+| se construye una estrategia de pago sin su modelo, o se usa `chunk` | error claro; comparte cabecera, ids y contrato con las demás | `tests/test_model_chunking.py::test_paid_strategies_share_header_ids_and_contract` |
+| se elige el modelo de troceado | es `CHUNKING_MODEL`, barato; nunca el principal por omisión | `tests/test_model_chunking.py::test_the_chunking_model_is_the_cheap_one_and_never_the_main_by_default` |
+| el modelo responde mal | respuesta vacía y su coste cuenta | `tests/test_model_chunking.py::test_a_bad_or_failed_answer_is_empty_and_its_cost_still_counts` |
+| el fragmento trae etiquetas o instrucciones | viaja como dato y no puede cerrar su bloque | `tests/test_model_chunking.py::test_the_text_travels_as_data_and_cannot_close_its_tag` |
+| se calculan embeddings | no pasan por las trazas | `tests/test_model_chunking.py::test_embeddings_do_not_go_through_tracing` |
+| se pide una estrategia de pago sobre las clases | `LocalOnly` (D-7.14) | `tests/test_model_chunking.py::test_no_paid_strategy_runs_on_the_classes` |
+| se lee la muestra del curso | conserva los componentes, sin cliente y sin cifras salvo que se pidan | `tests/test_model_chunking.py::test_the_course_sample_keeps_components_and_takes_figures_only_if_asked` |
+| un coste no se informa | no oculta lo ya conocido y el tope actúa | `tests/test_model_chunking.py::test_an_unreported_cost_does_not_hide_the_known_one` |
+| fallan los embeddings al segmentar | se segmenta con palabras y se cuenta como degradado | `tests/test_model_chunking.py::test_embedding_failures_fall_back_to_words_and_are_counted` |
+| un documento con datos personales no está seudonimizado, o es de terceros | ni el troceador ni el embedder lo envían (`NotExportable`) | `tests/test_model_chunking.py::test_nothing_that_cannot_leave_reaches_a_model` |
+| cambia el modelo o el prompt | cambia la clave de la estrategia | `tests/test_model_chunking.py::test_the_key_names_the_model_and_the_prompt` |
+| un documento es largo | no se manda entero y el chunk depende de lo que vio el modelo | `tests/test_model_chunking.py::test_a_long_document_is_not_sent_whole_and_the_chunk_depends_on_what_the_model_saw` |
+| se trocea sin cabecera | el modelo tampoco la ve | `tests/test_model_chunking.py::test_without_header_the_model_does_not_see_it_either` |
+| una unidad no cabe | se parte con su contexto y no revienta | `tests/test_model_chunking.py::test_units_that_do_not_fit_are_split_with_their_context` |

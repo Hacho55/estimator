@@ -58,7 +58,7 @@ class FakeEmbeddings:
 def proxy(monkeypatch):
     def install(**kwargs) -> FakeEmbeddings:
         fake = FakeEmbeddings(**kwargs)
-        monkeypatch.setattr(llm_client.client, "embeddings", fake, raising=False)
+        monkeypatch.setattr(llm_client.embedding_client, "embeddings", fake, raising=False)
         monkeypatch.setattr(get_settings(), "EMBEDDING_DIMS", DIMS)
         return fake
 

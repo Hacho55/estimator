@@ -25,6 +25,7 @@ class EmbeddingBatch(_Strict):
     vectors: list[list[float]]
     input_tokens: int = Field(ge=0)  # Del proveedor, no del recuento previo.
     cost_usd: float | None = Field(default=None, ge=0)  # ``None``: el proxy no lo informó; no se inventa.
+    known_cost_usd: float = Field(default=0.0, ge=0)  # Lo informado, aunque falte alguna llamada: para los topes.
     calls: int = Field(ge=0)
     latency_ms: float = Field(ge=0)
 

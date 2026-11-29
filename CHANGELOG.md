@@ -32,6 +32,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Estrategias con modelo (sesión 7, F5): segmentación por temas (`topic_tiling`, gratis, y `topic`), semántica, proposicional y contextual, con degradados contados y tope de unidades y de dinero; `CHUNKING_MODEL` (por defecto, uno barato); `compare_chunkers.py --source course`. Los embeddings ya no pasan por las trazas. Prompts `chunking/v1`.
 - Evaluación de la recuperación (sesión 7, F4): BM25, acierto a presupuesto de contexto fijo, líneas base sin texto con aviso de retroceso y dos corpus locales (clases, que no salen del equipo, y licitaciones).
 - Similitud y modelos (sesión 7, F3): `scripts/compare.py` (dos textos o prueba de cordura), parejas versionadas en `evals/embedding_pairs.yaml` y `docs/embedding-sanity-check.md`.
 - Embeddings por lotes (sesión 7, F2): `llm_client.embed_many`, similitud única con errores explícitos, caché local de vectores por huella y su borrado en el derecho al olvido (`vectors_removed`).

@@ -176,7 +176,7 @@ def test_sentences_keep_decimals_and_abbreviated_stack_names_together() -> None:
 # ----------------------------------------------------------------------------- estrategias
 
 
-@pytest.mark.parametrize("name", sorted(registry.STRATEGIES))
+@pytest.mark.parametrize("name", sorted(registry.free_strategies()))
 def test_every_strategy_is_deterministic_traceable_and_shares_the_header(name) -> None:
     documents = corpus()
     first, again = (registry.build(name).chunk(build_sources(docs)) for docs in (documents, list(reversed(documents))))

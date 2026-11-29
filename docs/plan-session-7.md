@@ -400,6 +400,11 @@ gana en las difíciles y bge-m3 invierte dos. Informe: `docs/embedding-sanity-ch
 de §3.6 se invierte: en las clases, con 1.280 tokens, recursiva de 64 acierta 0,861 y la de 512, 0,807; con 2.560, 0,895 y 0,861. El chunk
 grande solo parecía mejor porque gastaba más. Las clases con buscador vectorial se rechazan en el código (D-7.14).
 
+**F5 hecha.** Doce estrategias en el registro (ocho gratuitas). Sobre la muestra del curso se reproduce su tabla: proposicional da 406 chunks de 60
+componentes con 388 huérfanos; contextual, 60 chunks de 106 tokens. Con `gpt-4o-mini`, 0,006 USD cada una; con el modelo principal, 0,25 y
+0,17 USD por lo mismo (×37). **Gasto acumulado: ≈ 0,85 USD**, casi todo de lanzar dos veces esa prueba con el modelo principal por omisión; de
+ahí el tope por dinero. Segmentación por palabras frente a recursiva en las clases: empate (0,857 y 0,861 a 2.560 tokens).
+
 ### Fases
 
 | Fase | Qué | Criterio de hecho |
@@ -410,7 +415,7 @@ grande solo parecía mejor porque gastaba más. Las clases con buscador vectoria
 | **F2 · Embedder** (hecha, 2026-11-29) | `llm_client.embed_many`: lotes por nº y tokens, emparejado por `index`, dimensión y norma comprobadas, coste por `usage`, un solo nivel de reintentos, log sin texto; caché por huella y su borrado en el olvido; coseno único que lanza error | Tests con cliente falso: desorden, faltantes, dimensión, 429, > 8.191; el olvido borra los vectores |
 | **F3 · Similitud y modelos** (hecha, 2026-11-29) | `scripts/compare.py`; parejas en inglés, español y cruzadas; tabla de modelos y Matryoshka de §3.4 reproducible; `docs/embedding-sanity-check.md` | Margen positivo frente al negativo difícil; norma ± 1e-3 |
 | **F4 · Evaluador** (hecha, 2026-11-29) | Cargadores locales de C y D; BM25; hit@k y MRR a presupuesto de contexto fijo, precisión@5 por CPV; huella de corpus, preguntas y k; línea base y aviso | Reproduce §3.6; romper algo a propósito dispara el aviso |
-| **F5 · Estrategias con modelo** | Segmentación por temas (con *TextTiling* de base), semántica, proposicional, contextual; degradados contados; nada de pago por omisión | Coste y fallos en el resultado; tabla del directo reproducida sobre B |
+| **F5 · Estrategias con modelo** (hecha, 2026-11-29) | Segmentación por temas (con *TextTiling* de base), semántica, proposicional, contextual; degradados contados; nada de pago por omisión | Coste y fallos en el resultado; tabla del directo reproducida sobre B |
 | **F6 · Experimentos y cierre** | E1–E7; ADR 0009; registro rápido; `AGENTS.md`, CHANGELOG, preflight; golden de analogía si D-7.7 | Cada decisión de §4 con su número; revisión externa sin críticos; CI en verde |
 
 Dependencias: F0 y FN primero (independientes entre sí) → F1 → F2 → F3; F4 tras F1; F5 tras F2 y F4; F6 al final.

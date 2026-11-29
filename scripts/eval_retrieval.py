@@ -24,6 +24,7 @@ from app.errors import ServiceError  # noqa: E402
 from app.rag.analysis.bm25 import Bm25  # noqa: E402
 from app.rag.analysis.retrieval import Incomparable, Retriever, compare, corpus_digest, evaluate, to_baseline  # noqa: E402
 from app.rag.chunking.base import ChunkTooLarge  # noqa: E402
+from app.rag.chunking.model_strategies import CostExceeded, TooManyUnits  # noqa: E402
 from app.rag.chunking.registry import STRATEGIES, build  # noqa: E402
 from app.rag.embedding.cache import VectorCache  # noqa: E402
 from app.rag.embedding.embedder import Embedder  # noqa: E402
@@ -36,6 +37,7 @@ BASELINES = ROOT / "evals" / "retrieval_baselines.json"
 EVAL_CACHE = ROOT / "data" / "ingestion" / "embeddings" / "eval"
 BUDGETS = (640, 1280, 2560, 5120)
 MAIN_BUDGET = 2560
+run_degraded: dict[str, int] = {}  # Unidades degradadas de la última ejecución de cada corpus.
 
 
 class LocalOnly(PermissionError):
@@ -102,16 +104,28 @@ def save_baseline(run: RetrievalRun) -> None:
     BASELINES.write_text(json.dumps(stored, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def run_eval(
+def run_eval(*args, **kwargs) -> tuple[RetrievalRun, EmbeddingRun | None]:
+    return asyncio.run(run_eval_async(*args, **kwargs))
+
+
+async def run_eval_async(
     corpus: EvalCorpus, strategy: str, retriever: str, params: dict, dimensions: int | None = None
 ) -> tuple[RetrievalRun, EmbeddingRun | None]:
     if not corpus.questions:
         raise CorpusMissing(f"el corpus «{corpus.name}» no tiene preguntas evaluables")
-    chunker = build(strategy, **params)
-    result = chunker.chunk(corpus.sources)
+    paid = STRATEGIES[strategy].paid
+    if paid and corpus.local_only:
+        raise LocalOnly(f"«{strategy}» llama a un modelo y el corpus «{corpus.name}» no puede salir del equipo (D-7.14)")
+    if paid:
+        from app.services.chunking_model import models_for
+
+        params = {**params, **models_for(strategy)}
+    result = await build(strategy, **params).run(corpus.sources)
+    if result.degraded or result.extra_api_calls:
+        print(f"Troceado: {result.extra_api_calls} llamadas, coste {result.extra_cost_usd}, {result.degraded} unidades degradadas.")
     spent = None
     if retriever == "vector":
-        search, spent = asyncio.run(vector_retriever(corpus, result.chunks, dimensions))
+        search, spent = await vector_retriever(corpus, result.chunks, dimensions)
     else:
         search = bm25_retriever(result.chunks)
     label = retriever if not dimensions else f"{retriever}-{dimensions}"
@@ -119,6 +133,7 @@ def run_eval(
         search, corpus.questions, name=corpus.name, corpus_name=corpus.name, retriever_name=label, strategy=result.strategy,
         chunks=len(result.chunks), corpus=corpus_digest(corpus.sources), budgets=BUDGETS,
     )
+    run_degraded[run.name] = result.degraded
     return run, spent
 
 
@@ -136,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         corpus = LOADERS[args.corpus]()
         run, spent = run_eval(corpus, args.strategy, args.retriever, params, args.dimensions)
-    except (CorpusMissing, LocalOnly, ChunkTooLarge, ServiceError, TypeError) as exc:
+    except (CorpusMissing, LocalOnly, ChunkTooLarge, CostExceeded, TooManyUnits, ServiceError, TypeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     print(header(run))
@@ -145,6 +160,9 @@ def main(argv: list[str] | None = None) -> int:
     if spent is not None:
         print(f"Embeddings: {spent.embedded} textos nuevos, {spent.cached} de caché, {spent.input_tokens} tokens, coste {spent.cost_usd}.")
     if args.save_baseline:
+        if run_degraded.get(run.name):
+            print("Error: no se guarda como línea base un troceado con unidades degradadas", file=sys.stderr)
+            return 1
         save_baseline(run)
         print(f"Línea base guardada en {BASELINES.relative_to(ROOT)}.")
         return 0

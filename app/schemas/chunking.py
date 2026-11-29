@@ -40,6 +40,7 @@ class ChunkMetadata(_Strict):
     budget_ref: str | None = None
     access_level: AccessLevel
     catalog_version: str
+    exportable: bool  # Puede enviarse a un modelo externo: sin datos personales o ya seudonimizado.
     split: bool = False  # Salió de partir una unidad demasiado larga.
 
 
@@ -66,6 +67,18 @@ class Chunk(_Strict):
         return self.return_text or self.text
 
 
+class Propositions(_Strict):
+    """Respuesta del modelo de la estrategia proposicional."""
+
+    propositions: list[str] = Field(min_length=1, max_length=40)
+
+
+class SituatingContext(_Strict):
+    """Respuesta del modelo de la estrategia contextual."""
+
+    context: str = Field(min_length=1, max_length=600)
+
+
 class ChunkingResult(_Strict):
     """Salida de una estrategia. El coste y los fallos van aquí y no en el objeto: un chunker compartido los pisaría."""
 
@@ -76,7 +89,7 @@ class ChunkingResult(_Strict):
     degraded: int = Field(default=0, ge=0)  # Unidades en las que falló el modelo y se usó la versión sin él.
     extra_api_calls: int = Field(default=0, ge=0)
     extra_tokens: int = Field(default=0, ge=0)
-    extra_cost_usd: float = Field(default=0.0, ge=0)
+    extra_cost_usd: float | None = Field(default=0.0, ge=0)  # ``None``: alguna llamada no informó su coste.
 
     @model_validator(mode="after")
     def _unique_ids(self) -> ChunkingResult:

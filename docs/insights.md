@@ -330,6 +330,10 @@ elemento se mantiene en dos líneas.
   el resultado es idioma y dominio del entrenamiento. Cuándo no: modelos sin normalizar.
 - **Al comparar troceados, misma cabecera y coste completo** (7). Por qué: la referencia mezclaba estrategia y
   cabecera, y no sumaba los embeddings. Cuándo no: nunca.
+- **Pon el tope en dinero, no solo en llamadas** (7, medido). Por qué: el modelo por omisión costó 37 veces más por la misma
+  tabla; el precio lo decide una variable de otro fichero. Cuándo no: nunca.
+- **Los embeddings no pasan por las trazas** (7). Por qué: cada lote lleva cien textos del corpus y la traza no los necesita.
+  Cuándo no: depuración puntual con datos públicos.
 - **Un experimento de pago no se lanza por omisión** (7). Por qué: «lista vacía = todas» en un endpoint sin
   autenticación dispara una llamada LLM por chunk. Cuándo no: estrategias sin coste.
 - **Los umbrales de similitud no se trasladan entre modelos** (7, medido). Por qué: 0,65 fue «ajena» en gemini y «casi

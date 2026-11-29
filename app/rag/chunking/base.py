@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 
+from app.rag.chunking import splitting
 from app.rag.chunking.source import Block, RenderOptions, SourceDocument
 from app.rag.tokens import MAX_INPUT_TOKENS, count_tokens
 from app.schemas.chunking import Chunk, ChunkingResult, ChunkLevel, ChunkMetadata
 
 OVERSIZED_TOKENS = 800  # Por encima, un chunk mezcla temas: se parte repitiendo la cabecera.
+SPLIT_OVERLAP_TOKENS = 80
 ORPHAN_TOKENS = 20  # Por debajo (sin cabecera), puntúa alto sin decir nada.
 
 
@@ -27,7 +29,14 @@ class Draft:
     degraded: int = 0
     api_calls: int = 0
     tokens: int = 0
-    cost_usd: float = 0.0
+    cost_usd: float | None = 0.0
+    known_cost: float = 0.0  # Lo que se sabe gastado, aunque alguna llamada no informe su coste.
+
+    def spend(self, tokens: int, cost_usd: float | None, *, calls: int = 1, known: float | None = None) -> None:
+        self.api_calls += calls
+        self.tokens += tokens
+        self.known_cost += (cost_usd or 0.0) if known is None else known
+        self.cost_usd = None if self.cost_usd is None or cost_usd is None else self.cost_usd + cost_usd
 
 
 class Chunker(ABC):
@@ -50,14 +59,25 @@ class Chunker(ABC):
         return f"{self.name}-v{self.version}" + (f"-{self.params}" if self.params else "") + self.options.key
 
     def chunk(self, sources: Iterable[SourceDocument]) -> ChunkingResult:
-        draft, total = Draft(), 0
+        draft, sources = Draft(), self.accepted(sources)
         for source in sources:
+            self._chunk_one(source, draft)
+        return self.result(draft, len(sources))
+
+    async def run(self, sources: Iterable[SourceDocument]) -> ChunkingResult:
+        """Igual que ``chunk``; las estrategias con modelo la implementan de forma asíncrona."""
+        return self.chunk(sources)
+
+    def accepted(self, sources: Iterable[SourceDocument]) -> list[SourceDocument]:
+        listed = list(sources)
+        for source in listed:
             if source.options != self.options:
                 raise ValueError(f"{source.source_id} se preparó con otras opciones de render: la clave mentiría")
-            total += 1
-            self._chunk_one(source, draft)
+        return listed
+
+    def result(self, draft: Draft, documents: int) -> ChunkingResult:
         return ChunkingResult(
-            strategy=self.key, documents=total, chunks=draft.chunks, oversized=draft.oversized, degraded=draft.degraded,
+            strategy=self.key, documents=documents, chunks=draft.chunks, oversized=draft.oversized, degraded=draft.degraded,
             extra_api_calls=draft.api_calls, extra_tokens=draft.tokens, extra_cost_usd=draft.cost_usd,
         )
 
@@ -80,6 +100,18 @@ class Chunker(ABC):
             raise ChunkTooLarge(f"la cabecera de {source.source_id} no deja sitio en {size} tokens")
         return left
 
+    def add_segments(self, draft: Draft, source: SourceDocument, segments: Iterable[Sequence[Block]], size: int) -> None:
+        """Un chunk por tramo de bloques contiguos; lo que no cabe se parte repitiendo la cabecera."""
+        part = 0
+        for blocks in segments:
+            body = "\n".join(block.text for block in blocks)
+            fits = count_tokens(body) <= size
+            spans = [(0, len(body))] if fits else splitting.recursive_spans(body, size, min(SPLIT_OVERLAP_TOKENS, size // 4))
+            draft.oversized += not fits
+            for start, end in spans:
+                self.add(draft, source, body[start:end], level="part", part=part, suffix=f"w{part}", blocks=blocks, split=not fits)
+                part += 1
+
     def add(
         self,
         draft: Draft,
@@ -93,6 +125,7 @@ class Chunker(ABC):
         return_body: str | None = None,
         parent: str | None = None,
         split: bool = False,
+        depends: Iterable[Block] = (),
     ) -> Chunk:
         used = list(blocks) if blocks is not None else list(source.blocks)
         text = self.render(source, body)
@@ -112,7 +145,7 @@ class Chunker(ABC):
             metadata=ChunkMetadata(
                 source_name=source.source_name,
                 source_id=source.source_id,
-                document_ids=list(dict.fromkeys([*(block.document_id for block in used), *([representative] if representative else [])])),
+                document_ids=list(dict.fromkeys(d for d in (*(b.document_id for b in (*used, *depends)), representative) if d)),
                 kind=source.kind,
                 strategy=self.key,
                 level=level,
@@ -129,6 +162,7 @@ class Chunker(ABC):
                 budget_ref=meta.extra.get("budget_ref"),
                 access_level=meta.access_level,
                 catalog_version=meta.catalog_version,
+                exportable=source.exportable,
                 split=split,
             ),
         )

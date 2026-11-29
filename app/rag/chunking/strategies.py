@@ -2,18 +2,22 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
+from app.rag.analysis import segmentation
 from app.rag.chunking import splitting
-from app.rag.chunking.base import OVERSIZED_TOKENS, Chunker, Draft
+from app.rag.chunking.base import OVERSIZED_TOKENS, SPLIT_OVERLAP_TOKENS, Chunker, Draft
 from app.rag.chunking.source import Block, RenderOptions, SourceDocument
 from app.rag.tokens import count_tokens
 from app.schemas.chunking import Chunk
 
 SIZE_TOKENS = 512
 OVERLAP_TOKENS = 80
-SPLIT_OVERLAP_TOKENS = 80
 SENTENCE_WINDOW = 2
 TURN_WINDOW_TOKENS = 512
 TURN_OVERLAP = 1
+UNIT_TOKENS = 50
+TILING_WINDOW = 4
 
 
 class WholeChunker(Chunker):
@@ -160,26 +164,59 @@ class BlockWindowChunker(Chunker):
         return f"{self.size}.{self.overlap}"
 
     def _chunk_one(self, source: SourceDocument, draft: Draft) -> None:
-        size, start, part = self.body_budget(source, self.size), 0, 0
+        size, start = self.body_budget(source, self.size), 0
+        windows = []
         while start < len(source.blocks):
             end = start + 1
             while end < len(source.blocks) and count_tokens(_join(source.blocks[start : end + 1])) <= size:
                 end += 1
-            part = self._add_window(draft, source, source.blocks[start:end], size, part)
+            windows.append(source.blocks[start:end])
             if end == len(source.blocks):
-                return
+                break
             start = max(end - self.overlap, start + 1)
-
-    def _add_window(self, draft: Draft, source: SourceDocument, blocks: tuple[Block, ...], size: int, part: int) -> int:
-        body = _join(blocks)
-        fits = count_tokens(body) <= size
-        spans = [(0, len(body))] if fits else splitting.recursive_spans(body, size, min(SPLIT_OVERLAP_TOKENS, size // 4))
-        draft.oversized += not fits
-        for start, end in spans:  # Solo se parte un bloque único que no cabe: la ventana no se llena con más.
-            self.add(draft, source, body[start:end], level="part", part=part, suffix=f"w{part}", blocks=blocks, split=not fits)
-            part += 1
-        return part
+        self.add_segments(draft, source, windows, size)
 
 
-def _join(blocks: tuple[Block, ...]) -> str:
+class TopicTilingChunker(Chunker):
+    """*TextTiling*: segmenta por temas con la cohesión entre palabras. Sin modelo: la base que debe batir ``topic``."""
+
+    name = "topic_tiling"
+
+    def __init__(self, options: RenderOptions | None = None, *, size: int = SIZE_TOKENS, minimum: int = 100, pct: float = 80) -> None:
+        super().__init__(options)
+        self.size, self.minimum, self.pct = size, minimum, pct
+
+    @property
+    def params(self) -> str:
+        return f"{self.size}.{self.minimum}.{self.pct:g}"
+
+    def _chunk_one(self, source: SourceDocument, draft: Draft) -> None:
+        size, groups = self.body_budget(source, self.size), unit_groups(source.blocks)
+        texts = [_join(group) for group in groups]
+        cuts: list[int] = []
+        if len(texts) > 1:
+            scores = segmentation.gap_scores(len(texts), TILING_WINDOW, segmentation.lexical(texts))
+            cuts = segmentation.boundaries(scores, [count_tokens(t) for t in texts], minimum=self.minimum, maximum=size, pct=self.pct)
+        limits = [0, *cuts, len(groups)]
+        segments = [tuple(b for group in groups[a:z] for b in group) for a, z in zip(limits, limits[1:], strict=False)]
+        self.add_segments(draft, source, segments, size)
+
+
+def unit_groups(blocks: Sequence[Block], target: int = UNIT_TOKENS) -> list[tuple[Block, ...]]:
+    """Agrupa bloques contiguos hasta unos ``target`` tokens: una intervención de cinco palabras no dice de qué tema es."""
+    groups: list[tuple[Block, ...]] = []
+    current: list[Block] = []
+    used = 0
+    for block in blocks:
+        current.append(block)
+        used += count_tokens(block.text)
+        if used >= target:
+            groups.append(tuple(current))
+            current, used = [], 0
+    if current:
+        groups.append(tuple(current))
+    return groups
+
+
+def _join(blocks: Sequence[Block]) -> str:
     return "\n".join(block.text for block in blocks)
