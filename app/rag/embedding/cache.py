@@ -7,18 +7,21 @@ mezcla vectores. No guarda texto: solo huellas, vectores y de qué documentos sa
 from __future__ import annotations
 
 import hashlib
+import os
 import sqlite3
 from array import array
 from collections.abc import Iterable
 from contextlib import closing
 from pathlib import Path
 
+from app.domain.similarity import is_unit
 from app.schemas.embedding import EmbeddingIdentity
 
 FILE_NAME = "vectors.sqlite3"
+SCHEMA_VERSION = 2
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, dimensions INTEGER NOT NULL, vector BLOB NOT NULL);
-CREATE TABLE IF NOT EXISTS uses (key TEXT NOT NULL, source_id TEXT NOT NULL, document_id TEXT NOT NULL, PRIMARY KEY (key, document_id));
+CREATE TABLE IF NOT EXISTS uses (key TEXT NOT NULL, source_id TEXT NOT NULL, document_id TEXT NOT NULL, PRIMARY KEY (key, source_id, document_id));
 CREATE INDEX IF NOT EXISTS ix_uses_source ON uses (source_id);
 CREATE TABLE IF NOT EXISTS revision (id INTEGER PRIMARY KEY CHECK (id = 1), value INTEGER NOT NULL);
 INSERT OR IGNORE INTO revision VALUES (1, 0);
@@ -31,7 +34,7 @@ class StaleCorpus(RuntimeError):
 
 def cache_dir(documents_dir: str | Path) -> Path:
     """Una por corpus, junto a los documentos: ``…/ingestion/documents`` → ``…/ingestion/embeddings/documents``."""
-    documents = Path(documents_dir)
+    documents = Path(documents_dir).resolve()  # El olvido revisa rutas físicas: un enlace no puede esconder la caché.
     return documents.parent / "embeddings" / documents.name
 
 
@@ -44,11 +47,34 @@ class VectorCache:
         self.path = Path(folder) / FILE_NAME
 
     def _connect(self) -> sqlite3.Connection:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.path.touch(mode=0o600)
+        os.chmod(self.path, 0o600)  # Solo el dueño, como los JSONL: los vectores también son corpus.
         connection = sqlite3.connect(self.path, timeout=30)
         connection.execute("PRAGMA secure_delete = ON")  # Borrar es borrar: sin restos en páginas libres.
-        connection.executescript(_SCHEMA)
+        if connection.execute("PRAGMA user_version").fetchone()[0] < SCHEMA_VERSION:
+            self._migrate(connection)
         return connection
+
+    @staticmethod
+    def _migrate(connection: sqlite3.Connection) -> None:
+        """Crea las tablas. Las de la versión 1 no podían guardar dos originales con el mismo documento: los ids del corpus llevan
+        el original dentro, así que sus filas valen; un vector sin dueño no se podría olvidar y se borra."""
+        with connection:
+            connection.execute("BEGIN IMMEDIATE")
+            if connection.execute("PRAGMA user_version").fetchone()[0] >= SCHEMA_VERSION:
+                return
+            old = connection.execute("SELECT count(*) FROM sqlite_master WHERE name = 'uses'").fetchone()[0]
+            if old:
+                connection.execute("ALTER TABLE uses RENAME TO uses_v1")
+                connection.execute("DROP INDEX IF EXISTS ix_uses_source")
+            for statement in _SCHEMA.split(";"):
+                connection.execute(statement)
+            if old:
+                connection.execute("INSERT OR IGNORE INTO uses SELECT key, source_id, document_id FROM uses_v1")
+                connection.execute("DROP TABLE uses_v1")
+                connection.execute("DELETE FROM vectors WHERE key NOT IN (SELECT key FROM uses)")
+            connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
     def get(self, identity: EmbeddingIdentity, texts: Iterable[str]) -> dict[str, list[float]]:
         """Vectores que ya están, por texto."""
@@ -60,20 +86,23 @@ class VectorCache:
                 row = connection.execute(
                     "SELECT vector FROM vectors WHERE key = ? AND dimensions = ?", (vector_key(identity, text), identity.dimensions)
                 ).fetchone()
-                if row is not None and len(row[0]) == identity.dimensions * array("f").itemsize:
-                    found[text] = array("f", row[0]).tolist()
+                if row is not None and isinstance(row[0], bytes) and len(row[0]) == identity.dimensions * array("f").itemsize:
+                    vector = array("f", row[0]).tolist()
+                    if is_unit(vector):  # Un vector estropeado es un fallo de caché: se recalcula y se sustituye.
+                        found[text] = vector
         return found
 
     def revision(self) -> int:
-        """Cambia con cada olvido. Se lee antes de calcular y se comprueba al guardar."""
-        if not self.path.exists():
-            return 0
+        """Cambia con cada olvido. Se lee **antes de leer los documentos** y se comprueba al guardar. Crea la caché si falta:
+        así el olvido la ve aunque aún no tenga vectores."""
         with closing(self._connect()) as connection:
             return connection.execute("SELECT value FROM revision").fetchone()[0]
 
     def put(self, identity: EmbeddingIdentity, vectors: dict[str, list[float]], uses: Iterable[tuple[str, str, str]], *, revision: int) -> None:
         """Vectores y ``(texto, source_id, document_id)`` de quien los usa, en una transacción: ninguno queda sin dueño."""
-        owned = [(vector_key(identity, text), source, document) for text, source, document in uses]
+        owned = [(vector_key(identity, text), source, document) for text, source, document in uses if source and document]
+        if {vector_key(identity, text) for text in vectors} - {key for key, _, _ in owned}:
+            raise ValueError("un vector sin dueño no se podría olvidar")
         with closing(self._connect()) as connection, connection:
             connection.execute("BEGIN IMMEDIATE")
             if connection.execute("SELECT value FROM revision").fetchone()[0] != revision:
@@ -116,8 +145,10 @@ class VectorCache:
         with closing(sqlite3.connect(f"{self.path.resolve().as_uri()}?mode=ro", uri=True)) as connection:
             try:
                 return connection.execute(f"SELECT count(*) FROM vectors WHERE key IN ({query})", sources).fetchone()[0]
-            except sqlite3.OperationalError:  # Caché sin inicializar.
-                return 0
+            except sqlite3.OperationalError as exc:
+                if "no such table" not in str(exc):  # Bloqueada o dañada: decir «cero» sería mentir.
+                    raise
+                return 0  # Caché sin inicializar.
 
     def prune(self, live_keys: Iterable[str]) -> int:
         """Quita los vectores que no están entre los vigentes (``vector_key``) y su procedencia."""

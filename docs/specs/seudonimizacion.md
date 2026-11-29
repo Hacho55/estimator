@@ -83,3 +83,10 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | un email se solapa con un nombre de cliente | gana el email (queda mapeado) y el resto se tacha | `tests/test_corpus_references.py::test_structured_identifiers_win_over_a_client_name` |
 | el detector propone un nombre más largo que el registrado | gana el registrado y lo que sobra se tacha | `tests/test_corpus_references.py::test_the_registered_name_wins_over_a_longer_guess` |
 | el detector toma por persona una etiqueta cerrada o una palabra del dominio («mvp», «Conector») | se conserva (`app/domain/labels.py`) | `tests/test_pii_pseudonymizer.py::test_closed_labels_and_common_domain_words_are_not_people` |
+| el tipo del cliente llega con espacios o mayúsculas | se lee como en la limpieza | `tests/test_corpus_references.py::test_the_kind_is_read_like_the_cleaning_reads_it` |
+| el nombre de un autónomo lleva guion, apóstrofo o «M.ª» | se detecta y el olvido lo encuentra | `tests/test_corpus_references.py::test_a_freelancer_with_punctuation_can_be_forgotten_with_any_spelling` |
+| una razón social contiene a un autónomo registrado | la empresa se tacha y la persona conserva su correspondencia | `tests/test_corpus_references.py::test_a_company_name_does_not_swallow_a_registered_freelancer` |
+| una empresa del directorio contiene a un autónomo registrado | igual: la persona conserva su correspondencia | `tests/test_corpus_references.py::test_a_registered_company_does_not_swallow_a_registered_freelancer_either` |
+| el texto escribe las iniciales o el nombre corto de otra forma | la correspondencia es la del registro; «3M sl» se tacha | `tests/test_corpus_references.py::test_the_identity_is_the_registered_key_and_not_the_one_in_the_text` |
+| una filiación empieza dentro de un nombre registrado | no lo parte | `tests/test_corpus_references.py::test_an_affiliation_does_not_split_a_registered_name` |
+| solo se reconoce parte del nombre de quien habla | se sustituye entero por su papel | `tests/test_corpus_references.py::test_a_speaker_covered_by_halves_is_masked_by_role` |

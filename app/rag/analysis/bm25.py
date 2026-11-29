@@ -34,7 +34,7 @@ class Bm25:
     def rank(self, query: str, limit: int) -> list[tuple[int, float]]:
         """``(posición, puntuación)`` de mayor a menor; a igualdad, por posición. Lo que no comparte palabras no aparece."""
         scores: dict[int, float] = defaultdict(float)
-        for word in set(tokenize(query)):
+        for word in dict.fromkeys(tokenize(query)):
             postings = self._postings.get(word, [])
             idf = math.log(1 + (self._size - len(postings) + 0.5) / (len(postings) + 0.5))
             for position, count in postings:

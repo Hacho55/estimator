@@ -24,6 +24,7 @@ class ChunkMetadata(_Strict):
     source_name: str
     source_id: str  # Opaco y citable.
     document_ids: list[str] = Field(min_length=1)  # Documentos de la ingesta de los que sale: auditar, invalidar, olvidar.
+    content_ids: list[str] = Field(min_length=1)  # De ellos, los que están en su texto: solo estos cuentan como respuesta.
     kind: DocumentKind
     strategy: str  # Clave con versión y parámetros: dos configuraciones no se mezclan en un índice.
     level: ChunkLevel

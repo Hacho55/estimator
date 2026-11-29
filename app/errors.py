@@ -46,6 +46,11 @@ class InvalidEmbeddingsError(ServiceError):
     code = "invalid_embeddings"
 
 
+def spent_before(error: BaseException) -> tuple[int, float]:
+    """Llamadas hechas y dinero que se sabe gastado antes de un fallo (``llm_client.embed_many`` los anota en el error)."""
+    return getattr(error, "attempted_calls", 0), getattr(error, "known_cost_usd", 0.0)
+
+
 class ContextBudgetExceededError(ServiceError):
     status_code = 413
     code = "context_budget_exceeded"

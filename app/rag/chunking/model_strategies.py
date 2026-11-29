@@ -11,7 +11,7 @@ from abc import abstractmethod
 from collections.abc import Awaitable, Callable, Iterable, Sequence
 from dataclasses import dataclass
 
-from app.errors import ServiceError
+from app.errors import ServiceError, spent_before
 from app.rag.analysis import segmentation
 from app.rag.analysis.stats import percentile
 from app.rag.chunking import splitting
@@ -117,9 +117,10 @@ class _EmbeddingChunker(ModelChunker):
         """Cohesión entre textos. Si el modelo falla, con palabras y contado como degradado: no se pierde lo ya pagado."""
         try:
             batch = await self._embed_many([bounded(text) for text in texts])
-        except ServiceError:
+        except ServiceError as exc:
+            calls, known = spent_before(exc)
             draft.degraded += 1
-            draft.spend(0, None, calls=0)
+            draft.spend(0, None, calls=calls, known=known)
             return segmentation.lexical(texts)
         draft.spend(batch.input_tokens, batch.cost_usd, calls=batch.calls, known=batch.known_cost_usd)
         return segmentation.dense(batch.vectors)
@@ -129,6 +130,7 @@ class TopicChunker(_EmbeddingChunker):
     """Segmenta una reunión por temas: corta donde cae la cohesión entre ventanas, con mínimo y máximo por bloque."""
 
     name = "topic"
+    version = "2"
 
     def __init__(
         self, embed_many: EmbedMany, options: RenderOptions | None = None, *, size: int = SIZE_TOKENS, minimum: int = TOPIC_MIN_TOKENS,
@@ -205,6 +207,19 @@ class SemanticChunker(_EmbeddingChunker):
 # ----------------------------------------------------------------------------- con un LLM por unidad
 
 
+@dataclass(frozen=True)
+class Fragment:
+    """Lo que se pregunta de una vez: un bloque o uno de sus trozos."""
+
+    number: int  # Del bloque.
+    part: int
+    text: str
+
+    @property
+    def stem(self) -> str:
+        return f"b{self.number}" + (f".{self.part}" if self.part else "")
+
+
 class _AskingChunker(ModelChunker):
     def __init__(
         self, ask: Ask, options: RenderOptions | None = None, *, max_units: int = MAX_PAID_UNITS, max_cost_usd: float = MAX_COST_USD,
@@ -214,25 +229,34 @@ class _AskingChunker(ModelChunker):
         self._ask = ask
 
     def units(self, source: SourceDocument) -> int:
-        return len(source.blocks)
+        return len(self.fragments(source))
 
-    def question(self, source: SourceDocument, number: int) -> tuple[str, str]:
+    def fragments(self, source: SourceDocument) -> list[Fragment]:
+        """Una pregunta por fragmento: el bloque, o sus trozos si no cabe en la pregunta: la cola también cuenta."""
+        return [
+            Fragment(number, part, block.text[a:b])
+            for number, block in enumerate(source.blocks)
+            for part, (a, b) in enumerate(splitting.recursive_spans(block.text, ASK_TOKENS))
+        ]
+
+    def question(self, source: SourceDocument, fragment: Fragment) -> tuple[str, str]:
         raise NotImplementedError
 
-    def emit(self, draft: Draft, source: SourceDocument, block: Block, number: int, answer: Answer) -> None:
+    def emit(self, draft: Draft, source: SourceDocument, fragment: Fragment, answer: Answer) -> None:
         raise NotImplementedError
 
     async def _run_one(self, source: SourceDocument, draft: Draft) -> None:
         gate = asyncio.Semaphore(CONCURRENCY)
 
-        async def one(number: int) -> Answer:
+        async def one(fragment: Fragment) -> Answer:
             async with gate:
                 self.check_cost(draft)  # Antes de cada llamada: como mucho se pasan las que ya estaban en vuelo.
-                answer = await self._ask(*self.question(source, number))
+                answer = await self._ask(*self.question(source, fragment))
                 draft.spend(answer.tokens, answer.cost_usd)
                 return answer
 
-        tasks = [asyncio.ensure_future(one(n)) for n in range(len(source.blocks))]
+        fragments = self.fragments(source)
+        tasks = [asyncio.ensure_future(one(fragment)) for fragment in fragments]
         try:
             answers = await asyncio.gather(*tasks)
         except BaseException:
@@ -240,39 +264,50 @@ class _AskingChunker(ModelChunker):
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
             raise
-        for number, (block, answer) in enumerate(zip(source.blocks, answers, strict=True)):
+        for fragment, answer in zip(fragments, answers, strict=True):
             draft.degraded += not any(text.strip() for text in answer.texts)
-            self.emit(draft, source, block, number, answer)
+            self.emit(draft, source, fragment, answer)
 
     def level(self, block: Block) -> str:
         return "component" if block.component else "part"
 
-    def pieces(self, draft: Draft, source: SourceDocument, block: Block, prefix: str = "") -> list[str]:
-        """El bloque entero si cabe con su prefijo; si no, partido y con el prefijo en cada trozo."""
-        if count_tokens(self.render(source, prefix + block.text)) <= OVERSIZED_TOKENS:
-            return [prefix + block.text]
+    def pieces(self, draft: Draft, source: SourceDocument, text: str, prefix: str = "") -> list[str]:
+        """El texto entero si cabe con su prefijo; si no, partido y con el prefijo en cada trozo."""
+        if count_tokens(self.render(source, prefix + text)) <= OVERSIZED_TOKENS:
+            return [prefix + text]
         draft.oversized += 1
-        size = max(1, self.body_budget(source, OVERSIZED_TOKENS) - count_tokens(prefix))
-        return [prefix + block.text[a:b] for a, b in splitting.recursive_spans(block.text, size, min(SPLIT_OVERLAP_TOKENS, size - 1))]
+        size = self.body_budget(source, OVERSIZED_TOKENS) - count_tokens(prefix)
+        return [prefix + text[a:b] for a, b in splitting.recursive_spans(text, size, min(SPLIT_OVERLAP_TOKENS, size - 1))]
+
+    def leaves_room(self, source: SourceDocument, prefix: str) -> bool:
+        """¿Deja el prefijo al menos la mitad del chunk para el texto? Si no, repetirlo en cada trozo lo llenaría todo."""
+        return 2 * count_tokens(prefix) <= self.body_budget(source, OVERSIZED_TOKENS)
 
 
 class PropositionalChunker(_AskingChunker):
     """Un LLM reescribe cada unidad en afirmaciones autocontenidas. Se embebe la afirmación y se devuelve la unidad."""
 
     name = "propositional"
+    version = "2"
 
-    def question(self, source: SourceDocument, number: int) -> tuple[str, str]:
-        return self.header(source), bounded(source.blocks[number].text, ASK_TOKENS)
+    def question(self, source: SourceDocument, fragment: Fragment) -> tuple[str, str]:
+        return self.header(source), fragment.text
 
-    def emit(self, draft: Draft, source: SourceDocument, block: Block, number: int, answer: Answer) -> None:
+    def emit(self, draft: Draft, source: SourceDocument, fragment: Fragment, answer: Answer) -> None:
+        block, stem = source.blocks[fragment.number], fragment.stem
         texts = list(dict.fromkeys(text.strip() for text in answer.texts if text.strip()))
         if not texts:  # Si falla, la unidad no se pierde.
-            for index, body in enumerate(self.pieces(draft, source, block)):
-                self.add(draft, source, body, level=self.level(block), part=number, suffix=f"b{number}.{index}", blocks=[block])
+            bodies = self.pieces(draft, source, fragment.text)
+            split = len(bodies) > 1 or fragment.text != block.text
+            for index, body in enumerate(bodies):
+                self.add(
+                    draft, source, body, level=self.level(block), part=fragment.number, suffix=f"{stem}-{index}", blocks=[block], split=split,
+                )
             return
         for index, text in enumerate(texts):
             self.add(
-                draft, source, text, level=self.level(block), part=number, suffix=f"b{number}.{index}", blocks=[block], return_body=block.text,
+                draft, source, text, level=self.level(block), part=fragment.number, suffix=f"{stem}-{index}", blocks=[block],
+                return_body=fragment.text,
             )
 
 
@@ -280,34 +315,45 @@ class ContextualChunker(_AskingChunker):
     """Contextual Retrieval: un LLM escribe una o dos frases que sitúan la unidad y se anteponen a su texto."""
 
     name = "contextual"
+    version = "2"
 
     def neighbours(self, source: SourceDocument, number: int) -> list[Block]:
         """Bloques alrededor del fragmento que caben en el contexto, de cerca a lejos. Un documento largo no se manda entero."""
-        chosen, used = {number}, count_tokens(source.blocks[number].text)
+        chosen, used = {number}, count_tokens(self.render(source, source.blocks[number].text))
+        open_sides = {-1, 1}
         for distance in range(1, len(source.blocks)):
-            for other in (number - distance, number + distance):
-                if 0 <= other < len(source.blocks):
-                    used += count_tokens(source.blocks[other].text)
-                    if used > ASK_TOKENS:
-                        return [source.blocks[i] for i in sorted(chosen)]
-                    chosen.add(other)
+            if not open_sides:
+                break
+            for side in sorted(open_sides):
+                other = number + side * distance
+                cost = count_tokens(f"\n{source.blocks[other].text}") if 0 <= other < len(source.blocks) else ASK_TOKENS
+                if used + cost > ASK_TOKENS:  # Por ese lado ya no hay vecino contiguo que quepa; por el otro quizá sí.
+                    open_sides.discard(side)
+                    continue
+                used += cost
+                chosen.add(other)
         return [source.blocks[i] for i in sorted(chosen)]
 
-    def question(self, source: SourceDocument, number: int) -> tuple[str, str]:
-        around = "\n".join(block.text for block in self.neighbours(source, number))
+    def question(self, source: SourceDocument, fragment: Fragment) -> tuple[str, str]:
+        around = "\n".join(block.text for block in self.neighbours(source, fragment.number))
         document = f"{self.header(source)}\n\n{around}".strip()
-        return bounded(document, ASK_TOKENS), bounded(source.blocks[number].text, ASK_TOKENS)
+        return bounded(document, ASK_TOKENS), fragment.text
 
-    def emit(self, draft: Draft, source: SourceDocument, block: Block, number: int, answer: Answer) -> None:
+    def emit(self, draft: Draft, source: SourceDocument, fragment: Fragment, answer: Answer) -> None:
+        number, block = fragment.number, source.blocks[fragment.number]
         context = " ".join(" ".join(answer.texts).split())
+        if context and not self.leaves_room(source, f"{context}\n"):
+            draft.degraded += 1
+            context = ""
         # El contexto puede citar cualquier bloque que vio: también depende de sus documentos.
         seen = self.neighbours(source, number) if context else []
-        bodies = self.pieces(draft, source, block, f"{context}\n" if context else "")
+        bodies = self.pieces(draft, source, fragment.text, f"{context}\n" if context else "")
         for index, body in enumerate(bodies):
-            suffix = f"b{number}" if len(bodies) == 1 else f"b{number}.{index}"
+            suffix = fragment.stem if len(bodies) == 1 else f"{fragment.stem}-{index}"
             self.add(
                 draft, source, body, level=self.level(block), part=number, suffix=suffix, blocks=[block], depends=seen,
-                return_body=body.removeprefix(f"{context}\n") if context else None, split=len(bodies) > 1,
+                return_body=body.removeprefix(f"{context}\n") if context else None,
+                split=len(bodies) > 1 or fragment.text != block.text,
             )
 
 

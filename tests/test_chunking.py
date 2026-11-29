@@ -257,6 +257,32 @@ def test_meetings_go_in_windows_of_turns_that_know_their_documents() -> None:
     assert long_turn.oversized == 1 and any(c.metadata.split for c in long_turn.chunks) and not long_turn.chunks[-1].metadata.split
 
 
+def test_a_group_is_as_protected_as_its_most_protected_part() -> None:
+    safe, raw = sections()
+    raw.metadata.pseudonymized, raw.metadata.access_level = False, "confidential"
+    raw.metadata.contains_pii = True
+    for order in ([safe, raw], [raw, safe]):
+        (source,) = build_sources(order)
+        (chunk, *_) = registry.build("structural").chunk([source]).chunks
+        assert not source.exportable and chunk.metadata.access_level == "confidential" and not chunk.metadata.exportable
+    public = sections()
+    for d, contains in zip(public, (True, False), strict=True):
+        d.metadata.contains_pii = d.metadata.pseudonymized = contains  # Uno tratado y otro que no lo necesita.
+    assert build_sources(public)[0].exportable
+
+
+def test_a_meeting_only_inherits_what_every_turn_says() -> None:
+    """Cabecera y filtros no dependen del primer turno, así que ``document_ids`` es lo que cubre el trozo."""
+    one, two = turn(1, "Hola."), turn(2, "Adiós.")
+    assert build_sources([one, two])[0].metadata.sector == "salud"
+    two.metadata.sector = "banca"
+    (source,) = build_sources([one, two])
+    two.metadata.authority = "draft" if one.metadata.authority != "draft" else "signed"
+    (mixed,) = build_sources([one, two])
+    assert BlockWindowChunker().chunk([mixed]).chunks[0].metadata.authority == "n/a"
+    assert source.metadata.sector is None and "salud" not in source.header and "turn" not in source.metadata.extra
+
+
 def test_a_piece_knows_exactly_which_documents_it_covers() -> None:
     """Con textos repetidos, buscar el trozo en el cuerpo lo atribuiría a otro documento: el olvido se quedaría corto."""
     same = [turn(i, "Exactamente lo mismo en cada turno de la reunión, palabra por palabra.") for i in range(1, 31)]
@@ -325,7 +351,7 @@ def test_the_cli_prints_a_table_without_network_and_rejects_unknown_names(tmp_pa
     (tmp_path / "s.jsonl").write_text("\n".join(d.model_dump_json() for d in corpus()) + "\n", encoding="utf-8")
     assert compare_chunkers.main(["--source", "s", "--documents", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert all(f"| {name}-v1" in out for name in registry.free_strategies())
+    assert all(f"| {name}-v{registry.STRATEGIES[name].version}" in out for name in registry.free_strategies())
     assert compare_chunkers.main(["--source", "s", "--documents", str(tmp_path), "--strategies", "nada"]) == 1
     (tmp_path / "largo.jsonl").write_text(budget(content=BUDGET + LONG * 6).model_dump_json() + "\n", encoding="utf-8")
     assert compare_chunkers.main(["--source", "largo", "--documents", str(tmp_path), "--strategies", "whole"]) == 1  # Ninguna fila no es un éxito.

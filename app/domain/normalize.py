@@ -180,6 +180,11 @@ def client_key(name: str) -> str:
     return " ".join(tokens)
 
 
+def client_kind(value: object) -> str:
+    """Tipo de cliente sin espacios ni mayúsculas. La misma lectura para la limpieza y para saber quién es persona."""
+    return value.strip().lower() if isinstance(value, str) else ""
+
+
 def tech_key(name: str) -> str:
     """Clave de una tecnología para filtrar y deduplicar (``Node.js`` y ``nodejs`` coinciden)."""
     return re.sub(r"[\s.\-_/]+", "", _strip_accents(name).lower())

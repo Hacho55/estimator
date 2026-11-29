@@ -49,3 +49,11 @@ uv run python scripts/session7_experiments.py --only e2
 - **Trazas:** hasta corregirlo, los textos de embeddings de las pruebas (histórico seudonimizado, licitaciones y muestra del curso) pasaron por Langfuse con las máscaras de PII.
   Las clases, nunca.
 - `llm_service.py` sigue sin partir. Persistencia (sesión 8), híbrida y reranker (10) y métricas formales (11) no se adelantan.
+
+Aceptados en la revisión del 2026-11-30:
+
+- El tope de dinero no reserva: se pueden pasar las llamadas que ya estaban en vuelo.
+- Un `budget_ref` se valida contra el histórico crudo; si aún no se ha reingerido, apunta a un documento que todavía no existe.
+- Un texto ya seudonimizado puede enviarse al modelo mientras un olvido está en curso; su vector no se guarda.
+- El título de sección va en metadatos, no en el texto: medirlo con el golden de analogía.
+- «3m» en minúsculas no se reconoce como cliente: sería cualquier abreviatura.

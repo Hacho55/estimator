@@ -2,6 +2,8 @@
 
 Ejecutados el 2026-11-29 con `scripts/session7_experiments.py` y `scripts/compare_chunkers.py`. Acierto = algo pertinente cabe en ese presupuesto
 de **tokens de contexto**; a igual número de chunks ganaría siempre el más grande. Las cifras valen para cada corpus y no se generalizan.
+Repetidos el 2026-11-30 tras la revisión: `topic_tiling` (v2) respeta el mínimo al partir; el resto no cambia salvo el ruido del proveedor de embeddings
+(0,1 puntos de precisión, 0,25 de acierto).
 
 | Corpus | Qué es | Preguntas | Límite |
 |---|---|---|---|
@@ -42,12 +44,12 @@ de **tokens de contexto**; a igual número de chunks ganaría siempre el más gr
 | block_window-v1-128.1 | 1708 | 0,688 | 0,803 | 0,839 | 0,876 | 0,899 |
 | block_window-v1-256.1 | 758 | 0,733 | 0,747 | 0,831 | 0,882 | 0,908 |
 | block_window-v1-512.1 | 359 | 0,759 | 0,685 | 0,773 | 0,850 | 0,895 |
-| topic_tiling-v1-256.100.80 | 1285 | 0,706 | 0,750 | 0,820 | 0,880 | 0,914 |
-| topic_tiling-v1-512.100.80 | 611 | 0,751 | 0,711 | 0,812 | 0,857 | 0,899 |
+| topic_tiling-v2-256.100.80 | 1067 | 0,711 | 0,754 | 0,824 | 0,884 | 0,910 |
+| topic_tiling-v2-512.100.80 | 582 | 0,753 | 0,711 | 0,814 | 0,857 | 0,904 |
 
 - **A contexto fijo gana el chunk pequeño** hasta 2.560 tokens; el grande solo da mejor MRR. Con 640 tokens uno de 1.024 ni siquiera cabe.
-- **Segmentar por temas empata con el corte fijo**: 0,857 frente a 0,861 (512) y 0,880 frente a 0,863 (256) a 2.560 tokens; una pregunta vale 0,21 puntos y la
-  diferencia de 256 son 8 preguntas. No se ha podido medir la versión con embeddings: las clases no salen del equipo.
+- **Segmentar por temas empata con el corte fijo**: 0,857 frente a 0,861 (512) y 0,884 frente a 0,863 (256) a 2.560 tokens; una pregunta vale 0,21 puntos y la
+  diferencia de 256 son 10 preguntas. No se ha podido medir la versión con embeddings: las clases no salen del equipo.
 
 ### Estadísticos sobre la muestra del curso (B)
 

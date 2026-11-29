@@ -27,3 +27,9 @@ CLI `scripts/eval_retrieval.py`; líneas base sin texto en `evals/retrieval_base
 | se muestrean pares | al azar, distintos, acotados y reproducibles | `tests/test_session7_experiments.py::test_pairs_are_random_distinct_bounded_and_reproducible` |
 | una reunión no está seudonimizada | el experimento para antes de llamar al modelo | `tests/test_session7_experiments.py::test_unpseudonymized_meetings_stop_the_history_before_any_call` |
 | faltan líneas base o corpus | el preflight falla | `tests/test_session7_experiments.py::test_preflight_fails_without_baselines_or_corpus` |
+| dos intervenciones se solapan | cuentan las que están cerca del minuto, aunque sus finales no vayan en orden | `tests/test_retrieval_eval.py::test_overlapping_cues_are_found_even_if_their_ends_are_not_sorted` |
+| una licitación tiene varias versiones | manda la fecha como instante, no como texto | `tests/test_retrieval_eval.py::test_the_latest_version_is_an_instant_and_not_a_text` |
+| cambia de qué documento sale un bloque | cambia la huella del corpus | `tests/test_retrieval_eval.py::test_the_corpus_digest_depends_on_the_documents_of_each_block` |
+| el margen no es finito o las dimensiones no aplican | error de uso antes de evaluar | `tests/test_retrieval_eval.py::test_the_cli_rejects_values_that_would_disable_the_check` |
+| el preflight encuentra un documento inválido | dice el campo y el motivo, nunca el valor | `tests/test_retrieval_eval.py::test_the_preflight_never_prints_the_value_that_failed` |
+| se mide un acierto | cuentan los tokens de lo que se devuelve y solo el texto propio responde, no sus dependencias | `tests/test_retrieval_eval.py::test_the_budget_counts_what_is_returned_and_only_the_own_text_answers` |

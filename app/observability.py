@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import uuid
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -165,12 +166,32 @@ def log_llm_failed(
 _langfuse_configured = False
 
 
+_FIELD_NAME = re.compile(r"[a-z_]+")
+UNMASKABLE = "<omitido: sin detector de nombres>"
+# Atributos que escribe el SDK, no el usuario: hacen falta para leer la traza y se conservan aunque falte Presidio.
+_TECHNICAL_SPAN_ATTRIBUTES = frozenset({
+    "session.id", "langfuse.trace.name", "langfuse.observation.prompt.name", "langfuse.observation.prompt.version",
+    "langfuse.environment", "langfuse.release", "langfuse.version", "langfuse.observation.type", "langfuse.observation.level",
+    "langfuse.observation.completion_start_time", "langfuse.observation.model.name", "langfuse.observation.usage_details",
+    "langfuse.observation.cost_details",
+})
+
+
 def _mask_trace_value(data):
     """Aplica el mismo filtro de PII que los guardrails a lo que sale hacia Langfuse."""
     if isinstance(data, str):
-        return redact_pii(data)[0]
+        redacted, _, engine = redact_pii(data)
+        # Las regex no ven nombres: sin Presidio solo sale lo que no puede llevar ninguno.
+        return redacted if engine == "presidio" or not any(c.isalpha() for c in data) else UNMASKABLE
     if isinstance(data, dict):
-        return {key: _mask_trace_value(value) for key, value in data.items()}
+        masked: dict = {}
+        for key, value in data.items():
+            # Los nombres de campo del código (letras y guiones bajos) se conservan; una clave libre (una fase) es texto como otro.
+            name = _mask_trace_value(key) if isinstance(key, str) else key
+            if name != UNMASKABLE and isinstance(key, str) and _FIELD_NAME.fullmatch(key):
+                name = key
+            masked[name if name not in masked else f"{name} ({len(masked)})"] = _mask_trace_value(value)
+        return masked
     if isinstance(data, list):
         return [_mask_trace_value(item) for item in data]
     if isinstance(data, tuple):
@@ -189,9 +210,12 @@ def _mask_otel_spans(*, params):
     for identifier, span in params.spans.items():
         replacements = {}
         for key, value in span.attributes.items():
-            if not isinstance(value, str):
+            if not isinstance(value, str | list | tuple):
                 continue
-            masked = _mask_trace_value(value)
+            if isinstance(value, str) and key in _TECHNICAL_SPAN_ATTRIBUTES:
+                masked = redact_pii(value)[0]
+            else:
+                masked = _mask_trace_value(value)
             if masked != value:
                 replacements[key] = masked
         if replacements:

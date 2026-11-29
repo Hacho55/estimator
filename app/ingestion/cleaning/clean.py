@@ -202,7 +202,7 @@ def _clean_client(raw: Any, record: dict[str, Any], repairs: list[Repair]) -> No
         record["client_key"] = None
         repairs.append(Repair("client_key", "placeholder_to_null"))
     kind = client.get("kind")
-    record["client_kind"] = kind.strip().lower() if isinstance(kind, str) else kind
+    record["client_kind"] = normalize.client_kind(kind) if isinstance(kind, str) else kind
 
 
 def clean_budget(raw: dict[str, Any]) -> tuple[dict[str, Any], list[Repair]]:

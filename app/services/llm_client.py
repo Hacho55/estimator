@@ -622,37 +622,40 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
     textos ni el detalle del proveedor, que podría repetirlos. ``dimensions`` recorta en origen (Matryoshka). Cada lote se
     valida al llegar: uno malo no deja pagar los siguientes.
     """
+    if dimensions is not None and (isinstance(dimensions, bool) or dimensions < 1):
+        raise EmbeddingInputError("las dimensiones tienen que ser un número positivo")
     settings = get_settings()
     chosen = model or settings.EMBEDDING_MODEL
-    expected = dimensions or (settings.EMBEDDING_DIMS if chosen == settings.EMBEDDING_MODEL else None)
+    expected = dimensions if dimensions is not None else (settings.EMBEDDING_DIMS if chosen == settings.EMBEDDING_MODEL else None)
     vectors: list[list[float]] = []
     tokens, served, known = 0, None, 0.0
     cost: float | None = 0.0
     started = time.perf_counter()
     batches = _embedding_batches(texts)
-    for batch in batches:
+    for number, batch in enumerate(batches, start=1):
         call_started = time.perf_counter()
+        call_cost: float | None = None
         try:
             response, headers = await _untraced_post(
                 "/embeddings", CreateEmbeddingResponse,
-                {"model": chosen, "input": batch, "encoding_format": "float", **({"dimensions": dimensions} if dimensions else {})},
+                {"model": chosen, "input": batch, "encoding_format": "float", **({} if dimensions is None else {"dimensions": dimensions})},
             )
-        except MalformedResponse:
-            log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type="MalformedResponse")
-            raise InvalidEmbeddingsError("la respuesta del proxy no tiene la forma esperada") from None
-        except (APITimeoutError, APIConnectionError, APIError) as exc:
-            log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type=_error_label(exc))
-            raise _as_embedding_error(exc) from None
-        got = _ordered_vectors(response, len(batch), expected)
-        expected, answered = len(got[0]), getattr(response, "model", None)
-        if served is not None and answered != served:
-            raise InvalidEmbeddingsError("el proxy sirvió lotes con modelos distintos: sus vectores no se comparan")
-        served = answered
-        call_cost = _known_cost(headers)
+            # El coste, antes de validar: un lote rechazado también se ha pagado.
+            call_cost = _known_cost(headers)
+            known += call_cost or 0.0
+            got = _ordered_vectors(response, len(batch), expected)
+            answered = getattr(response, "model", None)
+            if served is not None and answered != served:
+                raise InvalidEmbeddingsError("el proxy sirvió lotes con modelos distintos: sus vectores no se comparan")
+        except (MalformedResponse, InvalidEmbeddingsError, APITimeoutError, APIConnectionError, APIError) as exc:
+            log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type=_error_label(exc), cost_usd=call_cost)
+            failure = _as_embedding_error(exc)
+            failure.attempted_calls, failure.known_cost_usd = number, known
+            raise failure from None
+        expected, served = len(got[0]), answered
         used = int(getattr(response.usage, "prompt_tokens", 0) or 0)
         vectors += got
         tokens += used
-        known += call_cost or 0.0
         cost = None if cost is None or call_cost is None else cost + call_cost
         log_event(
             "embedding_batch_done", model=chosen, texts=len(batch), tokens=used, cost_usd=call_cost,
@@ -664,8 +667,12 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
     )
 
 
-def _as_embedding_error(exc: Exception) -> LLMTimeoutError | LLMUnavailableError:
+def _as_embedding_error(exc: Exception) -> InvalidEmbeddingsError | LLMTimeoutError | LLMUnavailableError:
     """Como ``_as_service_error``, sin el mensaje del proveedor: puede citar el texto enviado."""
+    if isinstance(exc, InvalidEmbeddingsError):
+        return exc
+    if isinstance(exc, MalformedResponse):
+        return InvalidEmbeddingsError("la respuesta del proxy no tiene la forma esperada")
     if isinstance(exc, APITimeoutError):
         return LLMTimeoutError("El modelo de embeddings no respondió a tiempo.")
     return LLMUnavailableError(f"LiteLLM no pudo calcular los embeddings ({_error_label(exc)}).")

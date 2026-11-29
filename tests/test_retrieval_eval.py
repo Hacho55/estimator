@@ -4,15 +4,18 @@ from __future__ import annotations
 
 import asyncio
 import zipfile
+from dataclasses import replace
 
 import pytest
+from pydantic import ValidationError
 
 from app.rag.analysis.bm25 import Bm25, tokenize
 from app.rag.analysis.retrieval import Comparison, Incomparable, Question, compare, corpus_digest, evaluate, questions_digest, to_baseline
 from app.rag.chunking import registry
 from app.rag.chunking.source import build_sources
+from app.schemas.ingestion import Document
 from evals import retrieval_corpora as corpora
-from scripts import eval_retrieval
+from scripts import eval_retrieval, preflight_s07
 from tests.test_chunking import budget
 
 
@@ -67,6 +70,20 @@ def test_a_context_budget_limits_what_counts_and_never_skips_ahead() -> None:
     exact = sum(c.token_count for c in registry.build("whole").chunk(sources()).chunks[:2])
     result = run([target], in_order, budgets=(exact - 1, exact))
     assert result.questions[0].hit_at == {exact - 1: False, exact: True}  # Justo el presupuesto cabe.
+    first, *rest = sorted(registry.build("whole").chunk(sources()).chunks, key=lambda c: c.metadata.source_id)
+    huge, small = rest[0].model_copy(update={"token_count": 5000}), rest[1].model_copy(update={"token_count": 1})
+    last = Question("b", "x", frozenset({small.metadata.source_id}))
+    skipped = run([last], lambda _chunks: (lambda _q, _n: [first, huge, small]), budgets=(first.token_count + 1,))
+    assert skipped.questions[0].first_hit == 3 and not any(skipped.questions[0].hit_at.values())  # No salta al que sí cabría.
+
+
+def test_the_budget_counts_what_is_returned_and_only_the_own_text_answers() -> None:
+    (chunk, *_) = registry.build("whole").chunk(sources()).chunks
+    long = chunk.model_copy(update={"return_text": "palabra " * 500})
+    asked = Question("a", "x", frozenset({chunk.metadata.source_id}))
+    assert not run([asked], lambda _c: (lambda _q, _n: [long]), budgets=(chunk.token_count + 1,)).questions[0].hit_at[chunk.token_count + 1]
+    meta = chunk.metadata.model_copy(update={"document_ids": [*chunk.metadata.document_ids, "vecino"]})
+    assert run([Question("b", "x", frozenset({"vecino"}))], lambda _c: (lambda _q, _n: [chunk.model_copy(update={"metadata": meta})])).mrr == 0
 
 
 def test_the_own_source_never_counts_and_precision_is_by_label() -> None:
@@ -215,8 +232,38 @@ def test_missing_local_material_is_a_clear_error(tmp_path, monkeypatch, capsys) 
     monkeypatch.setitem(eval_retrieval.LOADERS, "classes", lambda: corpora.load_classes(tmp_path, tmp_path))
     assert eval_retrieval.main(["--corpus", "classes", "--strategy", "whole"]) == 1 and "transcripciones" in capsys.readouterr().err
     empty = corpora.EvalCorpus("classes", sources(), [], local_only=True)
+    monkeypatch.setattr(eval_retrieval, "BASELINES", tmp_path / "b.json")
     monkeypatch.setitem(eval_retrieval.LOADERS, "classes", lambda: empty)
     assert eval_retrieval.main(["--corpus", "classes", "--strategy", "whole", "--save-baseline"]) == 1
+    assert not (tmp_path / "b.json").exists()
+
+
+@pytest.mark.parametrize("bad", [["--margin", "nan"], ["--margin", "-1"], ["--dimensions", "256"], ["--retriever", "vector", "--dimensions", "0"]])
+def test_the_cli_rejects_values_that_would_disable_the_check(bad) -> None:
+    with pytest.raises(SystemExit):
+        eval_retrieval.main(["--corpus", "classes", "--strategy", "whole", *bad])
+
+
+def test_overlapping_cues_are_found_even_if_their_ends_are_not_sorted() -> None:
+    cues = [(0.0, 900.0, "habla largo"), (10.0, 12.0, "sí"), (500.0, 505.0, "palanca")]
+    assert corpora.relevant_cues(cues, [400.0], "c") == {"c:00000"}
+
+
+def test_the_latest_version_is_an_instant_and_not_a_text() -> None:
+    assert corpora._instant("2026-01-01T00:30:00+02:00") < corpora._instant("2025-12-31T23:00:00Z")
+    assert corpora._instant("ayer") < corpora._instant("1990-01-01T00:00:00")
+
+
+def test_the_corpus_digest_depends_on_the_documents_of_each_block() -> None:
+    (source, *_) = sources()
+    moved = replace(source, blocks=tuple(replace(b, document_id="otro") for b in source.blocks))
+    assert corpus_digest([source]) != corpus_digest([moved])
+
+
+def test_the_preflight_never_prints_the_value_that_failed() -> None:
+    with pytest.raises(ValidationError) as error:
+        Document.model_validate({"id": 1, "content": {"nombre": "Ana Ruiz"}, "metadata": "Ana Ruiz"})
+    assert "Ana" not in preflight_s07.explain(error.value) and "metadata" in preflight_s07.explain(error.value)
 
 
 def test_the_cli_saves_compares_and_fails_on_a_regression(classes, tmp_path, monkeypatch, capsys) -> None:

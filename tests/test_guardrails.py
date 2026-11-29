@@ -313,10 +313,30 @@ def test_validation_error_uses_error_response(client):
     assert "transcription" in body["detail"].lower() or "string" in body["detail"].lower()
 
 
-def test_langfuse_mask_redacts_nested_pii():
+def test_langfuse_mask_redacts_nested_pii(monkeypatch):
+    from app import observability
     from app.observability import _mask_langfuse
+    from app.privacy.detector import redact_pii
 
+    monkeypatch.setattr(observability, "redact_pii", lambda text: (*redact_pii(text)[:2], "presidio"))
     masked = _mask_langfuse(data={"text": "Escribe a ana@cliente.com", "n": 1})
     assert "<EMAIL>" in masked["text"]
     assert "ana@cliente.com" not in masked["text"]
     assert masked["n"] == 1
+
+
+def test_without_a_name_detector_no_text_reaches_langfuse(monkeypatch):
+    """Las regex no ven nombres: degradado, la traza conserva lo técnico y pierde el texto."""
+    from types import SimpleNamespace
+
+    from app import observability
+    from app.observability import UNMASKABLE, _mask_langfuse, _mask_otel_spans
+
+    monkeypatch.setattr(observability, "redact_pii", lambda text: (text, [], "regex"))
+    assert _mask_langfuse(data=["Llama a Ana Ruiz", 3, "2026-01-01"]) == [UNMASKABLE, 3, "2026-01-01"]
+    assert _mask_langfuse(data={"ana_ruiz": 1}) == {UNMASKABLE: 1}
+    assert _mask_langfuse(data={"Ana Ruiz": 1, "Luis Gil": 2}) == {UNMASKABLE: 1, f"{UNMASKABLE} (1)": 2}
+    attributes = {"lista": ("Ana Ruiz",), "langfuse.observation.input": "Llama a Ana Ruiz",
+                  "langfuse.observation.model.name": "gpt", "gen_ai.prompt": "Ana", "n": 1}
+    patch = _mask_otel_spans(params=SimpleNamespace(spans={"s": SimpleNamespace(attributes=attributes)})).span_patches["s"]
+    assert patch.set_attributes == {"lista": (UNMASKABLE,), "langfuse.observation.input": UNMASKABLE, "gen_ai.prompt": UNMASKABLE}

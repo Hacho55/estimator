@@ -54,7 +54,7 @@ ALLOWED: dict[str, set[str]] = {
 }
 
 OFFLINE_ONLY = {"pandas", "pandera"}  # Solo en app/ingestion/cleaning/.
-LANGFUSE_MODULES = {"app/observability.py", "app/services/llm_client.py"}
+LANGFUSE_MODULES = {"app/observability.py": {"Langfuse", "get_client"}, "app/services/llm_client.py": {"AsyncOpenAI"}}
 
 
 def imported_modules(tree: ast.AST) -> Iterator[str]:
@@ -150,8 +150,8 @@ def langfuse_accesses(tree: ast.AST) -> set[str]:
 def test_langfuse_is_only_reached_through_the_masked_client() -> None:
     """Un ``get_client`` suelto mandaría trazas sin las máscaras de PII."""
     paths = (path for folder in ("app", "scripts", "evals") for path in (ROOT / folder).rglob("*.py"))
-    offenders = {p.relative_to(ROOT).as_posix() for p in paths if langfuse_accesses(ast.parse(p.read_text(encoding="utf-8")))}
-    assert offenders == LANGFUSE_MODULES
+    found = {p.relative_to(ROOT).as_posix(): langfuse_accesses(ast.parse(p.read_text(encoding="utf-8"))) for p in paths}
+    assert {path: names for path, names in found.items() if names} == LANGFUSE_MODULES
     for code in ("import langfuse.openai as t", "from langfuse import openai", "from langfuse import get_client as g"):
         assert langfuse_accesses(ast.parse(code))
 

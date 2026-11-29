@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -29,7 +30,7 @@ from app.rag.chunking.base import ChunkTooLarge  # noqa: E402
 from app.rag.chunking.model_strategies import CostExceeded, TooManyUnits  # noqa: E402
 from app.rag.chunking.registry import STRATEGIES, build  # noqa: E402
 from app.rag.embedding.cache import VectorCache  # noqa: E402
-from app.rag.embedding.embedder import Embedder  # noqa: E402
+from app.rag.embedding.embedder import Embedder, IdentityMismatch  # noqa: E402
 from app.schemas.chunking import Chunk  # noqa: E402
 from app.schemas.embedding import EmbeddingIdentity, EmbeddingRun  # noqa: E402
 from app.schemas.retrieval_eval import Baseline, RetrievalRun  # noqa: E402
@@ -51,10 +52,19 @@ def bm25_retriever(chunks: list[Chunk]) -> Retriever:
     return lambda query, limit: [chunks[i] for i, _ in index.rank(query, limit)]
 
 
+_asked: dict[tuple[str, int, str], list[float]] = {}  # Vectores de las preguntas de esta ejecución: se pagan una vez.
+
+
+def corpus_revision() -> int:
+    """De la caché de eval. Se lee antes de cargar documentos del producto (``vector_retriever(revision=…)``)."""
+    return VectorCache(EVAL_CACHE).revision()
+
+
 async def vector_retriever(
-    corpus: EvalCorpus, chunks: list[Chunk], dimensions: int | None, *, identity: EmbeddingIdentity | None = None
+    corpus: EvalCorpus, chunks: list[Chunk], dimensions: int | None, *, identity: EmbeddingIdentity | None = None, revision: int | None = None,
 ) -> tuple[Retriever, EmbeddingRun]:
-    """Búsqueda exacta por coseno. Embebe de una vez chunks y preguntas; la caché de eval es aparte de la del producto."""
+    """Búsqueda exacta por coseno. La caché de eval es aparte de la del producto. ``revision`` solo se omite con corpus públicos,
+    que el derecho al olvido no toca."""
     if corpus.local_only:
         raise LocalOnly(f"el corpus «{corpus.name}» no puede enviarse al proveedor de embeddings (D-7.14)")
     from app.services import llm_client
@@ -66,16 +76,20 @@ async def vector_retriever(
         return await llm_client.embed_many(texts, model=identity.model, dimensions=dimensions)
 
     embedder = Embedder(embed_many, identity, cache=VectorCache(EVAL_CACHE))
-    run = await embedder.embed(chunks)
+    run = await embedder.embed(chunks, revision=corpus_revision() if revision is None else revision)
     if not run.chunks:
         return (lambda query, limit: []), run
     # Norma 1 exacta: el producto escalar es el coseno. numpy, solo en este script de evaluación.
     matrix = np.array([normalize(e.embedding) for e in run.chunks], dtype=np.float64)
-    questions = {q.text for q in corpus.questions}
-    asked = await embed_many(sorted(questions))
-    query_vectors = {text: np.array(normalize(v)) for text, v in zip(sorted(questions), asked.vectors, strict=True)}
-    run.input_tokens += asked.input_tokens
-    run.calls += asked.calls
+    texts = sorted({q.text for q in corpus.questions})
+    if new := [text for text in texts if (identity.model, identity.dimensions, text) not in _asked]:
+        asked = await embed_many(new)
+        if asked.identity != identity:
+            raise IdentityMismatch(f"se esperaba {identity} y llegó {asked.identity}")
+        _asked.update({(identity.model, identity.dimensions, text): v for text, v in zip(new, asked.vectors, strict=True)})
+        run.input_tokens += asked.input_tokens
+        run.calls += asked.calls
+    query_vectors = {text: np.array(normalize(_asked[identity.model, identity.dimensions, text])) for text in texts}
 
     def retrieve(query: str, limit: int) -> list[Chunk]:
         order = np.argsort(-(matrix @ query_vectors[query]), kind="stable")[:limit]
@@ -133,7 +147,8 @@ async def run_eval_async(
         search, spent = await vector_retriever(corpus, result.chunks, dimensions)
     else:
         search = bm25_retriever(result.chunks)
-    label = retriever if not dimensions else f"{retriever}-{dimensions}"
+    settings = get_settings()
+    label = retriever if retriever == "bm25" else f"vector-{settings.EMBEDDING_MODEL}-{dimensions or settings.EMBEDDING_DIMS}"
     run = evaluate(
         search, corpus.questions, name=corpus.name, corpus_name=corpus.name, retriever_name=label, strategy=result.strategy,
         chunks=len(result.chunks), corpus=corpus_digest(corpus.sources), budgets=BUDGETS,
@@ -152,6 +167,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--save-baseline", action="store_true")
     parser.add_argument("--margin", type=float, default=2.0, help="puntos de caída que se toleran")
     args = parser.parse_args(argv)
+    if not (math.isfinite(args.margin) and args.margin >= 0):
+        parser.error("--margin tiene que ser un número finito y no negativo")
+    if args.dimensions is not None and (args.retriever != "vector" or args.dimensions < 1):
+        parser.error("--dimensions va con --retriever vector y es un número positivo")
     params = {"size": args.size} if args.size else {}
     try:
         corpus = LOADERS[args.corpus]()

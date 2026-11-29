@@ -39,3 +39,10 @@ llamada inyectada. Similitud: `app/domain/similarity.py`. Contratos: `app/schema
 | faltan argumentos o el modelo no se conoce | sale con error de uso | `tests/test_embedding_sanity.py::test_the_cli_rejects_incomplete_or_unknown_arguments` |
 | no se pasan modelos a `--pairs` | se comprueba el configurado en el servicio | `tests/test_embedding_sanity.py::test_without_models_the_configured_one_is_checked` |
 | una pareja ajena supera a la cercana | cuenta como fallo | `tests/test_embedding_sanity.py::test_far_negatives_also_count` |
+| los componentes desbordan al comparar | error, nunca un NaN | `tests/test_embeddings.py::test_an_overflow_is_an_error_and_never_a_nan` |
+| hay un olvido entre leer los documentos y embeberlos | no se envía nada (`StaleCorpus`): la revisión es la de antes de leer | `tests/test_embeddings.py::test_a_forget_between_reading_and_embedding_sends_nothing` |
+| dos originales usan el mismo documento y texto | los dos son dueños; un vector sin dueño se rechaza | `tests/test_embeddings.py::test_two_originals_with_the_same_document_are_both_owners` |
+| la caché es de la versión 1 | conserva lo que tiene dueño y borra el resto | `tests/test_embeddings.py::test_a_cache_from_the_first_version_keeps_its_owners_and_drops_the_rest` |
+| un vector guardado está dañado, o la vista previa no puede leer | se recalcula; la vista previa falla en vez de decir cero | `tests/test_embeddings.py::test_a_damaged_vector_is_a_miss_and_a_locked_preview_is_not_a_zero` |
+| alguien lee los documentos entre el borrado de vectores y el de documentos | sus vectores no se guardan: la revisión cambia antes y después | `tests/test_embeddings.py::test_what_was_read_in_the_middle_of_a_forget_is_not_stored` |
+| se crea o abre la caché | solo la lee su dueño; un enlace lleva a la misma | `tests/test_embeddings.py::test_the_cache_is_private_and_a_link_does_not_hide_it` |

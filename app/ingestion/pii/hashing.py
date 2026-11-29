@@ -14,6 +14,7 @@ import unicodedata
 from itertools import product
 
 from app.config import DEMO_PSEUDONYM_SALT, MIN_SALT_CHARS, get_settings
+from app.domain.normalize import client_key
 
 _SPACES = re.compile(r"\s+")
 # Fuente dueña de los ``BUDGET-…``: citar un presupuesto desde otra fuente da su mismo id opaco.
@@ -71,7 +72,7 @@ def legacy_value_hmac(entity_type: str, value: str, *, salt: str | None = None) 
 
 def legacy_variants(entity_type: str, value: str) -> list[str]:
     """Otras formas con las que pudo guardarse el valor: las anteriores a ``canonical_value`` y, en personas, la clave
-    sin acentos con la que se guardan los autónomos del histórico."""
+    con la que se guardan los autónomos del histórico (sin acentos, guiones ni puntuación)."""
     canonical = canonical_value(entity_type, value)
     variants = [value]
     if entity_type == "PHONE" and len(canonical) == 9:
@@ -88,7 +89,16 @@ def legacy_variants(entity_type: str, value: str) -> list[str]:
         variants += [canonical, f"{canonical[:-1]}-{canonical[-1]}", f"{canonical[:-1]} {canonical[-1]}"]
     elif entity_type == "PERSON":
         variants.append("".join(c for c in unicodedata.normalize("NFD", canonical) if not unicodedata.combining(c)))
+        variants += _initials(client_key(value))
     return list(dict.fromkeys(variants))
+
+
+def _initials(key: str) -> list[str]:
+    """La clave y sus iniciales juntas o separadas: el directorio reconoce «J.R. Pérez» y «J. R. Pérez» como el mismo registro."""
+    words = key.split()
+    together = re.sub(r"\b(\w) (?=\w\b)", r"\1", key)
+    apart = [" ".join([*words[:i], *word, *words[i + 1 :]]) for i, word in enumerate(words) if 1 < len(word) < 4]
+    return [variant for variant in (key, together, *apart) if variant]
 
 
 def opaque_id(source_name: str, original_id: str, *, salt: str | None = None) -> str:

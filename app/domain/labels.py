@@ -12,4 +12,5 @@ KNOWN_LABELS = SECTORS | PROJECT_TYPES | MEETING_ROLES
 
 # Palabras corrientes que el detector toma por nombres al principio de frase. Lista revisada a mano: no se deduce del
 # corpus, porque una palabra corriente también puede ser un nombre («Rosa», «Alba») o un apellido («Cadena»).
-COMMON_WORDS = frozenset({"cadena", "conector", "retraso", "retrasos", "teléfono"})
+COMMON_WORDS = frozenset({"conector", "retraso", "retrasos", "teléfono"})
+AMBIGUOUS_WORDS = frozenset({"cadena"})  # Palabra corriente y también apellido: hace falta más contexto para no tratarla como persona.

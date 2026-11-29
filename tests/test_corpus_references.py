@@ -15,10 +15,10 @@ from app.ingestion.loaders.base import Blob
 from app.ingestion.orchestrator import IngestionError, run_ingestion
 from app.ingestion.parsers import default_registry
 from app.ingestion.parsers.base import ParsedUnit
-from app.ingestion.pii import Pseudonymizer
+from app.ingestion.pii import Pseudonymizer, forget_subject
 from app.ingestion.pii.clients import ClientDirectory
 from app.ingestion.pii.hashing import budget_ref, legacy_variants, opaque_id, value_hmac
-from app.ingestion.references import CorpusReferences, drop_proposed_refs, link_units, links
+from app.ingestion.references import CorpusReferences, budget_labels, drop_proposed_refs, link_units, links
 from app.persistence.repositories import InMemoryJobsRepository, InMemoryMappingStore
 from tests.ingestion_helpers import build_small_corpus, fake_analyzer, known_person_names, real_catalog, seeded_phones
 
@@ -112,6 +112,57 @@ def registered(store) -> bool:
 )
 def test_the_kind_of_a_client_does_not_depend_on_the_reading_order(names) -> None:
     assert "<CLIENTE>" not in scrub("Firma Inés Marín.", clients=names)
+
+
+def test_the_kind_is_read_like_the_cleaning_reads_it() -> None:
+    assert "<CLIENTE>" not in scrub("Firma Inés Marín.", clients=[("Inés Marín", "  Freelancer ")])
+
+
+@pytest.mark.parametrize("name", ["Ana Pérez-Gómez", "José M.ª O'Donnell", "Íñigo  Sáez·Díaz"])
+def test_a_freelancer_with_punctuation_can_be_forgotten_with_any_spelling(name, tmp_path) -> None:
+    store = InMemoryMappingStore()
+    scrub(f"Firma {name} hoy.", clients=[(name, "freelancer")], store=store)
+    for asked in (name, name.upper()):
+        report = forget_subject([asked], store=store, documents_dir=tmp_path, operator="dpo", dry_run=True)
+        assert report.mappings_deleted == 1, asked
+
+
+@pytest.mark.parametrize(
+    "written",
+    ["Firma Inés Marín de Acme Retail S.L. hoy",
+     "Firma Talleres Inés Marín, S.L. hoy", "Firma Acme y Inés Marín SLU hoy", "Firma Inés Marín S.L. hoy"],
+)
+def test_a_company_name_does_not_swallow_a_registered_freelancer(written) -> None:
+    store = InMemoryMappingStore()
+    out = scrub(written, store=store)
+    assert registered(store) and "<CLIENTE>" in out
+    assert not {"Inés", "Marín", "Acme", "Talleres", "Retail"} & set(re.findall(r"\w+", out))
+
+
+def test_the_identity_is_the_registered_key_and_not_the_one_in_the_text() -> None:
+    store = InMemoryMappingStore()
+    scrub("Firma J.R. Pérez hoy.", clients=[("J. R. Pérez", "freelancer")], store=store)
+    for asked in ("J. R. Pérez", "J.R. Pérez", "JR Pérez"):
+        assert len(store.find_by_hmacs([value_hmac("PERSON", v) for v in legacy_variants("PERSON", asked)])) == 1, asked
+    store = InMemoryMappingStore()
+    assert "Pérez" not in scrub("Firma J. R. Pérez hoy.", clients=[("J.R. Pérez", "freelancer")], store=store)
+    for asked in ("J.R. Pérez", "J. R. Pérez", "JR Pérez", "j r perez"):
+        assert len(store.find_by_hmacs([value_hmac("PERSON", v) for v in legacy_variants("PERSON", asked)])) == 1, asked
+    assert scrub("El portal de 3M sl y de 3m.", clients=[("3M", "company")]) == "El portal de <CLIENTE> y de 3m."
+
+
+def test_an_affiliation_does_not_split_a_registered_name() -> None:
+    store = InMemoryMappingStore()
+    partial = lambda text: [SimpleNamespace(entity_type="PERSON", start=6, end=11, score=0.9)]  # noqa: E731
+    out = scrub("Firma María, de la Cruz hoy", clients=[("María de la Cruz", "freelancer")], analyzer=partial, store=store)
+    assert "Cruz" not in out and "<" not in out
+    assert store.find_by_hmacs([value_hmac("PERSON", v) for v in legacy_variants("PERSON", "María de la Cruz")])
+
+
+def test_a_registered_company_does_not_swallow_a_registered_freelancer_either() -> None:
+    store = InMemoryMappingStore()
+    out = scrub("Firma Inés Marín Consultoría hoy", clients=[*CLIENTS, ("Inés Marín Consultoría", "company")], store=store)
+    assert registered(store) and "Marín" not in out and "Consultoría" not in out
 
 
 def test_the_registered_name_wins_over_a_longer_guess() -> None:
@@ -242,9 +293,24 @@ def raw_client_names(corpus: Path) -> set[str]:
 @pytest.mark.parametrize("source", ["historical_budgets", "meeting_transcripts", "proposals_docx"])
 def test_no_client_name_survives_in_any_source(corpus, tmp_path, source) -> None:
     result = ingest(corpus, tmp_path, source)
-    text = "\n".join(d.model_dump_json() for d in result.documents)
     assert result.documents and result.report["client_directory"] > 0
-    assert [name for name in raw_client_names(corpus) if name in text] == []
+    names = {normalize.client_key(name) for name in raw_client_names(corpus)}
+    cited = cited_names(names, raw_text(corpus, source))
+    assert cited  # Si la entrada no nombrara a nadie, no probaría nada.
+    assert cited_names(names, "\n".join(d.model_dump_json() for d in result.documents)) == set()
+
+
+def cited_names(keys: set[str], text: str) -> set[str]:
+    """En cualquier grafía: sin acentos, mayúsculas ni puntuación."""
+    folded = f" {normalize.client_key(text)} "
+    return {key for key in keys if f" {key} " in folded}
+
+
+def raw_text(corpus: Path, name: str) -> str:
+    source = real_catalog().find(name)
+    parser = default_registry().for_format(source.format)
+    parsed = [parser.parse(blob) for blob in FilesystemLoader(corpus).load(source)]
+    return "\n".join([unit.text for p in parsed for unit in p.units] + [json.dumps(r, ensure_ascii=False) for p in parsed for r in p.records])
 
 
 def test_proposals_link_to_their_budget_and_get_its_labels(corpus, tmp_path) -> None:
@@ -299,9 +365,25 @@ def test_an_unreadable_history_file_stops_the_ingestion(corpus, tmp_path) -> Non
             if source.name == "historical_budgets":
                 yield Blob("roto.json", b"{")
 
-    with pytest.raises(IngestionError) as error:
-        ingest(corpus, tmp_path, "meeting_transcripts", loader=OneBroken(corpus))
-    assert error.value.code == "references_unavailable"
+    for source in ("meeting_transcripts", "historical_budgets"):  # También el propio histórico: se cita a sí mismo.
+        with pytest.raises(IngestionError) as error:
+            ingest(corpus, tmp_path, source, loader=OneBroken(corpus))
+        assert error.value.code == "references_unavailable"
+
+
+def test_inherited_labels_come_only_from_the_closed_vocabulary() -> None:
+    record = SimpleNamespace(budget_id="BUDGET-2026-0001", version=1, sector="Clínica de Ana Ruiz", project_type="web")
+    assert budget_labels([record]) == {"BUDGET-2026-0001": {"project_type": "web"}}
+
+
+def test_a_source_without_pii_links_too_and_says_when_it_cannot(corpus, tmp_path) -> None:
+    catalog = real_catalog().model_copy(deep=True)
+    proposals = catalog.find("proposals_docx")
+    proposals.sensitivity.contains_pii, proposals.sensitivity.pii_types = False, []
+    assert ingest(corpus, tmp_path, "proposals_docx", catalog=catalog).report["budget_links"]["linked"] > 0
+    catalog.sources = [s for s in catalog.sources if s.name != "historical_budgets"]
+    result = ingest(corpus, tmp_path, "proposals_docx", catalog=catalog)
+    assert result.report["budget_links_unavailable"] is True and result.documents
 
 
 def test_a_catalog_without_the_history_stops_the_ingestion(corpus, tmp_path) -> None:
@@ -321,6 +403,17 @@ def test_references_cannot_be_injected_into_the_canonical_corpus(corpus, tmp_pat
         ingest(corpus, tmp_path, "meeting_transcripts", mapping_store=store, pseudonymizer=Pseudonymizer(store, analyzer=lambda _t: []),
                references=CorpusReferences())
     assert error.value.code == "references_injected"
+
+
+def test_a_speaker_covered_by_halves_is_masked_by_role(corpus, tmp_path) -> None:
+    class OneMeeting:
+        def load(self, source):
+            turns = "".join(f"[00:00:0{n}] Ana Acme Norte (cliente): Hola.\n" for n in range(1, 5))
+            yield Blob("a.txt", f"# TR-2026-0001 · salud · 2026-01-10\n\n{turns}".encode())
+
+    references = CorpusReferences(ClientDirectory([("Acme Norte", "company")]))
+    document, *_ = ingest(corpus, tmp_path, "meeting_transcripts", loader=OneMeeting(), references=references).documents
+    assert document.metadata.extra["speaker"] == "cliente" and document.content == "cliente (cliente): Hola."
 
 
 def test_given_references_are_used_instead_of_reading_the_history(corpus, tmp_path) -> None:

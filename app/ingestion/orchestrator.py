@@ -175,6 +175,12 @@ def _scrub_extra(extra: dict[str, Any], apply: Callable[[str], str]) -> dict[str
     return cleaned
 
 
+def _fully_replaced(original: str, replacement: str) -> bool:
+    """Un nombre cubierto a medias («Ana <CLIENTE>») no está seudonimizado."""
+    kept = set(re.findall(r"\w{2,}", original.casefold())) & set(re.findall(r"\w{2,}", replacement.casefold()))
+    return "<" not in replacement and not kept
+
+
 def _pseudonymize(
     document: Document, pseudonymizer: Pseudonymizer, entity_docs: Counter[str], clients: ClientDirectory | None = None
 ) -> int:
@@ -212,10 +218,12 @@ def _pseudonymize(
     if isinstance(speaker, str):
         match = _TAGGED.match(document.content)
         replacement = match["speaker"].strip() if match else None
-        if replacement and replacement != speaker:
+        if replacement and _fully_replaced(speaker, replacement):
             meta.extra["speaker"] = replacement
         else:  # El detector no reconoció el nombre del hablante: se enmascara por rol, nunca se deja.
             role = str(meta.extra.get("role") or "participante")
+            if match and replacement:
+                document.content = role + document.content[match.end("speaker") :]
             document.content = document.content.replace(speaker, role)
             meta.extra["speaker"] = role
             masked = 1
@@ -285,9 +293,12 @@ def _parse(source: CatalogSource, loader: Loader, registry: ParserRegistry) -> _
 
 
 def _references(
-    source: CatalogSource, catalog: DataCatalog, loader: Loader, registry: ParserRegistry, parsed: ParseResult
+    source: CatalogSource, catalog: DataCatalog, loader: Loader, registry: ParserRegistry, parsed: ParseResult,
+    rejected: list[dict[str, str]],
 ) -> CorpusReferences:
     if source.name == BUDGETS_SOURCE:
+        if rejected:  # Lo ilegible puede ser lo único que nombra a un cliente que otro registro cita en su texto.
+            raise IngestionError("references_unavailable", "el histórico tiene ficheros o registros ilegibles")
         return CorpusReferences(client_directory(parsed.records))
     try:
         return load_references(catalog, source, loader, registry)
@@ -339,7 +350,13 @@ def _run(
         items = list(parsed.units)
         report["parsed"] = len(parsed.units)
     if references is None and source.sensitivity.contains_pii:
-        references = _references(source, catalog, loader, registry, parsed)
+        references = _references(source, catalog, loader, registry, parsed, rejected)
+    elif references is None and parsed.units and links(source):
+        # Sin datos personales no hay nombres que quitar: si falta el histórico se publica sin enlazar y se dice.
+        try:
+            references = load_references(catalog, source, loader, registry)
+        except ReferencesUnavailable:
+            report["budget_links_unavailable"] = True
     references = references or CorpusReferences()
     drop_proposed_refs(parsed.units)
     if parsed.units and links(source):

@@ -224,5 +224,7 @@ def test_closed_labels_and_common_domain_words_are_not_people() -> None:
     p, _ = make(("PERSON", "Cadena"))
     out = p.apply("Cadena de clínicas. Lo revisó Cadena. Firma: Cadena. Cadena aprobó.", source_name="s", source_id="r").text
     assert out.startswith("Cadena de clínicas. Lo revisó ") and out.count("Cadena") == 1
+    out = p.apply("Cadena con cientos de almacenes. Cadena de Acme aprobó. Cadena en la reunión pidió.", source_name="s", source_id="r").text
+    assert out.startswith("Cadena con cientos") and out.count("Cadena") == 1  # Ante la duda es un apellido.
     p, _ = make(("PERSON", "Banca"))
     assert "Banca" not in p.apply("Firma Banca hoy", source_name="s", source_id="r").text  # La etiqueta va en minúsculas.

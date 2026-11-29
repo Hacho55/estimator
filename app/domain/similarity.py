@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 NORM_TOLERANCE = 1e-3  # Los vectores del proxy llegan con norma 0,9995–1,0006 (medido, nov-2026).
 
@@ -19,13 +19,26 @@ def _check(a: Sequence[float], b: Sequence[float]) -> None:
         raise VectorError("vector vacío o con valores no finitos")
 
 
+def _fsum(values: Iterable[float]) -> float:
+    try:
+        return math.fsum(values)
+    except (OverflowError, ValueError):  # Se sale de rango o suma infinitos de signo contrario.
+        return math.nan
+
+
+def _finite(value: float) -> float:
+    if not math.isfinite(value):
+        raise VectorError("los componentes son demasiado grandes para compararlos")
+    return value
+
+
 def dot_product(a: Sequence[float], b: Sequence[float]) -> float:
     _check(a, b)
-    return math.fsum(x * y for x, y in zip(a, b, strict=True))
+    return _finite(_fsum(x * y for x, y in zip(a, b, strict=True)))
 
 
 def norm(vector: Sequence[float]) -> float:
-    return math.sqrt(math.fsum(x * x for x in vector))
+    return math.sqrt(_fsum(x * x for x in vector))
 
 
 def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
@@ -33,12 +46,12 @@ def cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
     length = norm(a) * norm(b)
     if length == 0:
         raise VectorError("la similitud de un vector nulo no existe")
-    return dot_product(a, b) / length
+    return _finite(dot_product(a, b) / length if math.isfinite(length) else math.nan)
 
 
 def euclidean_distance(a: Sequence[float], b: Sequence[float]) -> float:
     _check(a, b)
-    return math.sqrt(math.fsum((x - y) ** 2 for x, y in zip(a, b, strict=True)))
+    return _finite(math.sqrt(_fsum((x - y) * (x - y) for x, y in zip(a, b, strict=True))))
 
 
 def normalize(vector: Sequence[float]) -> list[float]:

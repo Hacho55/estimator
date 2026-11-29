@@ -11,8 +11,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import random
 import sys
+from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
@@ -34,7 +36,7 @@ from app.schemas.retrieval_eval import RetrievalRun  # noqa: E402
 from evals.retrieval_corpora import TENDERS as TENDER_FOLDER  # noqa: E402
 from evals.retrieval_corpora import CorpusMissing, EvalCorpus, Tender, iter_tenders, load_classes, load_tenders  # noqa: E402
 from scripts.compare_chunkers import load_documents  # noqa: E402
-from scripts.eval_retrieval import BUDGETS, bm25_retriever, vector_retriever  # noqa: E402
+from scripts.eval_retrieval import BUDGETS, bm25_retriever, corpus_revision, vector_retriever  # noqa: E402
 
 OUTPUT = ROOT / "experiments" / "results" / "session7.json"
 SMALL = "openrouter/openai/text-embedding-3-small"
@@ -60,21 +62,25 @@ def score(search: Retriever, corpus: EvalCorpus, chunks: list[Chunk], strategy: 
                     chunks=len(chunks), corpus=corpus_digest(corpus.sources), budgets=BUDGETS)
 
 
-async def vector(corpus: EvalCorpus, chunks: list[Chunk], strategy: str, model: str = "small-1536") -> tuple[RetrievalRun, int]:
+async def vector(
+    corpus: EvalCorpus, chunks: list[Chunk], strategy: str, model: str = "small-1536", *, revision: int | None = None,
+) -> tuple[RetrievalRun, int]:
     identity, dimensions = MODELS[model]
-    search, spent = await vector_retriever(corpus, chunks, dimensions, identity=identity)
+    search, spent = await vector_retriever(corpus, chunks, dimensions, identity=identity, revision=revision)
     return score(search, corpus, chunks, strategy, model), spent.input_tokens
 
 
 # ----------------------------------------------------------------------------- D · licitaciones
 
 
-async def e1_e6(corpus: EvalCorpus) -> dict:
-    """¿Aporta la vectorial sobre BM25? ¿Qué modelo y dimensión?"""
+async def e1_e6(corpus: EvalCorpus, models: Sequence[str] = tuple(MODELS)) -> dict:
+    """E1: ¿aporta la vectorial sobre BM25? E6: ¿qué modelo y dimensión? Solo E1 no paga los demás modelos."""
+    if not corpus.questions:
+        raise CorpusMissing(f"el corpus «{corpus.name}» no tiene preguntas evaluables")
     result = build("whole").chunk(corpus.sources)
     bm25 = score(bm25_retriever(result.chunks), corpus, result.chunks, result.strategy, "bm25")
     rows, tokens, runs = [row(bm25)], 0, {}
-    for name in MODELS:
+    for name in models:
         run, used = await vector(corpus, result.chunks, result.strategy, name)
         rows.append(row(run))
         runs[name] = run
@@ -88,7 +94,7 @@ async def e1_e6(corpus: EvalCorpus) -> dict:
     return {
         "rows": rows, "tokens": tokens, "vector_better": better, "bm25_better": worse, "equal": len(small) - better - worse,
         "oracle_precision@5": round(either, 4),
-        "bootstrap_vs_small": {n: bootstrap(runs[n], runs["small-1536"]) for n in MODELS if n != "small-1536"},
+        "bootstrap_vs_small": {n: bootstrap(runs[n], runs["small-1536"]) for n in models if n != "small-1536"},
         "bootstrap_small_vs_bm25": bootstrap(runs["small-1536"], bm25),
     }
 
@@ -186,6 +192,7 @@ async def e3_e4() -> dict:
     """¿Cifras en el texto? ¿Cabecera? Sobre el histórico, con BM25 y con vectores."""
     rows, tokens = [], 0
     for label, options in (("base", RenderOptions()), ("con cifras", RenderOptions(figures=True)), ("sin cabecera", RenderOptions(header=False))):
+        revision = corpus_revision()  # Antes de leer el histórico: un olvido a partir de aquí se nota.
         sources, own, others = history(options)
         for name in ("whole", "structural"):
             result = build(name, options).chunk(sources)
@@ -193,7 +200,7 @@ async def e3_e4() -> dict:
                 corpus = EvalCorpus("history", sources, questions, local_only=False)
                 run = score(bm25_retriever(result.chunks), corpus, result.chunks, result.strategy, "bm25")
                 rows.append({"render": label, "golden": kind, **row(run)})
-                run, used = await vector(corpus, result.chunks, result.strategy)
+                run, used = await vector(corpus, result.chunks, result.strategy, revision=revision)
                 rows.append({"render": label, "golden": kind, **row(run)})
                 tokens += used
     return {"rows": rows, "tokens": tokens}
@@ -205,6 +212,8 @@ async def e3_e4() -> dict:
 def e2_e7() -> dict:
     """¿Qué estrategia y qué tamaño? ¿Segmentar por temas mejora al corte fijo? Solo BM25: las clases no salen del equipo."""
     corpus = load_classes()
+    if not corpus.questions:
+        raise CorpusMissing(f"el corpus «{corpus.name}» no tiene preguntas evaluables")
     rows = []
     for name, params in [
         *(("fixed", {"size": s}) for s in (128, 256, 512)), *(("recursive", {"size": s}) for s in (64, 128, 256, 512, 1024)),
@@ -220,7 +229,8 @@ async def run(only: set[str]) -> dict:
     if not only or only & {"e2", "e7"}:
         out["e2_e7"] = e2_e7()
     if not only or only & {"e1", "e6"}:
-        out["e1_e6"] = await e1_e6(load_tenders())
+        both = not only or "e6" in only
+        out["e1_e6" if both else "e1"] = await e1_e6(load_tenders(), tuple(MODELS) if both else ("small-1536",))
     if not only or "e5" in only:
         archives = sorted(TENDER_FOLDER.glob("*.zip"))
         if not archives:
@@ -238,10 +248,13 @@ def main(argv: list[str] | None = None) -> int:
     only = {name.strip() for name in args.only.split(",") if name.strip()}
     if unknown := only - {f"e{n}" for n in range(1, 8)}:
         parser.error(f"experimentos desconocidos: {', '.join(sorted(unknown))}")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)  # Antes de pagar nada.
     results = asyncio.run(run(only))
     stored = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     stored.pop("date", None)
-    OUTPUT.write_text(json.dumps({**stored, **results}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    draft = OUTPUT.with_suffix(".tmp")
+    draft.write_text(json.dumps({**stored, **results}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    os.replace(draft, OUTPUT)
     print(json.dumps(results, ensure_ascii=False, indent=1))
     return 0
 

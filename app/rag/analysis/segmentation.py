@@ -34,7 +34,7 @@ def depths(scores: Sequence[float]) -> list[float]:
 
 def boundaries(scores: Sequence[float], sizes: Sequence[int], *, minimum: int, maximum: int, pct: float) -> list[int]:
     """Índices donde empieza cada segmento (sin el 0). Corta en los valles por encima del percentil, del más hondo al menos,
-    respetando ``minimum`` tokens; después parte lo que pase de ``maximum`` por su hueco más hondo."""
+    respetando ``minimum`` tokens; después parte lo que pase de ``maximum`` por su hueco más hondo, y el mínimo si se puede."""
     if len(sizes) != len(scores) + 1:
         raise ValueError("hace falta un tamaño por unidad y una similitud por hueco")
     depth = depths(scores)
@@ -52,12 +52,16 @@ def boundaries(scores: Sequence[float], sizes: Sequence[int], *, minimum: int, m
             break
         at = i + 1
         before, after = max(c for c in cuts if c <= at), min(c for c in cuts if c >= at)
-        if before < at < after and weight(before, at) >= minimum and weight(at, after) >= minimum:
+        if not (before < at < after and weight(before, at) >= minimum and weight(at, after) >= minimum):
+            continue
+        # Un valle no puede dejar un lado que luego sea imposible de partir dentro de los límites.
+        ahead, behind = _reachable(before, after, weight, minimum, maximum)
+        if after not in ahead or (at in ahead and at in behind):
             cuts = sorted([*cuts, at])
-    return _limit(cuts, depth, weight, maximum)[1:-1]
+    return _limit(cuts, depth, weight, minimum, maximum)[1:-1]
 
 
-def _limit(cuts: list[int], depth: Sequence[float], weight: Callable[[int, int], int], maximum: int) -> list[int]:
+def _limit(cuts: list[int], depth: Sequence[float], weight: Callable[[int, int], int], minimum: int, maximum: int) -> list[int]:
     pending = list(zip(cuts, cuts[1:], strict=False))
     done = {cuts[0], cuts[-1], *cuts}
     while pending:
@@ -65,10 +69,39 @@ def _limit(cuts: list[int], depth: Sequence[float], weight: Callable[[int, int],
         if weight(start, end) <= maximum or end - start < 2:
             continue
         middle = (start + end) / 2
-        at = max(range(start + 1, end), key=lambda c: (depth[c - 1], -abs(c - middle), -c))
+        # Cortes desde los que aún se puede partir todo dentro de mínimo y máximo; si no los hay, los que respetan el mínimo;
+        # y si tampoco, manda el máximo.
+        ahead, behind = _reachable(start, end, weight, minimum, maximum)
+        allowed = [c for c in range(start + 1, end) if c in ahead and c in behind]
+        allowed = allowed or [c for c in range(start + 1, end) if min(weight(start, c), weight(c, end)) >= minimum]
+        at = max(allowed or range(start + 1, end), key=lambda c: (depth[c - 1], -abs(c - middle), -c))
         done.add(at)
         pending += [(start, at), (at, end)]
     return sorted(done)
+
+
+def _reachable(start: int, end: int, weight: Callable[[int, int], int], minimum: int, maximum: int) -> tuple[set[int], set[int]]:
+    """Posiciones a las que se llega desde el principio, y desde las que se llega al final, con trozos válidos."""
+
+    def valid(a: int, b: int) -> bool:
+        return weight(a, b) >= minimum and (weight(a, b) <= maximum or b - a == 1)  # Una unidad no se parte aquí.
+
+    ahead, behind = {start}, {end}
+    for b in range(start + 1, end + 1):
+        a = b - 1
+        while a >= start and (weight(a, b) <= maximum or b - a == 1):
+            if a in ahead and valid(a, b):
+                ahead.add(b)
+                break
+            a -= 1
+    for a in range(end - 1, start - 1, -1):
+        b = a + 1
+        while b <= end and (weight(a, b) <= maximum or b - a == 1):
+            if b in behind and valid(a, b):
+                behind.add(a)
+                break
+            b += 1
+    return ahead, behind
 
 
 # ----------------------------------------------------------------------------- dos similitudes

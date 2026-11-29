@@ -11,7 +11,6 @@ import json
 import random
 import re
 import zipfile
-from bisect import bisect_left, bisect_right
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -84,12 +83,12 @@ def parse_notes(markdown: str) -> list[tuple[str, list[float]]]:
 
 def relevant_cues(cues: list[tuple[float, float, str]], stamps: list[float], prefix: str) -> set[str]:
     """Intervenciones a menos de un minuto de alguno de los momentos citados."""
-    starts, ends = [c[0] for c in cues], [c[1] for c in cues]
-    found: set[str] = set()
-    for stamp in stamps:
-        first, last = bisect_left(ends, stamp - TOLERANCE_SECONDS), bisect_right(starts, stamp + TOLERANCE_SECONDS)
-        found |= {f"{prefix}:{i:05d}" for i in range(first, last)}
-    return found
+    # Recorrido entero: los finales no tienen por qué ir en orden (dos personas hablan a la vez).
+    return {
+        f"{prefix}:{i:05d}"
+        for i, (start, end, _) in enumerate(cues)
+        if any(start <= stamp + TOLERANCE_SECONDS and end >= stamp - TOLERANCE_SECONDS for stamp in stamps)
+    }
 
 
 def load_classes(transcripts: Path = TRANSCRIPTS, notes: Path = NOTES, options: RenderOptions | None = None) -> EvalCorpus:
@@ -147,18 +146,27 @@ def _child_text(element: ElementTree.Element, name: str) -> str:
 
 def iter_tenders(archive: Path) -> Iterator[Tender]:
     """Última versión de cada licitación TIC (CPV 72 o 48), en orden estable."""
-    latest: dict[str, tuple[str, Tender | None]] = {}
+    latest: dict[str, tuple[datetime, Tender | None]] = {}
     with zipfile.ZipFile(archive) as bundle:
         for name in sorted(n for n in bundle.namelist() if n.endswith(".atom")):
             with bundle.open(name) as handle:
                 for entry in safe_iterparse(handle):  # Dato no confiable: sin DOCTYPE ni entidades.
                     if _local(entry) != "entry":
                         continue
-                    uid, updated = _child_text(entry, "id"), _child_text(entry, "updated")
+                    uid, updated = _child_text(entry, "id"), _instant(_child_text(entry, "updated"))
                     # Primero la versión más reciente y luego el filtro: una corrección puede sacarla de TIC.
                     if uid and (uid not in latest or updated >= latest[uid][0]):
                         latest[uid] = (updated, _tender(entry))
     yield from (tender for _, (_, tender) in sorted(latest.items()) if tender is not None)
+
+
+def _instant(text: str) -> datetime:
+    """Fecha Atom como instante: comparada como texto, la zona horaria cambia el orden. Sin fecha legible, la más antigua."""
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        return datetime.min.replace(tzinfo=UTC)
+    return moment if moment.tzinfo else moment.replace(tzinfo=UTC)
 
 
 def _tender(entry: ElementTree.Element) -> Tender | None:

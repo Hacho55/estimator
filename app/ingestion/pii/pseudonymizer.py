@@ -20,7 +20,7 @@ from typing import Any
 import structlog
 
 from app.config import get_settings
-from app.domain.labels import COMMON_WORDS, KNOWN_LABELS
+from app.domain.labels import AMBIGUOUS_WORDS, COMMON_WORDS, KNOWN_LABELS
 from app.ingestion.pii.clients import ORGANIZATION, PERSON, ClientDirectory, affiliations
 from app.ingestion.pii.hashing import budget_ref, value_hmac
 from app.persistence.repositories import MappingStore
@@ -106,6 +106,9 @@ def _regex_spans(text: str) -> list[Span]:
 
 _PHRASE_START = re.compile(r"(?:^|[.:;,(]\s*|\n)$")
 _PREPOSITION_NEXT = re.compile(r"\s+(?:de|del|con|en|para)\b")
+# «Cadena de clínicas», pero no «Cadena de Acme» ni «Cadena en la reunión»: de una palabra que también es apellido solo vale
+# un complemento en minúscula o una cantidad.
+_NOUN_NEXT = re.compile(r"\s+(?:de\s+[a-záéíóúüñ\d]|con\s+(?:\d|(?:unos|unas|varios|varias|decenas|cientos|miles|más)\b))")
 
 
 def _is_not_a_name(text: str, start: int, end: int) -> bool:
@@ -114,8 +117,10 @@ def _is_not_a_name(text: str, start: int, end: int) -> bool:
     value = text[start:end]
     if detector.is_tech_term(value) or value in KNOWN_LABELS:
         return True
-    opens = bool(_PHRASE_START.search(text[:start])) and bool(_PREPOSITION_NEXT.match(text, end))
-    return opens and value.casefold() in COMMON_WORDS
+    word = value.casefold()
+    if word not in COMMON_WORDS | AMBIGUOUS_WORDS or not _PHRASE_START.search(text[:start]):
+        return False
+    return bool((_NOUN_NEXT if word in AMBIGUOUS_WORDS else _PREPOSITION_NEXT).match(text, end))
 
 
 def _spans(text: str, analyzer: Analyzer, threshold: float, clients: ClientDirectory) -> list[Span]:

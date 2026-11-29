@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import math
 import re
+import sqlite3
+from array import array
+from contextlib import closing
 from types import SimpleNamespace
 
 import httpx
@@ -14,8 +16,10 @@ from pydantic import ValidationError
 
 from app.config import get_settings
 from app.domain import similarity
-from app.errors import EmbeddingInputError, InvalidEmbeddingsError, LLMUnavailableError
+from app.errors import EmbeddingInputError, InvalidEmbeddingsError, LLMUnavailableError, spent_before
 from app.ingestion.pii import Pseudonymizer, forget_subject
+from app.ingestion.pii import forget as forget_module
+from app.ingestion.pii.hashing import value_hmac
 from app.persistence.repositories import InMemoryMappingStore
 from app.rag.chunking import registry
 from app.rag.chunking.source import build_sources
@@ -171,6 +175,9 @@ async def test_texts_that_do_not_fit_fail_before_paying(proxy) -> None:
     for bad in ("", "   ", "palabra " * 9000):
         with pytest.raises(EmbeddingInputError):
             await llm_client.embed_many(["bueno", bad])
+    for dimensions in (0, -1, True):
+        with pytest.raises(EmbeddingInputError):
+            await llm_client.embed_many(["bueno"], dimensions=dimensions)
     assert fake.calls == []
     assert (await llm_client.embed_many([])).vectors == []
 
@@ -183,9 +190,10 @@ async def test_an_unknown_cost_is_not_invented(proxy, cost) -> None:
 
 async def test_a_bad_batch_stops_before_paying_the_next(proxy) -> None:
     fake = proxy(mutate=lambda data: [SimpleNamespace(index=d.index, embedding=[2 * x for x in d.embedding]) for d in data])
-    with pytest.raises(InvalidEmbeddingsError):
+    with pytest.raises(InvalidEmbeddingsError) as error:
         await llm_client.embed_many([f"texto {n}" for n in range(250)])
     assert len(fake.calls) == 1
+    assert spent_before(error.value) == (1, 0.001)  # Rechazado, pero pagado.
 
 
 async def test_batches_served_by_different_models_are_rejected(proxy) -> None:
@@ -210,6 +218,14 @@ async def test_a_single_text_uses_the_same_checks(proxy) -> None:
     assert await llm_client.embed("hola") == pytest.approx(unit(4))
 
 
+@pytest.mark.parametrize("measure", [similarity.cosine_similarity, similarity.dot_product, similarity.euclidean_distance])
+def test_an_overflow_is_an_error_and_never_a_nan(measure) -> None:
+    with pytest.raises(similarity.VectorError):
+        measure([1e200, 1e200], [-1e200, 1e200])
+    with pytest.raises(similarity.VectorError):
+        similarity.normalize([1e200, 1e200])
+
+
 # ----------------------------------------------------------------------------- caché y embedder
 
 IDENTITY = EmbeddingIdentity(model="m", dimensions=DIMS)
@@ -217,6 +233,11 @@ IDENTITY = EmbeddingIdentity(model="m", dimensions=DIMS)
 
 def chunks():
     return registry.build("structural").chunk(build_sources(corpus())).chunks
+
+
+async def embed_now(cache: VectorCache, embed_many, many):
+    """Como quien orquesta: la revisión, antes de embeber."""
+    return await Embedder(embed_many, IDENTITY, cache=cache).embed(many, revision=cache.revision())
 
 
 def counting(identity: EmbeddingIdentity = IDENTITY):
@@ -232,9 +253,9 @@ def counting(identity: EmbeddingIdentity = IDENTITY):
 async def test_repeated_texts_are_embedded_once_and_the_second_run_is_free(tmp_path) -> None:
     embed_many, seen = counting()
     many = chunks()
-    first = await Embedder(embed_many, IDENTITY, cache=VectorCache(tmp_path)).embed([*many, *many])
+    first = await embed_now(VectorCache(tmp_path), embed_many, [*many, *many])
     assert len(seen[0]) == len({c.text for c in many}) == first.embedded and len(first.chunks) == 2 * len(many)
-    second = await Embedder(embed_many, IDENTITY, cache=VectorCache(tmp_path)).embed(many)
+    second = await embed_now(VectorCache(tmp_path), embed_many, many)
     assert len(seen) == 1 and (second.embedded, second.cached, second.cost_usd, second.calls) == (0, first.embedded, 0.0, 0)
     for a, b in zip(first.chunks, second.chunks, strict=False):
         assert a.chunk == b.chunk and b.embedding == pytest.approx(a.embedding, abs=1e-6)
@@ -243,7 +264,7 @@ async def test_repeated_texts_are_embedded_once_and_the_second_run_is_free(tmp_p
 async def test_another_model_or_dimension_never_reuses_a_vector(tmp_path) -> None:
     cache = VectorCache(tmp_path)
     embed_many, _ = counting()
-    await Embedder(embed_many, IDENTITY, cache=cache).embed(chunks())
+    await embed_now(cache, embed_many, chunks())
     text = chunks()[0].text
     assert cache.get(IDENTITY, [text])
     for other in (EmbeddingIdentity(model="otro", dimensions=DIMS), EmbeddingIdentity(model="m", dimensions=DIMS + 1)):
@@ -254,7 +275,7 @@ async def test_vectors_of_another_identity_are_neither_returned_nor_stored(tmp_p
     cache = VectorCache(tmp_path)
     embed_many, _ = counting(EmbeddingIdentity(model="otro", dimensions=DIMS))
     with pytest.raises(IdentityMismatch):
-        await Embedder(embed_many, IDENTITY, cache=cache).embed(chunks())
+        await embed_now(cache, embed_many, chunks())
     assert cache.count() == 0
 
 
@@ -262,7 +283,7 @@ async def test_the_cache_stores_no_text_and_prunes_what_nobody_uses(tmp_path) ->
     cache = VectorCache(tmp_path)
     embed_many, _ = counting()
     many = chunks()
-    await Embedder(embed_many, IDENTITY, cache=cache).embed(many)
+    await embed_now(cache, embed_many, many)
     raw = cache.path.read_bytes()
     assert b"Prototipo" not in raw and b"Sector" not in raw
     removed = cache.prune(vector_key(IDENTITY, c.text) for c in many if c.metadata.kind == "budget")
@@ -274,7 +295,7 @@ async def test_forgetting_an_original_deletes_its_vectors_even_if_shared(tmp_pat
     embed_many, _ = counting()
     twins = [budget(f"s:{n}:signed", source_id=f"ref-00000000000{n}") for n in (1, 2)]
     many = registry.build("whole").chunk(build_sources(twins)).chunks
-    await Embedder(embed_many, IDENTITY, cache=cache).embed(many)
+    await embed_now(cache, embed_many, many)
     assert cache.count() == 1  # Mismo texto: un solo vector.
     assert cache.forget_sources(["ref-000000000001"], dry_run=True) == 1 and cache.count() == 1
     key = vector_key(IDENTITY, many[0].text).encode()
@@ -284,16 +305,17 @@ async def test_forgetting_an_original_deletes_its_vectors_even_if_shared(tmp_pat
     assert cache.forget_sources(["ref-000000000001"]) == 0 and cache.forget_sources([]) == 0
 
 
-async def test_a_vector_remembers_its_owners_after_they_are_gone(tmp_path) -> None:
+@pytest.mark.parametrize("forgotten", [1, 2])
+async def test_a_vector_remembers_its_owners_after_they_are_gone(tmp_path, forgotten) -> None:
     """Dos originales comparten vector; aunque uno desaparezca del corpus, su olvido lo alcanza. También si llegó por caché."""
     cache = VectorCache(tmp_path)
     embed_many, seen = counting()
     for n in (1, 2):
         one = registry.build("whole").chunk(build_sources([budget(f"s:{n}:signed", source_id=f"ref-00000000000{n}")])).chunks
-        await Embedder(embed_many, IDENTITY, cache=cache).embed(one)
+        await embed_now(cache, embed_many, one)
     assert len(seen) == 1
     assert cache.prune([vector_key(IDENTITY, one[0].text)]) == 0  # El vector sigue vigente para el segundo.
-    assert cache.forget_sources(["ref-000000000001"]) == 1 and cache.count() == 0
+    assert cache.forget_sources([f"ref-00000000000{forgotten}"]) == 1 and cache.count() == 0
 
 
 @pytest.mark.parametrize("first_run", [False, True])
@@ -301,7 +323,7 @@ async def test_a_forget_during_the_call_discards_the_late_vectors(tmp_path, firs
     cache = VectorCache(tmp_path)
     embed_many, _ = counting()
     if not first_run:
-        await Embedder(embed_many, IDENTITY, cache=cache).embed(chunks())
+        await embed_now(cache, embed_many, chunks())
     late = registry.build("whole").chunk(build_sources([budget()])).chunks
 
     async def forgets_meanwhile(texts):
@@ -309,8 +331,93 @@ async def test_a_forget_during_the_call_discards_the_late_vectors(tmp_path, firs
         return await embed_many(texts)
 
     with pytest.raises(StaleCorpus):
-        await Embedder(forgets_meanwhile, IDENTITY, cache=cache).embed(late)
+        await embed_now(cache, forgets_meanwhile, late)
     assert cache.get(IDENTITY, [late[0].text]) == {}
+
+
+async def test_a_forget_between_reading_and_embedding_sends_nothing(tmp_path) -> None:
+    """La revisión es la de antes de leer los documentos: leída al embeber, el vector del texto ya olvidado se guardaría."""
+    cache = VectorCache(tmp_path)
+    embed_many, seen = counting()
+    before = cache.revision()
+    late = registry.build("whole").chunk(build_sources([budget()])).chunks
+    cache.forget_sources([late[0].metadata.source_id])
+    with pytest.raises(StaleCorpus):
+        await Embedder(embed_many, IDENTITY, cache=cache).embed(late, revision=before)
+    with pytest.raises(ValueError, match="revisión"):
+        await Embedder(embed_many, IDENTITY, cache=cache).embed(late)
+    assert seen == [] and cache.count() == 0
+
+
+def test_two_originals_with_the_same_document_are_both_owners(tmp_path) -> None:
+    for gone in ("ref-a", "ref-b"):
+        cache = VectorCache(tmp_path / gone)
+        cache.put(IDENTITY, {"x": unit(1)}, [("x", "ref-a", "1"), ("x", "ref-b", "1")], revision=0)
+        assert cache.forget_sources([gone]) == 1
+        with pytest.raises(ValueError, match="sin dueño"):
+            cache.put(IDENTITY, {"y": unit(2)}, [("otro", "ref-a", "1")], revision=1)
+        assert cache.count() == 0
+
+
+def test_a_cache_from_the_first_version_keeps_its_owners_and_drops_the_rest(tmp_path) -> None:
+    key, orphan = vector_key(IDENTITY, "x"), vector_key(IDENTITY, "y")
+    with closing(sqlite3.connect(tmp_path / "vectors.sqlite3")) as old, old:
+        old.executescript(
+            "CREATE TABLE vectors (key TEXT PRIMARY KEY, dimensions INTEGER NOT NULL, vector BLOB NOT NULL);"
+            "CREATE TABLE uses (key TEXT NOT NULL, source_id TEXT NOT NULL, document_id TEXT NOT NULL, PRIMARY KEY (key, document_id));"
+            "CREATE INDEX ix_uses_source ON uses (source_id);"
+            "CREATE TABLE revision (id INTEGER PRIMARY KEY CHECK (id = 1), value INTEGER NOT NULL); INSERT INTO revision VALUES (1, 3);"
+        )
+        blob = array("f", unit(1)).tobytes()
+        old.executemany("INSERT INTO vectors VALUES (?, ?, ?)", [(key, DIMS, blob), (orphan, DIMS, blob)])
+        old.execute("INSERT INTO uses VALUES (?, 'ref-a', 'd')", (key,))
+    cache = VectorCache(tmp_path)
+    assert cache.revision() == 3 and cache.count() == 1 and set(cache.get(IDENTITY, ["x", "y"])) == {"x"}
+    cache.put(IDENTITY, {}, [("x", "ref-b", "d")], revision=3)
+    assert cache.forget_sources(["ref-b"]) == 1 and cache.revision() == 4
+
+
+def test_a_damaged_vector_is_a_miss_and_a_locked_preview_is_not_a_zero(tmp_path) -> None:
+    cache = VectorCache(tmp_path)
+    cache.put(IDENTITY, {"x": unit(1)}, [("x", "ref-a", "1")], revision=0)
+    with closing(sqlite3.connect(cache.path)) as raw, raw:
+        raw.execute("UPDATE vectors SET vector = ?", (array("f", [math.nan] * DIMS).tobytes(),))
+    assert cache.get(IDENTITY, ["x"]) == {}
+    cache.path.write_bytes(b"esto no es una base de datos" * 40)
+    with pytest.raises(sqlite3.DatabaseError):
+        cache.forget_sources(["ref-a"], dry_run=True)
+
+
+async def test_what_was_read_in_the_middle_of_a_forget_is_not_stored(tmp_path, monkeypatch) -> None:
+    """Entre borrar los vectores y reescribir los documentos, un lector ve la revisión nueva y el texto antiguo."""
+    documents = tmp_path / "ingestion" / "documents"
+    documents.mkdir(parents=True)
+    monkeypatch.setenv("INGESTION_DOCUMENTS_DIR", str(documents))
+    get_settings.cache_clear()
+    store, cache, read = PersistentStore(), VectorCache(cache_dir(documents)), []
+    digest = value_hmac("PERSON", "Laura Fernández")
+    row = store.get_or_create("PERSON", digest, lambda _n: "Nombre Falso", {"source_name": "s", "source_id": "ref-1"})
+    (documents / "s.jsonl").write_text("", encoding="utf-8")
+    monkeypatch.setattr(forget_module, "_purge_documents", lambda *_a, **_k: read.append(cache.revision()))
+    cache.revision()
+    forget_subject(["Laura Fernández"], store=store, operator="dpo")
+    assert row.pseudonym and len(read) == 1
+    with pytest.raises(StaleCorpus):
+        cache.put(IDENTITY, {"x": unit(1)}, [("x", "ref-1", "d")], revision=read[0])
+
+
+def test_the_cache_is_private_and_a_link_does_not_hide_it(tmp_path) -> None:
+    real, link = tmp_path / "a" / "documents", tmp_path / "b" / "docs"
+    real.mkdir(parents=True)
+    link.parent.mkdir()
+    link.symlink_to(real)
+    assert cache_dir(link) == cache_dir(real)
+    cache = VectorCache(cache_dir(link))
+    cache.revision()
+    assert cache.path.stat().st_mode & 0o077 == 0
+    cache.path.chmod(0o644)
+    cache.revision()
+    assert cache.path.stat().st_mode & 0o077 == 0
 
 
 async def test_a_failed_call_leaves_nothing_to_forget_and_a_preview_creates_nothing(tmp_path) -> None:
@@ -319,10 +426,11 @@ async def test_a_failed_call_leaves_nothing_to_forget_and_a_preview_creates_noth
     async def fails(_texts):
         raise LLMUnavailableError("caído")
 
+    assert cache.forget_sources(["x"], dry_run=True) == 0 and not cache.path.exists()
     with pytest.raises(LLMUnavailableError):
-        await Embedder(fails, IDENTITY, cache=cache).embed(chunks())
-    assert cache.forget_sources([chunks()[0].metadata.source_id], dry_run=True) == 0 and not cache.path.exists()
-    cache.path.parent.mkdir(parents=True)
+        await embed_now(cache, fails, chunks())
+    assert cache.count() == 0
+    cache.path.unlink()
     cache.path.touch()
     assert cache.forget_sources(["x"], dry_run=True) == 0 and cache.path.read_bytes() == b""
 
@@ -357,11 +465,14 @@ async def test_the_right_to_be_forgotten_reaches_the_vectors(tmp_path, monkeypat
     (documents / "s.jsonl").write_text("".join(d.model_dump_json() + "\n" for d in (target, other)), encoding="utf-8")
     cache = VectorCache(cache_dir(documents))
     embed_many, _ = counting()
-    await Embedder(embed_many, IDENTITY, cache=cache).embed(registry.build("whole").chunk(build_sources([target, other])).chunks)
+    await embed_now(cache, embed_many, registry.build("whole").chunk(build_sources([target, other])).chunks)
     assert cache.count() == 2
+    beside = VectorCache(cache.path.parent.parent / "eval")  # Otra caché derivada del mismo corpus.
+    await embed_now(beside, embed_many, registry.build("whole").chunk(build_sources([target])).chunks)
     options = {"store": store, "operator": "dpo", "skip_documents": skip_documents}
     preview = forget_subject([name], dry_run=True, **options)
-    assert preview.vectors_removed == 1 and cache.count() == 2
+    assert preview.vectors_removed == 2 and cache.count() == 2 and beside.count() == 1
     report = forget_subject([name], **options)
-    assert report.vectors_removed == 1 and report.mappings_deleted == 1 and cache.count() == 1
-    assert json.loads(json.dumps(report.vectors_removed)) == 1
+    assert report.vectors_removed == 2 and report.mappings_deleted == 1 and cache.count() == 1 and beside.count() == 0
+    left = (documents / "s.jsonl").read_text(encoding="utf-8")
+    assert ("s:1:signed" in left) is skip_documents and "s:2:signed" in left

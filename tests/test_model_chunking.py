@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import subprocess
@@ -13,7 +14,7 @@ import pytest
 
 from app.config import get_settings
 from app.domain.similarity import normalize
-from app.errors import LLMUnavailableError
+from app.errors import InvalidEmbeddingsError, LLMUnavailableError
 from app.prompts.loader import render_chunking_prompt
 from app.rag.analysis import segmentation
 from app.rag.chunking import model_strategies, registry
@@ -35,7 +36,7 @@ from app.schemas.embedding import EmbeddingBatch, EmbeddingIdentity
 from app.services import chunking_model, llm_client
 from evals import retrieval_corpora
 from scripts import eval_retrieval
-from tests.test_chunking import BUDGET, budget, corpus, turn
+from tests.test_chunking import BUDGET, budget, corpus, document, turn
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
@@ -56,6 +57,10 @@ async def topic_vectors(texts: list[str]) -> EmbeddingBatch:
     vectors = [normalize([0.1 + sum(w in text for w in key.split()) for key in keys]) for text in texts]
     identity = EmbeddingIdentity(model="m", dimensions=3)
     return EmbeddingBatch(identity=identity, vectors=vectors, input_tokens=len(texts), cost_usd=0.001, calls=1, latency_ms=1)
+
+
+def section(text: str, number: int):
+    return document(f"s:p:sec-{number:04d}", text, "docx", title="Propuesta: App", section_title=f"Parte {number}")
 
 
 def asker(answer):
@@ -82,6 +87,13 @@ def test_short_segments_are_not_cut_and_long_ones_always_are() -> None:
     assert segmentation.boundaries(scores, [10] * 6, minimum=30, maximum=10_000, pct=0) == []  # 20 y 40 tokens: uno no llega.
     cuts = [0, *segmentation.boundaries([0.5] * 9, [100] * 10, minimum=50, maximum=250, pct=80), 10]
     assert all((b - a) * 100 <= 250 for a, b in zip(cuts, cuts[1:], strict=False))
+    valley = segmentation.boundaries([1, 1, 0, 1, 1], [60] * 6, minimum=100, maximum=160, pct=80)
+    assert valley == [2, 4]  # El valle del medio dejaría 180 a cada lado, que solo se parte en 120 y 60.
+    flat = [0, *segmentation.boundaries([0.5] * 5, [60] * 6, minimum=100, maximum=150, pct=80), 6]
+    assert flat == [0, 2, 4, 6]  # Partir por la mitad dejaría después trozos de 60.
+    # El hueco más hondo dejaría un trozo por debajo del mínimo: se corta donde caben los dos.
+    assert segmentation.boundaries([0.1, 0.9, 0.5, 0.9], [10, 90, 100, 100, 100], minimum=50, maximum=300, pct=80) == [3]
+    assert segmentation.boundaries([0.1], [10, 300], minimum=50, maximum=300, pct=80) == [1]  # Sin corte posible, manda el máximo.
     assert segmentation.boundaries([], [10_000], minimum=1, maximum=10, pct=80) == []  # Una unidad no se parte aquí.
     with pytest.raises(ValueError):
         segmentation.boundaries([0.1], [1], minimum=1, maximum=2, pct=80)
@@ -189,7 +201,65 @@ async def test_embedding_failures_fall_back_to_words_and_are_counted() -> None:
 
     for chunker in (TopicChunker(down, minimum=60), SemanticChunker(down)):
         result = await chunker.run(meeting("pagos", "hotel"))
-        assert result.degraded == 1 and result.chunks and result.extra_cost_usd is None
+        assert result.degraded == 1 and result.chunks and result.extra_cost_usd is None and result.extra_api_calls == 0
+
+    async def rejected(_texts):
+        error = InvalidEmbeddingsError("sin normalizar")
+        error.attempted_calls, error.known_cost_usd = 2, 0.2
+        raise error
+
+    result = await TopicChunker(rejected, max_cost_usd=1).run(meeting("pagos", "hotel"))
+    assert result.extra_api_calls == 2
+    with pytest.raises(CostExceeded):  # Lo que costó la respuesta rechazada también cuenta para el tope.
+        await TopicChunker(rejected, max_cost_usd=0.10).run(meeting("pagos", "hotel"))
+
+
+async def test_the_money_cap_stops_new_calls_while_others_are_in_flight() -> None:
+    (big,) = meeting("pagos", each=40)
+    release, started = asyncio.Event(), 0
+
+    async def slow(_document, _fragment):
+        nonlocal started
+        started += 1
+        if started == CONCURRENCY:
+            release.set()
+        await release.wait()
+        return Answer(["x"], 1, 0.03)
+
+    with pytest.raises(CostExceeded):
+        await PropositionalChunker(slow, max_cost_usd=0.10).run([big])
+    assert CONCURRENCY <= started <= CONCURRENCY + 4  # Las que ya volaban y las que entran antes de pasar de 0,10.
+
+
+async def test_a_long_unit_is_asked_whole_and_its_tail_is_indexed(monkeypatch) -> None:
+    monkeypatch.setattr(model_strategies, "ASK_TOKENS", 30)
+    (source,) = build_sources([section("Alcance técnico del proyecto. " * 12 + "Al final, la palanca roja.", 1)])
+    ask, calls = asker(lambda fragment: Answer([f"Dice: {fragment[-25:]}"], 1, 0.0))
+    chunker = PropositionalChunker(ask)
+    result = await chunker.run([source])
+    assert len(calls) == chunker.units(source) > 1 and any("palanca roja" in c.body for c in result.chunks)
+    assert len({c.chunk_id for c in result.chunks}) == len(result.chunks)
+    context, _ = asker(lambda fragment: Answer([f"Sobre {fragment[-13:]}"], 1, 0.0))
+    situated = (await ContextualChunker(context).run([source])).chunks
+    assert all(c.metadata.split for c in situated) and len({c.chunk_id for c in situated}) == len(situated) > 1
+    assert "palanca roja." in situated[-1].text and "palanca" not in situated[0].text  # Cada trozo, con su contexto.
+    silent, _ = asker(Answer([], 0, 0.0))
+    lost = await PropositionalChunker(silent).run([source])
+    assert all(c.metadata.split for c in lost.chunks) and "palanca roja" in " ".join(c.body for c in lost.chunks)
+
+
+async def test_a_context_that_leaves_no_room_is_dropped_and_counted() -> None:
+    (source,) = build_sources([section("Alcance técnico del proyecto. " * 200, 1)])
+    ask, _ = asker(Answer(["contexto enorme " * 300], 1, 0.0))
+    result = await ContextualChunker(ask).run([source])
+    assert result.degraded == 1 and all(c.token_count <= 850 and "enorme" not in c.text for c in result.chunks)
+
+
+def test_a_neighbour_that_does_not_fit_does_not_hide_the_other_side(monkeypatch) -> None:
+    monkeypatch.setattr(model_strategies, "ASK_TOKENS", 60)
+    (source,) = build_sources([section("Larga. " * 80, 1), section("La del medio.", 2), section("La última.", 3)])
+    ask, _ = asker(Answer(["x"], 1, 0.0))
+    assert [b.text for b in ContextualChunker(ask).neighbours(source, 1)] == ["La del medio.", "La última."]
 
 
 async def test_nothing_that_cannot_leave_reaches_a_model() -> None:

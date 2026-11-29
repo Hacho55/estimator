@@ -5,8 +5,10 @@ from __future__ import annotations
 import hashlib
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 
 from app.rag.chunking.source import SourceDocument
+from app.rag.tokens import count_tokens
 from app.schemas.chunking import Chunk
 from app.schemas.retrieval_eval import Baseline, EvalFingerprint, QuestionResult, RetrievalRun
 
@@ -36,7 +38,10 @@ def digest(parts: Iterable[str]) -> str:
 
 
 def corpus_digest(sources: Sequence[SourceDocument]) -> str:
-    return digest(f"{s.source_id}\x1f{s.header}\x1f{s.body}" for s in sources)
+    """Con los documentos de cada bloque: de ellos depende qué cuenta como acierto."""
+    return digest(
+        "\x1f".join((s.source_id, s.header, s.header_document_id or "", *(f"{b.document_id}\x1d{b.text}" for b in s.blocks))) for s in sources
+    )
 
 
 def questions_digest(questions: Sequence[Question]) -> str:
@@ -44,7 +49,7 @@ def questions_digest(questions: Sequence[Question]) -> str:
 
 
 def is_relevant(chunk: Chunk, question: Question) -> bool:
-    return chunk.metadata.source_id in question.relevant or not question.relevant.isdisjoint(chunk.metadata.document_ids)
+    return chunk.metadata.source_id in question.relevant or not question.relevant.isdisjoint(chunk.metadata.content_ids)
 
 
 def evaluate(
@@ -83,11 +88,17 @@ def evaluate(
     )
 
 
+@lru_cache(maxsize=50_000)
+def _tokens(text: str) -> int:
+    return count_tokens(text)
+
+
 def _affordable(chunks: Sequence[Chunk], budget: int) -> int:
     """Cuántos de los primeros caben en el presupuesto. Se para en el primero que no cabe: no se salta al siguiente."""
     used = 0
     for position, chunk in enumerate(chunks):
-        used += chunk.token_count
+        # Lo que se devolvería, no lo que se indexa: una afirmación de 30 tokens puede traer un párrafo entero.
+        used += chunk.token_count if chunk.return_text is None else _tokens(chunk.return_text)
         if used > budget:
             return position
     return len(chunks)

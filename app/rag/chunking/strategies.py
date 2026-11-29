@@ -181,6 +181,7 @@ class TopicTilingChunker(Chunker):
     """*TextTiling*: segmenta por temas con la cohesión entre palabras. Sin modelo: la base que debe batir ``topic``."""
 
     name = "topic_tiling"
+    version = "2"
 
     def __init__(self, options: RenderOptions | None = None, *, size: int = SIZE_TOKENS, minimum: int = 100, pct: float = 80) -> None:
         super().__init__(options)

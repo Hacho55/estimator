@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
+from app.domain.labels import PROJECT_TYPES, SECTORS
 from app.ingestion.loaders import Loader, LoaderError, loader_for
 from app.ingestion.parsers.base import ParsedUnit, ParseError, ParserRegistry
 from app.ingestion.pii.clients import ClientDirectory
@@ -33,7 +34,7 @@ class CorpusReferences:
 def client_directory(records: Iterable[Any]) -> ClientDirectory:
     """Nombres tal como vienen en el histórico crudo: también los de registros que la limpieza descarta."""
     clients = [record.get("client") for record in records if isinstance(record, dict)]
-    return ClientDirectory((c["name"], str(c.get("kind") or "")) for c in clients if isinstance(c, dict) and isinstance(c.get("name"), str))
+    return ClientDirectory((c["name"], c.get("kind")) for c in clients if isinstance(c, dict) and isinstance(c.get("name"), str))
 
 
 def budget_labels(valid: Iterable[BudgetRecord]) -> dict[str, dict[str, str]]:
@@ -42,7 +43,9 @@ def budget_labels(valid: Iterable[BudgetRecord]) -> dict[str, dict[str, str]]:
     for record in valid:
         if record.budget_id not in latest or record.version >= latest[record.budget_id].version:
             latest[record.budget_id] = record
-    return {budget_id: {"sector": r.sector, "project_type": r.project_type} for budget_id, r in latest.items()}
+    # Solo vocabulario cerrado: se heredan también en fuentes que no pasan por la seudonimización.
+    labels = {budget_id: {"sector": r.sector, "project_type": r.project_type} for budget_id, r in latest.items()}
+    return {budget_id: {name: v for name, v in found.items() if v in SECTORS | PROJECT_TYPES} for budget_id, found in labels.items()}
 
 
 def load_references(catalog: DataCatalog, source: CatalogSource, loader: Loader, registry: ParserRegistry) -> CorpusReferences:

@@ -56,3 +56,9 @@ Estrategia por tipo: `STRATEGY_BY_KIND` en `registry.py`. CLI: `scripts/compare_
 | un documento es largo | no se manda entero y el chunk depende de lo que vio el modelo | `tests/test_model_chunking.py::test_a_long_document_is_not_sent_whole_and_the_chunk_depends_on_what_the_model_saw` |
 | se trocea sin cabecera | el modelo tampoco la ve | `tests/test_model_chunking.py::test_without_header_the_model_does_not_see_it_either` |
 | una unidad no cabe | se parte con su contexto y no revienta | `tests/test_model_chunking.py::test_units_that_do_not_fit_are_split_with_their_context` |
+| una página o un turno no puede salir, o es más confidencial | el original entero hereda la protección más exigente | `tests/test_chunking.py::test_a_group_is_as_protected_as_its_most_protected_part` |
+| los turnos de una reunión no coinciden en una etiqueta | la cabecera no la lleva: ningún chunk depende del primer turno | `tests/test_chunking.py::test_a_meeting_only_inherits_what_every_turn_says` |
+| un bloque no cabe en una pregunta | se pregunta por trozos y su cola también se indexa | `tests/test_model_chunking.py::test_a_long_unit_is_asked_whole_and_its_tail_is_indexed` |
+| el contexto generado no deja sitio al texto | se descarta y cuenta como degradado | `tests/test_model_chunking.py::test_a_context_that_leaves_no_room_is_dropped_and_counted` |
+| el vecino de un lado no cabe | se sigue por el otro | `tests/test_model_chunking.py::test_a_neighbour_that_does_not_fit_does_not_hide_the_other_side` |
+| se alcanza el tope de dinero con llamadas en vuelo | no se lanzan más | `tests/test_model_chunking.py::test_the_money_cap_stops_new_calls_while_others_are_in_flight` |

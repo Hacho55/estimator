@@ -64,12 +64,12 @@ async def embed_many(texts: list[str]) -> EmbeddingBatch:
 def models_for(strategy: str) -> dict:
     """Lo que hay que pasar a ``registry.build`` para una estrategia de pago; vacío si es gratuita."""
     settings = get_settings()
-    embedder = {"embed_many": embed_many, "model_id": f"{_short(settings.EMBEDDING_MODEL)}.{settings.EMBEDDING_DIMS}"}
-    writer = {"model_id": f"{_short(settings.CHUNKING_MODEL)}.{CHUNKING_PROMPT_VERSION}"}
+    embedder = {"embed_many": embed_many, "model_id": f"{_model_key(settings.EMBEDDING_MODEL)}.{settings.EMBEDDING_DIMS}"}
+    writer = {"model_id": f"{_model_key(settings.CHUNKING_MODEL)}.{CHUNKING_PROMPT_VERSION}"}
     return {
         "topic": embedder, "semantic": embedder, "propositional": {"ask": decompose, **writer}, "contextual": {"ask": situate, **writer},
     }.get(strategy, {})
 
 
-def _short(model: str) -> str:
-    return model.rsplit("/", 1)[-1]
+def _model_key(model: str) -> str:
+    return model.replace("/", "_")  # Entero: el mismo nombre en otro proveedor es otro modelo.

@@ -60,6 +60,8 @@ Cargar, parsear, limpiar (presupuestos), normalizar, seudonimizar y escribir `da
 | el llamador pasa `references` con tabla no persistente | se usan esas y no se lee el histórico | `tests/test_corpus_references.py::test_given_references_are_used_instead_of_reading_the_history` |
 | un parser propone `budget_ref` | se tira: solo lo genera el enlazador | `tests/test_corpus_references.py::test_a_reference_proposed_by_a_parser_is_dropped` |
 | la fuente no tiene autoridad declarada (reuniones) | no enlaza | `tests/test_corpus_references.py::test_only_sources_with_a_declared_authority_link` |
-| un fichero del histórico es ilegible | `references_unavailable`: puede ser el único que nombra a un cliente | `tests/test_corpus_references.py::test_an_unreadable_history_file_stops_the_ingestion` |
+| un fichero del histórico es ilegible | `references_unavailable`, también al ingerir el propio histórico: puede ser el único que nombra a un cliente | `tests/test_corpus_references.py::test_an_unreadable_history_file_stops_the_ingestion` |
 | se pasan `references` con tabla persistente | `references_injected` | `tests/test_corpus_references.py::test_references_cannot_be_injected_into_the_canonical_corpus` |
 | el catálogo no incluye el histórico | `references_unavailable` para cualquier fuente con PII | `tests/test_corpus_references.py::test_a_catalog_without_the_history_stops_the_ingestion` |
+| una fuente sin datos personales enlaza con el histórico | enlaza igual; si el histórico falta, se publica sin enlazar y el informe lo dice (`budget_links_unavailable`) | `tests/test_corpus_references.py::test_a_source_without_pii_links_too_and_says_when_it_cannot` |
+| un documento hereda sector y tipo del presupuesto que cita | solo valores del vocabulario cerrado | `tests/test_corpus_references.py::test_inherited_labels_come_only_from_the_closed_vocabulary` |

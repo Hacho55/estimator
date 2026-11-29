@@ -13,10 +13,10 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from functools import cached_property
 from itertools import accumulate
-from typing import Any
+from typing import Any, get_args
 
 from app.schemas.chunking import DocumentKind
-from app.schemas.ingestion import AUTHORITY_RANK, Document, DocumentMetadata
+from app.schemas.ingestion import AUTHORITY_RANK, AccessLevel, Document, DocumentMetadata
 
 # El parser lo pone el pipeline según el catálogo: el cliente no elige cómo se trata un documento.
 KIND_BY_PARSER: dict[str, DocumentKind] = {"budget_json": "budget", "transcript_txt": "meeting", "docx": "sections", "pdf": "pages"}
@@ -55,7 +55,7 @@ class SourceDocument:
     kind: DocumentKind
     header: str
     blocks: tuple[Block, ...]
-    metadata: DocumentMetadata  # Del documento representativo: sector, autoridad, fecha…
+    metadata: DocumentMetadata  # Del documento representativo (sector, autoridad, fecha…), con la protección de todos.
     options: RenderOptions
     header_document_id: str | None = None  # De dónde salen cabecera y filtros: todo chunk depende también de él.
 
@@ -157,9 +157,35 @@ def _grouped(kind: DocumentKind, documents: list[Document], options: RenderOptio
         text = document.content if options.figures else _FIGURES.sub("", document.content)
         label = meta.section_title or (f"Página {meta.page_number}" if meta.page_number else f"Sección {number}")
         blocks.append(Block(label, text.strip() or f"{label}.", document.id, component=kind == "sections"))
-    first = documents[0].metadata
-    titled = None if kind == "meeting" else documents[0].id
-    return SourceDocument(first.source_name, first.source_id, kind, _header(kind, first, options), tuple(blocks), first, options, titled)
+    meta = _strictest(documents)
+    if kind == "meeting":
+        # Solo lo que dicen todos los turnos: así ningún chunk depende del primero y ``document_ids`` es lo que cubre.
+        meta, titled = _shared(meta, documents), None
+    else:
+        titled = documents[0].id
+    return SourceDocument(meta.source_name, meta.source_id, kind, _header(kind, meta, options), tuple(blocks), meta, options, titled)
+
+
+def _shared(meta: DocumentMetadata, documents: list[Document]) -> DocumentMetadata:
+    metas = [document.metadata for document in documents]
+    update: dict[str, Any] = {
+        name: "n/a" if name == "authority" else None
+        for name in ("title", "sector", "project_type", "authority", "valid_from")
+        if any(getattr(m, name) != getattr(meta, name) for m in metas)
+    }
+    extra = {key: value for key, value in meta.extra.items() if all(key in m.extra and m.extra[key] == value for m in metas)}
+    return meta.model_copy(update={**update, "extra": extra})
+
+
+def _strictest(documents: list[Document]) -> DocumentMetadata:
+    """Los metadatos del primero con la protección más exigente de todos: una página sin seudonimizar no sale con las demás."""
+    metas = [document.metadata for document in documents]
+    contains = any(meta.contains_pii for meta in metas)
+    return metas[0].model_copy(update={
+        "contains_pii": contains,
+        "pseudonymized": all(m.pseudonymized or not m.contains_pii for m in metas) if contains else metas[0].pseudonymized,
+        "access_level": max((m.access_level for m in metas), key=get_args(AccessLevel).index),
+    })
 
 
 def _version(document: Document) -> int:

@@ -394,6 +394,8 @@ elemento se mantiene en dos líneas.
   suelto habría trazado en claro; un único acceso la garantiza y un test lo vigila. Cuándo no: nunca.
 - **Devuelve el coste en el resultado, no en un atributo del objeto** (7). Por qué: en un singleton compartido lo pisa
   la petición siguiente. Cuándo no: nunca.
+- **Lee la versión del corpus antes que los documentos, no antes de escribir** (7). Por qué: un borrado entre ambas
+  lecturas dejaba guardar lo olvidado. Cuándo no: datos que nadie puede pedir que se borren.
 
 ## Forma de trabajo con agentes
 

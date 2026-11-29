@@ -5,6 +5,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
+from itertools import accumulate
 
 from app.rag.chunking import splitting
 from app.rag.chunking.source import Block, RenderOptions, SourceDocument
@@ -108,8 +109,11 @@ class Chunker(ABC):
             fits = count_tokens(body) <= size
             spans = [(0, len(body))] if fits else splitting.recursive_spans(body, size, min(SPLIT_OVERLAP_TOKENS, size // 4))
             draft.oversized += not fits
+            starts = list(accumulate((len(block.text) + 1 for block in blocks[:-1]), initial=0))
             for start, end in spans:
-                self.add(draft, source, body[start:end], level="part", part=part, suffix=f"w{part}", blocks=blocks, split=not fits)
+                # Los bloques que toca el tramo; un salto de línea suelto al borde no cuenta.
+                touched = [b for b, at in zip(blocks, starts, strict=True) if at < end and start < at + len(b.text)] or blocks
+                self.add(draft, source, body[start:end], level="part", part=part, suffix=f"w{part}", blocks=touched, split=not fits)
                 part += 1
 
     def add(
@@ -145,6 +149,7 @@ class Chunker(ABC):
             metadata=ChunkMetadata(
                 source_name=source.source_name,
                 source_id=source.source_id,
+                content_ids=list(dict.fromkeys(b.document_id for b in used)),
                 document_ids=list(dict.fromkeys(d for d in (*(b.document_id for b in (*used, *depends)), representative) if d)),
                 kind=source.kind,
                 strategy=self.key,

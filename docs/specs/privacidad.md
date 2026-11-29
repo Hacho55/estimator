@@ -13,3 +13,4 @@ Motor único para la entrada, la salida, los adjuntos, las herramientas y las tr
 | el motor está degradado | `/health` responde `status: degraded` | `tests/test_guardrails.py::test_health_reports_a_degraded_pii_engine` |
 | un texto trae un email o un IBAN | se tachan enteros: la regex va antes que Presidio y el teléfono no se come un IBAN | `tests/test_guardrails.py::test_presidio_never_breaks_an_identifier_the_regex_would_catch` |
 | una estimación fuera de alcance trae PII en el motivo | ni el motivo ni el aviso la conservan | `tests/test_guardrails.py::test_out_of_scope_warning_does_not_leak_pii` |
+| Presidio no está disponible | a Langfuse solo llega lo técnico: el texto se omite, porque las regex no ven nombres | `tests/test_guardrails.py::test_without_a_name_detector_no_text_reaches_langfuse` |

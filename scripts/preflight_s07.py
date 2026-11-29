@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from pydantic import ValidationError  # noqa: E402
+
 from app.config import get_settings  # noqa: E402
 from app.rag import tokens  # noqa: E402
 from app.rag.chunking.registry import chunk_by_kind, free_strategies  # noqa: E402
@@ -47,6 +49,14 @@ CHECKS: dict[str, Callable[[], str]] = {
 }
 
 
+def explain(exc: Exception) -> str:
+    """Un error de validación repite el valor, que puede ser un dato sin seudonimizar: solo el campo y el motivo."""
+    if isinstance(exc, ValidationError):
+        found = {f"{'.'.join(map(str, e['loc']))}: {e['type']}" for e in exc.errors(include_input=False, include_url=False)}
+        return f"ValidationError: {'; '.join(sorted(found))}"
+    return f"{type(exc).__name__}: {exc}"
+
+
 def main() -> int:
     failed = 0
     for name, check in CHECKS.items():
@@ -54,7 +64,7 @@ def main() -> int:
             print(f"✓ {name}: {check()}")
         except Exception as exc:  # noqa: BLE001 - se informa y se sigue
             failed += 1
-            print(f"✗ {name}: {type(exc).__name__}: {exc}", file=sys.stderr)
+            print(f"✗ {name}: {explain(exc)}", file=sys.stderr)
     return 1 if failed else 0
 
 

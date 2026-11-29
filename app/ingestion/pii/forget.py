@@ -32,7 +32,7 @@ from app.ingestion.pii.hashing import canonical_value, legacy_value_hmac, legacy
 from app.ingestion.pii.pseudonymizer import PHONE_ES_RE, Pseudonymizer
 from app.persistence.repositories import MappingRow, MappingStore
 from app.privacy import detector
-from app.rag.embedding.cache import VectorCache, cache_dir
+from app.rag.embedding.cache import FILE_NAME, VectorCache, cache_dir
 
 log = structlog.get_logger(__name__)
 
@@ -120,6 +120,14 @@ def _purge_documents(path: Path, subjects: list[_Subject], *, dry_run: bool) -> 
                     raise
 
 
+def _vector_caches(copies: list[Path]) -> list[VectorCache]:
+    """La del corpus canónico, las de sus copias y cualquier otra al lado (evaluación): todas derivan de los mismos originales."""
+    canonical = cache_dir(Path(get_settings().INGESTION_DOCUMENTS_DIR).resolve())
+    derived = [cache_dir(path.parent if path.is_file() else path) for path in copies]
+    beside = [path.parent for folder in (canonical, *derived) for path in sorted(folder.parent.glob(f"*/{FILE_NAME}"))]
+    return [VectorCache(folder) for folder in dict.fromkeys([canonical, *derived, *beside])]
+
+
 def _covered_sources(folder: Path) -> set[str]:
     """Fuentes con instantánea en la carpeta canónica: cada ``<fuente>.jsonl`` que publica la ingesta, aunque esté vacío.
 
@@ -205,14 +213,17 @@ def _forget_locked(
                 f"faltan las instantáneas de {', '.join(report.missing_sources)}; no se ha borrado nada "
                 "(--missing-ok <fuente> si esa fuente no tiene documentos)",
             )
+    affected_ids = {s["source_id"] for s in report.sources}
     if store.persistent:
         # Antes que los documentos: si el proceso cae después, el reintento aún sabe a qué originales afecta.
-        cache = VectorCache(cache_dir(get_settings().INGESTION_DOCUMENTS_DIR))
-        report.vectors_removed = cache.forget_sources({s["source_id"] for s in report.sources}, dry_run=dry_run)
+        report.vectors_removed = sum(cache.forget_sources(affected_ids, dry_run=dry_run) for cache in _vector_caches(copies))
     affected_subjects = [s for s in subjects if s.rows]
     if affected_subjects:
         for path in [primary, *copies] if primary is not None and primary.exists() else copies:
             _purge_documents(path, affected_subjects, dry_run=dry_run)
+    if store.persistent and not dry_run:
+        # Y después: quien leyó los documentos entre medias vio ya la revisión nueva y guardaría vectores de lo olvidado.
+        report.vectors_removed += sum(cache.forget_sources(affected_ids) for cache in _vector_caches(copies))
 
     for subject in subjects:
         removed = subject.documents
