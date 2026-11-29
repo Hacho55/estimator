@@ -32,6 +32,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Embeddings por lotes (sesión 7, F2): `llm_client.embed_many`, similitud única con errores explícitos, caché local de vectores por huella y su borrado en el derecho al olvido (`vectors_removed`).
 - Troceado para recuperación (sesión 7, F1): contratos `Chunk`/`ChunkingResult`, siete estrategias sin red con cabecera única, estrategia por tipo de documento, estadísticos y `scripts/compare_chunkers.py`.
 - Contrato de capas comprobado (`tests/test_layers.py`, ADR 0008): cero ciclos entre paquetes. Sin cambio de comportamiento, `app/services/errors.py` pasa a `app/errors.py`, `app/ingestion/cleaning/normalize.py` a `app/domain/normalize.py`, `RATE_CARD` a `app/domain/rates.py` y la detección de PII de `guardrails` a `app/privacy/detector.py`.
 - Plan de la sesión 7 (propuesta final, `docs/plan-session-7.md`): análisis del ejercicio previo, corpus y golden medidos, decisiones y experimentos previstos, artículos 1 a 4, modelos de embeddings y estrategias de chunking medidos y patrones de `session_07_live`, propuesta de normalización por capas, corpus locales de evaluación (clases y licitaciones); insights de recuperación, embeddings y organización del código.

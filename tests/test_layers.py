@@ -40,7 +40,7 @@ ALLOWED: dict[str, set[str]] = {
     "security": {"config", "errors", "schemas"},
     "persistence": {"config", "schemas"},
     "tools": {"config", "errors", "schemas", "observability"},
-    "state": {"config", "errors", "observability", "schemas", "tokens"},
+    "state": {"config", "domain", "errors", "observability", "schemas", "tokens"},
     "evaluation": {"domain", "schemas", "tiers"},
     # RAG (sesión 7): ni estado, ni revisión, ni cliente del modelo; el embedding se le inyecta.
     "rag": {"config", "domain", "schemas", "privacy", "observability", "errors"},

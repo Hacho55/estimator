@@ -36,6 +36,16 @@ class LLMOutputTruncatedError(ServiceError):
         )
 
 
+class EmbeddingInputError(ServiceError):
+    status_code = 422
+    code = "embedding_input"
+
+
+class InvalidEmbeddingsError(ServiceError):
+    status_code = 502
+    code = "invalid_embeddings"
+
+
 class ContextBudgetExceededError(ServiceError):
     status_code = 413
     code = "context_budget_exceeded"

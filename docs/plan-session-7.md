@@ -390,6 +390,9 @@ porque su presupuesto está en cuarentena o descartado (no se hereda de un dato 
 bloques a 512 dan lo mismo que `whole`. Al medir apareció otro defecto del corpus, ya corregido: Presidio tomaba «mvp» o «Conector» por
 personas y ponía un nombre falso en la cabecera de 40 presupuestos.
 
+**F2 hecha.** `embed_many` por lotes, emparejado por `index`, con dimensión y norma comprobadas y sin reintentos propios; caché de
+vectores sin texto, incluida en el olvido. Comprobado contra el proxy real con textos de ejemplo.
+
 ### Fases
 
 | Fase | Qué | Criterio de hecho |
@@ -397,7 +400,7 @@ personas y ponía un nombre falso en la cabecera de 40 presupuestos.
 | **F0 · Corpus apto** (hecha, 2026-11-29) | Razón social en reuniones y propuestas; enlace propuesta → presupuesto; sector en propuestas; reuniones reagrupables desde los turnos. Reingesta | 0 razones sociales en la salida; 30/30 referencias con el id del presupuesto; olvido y tests en verde |
 | **FN · Normalización** (hecha, 2026-11-29) | Test de capas (sin excepciones); cortar los 4 ciclos; tabla de capas en `docs/architecture.md`; índice de ADR | Cero ciclos; mismos tests sin cambiar aserciones; commits sin cambio de comportamiento |
 | **F1 · Contratos y troceado sin red** (hecha, 2026-11-29) | `Chunk`, `ChunkMetadata`, `ChunkingResult`; `Chunker`, registro, enrutado por catálogo; estructural, fija (con `step`), recursiva, ventana de frases, jerárquica; política de chunks largos; `cl100k_base`; spec viva | Puro y determinista; misma cabecera para todas; ids únicos con estrategia y versión; tests sin red |
-| **F2 · Embedder** | `llm_client.embed_many`: lotes por nº y tokens, emparejado por `index`, dimensión y norma comprobadas, coste por `usage`, un solo nivel de reintentos, log sin texto; caché por huella y su borrado en el olvido; coseno único que lanza error | Tests con cliente falso: desorden, faltantes, dimensión, 429, > 8.191; el olvido borra los vectores |
+| **F2 · Embedder** (hecha, 2026-11-29) | `llm_client.embed_many`: lotes por nº y tokens, emparejado por `index`, dimensión y norma comprobadas, coste por `usage`, un solo nivel de reintentos, log sin texto; caché por huella y su borrado en el olvido; coseno único que lanza error | Tests con cliente falso: desorden, faltantes, dimensión, 429, > 8.191; el olvido borra los vectores |
 | **F3 · Similitud y modelos** | `scripts/compare.py`; parejas en inglés, español y cruzadas; tabla de modelos y Matryoshka de §3.4 reproducible; `docs/embedding-sanity-check.md` | Margen positivo frente al negativo difícil; norma ± 1e-3 |
 | **F4 · Evaluador** | Cargadores locales de C y D; BM25; hit@k y MRR a presupuesto de contexto fijo, precisión@5 por CPV; huella de corpus, preguntas y k; línea base y aviso | Reproduce §3.6; romper algo a propósito dispara el aviso |
 | **F5 · Estrategias con modelo** | Segmentación por temas (con *TextTiling* de base), semántica, proposicional, contextual; degradados contados; nada de pago por omisión | Coste y fallos en el resultado; tabla del directo reproducida sobre B |

@@ -32,6 +32,7 @@ from app.ingestion.pii.hashing import canonical_value, legacy_value_hmac, legacy
 from app.ingestion.pii.pseudonymizer import PHONE_ES_RE, Pseudonymizer
 from app.persistence.repositories import MappingRow, MappingStore
 from app.privacy import detector
+from app.rag.embedding.cache import VectorCache, cache_dir
 
 log = structlog.get_logger(__name__)
 
@@ -44,6 +45,7 @@ class ForgetReport:
     mappings_deleted: int = 0
     sources: list[dict[str, str]] = field(default_factory=list)
     documents_removed: list[str] = field(default_factory=list)
+    vectors_removed: int = 0  # De la caché de embeddings: dato derivado de los originales afectados.
     missing_sources: list[str] = field(default_factory=list)  # Fuentes afectadas sin instantánea en las rutas revisadas.
 
 
@@ -203,6 +205,10 @@ def _forget_locked(
                 f"faltan las instantáneas de {', '.join(report.missing_sources)}; no se ha borrado nada "
                 "(--missing-ok <fuente> si esa fuente no tiene documentos)",
             )
+    if store.persistent:
+        # Antes que los documentos: si el proceso cae después, el reintento aún sabe a qué originales afecta.
+        cache = VectorCache(cache_dir(get_settings().INGESTION_DOCUMENTS_DIR))
+        report.vectors_removed = cache.forget_sources({s["source_id"] for s in report.sources}, dry_run=dry_run)
     affected_subjects = [s for s in subjects if s.rows]
     if affected_subjects:
         for path in [primary, *copies] if primary is not None and primary.exists() else copies:

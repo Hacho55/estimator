@@ -316,6 +316,8 @@ elemento se mantiene en dos líneas.
   el umbral se calibra con pares propios. Cuándo no: nunca.
 - **El embedder empareja por índice, exige N vectores y reintenta en un solo nivel** (7). Por qué: `zip` calla si
   faltan y el SDK ya reintenta. Cuándo no: nunca.
+- **Olvida los vectores por original y antes que los documentos** (7). Por qué: un texto anterior del mismo original pudo llevar
+  el dato, y si se cae a mitad el reintento aún sabe a quién afecta. Cuándo no: índices sin caché.
 - **Los vectores y su caché son dato derivado: entran en el olvido** (7). Por qué: borrar el texto y dejar el vector
   no es borrar. Cuándo no: corpus sin datos personales.
 - **Cuenta tokens con el tokenizador del modelo que vectoriza** (7). Por qué: 3-small usa `cl100k_base` y el resto del

@@ -6,14 +6,19 @@ no arranca. Quien necesite embeddings más adelante reutiliza este cliente.
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 
 from openai import APIConnectionError, APIError, APITimeoutError
 
 from app.config import derive_provider, get_settings
-from app.errors import LLMTimeoutError, LLMUnavailableError
-from app.observability import configure_langfuse, log_llm_completed, log_llm_failed, log_llm_started
+from app.domain.similarity import is_unit
+from app.errors import EmbeddingInputError, InvalidEmbeddingsError, LLMTimeoutError, LLMUnavailableError
+from app.observability import configure_langfuse, log_event, log_llm_completed, log_llm_failed, log_llm_started
+from app.rag.tokens import MAX_INPUT_TOKENS
+from app.rag.tokens import count_tokens as count_embedding_tokens
+from app.schemas.embedding import EmbeddingBatch, EmbeddingIdentity
 
 _settings = get_settings()
 
@@ -513,15 +518,101 @@ async def complete_with_tools(
     return ToolTurn(result=result, tool_calls=calls, assistant_message=assistant)
 
 
-async def embed(text: str, *, model: str | None = None) -> list[float]:
-    """Embedding vía el mismo proxy LiteLLM. Si falla, quien llama degrada sin tumbar la estimación."""
+MAX_EMBEDDING_BATCH = 100  # Textos por petición.
+MAX_EMBEDDING_BATCH_TOKENS = 200_000  # Por petición; el proveedor corta a 300.000.
+
+
+def _embedding_batches(texts: list[str]) -> list[list[str]]:
+    """Lotes por número y por tokens. Un texto vacío o que no cabe falla aquí, no tras pagar los anteriores."""
+    batches: list[list[str]] = [[]]
+    used = 0
+    for position, text in enumerate(texts):
+        tokens = count_embedding_tokens(text)
+        if not text.strip() or tokens > MAX_INPUT_TOKENS:
+            raise EmbeddingInputError(f"el texto {position} está vacío o supera {MAX_INPUT_TOKENS} tokens ({tokens})")
+        if batches[-1] and (len(batches[-1]) >= MAX_EMBEDDING_BATCH or used + tokens > MAX_EMBEDDING_BATCH_TOKENS):
+            batches.append([])
+            used = 0
+        batches[-1].append(text)
+        used += tokens
+    return batches if batches[0] else []
+
+
+def _ordered_vectors(response: object, expected: int, dimensions: int | None) -> list[list[float]]:
+    """Empareja por ``index`` y exige uno por texto: con ``zip`` a secas, un hueco desplaza todos los siguientes."""
+    try:
+        data = list(response.data or [])
+        by_index = {item.index: [float(x) for x in item.embedding] for item in data}
+    except (AttributeError, TypeError, ValueError):
+        raise InvalidEmbeddingsError("la respuesta del proxy no tiene la forma esperada") from None
+    if len(data) != expected or set(by_index) != set(range(expected)):
+        raise InvalidEmbeddingsError(f"se esperaban {expected} vectores y llegaron {len(data)}")
+    vectors = [by_index[i] for i in range(expected)]
+    sizes = {len(vector) for vector in vectors}
+    if len(sizes) != 1 or (dimensions and sizes != {dimensions}):
+        raise InvalidEmbeddingsError(f"se esperaban {dimensions or 'las mismas'} dimensiones y llegaron {sorted(sizes)}")
+    if not all(is_unit(vector) for vector in vectors):
+        raise InvalidEmbeddingsError("el modelo no devuelve vectores normalizados")
+    return vectors
+
+
+def _known_cost(headers: object) -> float | None:
+    cost = _cost_from_header(headers)
+    return cost if cost is not None and math.isfinite(cost) and cost >= 0 else None
+
+
+async def embed_many(texts: list[str], *, model: str | None = None, dimensions: int | None = None) -> EmbeddingBatch:
+    """Embeddings por lotes vía LiteLLM, en el orden de entrada.
+
+    Un solo nivel de reintentos: los del SDK (``LLM_MAX_RETRIES``, con espera exponencial ante 429 y 5xx). No registra
+    textos ni el detalle del proveedor, que podría repetirlos. ``dimensions`` recorta en origen (Matryoshka). Cada lote se
+    valida al llegar: uno malo no deja pagar los siguientes.
+    """
     settings = get_settings()
     chosen = model or settings.EMBEDDING_MODEL
-    try:
-        response = await client.embeddings.create(model=chosen, input=text)
-    except (APITimeoutError, APIConnectionError, APIError) as exc:
-        raise _as_service_error(exc) from exc
-    data = response.data
-    if not data:
-        raise LLMUnavailableError("El proxy no devolvió embeddings.")
-    return list(data[0].embedding)
+    expected = dimensions or (settings.EMBEDDING_DIMS if chosen == settings.EMBEDDING_MODEL else None)
+    vectors: list[list[float]] = []
+    tokens, served = 0, None
+    cost: float | None = 0.0
+    started = time.perf_counter()
+    batches = _embedding_batches(texts)
+    for batch in batches:
+        call_started = time.perf_counter()
+        try:
+            raw = await client.embeddings.with_raw_response.create(
+                model=chosen, input=batch, encoding_format="float", **({"dimensions": dimensions} if dimensions else {})
+            )
+            response = raw.parse()
+        except (APITimeoutError, APIConnectionError, APIError) as exc:
+            log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type=_error_label(exc))
+            raise _as_embedding_error(exc) from None
+        got = _ordered_vectors(response, len(batch), expected)
+        expected, answered = len(got[0]), getattr(response, "model", None)
+        if served is not None and answered != served:
+            raise InvalidEmbeddingsError("el proxy sirvió lotes con modelos distintos: sus vectores no se comparan")
+        served = answered
+        call_cost = _known_cost(raw.headers)
+        used = int(getattr(response.usage, "prompt_tokens", 0) or 0)
+        vectors += got
+        tokens += used
+        cost = None if cost is None or call_cost is None else cost + call_cost
+        log_event(
+            "embedding_batch_done", model=chosen, texts=len(batch), tokens=used, cost_usd=call_cost,
+            latency_ms=round((time.perf_counter() - call_started) * 1000, 1),
+        )
+    return EmbeddingBatch(
+        identity=EmbeddingIdentity(model=chosen, dimensions=expected or settings.EMBEDDING_DIMS), vectors=vectors, input_tokens=tokens,
+        cost_usd=cost, calls=len(batches), latency_ms=round((time.perf_counter() - started) * 1000, 1),
+    )
+
+
+def _as_embedding_error(exc: Exception) -> LLMTimeoutError | LLMUnavailableError:
+    """Como ``_as_service_error``, sin el mensaje del proveedor: puede citar el texto enviado."""
+    if isinstance(exc, APITimeoutError):
+        return LLMTimeoutError("El modelo de embeddings no respondió a tiempo.")
+    return LLMUnavailableError(f"LiteLLM no pudo calcular los embeddings ({_error_label(exc)}).")
+
+
+async def embed(text: str, *, model: str | None = None) -> list[float]:
+    """Un solo texto. Si falla, quien llama degrada sin tumbar la estimación."""
+    return (await embed_many([text], model=model)).vectors[0]

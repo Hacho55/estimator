@@ -7,7 +7,6 @@ redisvl intenta Redis; si falla, la petición sigue sin caché semántica.
 from __future__ import annotations
 
 import hashlib
-import math
 import time
 import uuid
 from dataclasses import dataclass
@@ -15,6 +14,7 @@ from dataclasses import dataclass
 import structlog
 
 from app.config import get_settings
+from app.domain.similarity import VectorError, cosine_similarity
 from app.observability import log_event, record_scores
 
 log = structlog.get_logger(__name__)
@@ -74,17 +74,6 @@ def bucket_id(
     return "|".join(parts)
 
 
-def _cosine(left: list[float], right: list[float]) -> float:
-    if not left or not right or len(left) != len(right):
-        return 0.0
-    dot = sum(a * b for a, b in zip(left, right, strict=True))
-    norm_l = math.sqrt(sum(a * a for a in left))
-    norm_r = math.sqrt(sum(b * b for b in right))
-    if norm_l == 0 or norm_r == 0:
-        return 0.0
-    return dot / (norm_l * norm_r)
-
-
 def _expire_memory(now: float) -> None:
     global _memory
     _memory = [entry for entry in _memory if entry.expires_at > now]
@@ -97,7 +86,11 @@ def _memory_lookup(bucket: str, vector: list[float], threshold: float) -> Semant
     for entry in _memory:
         if entry.bucket != bucket:
             continue
-        score = _cosine(vector, entry.vector)
+        try:
+            score = cosine_similarity(vector, entry.vector)
+        except VectorError as exc:  # Otra dimensión (cambio de modelo): no es un fallo de caché, y se ve en el log.
+            log_event("semantic_cache_incomparable", detail=str(exc))
+            continue
         if score < threshold:
             continue
         if best is None or score > best.similarity:
