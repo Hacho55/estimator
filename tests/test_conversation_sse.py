@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-from app.services.errors import LLMUnavailableError
+from app.errors import LLMUnavailableError
 from app.state.conversations import reset_store
 from tests.llm_fakes import FakeResult, FakeStream
 from tests.test_estimate_v2 import DESCRIPTION, FORM

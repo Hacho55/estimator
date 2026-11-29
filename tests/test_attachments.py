@@ -7,7 +7,7 @@ from docx import Document
 
 from app.attachments.extractor import attachment_label, extract_text, read_up_to
 from app.config import get_settings
-from app.services.errors import AttachmentRejectedError, AttachmentTooLargeError
+from app.errors import AttachmentRejectedError, AttachmentTooLargeError
 from tests.test_sessions import _pdf
 
 

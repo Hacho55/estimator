@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 import yaml
 
-from app.context.examples import ESTIMATION_EXAMPLES, RATE_CARD
+from app.context.examples import ESTIMATION_EXAMPLES
+from app.domain.rates import RATE_CARD
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "seed_corpus.py"
 _spec = importlib.util.spec_from_file_location("seed_corpus", SCRIPT)

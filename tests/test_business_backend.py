@@ -8,8 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
+from app.errors import AuthenticationError
 from app.security.caller import caller_from_token
-from app.services.errors import AuthenticationError
 from business_backend.config import get_business_settings
 
 SECRET = "k" * 40

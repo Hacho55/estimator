@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app.services.errors import InvalidLLMOutputError
+from app.errors import InvalidLLMOutputError
 from app.services.postprocessor import (
     parse_turn,
     preview_markdown,

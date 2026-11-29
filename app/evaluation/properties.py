@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 
 from pydantic import BaseModel, ValidationError
 
-from app.context.examples import RATE_CARD
+from app.domain.rates import RATE_CARD
 from app.schemas.estimation import Estimation
 from app.schemas.tiers import DeveloperEstimate, ExecutiveEstimate, PmEstimate, phase_key
 from app.tiers import resolve_tier_config

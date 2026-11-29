@@ -17,6 +17,14 @@ from datetime import UTC, datetime
 
 from app.config import derive_provider, get_settings
 from app.context.preprocessing import build_context_block, get_context_block
+from app.errors import (
+    ContextBudgetExceededError,
+    InvalidLLMOutputError,
+    LLMOutputTruncatedError,
+    LLMUnavailableError,
+    PromptVersionError,
+    ServiceError,
+)
 from app.evaluation.metrics import collect_metrics
 from app.evaluation.properties import Subject
 from app.observability import (
@@ -29,6 +37,7 @@ from app.observability import (
     set_trace_io,
     traced_span,
 )
+from app.privacy.detector import redact_pii
 from app.prompts.loader import UnknownPromptVersionError
 from app.schemas.context import ContextBlock, ContextInfo
 from app.schemas.conversation import ChatMessage
@@ -42,15 +51,7 @@ from app.schemas.estimation import (
 )
 from app.schemas.review import ReviewTrace
 from app.services import llm_client
-from app.services.errors import (
-    ContextBudgetExceededError,
-    InvalidLLMOutputError,
-    LLMOutputTruncatedError,
-    LLMUnavailableError,
-    PromptVersionError,
-    ServiceError,
-)
-from app.services.guardrails import guard_dynamic_text, guard_input, guard_output, redact_pii
+from app.services.guardrails import guard_dynamic_text, guard_input, guard_output
 from app.services.postprocessor import (
     parse_turn,
     preview_markdown,

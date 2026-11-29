@@ -31,7 +31,7 @@ from app.ingestion.locking import corpus_lock, file_lock
 from app.ingestion.pii.hashing import canonical_value, legacy_value_hmac, legacy_variants, value_hmac
 from app.ingestion.pii.pseudonymizer import PHONE_ES_RE, Pseudonymizer
 from app.persistence.repositories import MappingRow, MappingStore
-from app.services import guardrails
+from app.privacy import detector
 
 log = structlog.get_logger(__name__)
 
@@ -49,7 +49,7 @@ class ForgetReport:
 
 def _entity_types(name: str) -> list[str]:
     types = ["PERSON"]
-    if "@" in name and guardrails.EMAIL_RE.fullmatch(name.strip()):
+    if "@" in name and detector.EMAIL_RE.fullmatch(name.strip()):
         types.append("EMAIL")
     if re.fullmatch(r"(?:\d{8}|[xyz]\d{7})[a-z]", canonical_value("DNI", name)):
         types.append("DNI")

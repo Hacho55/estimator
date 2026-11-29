@@ -17,7 +17,8 @@ import json
 
 from pydantic import BaseModel
 
-from app.context.examples import RATE_CARD
+from app.domain.rates import RATE_CARD
+from app.errors import InvalidLLMOutputError
 from app.schemas.estimation import DraftTask, Estimation, EstimationDraft
 from app.schemas.tiers import (
     ComponentView,
@@ -35,7 +36,6 @@ from app.schemas.tiers import (
     WorkLine,
     phase_key,
 )
-from app.services.errors import InvalidLLMOutputError
 from app.services.postprocessor import FENCE_RE
 from app.tiers import resolve_tier_config
 

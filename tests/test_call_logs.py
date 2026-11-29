@@ -4,9 +4,9 @@ from openai import APITimeoutError, AuthenticationError
 from structlog.testing import capture_logs
 
 from app.config import get_settings
+from app.errors import LLMUnavailableError
 from app.observability import configure_call_logs
 from app.services import llm_client
-from app.services.errors import LLMUnavailableError
 from app.services.llm_service import stream_estimation
 from tests.test_estimate import TRANSCRIPTION
 from tests.test_fallback import PRIMARY, RESERVE, _install, _request, _status

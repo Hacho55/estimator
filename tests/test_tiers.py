@@ -288,7 +288,7 @@ def test_milestone_with_unknown_phase_is_rejected_and_variants_match() -> None:
 
 
 def test_a_draft_from_another_tier_does_not_pass() -> None:
-    from app.services.errors import InvalidLLMOutputError
+    from app.errors import InvalidLLMOutputError
     from app.services.tier_views import parse_tier_turn
 
     with pytest.raises(InvalidLLMOutputError):

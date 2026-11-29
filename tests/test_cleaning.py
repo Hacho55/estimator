@@ -11,10 +11,12 @@ from pathlib import Path
 
 import pytest
 
-from app.context.examples import ESTIMATION_EXAMPLES, RATE_CARD
+from app.context.examples import ESTIMATION_EXAMPLES
 from app.context.preprocessing import canonical_role as cag_canonical_role
 from app.context.preprocessing import prepare
-from app.ingestion.cleaning import normalize, policy
+from app.domain import normalize
+from app.domain.rates import RATE_CARD
+from app.ingestion.cleaning import policy
 from app.ingestion.cleaning.clean import clean_budget
 from app.ingestion.cleaning.validate import clean_and_validate, write_quarantine
 from app.schemas.context import HistoricalEstimate

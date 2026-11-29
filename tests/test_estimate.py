@@ -89,7 +89,7 @@ def test_context_endpoint_lists_examples_and_cache(client):
 
 
 def test_llm_failure_is_a_service_error(client, monkeypatch):
-    from app.services.errors import LLMUnavailableError
+    from app.errors import LLMUnavailableError
 
     async def explode(*args, **kwargs):
         raise LLMUnavailableError("proxy caído")

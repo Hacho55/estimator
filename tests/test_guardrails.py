@@ -5,9 +5,10 @@ from __future__ import annotations
 import pytest
 
 from app.config import get_settings
+from app.errors import InputRejectedError
+from app.privacy.detector import redact_pii
 from app.schemas.estimation import Estimation
-from app.services.errors import InputRejectedError
-from app.services.guardrails import guard_input, guard_output, redact_pii
+from app.services.guardrails import guard_input, guard_output
 from app.state.conversations import reset_store
 from tests.llm_fakes import estimation_turn
 from tests.test_estimate import TRANSCRIPTION
@@ -61,10 +62,10 @@ def test_email_is_redacted_before_model(client, fake_llm):
 
 
 def test_regex_fallback_without_presidio(monkeypatch):
-    import app.services.guardrails as guardrails
+    import app.privacy.detector as detector
 
-    monkeypatch.setattr(guardrails, "_PRESIDIO", None)
-    monkeypatch.setattr(guardrails, "_PRESIDIO_TRIED", True)
+    monkeypatch.setattr(detector, "_PRESIDIO", None)
+    monkeypatch.setattr(detector, "_PRESIDIO_TRIED", True)
     redacted, entities, engine = redact_pii("Escribe a foo@bar.com o llama al +34 600 111 222")
     assert engine == "regex"
     assert "<EMAIL>" in redacted
@@ -145,35 +146,35 @@ def test_guard_input_enforce_raises(monkeypatch):
 
 
 def _fresh_presidio(monkeypatch):
-    import app.services.guardrails as guardrails
+    import app.privacy.detector as detector
 
-    monkeypatch.setattr(guardrails, "_PRESIDIO", None)
-    monkeypatch.setattr(guardrails, "_PRESIDIO_TRIED", False)
-    monkeypatch.setattr(guardrails, "_PII_STATUS", {"engine": "pending", "status": "pending", "reason": ""})
-    return guardrails
+    monkeypatch.setattr(detector, "_PRESIDIO", None)
+    monkeypatch.setattr(detector, "_PRESIDIO_TRIED", False)
+    monkeypatch.setattr(detector, "_PII_STATUS", {"engine": "pending", "status": "pending", "reason": ""})
+    return detector
 
 
 def test_missing_spanish_model_degrades_visibly(monkeypatch):
     """Sin el modelo, el motor queda en regex y el estado lo dice: no vale "listo" en silencio."""
-    guardrails = _fresh_presidio(monkeypatch)
+    detector = _fresh_presidio(monkeypatch)
     monkeypatch.setattr(get_settings(), "PRESIDIO_SPACY_MODEL", "modelo_que_no_existe")
-    assert guardrails._presidio_engine() is None
-    status = guardrails.pii_engine_status()
+    assert detector._presidio_engine() is None
+    status = detector.pii_engine_status()
     assert status == {"engine": "regex", "status": "degraded", "reason": "model_missing"}
     redacted, _entities, engine = redact_pii("Escribe a foo@bar.com")
     assert engine == "regex" and "<EMAIL>" in redacted
 
 
 def test_health_reports_a_degraded_pii_engine(client, monkeypatch):
-    import app.services.guardrails as guardrails
+    import app.privacy.detector as detector
 
-    monkeypatch.setattr(guardrails, "_PII_STATUS", {"engine": "regex", "status": "degraded", "reason": "x"})
+    monkeypatch.setattr(detector, "_PII_STATUS", {"engine": "regex", "status": "degraded", "reason": "x"})
     body = client.get("/health").json()
     assert body["status"] == "degraded" and body["pii"]["engine"] == "regex"
 
 
 def test_tech_terms_are_not_people():
-    from app.services.guardrails import _is_tech_term
+    from app.privacy.detector import _is_tech_term
 
     for term in ("Kafka", "Docker", "Go", "Next.js", "React Native", "Power BI"):
         assert _is_tech_term(term), term
@@ -184,9 +185,9 @@ def test_tech_terms_are_not_people():
 @pytest.mark.presidio
 def test_presidio_redacts_person_name(monkeypatch):
     """Requiere es_core_news_md (dependencia del proyecto). Corre en el job `presidio` de CI."""
-    guardrails = _fresh_presidio(monkeypatch)
-    assert guardrails._presidio_engine() is not None, guardrails.pii_engine_status()
-    assert guardrails.pii_engine_status() == {"engine": "presidio", "status": "ok", "reason": ""}
+    detector = _fresh_presidio(monkeypatch)
+    assert detector._presidio_engine() is not None, detector.pii_engine_status()
+    assert detector.pii_engine_status() == {"engine": "presidio", "status": "ok", "reason": ""}
     redacted, entities, used = redact_pii("María López pedirá la demo la semana que viene.")
     assert used == "presidio"
     assert "María López" not in redacted and "<PERSONA>" in redacted and "PERSON" in entities

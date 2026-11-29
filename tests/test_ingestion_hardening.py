@@ -204,7 +204,8 @@ def test_current_rate_card_is_picked_only_among_validated_cards(tmp_path) -> Non
 
 # --------------------------------------------------------------------------- limpieza (16-22)
 
-from app.ingestion.cleaning import normalize, policy, write_quarantine  # noqa: E402
+from app.domain import normalize  # noqa: E402
+from app.ingestion.cleaning import policy, write_quarantine  # noqa: E402
 from app.schemas.ingestion import BudgetRecord  # noqa: E402
 from tests.test_cleaning import make, run  # noqa: E402
 

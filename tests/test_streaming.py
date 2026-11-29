@@ -5,8 +5,8 @@ from types import SimpleNamespace
 from openai import APIConnectionError, APITimeoutError
 
 from app.config import Settings, get_settings
+from app.errors import LLMOutputTruncatedError, LLMUnavailableError
 from app.services import llm_client
-from app.services.errors import LLMOutputTruncatedError, LLMUnavailableError
 from app.services.llm_service import stream_estimation
 from tests.llm_fakes import estimation_turn
 from tests.test_estimate import TRANSCRIPTION

@@ -13,7 +13,7 @@ Ciclo: ejecutar, evaluar, identificar, modificar, repetir.
 3. Diagnóstico:
    - Redacción o condicionales de formato/detalle: los `.j2` de la versión.
    - Orden, segmentos o punto de caché: `app/services/prompt_builder.py` (no la redacción).
-   - Precios descalibrados: revisa `RATE_CARD` y los ejemplos en `app/context/examples.py`.
+   - Precios descalibrados: revisa `RATE_CARD` (`app/domain/rates.py`) y los ejemplos en `app/context/examples.py`.
    - Desglose genérico: sube el detalle de los ejemplos o usa `CONTEXT_DETAIL_LEVEL=full`.
    - Información irrelevante: refuerza `<constraints>` / `<scope>` o quita campos en el preprocesamiento.
 4. Añade una variante en `experiments/variants.toml` con `prompt_version = "<carpeta>"` (una sola cosa distinta del baseline).

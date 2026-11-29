@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.config import get_settings  # noqa: E402
+from app.observability import langfuse_client  # noqa: E402
 from evals.dataset import load_dataset  # noqa: E402
 
 
@@ -29,9 +30,7 @@ def main() -> int:
     if not get_settings().langfuse_enabled:
         print("Langfuse no está configurado (LANGFUSE_PUBLIC_KEY y LANGFUSE_SECRET_KEY).")
         return 1
-    from langfuse import get_client
-
-    langfuse = get_client()
+    langfuse = langfuse_client()
     cases = load_dataset()
     langfuse.create_dataset(
         name=args.name,

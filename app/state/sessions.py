@@ -15,9 +15,9 @@ from datetime import datetime, timedelta
 from typing import Literal, Protocol
 
 from app.config import get_settings
+from app.errors import SessionArchivedError, SessionNotFoundError
 from app.schemas.conversation import ChatMessage
 from app.schemas.session import MemoryChange, ProjectMetadata
-from app.services.errors import SessionArchivedError, SessionNotFoundError
 from app.tokens import count_tokens
 
 

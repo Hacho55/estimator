@@ -19,8 +19,8 @@ import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from app.ingestion.cleaning import normalize
-from app.services import guardrails
+from app.domain import normalize
+from app.privacy import detector
 
 ORGANIZATION = "CLIENTE"
 PERSON = "PERSON"
@@ -67,7 +67,7 @@ def _usable(name: object, key: str) -> bool:
     if not isinstance(name, str) or normalize.is_null_placeholder(name) or len(key) < 2:
         return False
     # Un nombre de una sola palabra que además es una tecnología destrozaría el texto técnico.
-    return " " in key or not guardrails.is_tech_term(key)
+    return " " in key or not detector.is_tech_term(key)
 
 
 class ClientDirectory:
@@ -121,7 +121,7 @@ def affiliations(text: str, people: Iterable[tuple[int, int]], registered: Itera
     found = []
     for _, end in people:
         match = _AFFILIATION_RE.match(text, end)
-        if match is None or guardrails.is_tech_term(match["org"]):
+        if match is None or detector.is_tech_term(match["org"]):
             continue
         start, stop = match.span("org")
         stop = next((s for s in starts if start <= s < stop), stop)

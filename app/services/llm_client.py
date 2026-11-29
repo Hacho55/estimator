@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from openai import APIConnectionError, APIError, APITimeoutError
 
 from app.config import derive_provider, get_settings
-from app.observability import log_llm_completed, log_llm_failed, log_llm_started
-from app.services.errors import LLMTimeoutError, LLMUnavailableError
+from app.errors import LLMTimeoutError, LLMUnavailableError
+from app.observability import configure_langfuse, log_llm_completed, log_llm_failed, log_llm_started
 
 _settings = get_settings()
 
@@ -21,6 +21,7 @@ _settings = get_settings()
 # él solo a partir de name=. La llamada sigue siendo chat.completions. Sin claves,
 # es el cliente de openai y no hay traza.
 if _settings.langfuse_enabled:
+    configure_langfuse(_settings)  # Las máscaras de PII se registran antes de importar el wrapper.
     from langfuse.openai import AsyncOpenAI
 else:
     from openai import AsyncOpenAI

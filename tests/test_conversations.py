@@ -2,8 +2,8 @@ from datetime import datetime
 
 import pytest
 
+from app.errors import ConversationNotFoundError
 from app.schemas.conversation import ChatMessage
-from app.services.errors import ConversationNotFoundError
 from app.state.conversations import InMemoryConversationStore, select_history
 from tests.llm_fakes import estimation_turn
 

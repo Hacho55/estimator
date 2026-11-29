@@ -1,6 +1,6 @@
 """Reglas de negocio de normalización: una sola implementación para el CAG y la ingesta.
 
-Sin pandas ni Pandera: este módulo lo importa el camino online (``app/context/preprocessing.py``).
+Pura y sin pandas: la usan el camino online (``app/context/preprocessing.py``) y la ingesta.
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ import re
 import unicodedata
 from datetime import date, datetime
 
-from app.context.examples import RATE_CARD
+from app.domain.rates import RATE_CARD
 
 HOURS_PER_DAY = 8
 

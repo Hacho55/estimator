@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from app.ingestion.cleaning import normalize
+from app.domain import normalize
 from app.ingestion.loaders import FilesystemLoader, LoaderError
 from app.ingestion.loaders.base import Blob
 from app.ingestion.orchestrator import IngestionError, run_ingestion

@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 
 import pytest
 
+from app.errors import SessionArchivedError, SessionNotFoundError
 from app.schemas.session import ProjectMetadata
-from app.services.errors import SessionArchivedError, SessionNotFoundError
 from app.services.llm_client import LLMResult
 from app.state.sessions import InMemorySessionStore, get_session_store
 from tests.llm_fakes import tier_turn

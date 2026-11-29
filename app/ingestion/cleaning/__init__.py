@@ -1,8 +1,8 @@
 """Limpieza, normalización y validación de la ingesta (sesión 6, fase 4).
 
-Las reglas de negocio viven en ``normalize``; ``clean`` aplica coerciones permisivas;
-``validate`` decide según ``policy``. Las importaciones son perezosas a propósito: ``normalize``
-lo usa el camino online (CAG) y no debe arrastrar pandas ni Pandera.
+Las reglas de negocio viven en ``app.domain.normalize``; ``clean`` aplica coerciones permisivas;
+``validate`` decide según ``policy``. Las importaciones son perezosas a propósito: los routers importan
+la ingesta y no deben arrastrar pandas ni Pandera.
 """
 
 from __future__ import annotations

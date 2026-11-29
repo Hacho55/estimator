@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from app.config import get_settings
+from app.errors import ServiceError
 from app.schemas.context import ContextInfo
 from app.schemas.conversation import (
     ChatMessage,
@@ -19,7 +20,6 @@ from app.schemas.estimation import (
     EstimationResponse,
     PromptPreview,
 )
-from app.services.errors import ServiceError
 from app.services.llm_service import generate_estimation, get_context_info, preview_prompt, stream_estimation
 from app.state.conversations import get_store
 

@@ -33,7 +33,8 @@ if str(ROOT) not in sys.path:
 
 import yaml  # noqa: E402
 
-from app.context.examples import ESTIMATION_EXAMPLES, RATE_CARD  # noqa: E402
+from app.context.examples import ESTIMATION_EXAMPLES  # noqa: E402
+from app.domain.rates import RATE_CARD  # noqa: E402
 from evals.pdf import text_pdf  # noqa: E402
 
 DEFAULT_SEED = 6

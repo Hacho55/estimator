@@ -9,11 +9,11 @@ from fastapi.responses import JSONResponse
 
 from app.attachments.upload_limit import UploadSizeLimit
 from app.config import APP_VERSION, get_settings
+from app.errors import ServiceError
 from app.observability import flush_langfuse, setup_observability
+from app.privacy.detector import pii_engine_status, warm_up_pii
 from app.routers import estimations, estimations_v2, ingestion, sessions
 from app.schemas.estimation import ErrorResponse
-from app.services.errors import ServiceError
-from app.services.guardrails import pii_engine_status, warm_up_pii
 
 VERSION = APP_VERSION
 

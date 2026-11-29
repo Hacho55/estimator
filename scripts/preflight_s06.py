@@ -43,7 +43,7 @@ def check_presidio() -> str:
     model = get_settings().PRESIDIO_SPACY_MODEL
     if not spacy.util.is_package(model):
         raise RuntimeError(f"modelo spaCy {model} no instalado (uv sync)")
-    from app.services.guardrails import redact_pii
+    from app.privacy.detector import redact_pii
 
     redacted, _entities, engine = redact_pii("Laura Fernández revisó el presupuesto")
     if engine != "presidio" or "Laura" in redacted or "Fernández" in redacted:

@@ -4,7 +4,7 @@ No forman parte de la estimación. llm_service las manda a Langfuse con
 record_scores, y el script de experimentos las guarda en el informe local.
 """
 
-from app.context.examples import RATE_CARD
+from app.domain.rates import RATE_CARD
 from app.evaluation.properties import Subject, run_properties
 from app.schemas.estimation import Estimation, UsageInfo, ValidationIssue
 

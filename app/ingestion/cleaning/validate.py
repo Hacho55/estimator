@@ -23,7 +23,8 @@ from pydantic import ValidationError
 
 from app.config import get_settings
 from app.context.examples import ESTIMATION_EXAMPLES
-from app.ingestion.cleaning import normalize, policy
+from app.domain import normalize
+from app.ingestion.cleaning import policy
 from app.ingestion.cleaning.clean import Repair, clean_budget
 from app.schemas.ingestion import AUTHORITY_RANK, BudgetRecord
 

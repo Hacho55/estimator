@@ -216,7 +216,7 @@ def test_tool_results_reach_the_actor_as_data_and_are_not_cached(client, tools_o
 
 
 def test_failed_research_does_not_break_the_estimate(client, tools_on, monkeypatch) -> None:
-    from app.services.errors import LLMUnavailableError
+    from app.errors import LLMUnavailableError
 
     async def broken(*args, **kwargs):
         raise LLMUnavailableError("caído")
@@ -256,7 +256,7 @@ def test_wrong_argument_types_and_malformed_responses_are_failed_results(tools_o
 
 
 def test_research_keeps_what_it_had_when_the_model_fails_later(tools_on, monkeypatch) -> None:
-    from app.services.errors import LLMUnavailableError
+    from app.errors import LLMUnavailableError
 
     _mock(lambda request: httpx.Response(200, json={"results": [{"title": "T", "url": "u", "content": "ok"}]}))
     calls = {"n": 0}

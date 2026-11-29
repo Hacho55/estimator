@@ -40,10 +40,10 @@ def _clear_settings_cache(monkeypatch, request):
     reset_session_store()
     # Evita cargar spaCy en el job principal: la vía regex basta para los tests.
     if "presidio" not in request.keywords:
-        import app.services.guardrails as guardrails
+        import app.privacy.detector as detector
 
-        monkeypatch.setattr(guardrails, "_PRESIDIO", None)
-        monkeypatch.setattr(guardrails, "_PRESIDIO_TRIED", True)
+        monkeypatch.setattr(detector, "_PRESIDIO", None)
+        monkeypatch.setattr(detector, "_PRESIDIO_TRIED", True)
     yield
     get_settings.cache_clear()
     clear_response_cache()

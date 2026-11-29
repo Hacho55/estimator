@@ -12,8 +12,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from app.config import get_settings
+from app.errors import ContextBudgetExceededError, ConversationNotFoundError
 from app.schemas.conversation import ChatMessage
-from app.services.errors import ContextBudgetExceededError, ConversationNotFoundError
 from app.tokens import count_tokens
 
 ESTIMATION_KINDS = {"estimation", "estimation_update"}

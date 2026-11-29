@@ -11,6 +11,7 @@ from fastapi import APIRouter, Body, Depends, File, Form, UploadFile
 
 from app.attachments.extractor import ExtractedAttachment, attachment_label, extract_text, read_up_to
 from app.config import get_settings
+from app.errors import AttachmentRejectedError, InputRejectedError
 from app.observability import traced_span
 from app.schemas.estimation import DetailLevel, ErrorResponse, ProjectType, UsageInfo, ValidationIssue
 from app.schemas.session import (
@@ -24,7 +25,6 @@ from app.schemas.session import (
     TurnObservation,
 )
 from app.security.caller import CallerContext, get_caller
-from app.services.errors import AttachmentRejectedError, InputRejectedError
 from app.services.guardrails import guard_dynamic_text
 from app.services.llm_service import ContextOverrides, generate_estimation
 from app.services.metadata_extractor import extract_metadata_update

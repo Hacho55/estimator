@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from app.config import get_settings
+from app.errors import PromptVersionError, ServiceError
 from app.prompts.loader import available_versions
 from app.routers.estimations import (
     _append_turn,
@@ -26,7 +27,6 @@ from app.schemas.estimation import (
     PromptPreview,
     PromptVersionsResponse,
 )
-from app.services.errors import PromptVersionError, ServiceError
 from app.services.llm_service import ContextOverrides, generate_estimation, preview_prompt, stream_estimation
 from app.state.conversations import Conversation, get_store
 

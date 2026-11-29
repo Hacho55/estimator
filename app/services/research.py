@@ -18,11 +18,11 @@ from dataclasses import dataclass, field
 import structlog
 
 from app.config import get_settings
+from app.errors import ServiceError
 from app.observability import traced_span
 from app.prompts.loader import render_research_prompt
 from app.schemas.estimation import UsageInfo
 from app.services import llm_client
-from app.services.errors import ServiceError
 from app.services.guardrails import guard_dynamic_text
 from app.tools import REGISTRY
 from app.tools.base import ToolError, ToolResult, function_schema

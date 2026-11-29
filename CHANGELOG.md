@@ -10,6 +10,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Corregido
 
+- Trazas: los scripts que usan Langfuse pasan por `observability.langfuse_client`, que registra siempre antes las máscaras de PII; `get_settings` deja de configurar trazas.
 - Ingesta (sesión 7, F0): los nombres de cliente ya no quedan en el texto de propuestas y reuniones (`<CLIENTE>`; los autónomos, como personas, también en mayúsculas); la ingesta de fuentes con PII falla con `references_unavailable` si no puede leer el histórico entero; un `BUDGET-…` citado recibe el mismo `ref-…` que su documento, y las propuestas heredan sector, tipo y `extra.budget_ref` del presupuesto publicado. Hay que reingerir `meeting_transcripts` y `proposals_docx`.
 - Privacidad de la ingesta: sal propia obligatoria con tabla persistente (`insecure_salt`, también en el preflight); el modo en memoria escribe en `data/ingestion/demo`; bloqueo de corpus entre ingesta y olvido; el olvido exige ver todas las fuentes afectadas (`documents_not_covered`, `--missing-ok`) y `--documents` se suma a la carpeta canónica; JSONL separado solo por `\n`; HMAC canónico de teléfono y DNI (busca también el anterior); los solapamientos cubren la unión de lo detectado; claves de `extra`, rol, tecnologías, sector y tipo ya no pueden llevar PII; `PyTorch` deja de tomarse por persona. Sin cambio de prompt.
 - `scripts/fetch_placsp.py --zip`: el manifiesto guarda solo el nombre del ZIP, no la ruta local (contenía el usuario).
@@ -30,6 +31,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Contrato de capas comprobado (`tests/test_layers.py`, ADR 0008): cero ciclos entre paquetes. Sin cambio de comportamiento, `app/services/errors.py` pasa a `app/errors.py`, `app/ingestion/cleaning/normalize.py` a `app/domain/normalize.py`, `RATE_CARD` a `app/domain/rates.py` y la detección de PII de `guardrails` a `app/privacy/detector.py`.
 - Plan de la sesión 7 (propuesta final, `docs/plan-session-7.md`): análisis del ejercicio previo, corpus y golden medidos, decisiones y experimentos previstos, artículos 1 a 4, modelos de embeddings y estrategias de chunking medidos y patrones de `session_07_live`, propuesta de normalización por capas, corpus locales de evaluación (clases y licitaciones); insights de recuperación, embeddings y organización del código.
 - Muestra local de PLACSP: `sample/` fuera de git y pasos para regenerarla en `data/corpus/public_tenders/LICENSE_NOTES.md`.
 - `docs/insights.md`: 20 prácticas extraídas de las grabaciones de las sesiones 1–7 (marcadas «vídeo N»): tope de salida frente a longitud, barrido de ejemplos, modelo de costes y modelo fijo por función, tres cachés y umbral semántico, fallback, una responsabilidad por llamada, qué es un agente, Actor-Critic-Boss medido, y vectorizar, trocear y no mezclar dimensiones de embeddings.

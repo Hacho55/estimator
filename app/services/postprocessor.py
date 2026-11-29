@@ -9,9 +9,9 @@ from __future__ import annotations
 import json
 import re
 
-from app.context.examples import RATE_CARD
+from app.domain.rates import RATE_CARD
+from app.errors import InvalidLLMOutputError
 from app.schemas.estimation import Estimation, EstimationDraft, TurnOutput, ValidationIssue
-from app.services.errors import InvalidLLMOutputError
 
 FENCE_RE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
 COST_TOLERANCE = 0.01

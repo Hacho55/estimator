@@ -370,9 +370,13 @@ elemento se mantiene en dos líneas.
 - **CAG, RAG y agéntico se componen solo en el conductor** (7). Por qué: la capa nueva es un paso más y no un import
   cruzado. Cuándo no: servicios de pocos archivos.
 - **Un contrato de capas sin test se incumple** (7). Por qué: la referencia viola el suyo en la propia base y tiene un
-  ciclo. Cuándo no: nunca; basta `ast` y una lista de excepciones que solo encoge.
+  ciclo. Cuándo no: nunca; basta `ast` y una tabla cerrada, sin lista de excepciones que crezca.
 - **Corta ciclos antes de mover carpetas** (7). Por qué: mover cambia 200 archivos y conserva el acoplamiento; bajar
   lo compartido a una capa neutra lo elimina. Cuándo no: proyecto recién empezado.
+- **El grafo de imports se mide en 30 líneas; los ciclos salen casi todos de tres cosas** (7). Por qué: errores, reglas
+  puras y detector de PII metidos en la capa de arriba; bajarlos quitó los 4 sin excepciones. Cuándo no: proyecto sin ciclos.
+- **Configurar una máscara de privacidad no puede depender del orden de imports** (7). Por qué: quien llamaba al cliente
+  suelto habría trazado en claro; un único acceso la garantiza y un test lo vigila. Cuándo no: nunca.
 - **Devuelve el coste en el resultado, no en un atributo del objeto** (7). Por qué: en un singleton compartido lo pisa
   la petición siguiente. Cuándo no: nunca.
 

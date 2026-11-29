@@ -20,6 +20,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
 from app.config import APP_VERSION, get_settings
+from app.privacy.detector import redact_pii
 
 # --- Logs. No van a Langfuse. ---
 
@@ -166,8 +167,6 @@ _langfuse_configured = False
 
 def _mask_trace_value(data):
     """Aplica el mismo filtro de PII que los guardrails a lo que sale hacia Langfuse."""
-    from app.services.guardrails import redact_pii
-
     if isinstance(data, str):
         return redact_pii(data)[0]
     if isinstance(data, dict):
@@ -221,6 +220,14 @@ def configure_langfuse(settings=None) -> None:
     _langfuse_configured = True
 
 
+def langfuse_client():
+    """Único acceso al cliente de Langfuse: siempre con las máscaras de PII ya registradas."""
+    configure_langfuse()
+    from langfuse import get_client
+
+    return get_client()
+
+
 @contextmanager
 def traced_span(name: str, *, as_type: str = "span"):
     """Un paso dentro de la traza raíz (build-context, build-prompt, postprocess)."""
@@ -228,10 +235,7 @@ def traced_span(name: str, *, as_type: str = "span"):
     if not settings.langfuse_enabled:
         yield None
         return
-    configure_langfuse()
-    from langfuse import get_client
-
-    with get_client().start_as_current_observation(as_type=as_type, name=name) as observation:
+    with langfuse_client().start_as_current_observation(as_type=as_type, name=name) as observation:
         yield observation
 
 
@@ -253,8 +257,7 @@ def estimation_trace(
     if not settings.langfuse_enabled:
         yield None
         return
-    configure_langfuse()
-    from langfuse import get_client, propagate_attributes
+    from langfuse import propagate_attributes
 
     request_id = request_id_var.get()
     propagated_metadata = dict(metadata)
@@ -269,7 +272,7 @@ def estimation_trace(
     }
     if session_id:
         propagated["session_id"] = session_id
-    with get_client().start_as_current_observation(
+    with langfuse_client().start_as_current_observation(
         as_type="span",
         name="generate-estimation",
         input=transcription,
@@ -282,27 +285,21 @@ def set_trace_io(*, input_text: str, output_text: str, metadata: dict) -> None:
     """Entrada y salida que Langfuse muestra en la traza. No cambia la respuesta HTTP."""
     if not get_settings().langfuse_enabled:
         return
-    from langfuse import get_client
-
-    get_client().update_current_span(input=input_text, output=output_text, metadata=metadata)
+    langfuse_client().update_current_span(input=input_text, output=output_text, metadata=metadata)
 
 
 def current_trace_id() -> str | None:
     """Identificador para devolverlo en la respuesta. None si Langfuse está apagado."""
     if not get_settings().langfuse_enabled:
         return None
-    from langfuse import get_client
-
-    return get_client().get_current_trace_id()
+    return langfuse_client().get_current_trace_id()
 
 
 def record_scores(scores: dict[str, float]) -> None:
     """Cuelga las puntuaciones de la observación raíz. No las mete en la estimación."""
     if not get_settings().langfuse_enabled:
         return
-    from langfuse import get_client
-
-    client = get_client()
+    client = langfuse_client()
     for name, value in scores.items():
         client.score_current_span(name=name, value=float(value), data_type="NUMERIC")
 
@@ -311,6 +308,4 @@ def flush_langfuse() -> None:
     """Envía las trazas pendientes. Se llama al apagar el proceso."""
     if not get_settings().langfuse_enabled:
         return
-    from langfuse import get_client
-
-    get_client().flush()
+    langfuse_client().flush()

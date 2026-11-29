@@ -548,7 +548,7 @@ def test_queued_turn_on_a_reset_session_is_rejected(client, monkeypatch) -> None
     store = get_session_store()
     session = store.get(session_id)
     store.archive(session, "reset")  # Como si el reset ocurriera mientras el turno esperaba el lock.
-    from app.services.errors import SessionArchivedError
+    from app.errors import SessionArchivedError
 
     with pytest.raises(SessionArchivedError):
         store.ensure_current(session)

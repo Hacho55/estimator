@@ -2,7 +2,7 @@
 
 import json
 
-from app.services.errors import LLMOutputTruncatedError
+from app.errors import LLMOutputTruncatedError
 from tests.llm_fakes import FakeResult, FakeStream
 from tests.test_estimate import TRANSCRIPTION
 

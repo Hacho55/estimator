@@ -327,7 +327,7 @@ def run_c(plan: list[dict], ledger: Ledger, log: Callable[[str], None]) -> None:
 
 def _run_c(plan: list[dict], ledger: Ledger, log: Callable[[str], None], runner: asyncio.Runner) -> None:
     from app.context.preprocessing import build_context_block, load_estimates
-    from app.services.errors import ServiceError
+    from app.errors import ServiceError
     from app.tokens import count_tokens
     from evals.stress.fixtures.build_corpus import NEEDLE_TOKEN, corpus
 

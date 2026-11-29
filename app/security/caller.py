@@ -17,8 +17,8 @@ import jwt
 from fastapi import Header
 
 from app.config import get_settings
+from app.errors import AuthenticationError
 from app.schemas.tiers import Tier
-from app.services.errors import AuthenticationError
 
 JWT_ALGORITHM = "HS256"
 JWT_AUDIENCE = "estimador"

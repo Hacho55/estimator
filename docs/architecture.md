@@ -59,9 +59,26 @@ sequenceDiagram
 | Herramientas | `app/tools/`, `app/services/tool_policy.py` | Qué se ofrece y cómo se ejecuta | Acceder a la BBDD del negocio |
 | Revisión | `app/services/critic.py`, `app/services/boss.py` | Issues estructurados; aceptar, iterar o sintetizar | Reescribir la estimación |
 | Validación | `app/services/postprocessor.py`, `app/services/tier_views.py` | Aritmética, tarifas, rangos y vista por tier | Juicio del modelo |
-| Guardrails | `app/services/guardrails.py` | PII e inyección en entrada, contexto dinámico y salida | Rechazar datos externos por una frase |
+| Guardrails | `app/services/guardrails.py` (detección en `app/privacy/`) | PII e inyección en entrada, contexto dinámico y salida | Rechazar datos externos por una frase |
 | Modelo | `app/services/llm_client.py` | Única salida hacia LiteLLM (también *function calling*) | Decidir nada del producto |
 | Negocio | `business_backend/` | Usuarios, tier, proyectos históricos y qué es «similar» | Nada del prompt |
+
+## Capas
+
+De abajo arriba; cada una solo importa de las anteriores. La lista exacta está en `tests/test_layers.py`
+y el porqué, en [ADR 0008](decisions/0008-capas.md).
+
+| Capa | Paquetes | No importa |
+|---|---|---|
+| Base | `config`, `errors`, `domain`, `privacy`, `observability` | Nada de lo demás |
+| Contratos y referencia | `schemas`, `tokens`, `tiers`, `prompts`, `context` | Piezas, conductor, HTTP |
+| Piezas | `attachments`, `security`, `persistence`, `tools`, `state`, `evaluation`, `rag` (sesión 7) | Unas a otras, conductor, HTTP |
+| Conductor | `services` | `routers`, `ingestion` |
+| Offline | `ingestion` | `services`, `state`, `routers` |
+| Transporte | `routers`, `main` | Lógica de negocio (esto no lo mira el test) |
+
+¿Dónde va el código nuevo? Si una pieza necesita a otra, el método que las une va en el conductor. Si dos capas
+comparten una regla pura, baja a `domain`. Si no encaja, se decide en la tabla antes de crear otra carpeta.
 
 ## Spans de una traza
 

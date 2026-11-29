@@ -11,5 +11,8 @@ agrupadas aquí por tema.
 | [0003](0003-tiers.md) | Perfiles con plantilla, schema y vista propios; tier firmado | D7, D8, D9, D15 |
 | [0004](0004-evaluacion.md) | Propiedades, pirámide de evals y juez calibrado | D10, D11, D12 |
 | [0005](0005-actor-critic-boss.md) | Actor-Critic-Boss con el Boss en código | D13, D14 |
+| [0006](0006-hibrido-cag-rag.md) | Híbrido: CAG para lo estable, RAG para el histórico | Sesión 6 |
+| [0007](0007-datos-y-privacidad.md) | Datos del corpus, validación y privacidad | Sesión 6 |
+| [0008](0008-capas.md) | Capas con contrato comprobado | Sesión 7, D-7.11 |
 
 Las herramientas (D1, D4, D5) están en 0001 (contexto dinámico) y en 0003 (backend de negocio).

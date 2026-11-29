@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from app.ingestion.cleaning import normalize
+from app.domain import normalize
 
 # Se eliminan al limpiar. ``client`` se procesa aparte: de él sobreviven ``client_key`` y ``kind``.
 MINIMIZED_FIELDS = ("client", "margin_pct", "payment_terms", "internal_notes")

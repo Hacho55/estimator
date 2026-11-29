@@ -10,7 +10,7 @@ from io import BytesIO
 from pathlib import Path
 
 from app.config import get_settings
-from app.services.errors import AttachmentRejectedError, AttachmentTooLargeError
+from app.errors import AttachmentRejectedError, AttachmentTooLargeError
 
 ALLOWED_SUFFIXES = {".pdf", ".docx"}
 _CONTROL = re.compile(r"[\x00-\x1f\x7f]")

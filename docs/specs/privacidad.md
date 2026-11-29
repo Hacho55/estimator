@@ -1,7 +1,7 @@
 # Privacidad: detección de PII
 
 Motor único para la entrada, la salida, los adjuntos, las herramientas y las trazas
-(`app/services/guardrails.py`). Plan de la sesión 6, §5.2.
+(`app/privacy/detector.py`). Plan de la sesión 6, §5.2.
 
 | Cuando… | Entonces… | Test |
 |---|---|---|

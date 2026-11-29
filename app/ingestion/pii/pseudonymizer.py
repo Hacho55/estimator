@@ -5,7 +5,7 @@ propio HMAC del valor (semilla de Faker), así que no depende del orden de proce
 ``random`` sin semilla. Nunca se registra ni se guarda un valor original: la tabla solo
 conserva tipo, HMAC, seudónimo y fuentes.
 
-Motor de detección: el analizador de Presidio de ``guardrails`` (una sola configuración,
+Motor de detección: el analizador de Presidio de ``app.privacy`` (una sola configuración,
 con su canario y su lista de tecnologías) más las regex de guardrails y dos reconocedores de
 dominio (``CLIENT_CODE``, ``BUDGET_ID``). Se puede inyectar otro analizador (tests).
 """
@@ -23,7 +23,7 @@ from app.config import get_settings
 from app.ingestion.pii.clients import ORGANIZATION, PERSON, ClientDirectory, affiliations
 from app.ingestion.pii.hashing import budget_ref, value_hmac
 from app.persistence.repositories import MappingStore
-from app.services import guardrails
+from app.privacy import detector
 
 log = structlog.get_logger(__name__)
 
@@ -45,7 +45,7 @@ PRESIDIO_ENTITIES = ["PERSON", "EMAIL_ADDRESS", "PHONE_NUMBER", "DNI_NIE", "IBAN
 
 CLIENT_CODE_RE = re.compile(r"\bCLI-\d{4}\b")
 BUDGET_ID_RE = re.compile(r"\bBUDGET-\d{4}-\d{4}\b")
-# Teléfono español (9 cifras, con o sin +34) más estricto que el de guardrails: no se come años ni importes.
+# Teléfono español (9 cifras, con o sin +34) más estricto que el del detector: no se come años ni importes.
 _PHONE_HEAD = r"(?<![\w.])(?:\+34[\s-]?)?[6-9]\d{2}"
 # Fijos con prefijo de dos cifras agrupados 2-3-2-2 (``+34 91 555 01 42``).
 _PHONE_LANDLINE = r"(?<![\w.])(?:\+34[\s-]?)?[89]\d[\s-]?\d{3}(?:[\s-]?\d{2}){2}(?!\w)"
@@ -54,10 +54,10 @@ PHONE_ES_RE = re.compile(
 )
 
 _REGEX_NET = (
-    (guardrails.EMAIL_RE, "EMAIL", 0.95),
-    (guardrails.IBAN_RE, "IBAN", 0.95),
-    (guardrails.DNI_RE, "DNI", 0.9),
-    (guardrails.NIE_RE, "DNI", 0.9),
+    (detector.EMAIL_RE, "EMAIL", 0.95),
+    (detector.IBAN_RE, "IBAN", 0.95),
+    (detector.DNI_RE, "DNI", 0.9),
+    (detector.NIE_RE, "DNI", 0.9),
     (PHONE_ES_RE, "PHONE", 0.9),
     (CLIENT_CODE_RE, "CLIENT_CODE", 0.95),
     (BUDGET_ID_RE, "BUDGET_ID", 0.95),
@@ -87,9 +87,9 @@ Analyzer = Callable[[str], list[Any]]
 
 
 def presidio_analyzer() -> Analyzer:
-    """Analizador compartido de ``guardrails`` (``es_core_news_md``). Falla si Presidio no está disponible:
+    """Analizador compartido de ``app.privacy`` (``es_core_news_md``). Falla si Presidio no está disponible:
     seudonimizar sin detectar personas dejaría nombres reales en el corpus."""
-    analyzer = guardrails.presidio_analyzer()
+    analyzer = detector.presidio_analyzer()
     if analyzer is None:
         raise RuntimeError("presidio_unavailable: la ingesta no seudonimiza solo con regex")
 
@@ -109,7 +109,7 @@ def _spans(text: str, analyzer: Analyzer, threshold: float, clients: ClientDirec
         label = CANONICAL.get(item.entity_type)
         if label is None or item.score < threshold:
             continue
-        if label == "PERSON" and guardrails.is_tech_term(text[item.start : item.end]):
+        if label == "PERSON" and detector.is_tech_term(text[item.start : item.end]):
             continue
         spans.append(Span(label, item.start, item.end, item.score))
     # Las organizaciones se tachan sin mapear; los autónomos son personas y siguen el camino de PERSON.

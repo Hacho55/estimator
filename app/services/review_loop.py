@@ -14,13 +14,13 @@ from dataclasses import dataclass, field
 
 import structlog
 
+from app.errors import ServiceError
 from app.evaluation.properties import Subject
 from app.observability import traced_span
 from app.schemas.estimation import UsageInfo
 from app.schemas.review import ReviewIteration, ReviewTrace
 from app.services.boss import Candidate, best_candidate, decide, feedback_for_actor
 from app.services.critic import review_candidate
-from app.services.errors import ServiceError
 
 log = structlog.get_logger(__name__)
 

@@ -7,7 +7,7 @@ from datetime import date, datetime
 from io import BytesIO
 from pathlib import PurePosixPath
 
-from app.ingestion.cleaning.normalize import canonical_role
+from app.domain.normalize import canonical_role
 from app.ingestion.loaders.base import Blob
 from app.ingestion.parsers.base import ParseError, ParseResult
 

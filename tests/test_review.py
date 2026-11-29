@@ -238,7 +238,7 @@ def test_retry_that_becomes_not_estimable_is_not_a_candidate(client, pm_tier, mo
 
 
 def test_failed_retry_still_counts_the_attempt(client, pm_tier, monkeypatch) -> None:
-    from app.services.errors import LLMTimeoutError
+    from app.errors import LLMTimeoutError
 
     script = Script(monkeypatch, critic=lambda n: _feedback("needs_iteration", "major"))
 

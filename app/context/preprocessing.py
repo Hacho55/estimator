@@ -13,8 +13,9 @@ from datetime import date
 from functools import lru_cache
 
 from app.config import get_settings
-from app.context.examples import ESTIMATION_EXAMPLES, RATE_CARD
-from app.ingestion.cleaning import normalize
+from app.context.examples import ESTIMATION_EXAMPLES
+from app.domain import normalize
+from app.domain.rates import RATE_CARD
 from app.schemas.context import ContextBlock, Exclusion, HistoricalEstimate
 from app.tokens import count_tokens
 
@@ -61,7 +62,7 @@ def load_estimates(raw_estimates: list[dict] | None = None) -> list[HistoricalEs
 def canonical_role(role: str) -> str:
     """Rol para el CAG: si no está en la tabla de tarifas devuelve el texto normalizado.
 
-    La versión estricta (``None`` si no existe) es la de ingesta, en ``cleaning.normalize``.
+    La versión estricta (``None`` si no existe) está en ``app.domain.normalize``.
     """
     return normalize.canonical_role(role) or role.strip().lower().replace(" ", "_")
 

@@ -351,13 +351,13 @@ La configuración de una ejecución va en `.env`. El comportamiento del producto
 | Quieres cambiar | Dónde |
 | --- | --- |
 | Modelo, temperatura, tope de salida, timeout, formato JSON, caché, tamaño del contexto, ventana y conversación | `.env`. Los defaults están en `app/config.py` |
-| Tarifas por hora y sus rangos | `RATE_CARD` en `app/context/examples.py` |
+| Tarifas por hora y sus rangos | `RATE_CARD` en `app/domain/rates.py` |
 | Estimaciones históricas que el modelo usa de referencia | `ESTIMATION_EXAMPLES` en `app/context/examples.py`. Datos en bruto, sin costes calculados a mano |
 | Qué se considera obsoleto, cómo se anonimiza, cómo se pasa de días a horas y cómo se redacta cada nivel de detalle | `app/context/preprocessing.py` |
 | Redacción del prompt (rol, formato, restricciones, recordatorio) | `app/prompts/estimation/<versión>/*.j2`. Versión nueva = carpeta nueva |
 | Orden, segmentos y marca de caché del prefijo | `app/services/prompt_builder.py` y `app/prompts/loader.py` |
 | Transporte hacia LiteLLM: reintentos, coste, embeddings | `app/services/llm_client.py` |
-| Guardrails (inyección, PII, fuera de alcance) | `app/services/guardrails.py` y `GUARDRAILS_MODE` |
+| Guardrails (inyección, PII, fuera de alcance) | `app/services/guardrails.py` y `GUARDRAILS_MODE`; detección de PII en `app/privacy/detector.py` |
 | Qué se corrige solo (costes, totales, horas a múltiplos de 5) y qué se avisa en `warnings` | `app/services/postprocessor.py` |
 | Orden de las etapas y el reintento cuando el JSON no vale | `app/services/llm_service.py` |
 | Cuántos turnos caben, qué anclas no se tiran y el TTL | `app/state/conversations.py` y las variables `CONVERSATION_*` |

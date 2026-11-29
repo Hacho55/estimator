@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
 
 from app.config import get_settings  # noqa: E402
 from app.context.preprocessing import build_context_block  # noqa: E402
+from app.observability import langfuse_client  # noqa: E402
 from app.services.llm_service import ContextOverrides, generate_estimation  # noqa: E402
 from app.tokens import count_tokens  # noqa: E402
 
@@ -168,9 +169,9 @@ def publish_langfuse(cases: list[dict], variants: list[dict], name: str) -> None
     if not settings.langfuse_enabled:
         print("Langfuse no está configurado: solo informe local.")
         return
-    from langfuse import Evaluation, get_client
+    from langfuse import Evaluation
 
-    langfuse = get_client()
+    langfuse = langfuse_client()
 
     async def task(*, item, **kwargs):
         metadata = item["metadata"] if isinstance(item, dict) else item.metadata

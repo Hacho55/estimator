@@ -13,8 +13,8 @@ from openai import (
 )
 
 from app.config import Settings, get_settings
+from app.errors import LLMTimeoutError, LLMUnavailableError
 from app.services import llm_client
-from app.services.errors import LLMTimeoutError, LLMUnavailableError
 from tests.llm_fakes import estimation_turn
 from tests.test_estimate import TRANSCRIPTION
 
