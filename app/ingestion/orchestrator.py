@@ -29,7 +29,18 @@ from app.ingestion.locking import corpus_lock, file_lock
 from app.ingestion.normalizer import to_documents
 from app.ingestion.parsers.base import ParsedUnit, ParseError, ParseResult, ParserRegistry
 from app.ingestion.pii import Pseudonymizer, opaque_id
-from app.ingestion.pii.hashing import InsecureSaltError, require_private_salt
+from app.ingestion.pii.clients import ClientDirectory
+from app.ingestion.pii.hashing import BUDGETS_SOURCE, InsecureSaltError, require_private_salt
+from app.ingestion.references import (
+    BUDGET_REF_KEY,
+    CorpusReferences,
+    ReferencesUnavailable,
+    client_directory,
+    drop_proposed_refs,
+    link_units,
+    links,
+    load_references,
+)
 from app.persistence.repositories import JobCounts, JobsRepository, MappingStore
 from app.schemas.ingestion import BudgetRecord, CatalogSource, DataCatalog, Document
 
@@ -107,7 +118,7 @@ def write_documents(documents: list[Document], path: Path) -> list[Document]:
 
 # Claves de ``metadata.extra`` cuyo valor genera el código, no el origen (formato, hora validada, versión, nombres de campo).
 # ``speaker`` se trata aparte: se deriva del contenido ya seudonimizado.
-_TECHNICAL_EXTRA_KEYS = frozenset({"format", "timestamp", "version", "speaker", "field_unknown"})
+_TECHNICAL_EXTRA_KEYS = frozenset({"format", "timestamp", "version", "speaker", "field_unknown", BUDGET_REF_KEY})
 # Nombres de campo que escribe el código en el primer nivel; cualquier otra clave viene del origen y se sanea.
 _FIXED_EXTRA_KEYS = _TECHNICAL_EXTRA_KEYS | {
     "role", "technologies", "turn", "hours_by_phase", "total_hours", "duration_weeks_min", "duration_weeks_max",
@@ -169,26 +180,27 @@ def _scrub_extra(extra: dict[str, Any], apply: Callable[[str], str]) -> dict[str
     return cleaned
 
 
-def _pseudonymize(document: Document, pseudonymizer: Pseudonymizer, entity_docs: Counter[str]) -> int:
+def _pseudonymize(
+    document: Document, pseudonymizer: Pseudonymizer, entity_docs: Counter[str], clients: ClientDirectory | None = None
+) -> int:
     """Seudonimiza contenido, títulos y hablante. Devuelve cuántos hablantes hubo que enmascarar a mano."""
     meta = document.metadata
     try:
         role = meta.extra.get("role")
-        apply_here = lambda text: pseudonymizer.apply(text, source_name=meta.source_name, source_id=meta.source_id).text  # noqa: E731
-        if isinstance(role, str) and _scrub_label(role, apply_here) is None:
+
+        def apply(text: str) -> str:
+            return pseudonymizer.apply(text, source_name=meta.source_name, source_id=meta.source_id, clients=clients).text
+
+        if isinstance(role, str) and _scrub_label(role, apply) is None:
             # El rol lleva PII: se quita de la cabecera del turno antes de seudonimizar, por si el turno solo lo detecta a medias.
             # La cabecera se reconstruye con los campos del parser, no se vuelve a extraer del texto (un rol puede llevar paréntesis).
             speaker = meta.extra.get("speaker")
             prefix = f"{speaker} ({role}): "
             if isinstance(speaker, str) and document.content.startswith(prefix):
                 document.content = f"{speaker} ({ROLE_FALLBACK}): {document.content[len(prefix):]}"
-        result = pseudonymizer.apply(document.content, source_name=meta.source_name, source_id=meta.source_id)
+        result = pseudonymizer.apply(document.content, source_name=meta.source_name, source_id=meta.source_id, clients=clients)
         entity_docs.update(result.entities)
         document.content = result.text
-
-        def apply(text: str) -> str:
-            return pseudonymizer.apply(text, source_name=meta.source_name, source_id=meta.source_id).text
-
         for name in ("title", "section_title"):
             value = getattr(meta, name)
             if value:
@@ -277,6 +289,18 @@ def _parse(source: CatalogSource, loader: Loader, registry: ParserRegistry) -> _
     return _Parsed(merged, parser.name, parser.version, files, parsed_files, rejected, duplicate_ids)
 
 
+def _references(
+    source: CatalogSource, catalog: DataCatalog, loader: Loader, registry: ParserRegistry, parsed: ParseResult
+) -> CorpusReferences:
+    if source.name == BUDGETS_SOURCE:
+        return CorpusReferences(client_directory(parsed.records))
+    try:
+        return load_references(catalog, source, loader, registry)
+    except ReferencesUnavailable as exc:
+        # Como con Presidio: sin saber qué clientes hay, el texto no se publica.
+        raise IngestionError("references_unavailable", str(exc)) from exc
+
+
 def _run(
     source: CatalogSource,
     catalog: DataCatalog,
@@ -288,6 +312,7 @@ def _run(
     pseudonymizer: Pseudonymizer | None,
     write_dir: Path | None,
     quarantine_dir: Path | None,
+    references: CorpusReferences | None,
 ) -> IngestionResult:
     settings = get_settings()
     outcome_parse = _parse(source, loader, registry)
@@ -318,6 +343,13 @@ def _run(
     else:
         items = list(parsed.units)
         report["parsed"] = len(parsed.units)
+    if references is None and source.sensitivity.contains_pii:
+        references = _references(source, catalog, loader, registry, parsed)
+    references = references or CorpusReferences()
+    drop_proposed_refs(parsed.units)
+    if parsed.units and links(source):
+        report["budget_links"] = link_units(parsed.units, references)
+    report["client_directory"] = len(references.clients)
     quarantined += len(rejected)
     report.update(quarantined=quarantined, discarded=discarded, rejected_files=rejected)
 
@@ -329,7 +361,7 @@ def _run(
     masked = 0
     if source.sensitivity.contains_pii and documents:
         pseudonymizer = pseudonymizer or Pseudonymizer(mapping_store)
-        masked = sum(_pseudonymize(document, pseudonymizer, entity_docs) for document in documents)
+        masked = sum(_pseudonymize(document, pseudonymizer, entity_docs, references.clients) for document in documents)
         report["pseudonymized"] = True
     report["pii_docs_by_entity_type"] = dict(sorted(entity_docs.items()))  # Documentos con cada tipo, no ocurrencias.
     report["speakers_masked_by_role"] = masked
@@ -361,7 +393,8 @@ def demo_dir() -> Path:
 
 
 def _output_dirs(
-    store: MappingStore, pseudonymizer: Pseudonymizer | None, write_dir: Path | None, quarantine_dir: Path | None
+    store: MappingStore, pseudonymizer: Pseudonymizer | None, write_dir: Path | None, quarantine_dir: Path | None,
+    references: CorpusReferences | None,
 ) -> tuple[Path, Path | None]:
     canonical = default_documents_dir()
     if store.persistent:
@@ -371,6 +404,8 @@ def _output_dirs(
             raise IngestionError("insecure_salt", str(exc)) from exc
         if pseudonymizer is not None and not pseudonymizer.uses(store):
             raise IngestionError("pseudonymizer_mismatch", "el seudonimizador usa otra tabla u otra sal")
+        if references is not None:
+            raise IngestionError("references_injected", "con tabla persistente las referencias se leen siempre del histórico")
         if write_dir is not None and write_dir.resolve() != canonical.resolve():
             raise IngestionError("non_canonical_dir", "con tabla persistente solo se publica en la carpeta que revisa el olvido")
         return canonical, quarantine_dir
@@ -392,11 +427,14 @@ def run_ingestion(
     write_dir: str | Path | None = None,
     quarantine_dir: str | Path | None = None,
     job_id: uuid.UUID | None = None,
+    references: CorpusReferences | None = None,
 ) -> IngestionResult:
     """Ejecuta una ingesta. Con ``job_id`` retoma un job ya creado (la API); sin él crea uno (CLI).
 
     Con una tabla no persistente todo va a la carpeta de demo (``demo_dir``): el corpus canónico solo
     recibe documentos cuyas correspondencias sobreviven. Con una persistente se exige una sal propia.
+    ``references`` (clientes y presupuestos conocidos) se lee del histórico del catálogo; solo
+    se puede pasar con una tabla no persistente (tests).
     """
     try:
         source = check_source(catalog, source_name)
@@ -409,13 +447,15 @@ def run_ingestion(
     jobs.mark_running(job_id)
     try:
         output_dir, quarantine = _output_dirs(
-            mapping_store, pseudonymizer, Path(write_dir) if write_dir else None, Path(quarantine_dir) if quarantine_dir else None
+            mapping_store, pseudonymizer, Path(write_dir) if write_dir else None, Path(quarantine_dir) if quarantine_dir else None,
+            references,
         )
         # Desde antes de registrar correspondencias hasta publicar: un olvido no puede colarse en medio.
         with corpus_lock(output_dir):
             result = _run(
                 source, catalog, job_id, loader=loader, registry=registry, mapping_store=mapping_store,
                 pseudonymizer=pseudonymizer, write_dir=output_dir, quarantine_dir=quarantine,
+                references=references,
             )
     except Exception as exc:
         code = exc.code if isinstance(exc, IngestionError | LoaderError) else "internal_error"

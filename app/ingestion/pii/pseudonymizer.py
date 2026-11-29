@@ -20,7 +20,8 @@ from typing import Any
 import structlog
 
 from app.config import get_settings
-from app.ingestion.pii.hashing import value_hmac
+from app.ingestion.pii.clients import ORGANIZATION, PERSON, ClientDirectory, affiliations
+from app.ingestion.pii.hashing import budget_ref, value_hmac
 from app.persistence.repositories import MappingStore
 from app.services import guardrails
 
@@ -72,6 +73,7 @@ class Span:
     end: int
     score: float = 1.0
     generic: bool = False  # Resto de un solapamiento sin valor fiable: se tacha con ``<TIPO>`` y no se mapea.
+    value: str | None = None  # Valor con el que se mapea si no es el texto (clave de un autónomo registrado).
 
 
 @dataclass(frozen=True)
@@ -101,7 +103,7 @@ def _regex_spans(text: str) -> list[Span]:
     return [Span(label, m.start(), m.end(), score) for pattern, label, score in _REGEX_NET for m in pattern.finditer(text)]
 
 
-def _spans(text: str, analyzer: Analyzer, threshold: float) -> list[Span]:
+def _spans(text: str, analyzer: Analyzer, threshold: float, clients: ClientDirectory) -> list[Span]:
     spans: list[Span] = []
     for item in analyzer(text):
         label = CANONICAL.get(item.entity_type)
@@ -110,13 +112,25 @@ def _spans(text: str, analyzer: Analyzer, threshold: float) -> list[Span]:
         if label == "PERSON" and guardrails.is_tech_term(text[item.start : item.end]):
             continue
         spans.append(Span(label, item.start, item.end, item.score))
+    # Las organizaciones se tachan sin mapear; los autónomos son personas y siguen el camino de PERSON.
+    clients_found = clients.spans(text)
+    people = [(p.start, p.end) for p in (*spans, *clients_found) if p.entity_type == PERSON]
+    clients_found += affiliations(text, people, [(c.start, c.end) for c in clients_found if c.value])
+    spans += [Span(c.entity_type, c.start, c.end, generic=c.entity_type != PERSON, value=c.value) for c in clients_found]
     return spans + _regex_spans(text)
 
 
+def _priority(span: Span) -> int:
+    """Estructurados, cliente, persona registrada en el histórico y, al final, persona supuesta por el detector."""
+    if span.entity_type == PERSON:
+        return 2 if span.value else 3
+    return 1 if span.entity_type == ORGANIZATION else 0
+
+
 def resolve_overlaps(spans: list[Span]) -> list[Span]:
-    """Ganan los estructurados (email, DNI…) sobre PERSON y, entre iguales, el más largo, el de más puntuación y el primero."""
+    """Ganan los estructurados (email, DNI…), luego CLIENTE y al final PERSON; entre iguales, el más largo, el de más puntuación y el primero."""
     chosen: list[Span] = []
-    for span in sorted(spans, key=lambda s: (s.entity_type == "PERSON", -(s.end - s.start), -s.score, s.start)):
+    for span in sorted(spans, key=lambda s: (_priority(s), -(s.end - s.start), -s.score, s.start)):
         if span.end > span.start and all(span.end <= c.start or span.start >= c.end for c in chosen):
             chosen.append(span)
     return sorted(chosen, key=lambda s: s.start)
@@ -147,6 +161,8 @@ def _leftover_spans(text: str, spans: list[Span], chosen: list[Span]) -> list[Sp
             )
             # Si otro span desborda al nombre no se sabe cuál es el valor completo: se tacha y no queda nada que olvidar.
             cut = any(o.start < span.end < o.end or o.start < span.start < o.end for o in chosen)
+            # «Dña. Inés Marín»: ganó el nombre registrado y lo que sobra es un tratamiento, no otra persona.
+            cut = cut or any(o.value and span.start <= o.start and o.end <= span.end for o in chosen)
             mappable = span.entity_type == "PERSON" and whole and not cut
             piece = Span(span.entity_type, start, end, span.score, generic=not mappable)
             rest.append(piece)
@@ -155,7 +171,14 @@ def _leftover_spans(text: str, spans: list[Span], chosen: list[Span]) -> list[Sp
 
 
 class Pseudonymizer:
-    def __init__(self, store: MappingStore, *, salt: str | None = None, locale: str | None = None, analyzer: Analyzer | None = None) -> None:
+    def __init__(
+        self,
+        store: MappingStore,
+        *,
+        salt: str | None = None,
+        locale: str | None = None,
+        analyzer: Analyzer | None = None,
+    ) -> None:
         self._store = store
         self._salt = salt
         self._locale = locale or get_settings().PSEUDONYM_FAKER_LOCALE
@@ -193,8 +216,6 @@ class Pseudonymizer:
             return f"{number}{_DNI_LETTERS[number % 23]}"
         if entity_type == "CLIENT_CODE":
             return f"CLI-{seed % 10000:04d}"
-        if entity_type == "BUDGET_ID":
-            return "ref-" + (digest if attempt == 0 else value_hmac("BUDGET_ID", f"{digest}:{attempt}", salt=self._salt))[:12]
         raise ValueError(entity_type)
 
     def _pseudonym(self, entity_type: str, digest: str, attempt: int = 0) -> str:
@@ -218,21 +239,23 @@ class Pseudonymizer:
     def _replacement(self, entity_type: str, value: str, source: dict[str, str]) -> str:
         if entity_type == "IBAN":  # Nunca se inventan datos bancarios ni se guardan.
             return "<IBAN>"
+        if entity_type == "BUDGET_ID":  # No es dato personal: el id opaco del presupuesto, sin mapear, para que enlace.
+            return budget_ref(value)  # Con la sal de los ids del corpus, no la de esta tabla.
         digest = value_hmac(entity_type, value, salt=self._salt)
         row = self._store.get_or_create(entity_type, digest, lambda attempt: self._pseudonym(entity_type, digest, attempt), source)
         self._used[(entity_type, row.pseudonym)] = digest
         return row.pseudonym
 
-    def apply(self, text: str, *, source_name: str, source_id: str) -> PseudonymResult:
+    def apply(self, text: str, *, source_name: str, source_id: str, clients: ClientDirectory | None = None) -> PseudonymResult:
         if self._analyzer is None:
             self._analyzer = presidio_analyzer()
-        found = _spans(text, self._analyzer, get_settings().PII_SCORE_THRESHOLD)
+        found = _spans(text, self._analyzer, get_settings().PII_SCORE_THRESHOLD, clients or ClientDirectory())
         chosen = resolve_overlaps(found)
         spans = sorted(chosen + _leftover_spans(text, found, chosen), key=lambda s: s.start)
         source = {"source_name": source_name, "source_id": source_id}
         # De derecha a izquierda: sustituir no invalida los desplazamientos de los span anteriores.
         for span in reversed(spans):
-            value = text[span.start : span.end]
+            value = span.value or text[span.start : span.end]
             new = f"<{span.entity_type}>" if span.generic else self._replacement(span.entity_type, value, source)
             text = text[: span.start] + new + text[span.end :]
         entities = sorted({s.entity_type for s in spans})

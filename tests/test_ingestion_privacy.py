@@ -33,12 +33,18 @@ class PersistentMemoryStore(InMemoryMappingStore):
     persistent = True
 
 
+HISTORY = b'{"budget_id": "BUDGET-2026-0001", "version": 1, "client": {"name": "Cliente de Prueba, S.L.", "kind": "company"}}'
+
+
 class OneFileLoader:
     def __init__(self, text: str = TRANSCRIPT) -> None:
         self.text = text
 
     def load(self, source) -> Iterator[Blob]:
-        yield Blob("a.txt", self.text.encode())
+        if source.name == "historical_budgets":
+            yield Blob("h.json", HISTORY)
+        else:
+            yield Blob("a.txt", self.text.encode())
 
 
 def finder(*needles: str):

@@ -69,3 +69,16 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | se ejecuta un dry-run sin carpeta | no crea ficheros ni bloqueos | `tests/test_ingestion_privacy.py::test_dry_run_creates_nothing` |
 | el dry-run revisa una copia sin `.lock` | la lee sin crear nada | `tests/test_ingestion_privacy.py::test_dry_run_reads_a_copy_without_creating_a_lock` |
 | se olvida con `--no-documents` durante una ingesta | espera al bloqueo de corpus | `tests/test_ingestion_privacy.py::test_no_documents_still_waits_for_a_running_ingestion` |
+| el texto cita a un cliente del histórico con cualquier grafía (acentos, mayúsculas, forma jurídica) | pasa a `<CLIENTE>` sin crear correspondencia | `tests/test_corpus_references.py::test_known_clients_are_masked_whatever_the_spelling` |
+| se tacha un cliente | el resto de la frase se conserva y las palabras sueltas del nombre no se tocan | `tests/test_corpus_references.py::test_the_rest_of_the_sentence_survives` |
+| cita a una empresa fuera del directorio con forma jurídica | pasa a `<CLIENTE>`; SQL, SAP, SLA o «Servidor SA» no | `tests/test_corpus_references.py::test_unknown_companies_are_caught_by_their_legal_form` |
+| el cliente es un autónomo, aunque vaya en mayúsculas | se seudonimiza como persona, igual en todo el corpus | `tests/test_corpus_references.py::test_freelancers_are_people_even_in_capitals` |
+| el detector marca solo parte del nombre del cliente | no queda la otra mitad en claro | `tests/test_corpus_references.py::test_a_partial_person_detection_does_not_leave_half_a_client_name` |
+| una persona detectada va seguida de su organización («Ana Ruiz, de X») | la organización pasa a `<CLIENTE>`; sin persona no se adivina | `tests/test_corpus_references.py::test_a_prospect_is_caught_by_the_affiliation_of_a_detected_person` |
+| el histórico trae nulos disfrazados o una tecnología como cliente | no entran en el directorio | `tests/test_corpus_references.py::test_placeholders_and_technologies_are_not_client_names` |
+| un texto cita un `BUDGET-…` | recibe el mismo `ref-…` que el `Document` de ese presupuesto, sin correspondencia | `tests/test_corpus_references.py::test_a_cited_budget_gets_the_same_opaque_id_as_its_document` |
+| se ingieren presupuestos, reuniones o propuestas | ningún nombre de cliente del histórico sobrevive en el contenido ni en los metadatos | `tests/test_corpus_references.py::test_no_client_name_survives_in_any_source` |
+| un autónomo aparece con distintas grafías | todas comparten una correspondencia estable (clave sin acentos) y el olvido la encuentra con el nombre acentuado | `tests/test_corpus_references.py::test_every_spelling_of_a_freelancer_shares_the_registered_identity` |
+| el mismo cliente figura como autónomo y como empresa | es persona, en cualquier orden de lectura | `tests/test_corpus_references.py::test_the_kind_of_a_client_does_not_depend_on_the_reading_order` |
+| un email se solapa con un nombre de cliente | gana el email (queda mapeado) y el resto se tacha | `tests/test_corpus_references.py::test_structured_identifiers_win_over_a_client_name` |
+| el detector propone un nombre más largo que el registrado | gana el registrado y lo que sobra se tacha | `tests/test_corpus_references.py::test_the_registered_name_wins_over_a_longer_guess` |

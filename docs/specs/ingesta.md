@@ -52,3 +52,14 @@ Cargar, parsear, limpiar (presupuestos), normalizar, seudonimizar y escribir `da
 | un elemento de la exportación HTTP no trae `document` | `LoaderError` `backend_bad_shape` | `tests/test_ingestion_hardening.py::test_http_loader_rejects_a_malformed_item` |
 | una recomendación de arquitectura sale CAG | solo si `viability.viable`, también en el atajo de corpus estable y poco usado | `tests/test_architecture.py::test_stable_low_usage_corpus_still_needs_a_viable_cag` |
 | el orquestador escribe los JSONL por defecto | en `INGESTION_DOCUMENTS_DIR`, la misma carpeta que revisa el olvido | `tests/test_forget.py::test_default_documents_directory_comes_from_the_setting_and_the_orchestrator_writes_there` |
+| las unidades de un documento citan un único presupuesto conocido | heredan sector, tipo y `extra.budget_ref` sin pisar lo del parser; varias citas o una desconocida no enlazan | `tests/test_corpus_references.py::test_units_inherit_labels_and_reference_from_the_only_budget_they_cite` |
+| se ingieren propuestas | las que citan un presupuesto publicado enlazan con él y toman su sector y tipo; el informe lo cuenta (`budget_links`) | `tests/test_corpus_references.py::test_proposals_link_to_their_budget_and_get_its_labels` |
+| se ingieren reuniones | no aprenden a qué presupuesto pertenecen (es la respuesta del golden) | `tests/test_corpus_references.py::test_meetings_do_not_learn_which_budget_they_belong_to` |
+| se agrupan los turnos de una reunión | se reconstruye entera y en orden | `tests/test_corpus_references.py::test_a_meeting_can_be_rebuilt_from_its_turns` |
+| una fuente con PII se ingiere y el histórico del catálogo no se puede leer | job `failed` con `references_unavailable` y no se publica nada | `tests/test_corpus_references.py::test_without_the_history_nothing_with_pii_is_published` |
+| el llamador pasa `references` con tabla no persistente | se usan esas y no se lee el histórico | `tests/test_corpus_references.py::test_given_references_are_used_instead_of_reading_the_history` |
+| un parser propone `budget_ref` | se tira: solo lo genera el enlazador | `tests/test_corpus_references.py::test_a_reference_proposed_by_a_parser_is_dropped` |
+| la fuente no tiene autoridad declarada (reuniones) | no enlaza | `tests/test_corpus_references.py::test_only_sources_with_a_declared_authority_link` |
+| un fichero del histórico es ilegible | `references_unavailable`: puede ser el único que nombra a un cliente | `tests/test_corpus_references.py::test_an_unreadable_history_file_stops_the_ingestion` |
+| se pasan `references` con tabla persistente | `references_injected` | `tests/test_corpus_references.py::test_references_cannot_be_injected_into_the_canonical_corpus` |
+| el catálogo no incluye el histórico | `references_unavailable` para cualquier fuente con PII | `tests/test_corpus_references.py::test_a_catalog_without_the_history_stops_the_ingestion` |

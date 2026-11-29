@@ -33,6 +33,7 @@ GET /api/v2/ingestion/jobs/{id} ◀─ estado: pending → running → completed
 | ¿Dónde están las reglas de negocio (horas/día, roles)? | `app/ingestion/cleaning/normalize.py` | Una sola implementación para CAG e ingesta; `ROLE_ALIASES` en `preprocessing.py` |
 | ¿Qué texto se indexa? | `app/ingestion/normalizer.py` | `content` = texto semántico sin cifras; cifras en `metadata.extra`. Lo que entra al prompt sigue en `app/context/preprocessing.py` |
 | ¿Cómo se protege la PII? | `app/ingestion/pii/` (seudónimos consistentes, HMAC, ids opacos `ref-…`, generalización) | Presidio: una sola configuración en `app/services/guardrails.py` (canario, lista de tecnologías) |
+| ¿Cómo se quitan los clientes del texto y se enlaza una propuesta? | `app/ingestion/references.py`, `app/ingestion/pii/clients.py` | El directorio sale del histórico del catálogo; informe: `client_directory` y `budget_links` |
 | ¿Cómo se borra a una persona? | `python -m app.ingestion.forget --name … --operator …` | Pasar todas las variantes (nombre, email); se niega si no ve todas las fuentes afectadas (`--missing-ok`); deja auditoría con el HMAC, no el nombre |
 | ¿Dónde se guarda? | Postgres 16 + pgvector (`estimator-postgres`, puerto 5433), Alembic en `alembic/`, repositorios `Protocol` en `app/persistence/` | Tablas `ingestion_jobs`, `pseudonym_mappings`, `forget_audit_log` |
 | ¿De dónde sale el corpus? | `scripts/seed_corpus.py` → `data/corpus/` (`manifest.json`, `retrieval_golden.yaml`, `seeded_people.yaml`) | Semilla 6, determinista; calibrado con PROMISE |

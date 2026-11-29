@@ -54,6 +54,15 @@ que no detectaba nombres en español.
 - **Búsqueda por subcadena al purgar.** Se mantiene: puede borrar de más una página de la misma fuente (se recupera
   reingiriendo), pero exigir límites de palabra podría dejar atrás un seudónimo pegado a otra palabra.
 
+- **Clientes en la prosa** (sesión 7). Minimizar el campo no bastaba: propuestas y reuniones citaban la razón social, y
+  Presidio no cubre organizaciones ni ve bien nombres en mayúsculas (cuatro autónomos seguían en claro). El directorio
+  sale del histórico, en memoria; se completa con la forma jurídica y con la filiación de una persona detectada. Empresas
+  y organismos pasan a `<CLIENTE>` sin mapear; los autónomos son personas. Sin histórico legible la ingesta **falla** (la del propio histórico no: rechaza el fichero ilegible y sigue, con el directorio de los demás).
+  Las etiquetas salen del histórico validado en ese momento: conviene ingerirlo antes que las propuestas.
+  Límite: un cliente potencial sin presupuesto, sin forma jurídica y sin persona delante no se detecta.
+- **Un presupuesto, un id opaco.** Citar `BUDGET-…` desde otra fuente da el mismo `ref-…` que su `Document`; no es dato
+  personal y ya no ocupa la tabla. Las filas `BUDGET_ID` anteriores quedan sin uso.
+
 ## Alternativas descartadas
 
 - **Tabla reversible con el original cifrado:** no hace falta revertir para olvidar; guardar el

@@ -10,11 +10,14 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+import unicodedata
 from itertools import product
 
 from app.config import DEMO_PSEUDONYM_SALT, MIN_SALT_CHARS, get_settings
 
 _SPACES = re.compile(r"\s+")
+# Fuente dueña de los ``BUDGET-…``: citar un presupuesto desde otra fuente da su mismo id opaco.
+BUDGETS_SOURCE = "historical_budgets"
 
 
 class InsecureSaltError(Exception):
@@ -67,7 +70,8 @@ def legacy_value_hmac(entity_type: str, value: str, *, salt: str | None = None) 
 
 
 def legacy_variants(entity_type: str, value: str) -> list[str]:
-    """Formas habituales con las que pudo guardarse el valor antes de ``canonical_value``."""
+    """Otras formas con las que pudo guardarse el valor: las anteriores a ``canonical_value`` y, en personas, la clave
+    sin acentos con la que se guardan los autónomos del histórico."""
     canonical = canonical_value(entity_type, value)
     variants = [value]
     if entity_type == "PHONE" and len(canonical) == 9:
@@ -82,6 +86,8 @@ def legacy_variants(entity_type: str, value: str) -> list[str]:
                 variants += [f"{prefix}{body}" for prefix in ("", "+34", "+34 ", "+34-")]
     elif entity_type == "DNI":
         variants += [canonical, f"{canonical[:-1]}-{canonical[-1]}", f"{canonical[:-1]} {canonical[-1]}"]
+    elif entity_type == "PERSON":
+        variants.append("".join(c for c in unicodedata.normalize("NFD", canonical) if not unicodedata.combining(c)))
     return list(dict.fromkeys(variants))
 
 
@@ -89,3 +95,8 @@ def opaque_id(source_name: str, original_id: str, *, salt: str | None = None) ->
     """Id citable estable (``ref-`` + 12 hex). No lleva numeración ni deja ver ``BUDGET-AAAA-NNNN``."""
     message = f"opaque-id\x1f{source_name}\x1f{original_id}".encode()
     return "ref-" + hmac.new(_salt_bytes(salt), message, hashlib.sha256).hexdigest()[:12]
+
+
+def budget_ref(budget_id: str, *, salt: str | None = None) -> str:
+    """Id opaco de un presupuesto citado en un texto: el mismo que tiene su ``Document``, así que enlaza."""
+    return opaque_id(BUDGETS_SOURCE, budget_id, salt=salt)

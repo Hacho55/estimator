@@ -59,6 +59,7 @@ import pytest  # noqa: E402
 from app.ingestion.loaders.base import Blob  # noqa: E402
 from app.ingestion.orchestrator import IngestionError, run_ingestion  # noqa: E402
 from app.ingestion.parsers import default_registry  # noqa: E402
+from app.ingestion.references import CorpusReferences  # noqa: E402
 from app.persistence.repositories import InMemoryJobsRepository  # noqa: E402
 from tests.ingestion_helpers import real_catalog  # noqa: E402
 
@@ -76,7 +77,7 @@ def ingest_blobs(name: str, blobs: list[Blob], tmp_path, **kwargs):
     result = run_ingestion(
         name, catalog=real_catalog(), loader=ListLoader(blobs), registry=default_registry(), jobs=jobs, mapping_store=store,
         pseudonymizer=Pseudonymizer(store, analyzer=lambda _t: []), write_dir=tmp_path / "documents",
-        quarantine_dir=tmp_path / "quarantine", **kwargs,
+        quarantine_dir=tmp_path / "quarantine", references=CorpusReferences(), **kwargs,
     )
     return result, jobs
 

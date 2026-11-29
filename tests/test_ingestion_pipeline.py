@@ -19,6 +19,7 @@ from app.ingestion.parsers.base import ParserRegistry
 from app.ingestion.parsers.budget_json import BudgetJsonParser
 from app.ingestion.parsers.transcript_txt import TranscriptTxtParser
 from app.ingestion.pii import Pseudonymizer
+from app.ingestion.references import CorpusReferences
 from app.persistence.repositories import InMemoryJobsRepository, InMemoryMappingStore
 from app.schemas.ingestion import Document
 from tests.ingestion_helpers import (
@@ -221,14 +222,15 @@ class _SpoofingParser:
     format = "txt"
 
     def parse(self, blob: Blob) -> ParseResult:
-        meta = {"source_name": "otra", "layer": "eval", "access_level": "public", "contains_pii": False, "catalog_version": "0", "title": "ok"}
+        meta = {"source_name": "otra", "layer": "eval", "access_level": "public", "contains_pii": False, "catalog_version": "0", "title": "ok",
+                "extra": {"budget_ref": "Ana Ruiz"}}
         return ParseResult(units=[ParsedUnit("TR-1", "turn-0001", "texto sin nada", meta)])
 
 
 def test_catalog_metadata_is_applied_after_the_parser(env) -> None:
     registry = ParserRegistry()
     registry.register(_SpoofingParser())
-    result = ingest(env, "meeting_transcripts", registry=registry)
+    result = ingest(env, "meeting_transcripts", registry=registry, references=CorpusReferences())
     catalog = env["catalog"]
     source = catalog.find("meeting_transcripts")
     for d in result.documents:
@@ -236,7 +238,7 @@ def test_catalog_metadata_is_applied_after_the_parser(env) -> None:
         assert (m.source_name, m.layer, m.access_level, m.contains_pii, m.catalog_version) == (
             "meeting_transcripts", source.layer, source.sensitivity.access_level, True, catalog.version,
         )
-        assert m.title == "ok" and m.parser_name == "spoof"
+        assert m.title == "ok" and m.parser_name == "spoof" and "budget_ref" not in m.extra
 
 
 def test_registry_rejects_two_parsers_for_one_format() -> None:
@@ -319,7 +321,7 @@ def test_pii_failure_fails_the_job_and_writes_nothing(env) -> None:
 def test_speaker_the_detector_misses_is_masked_by_role(env) -> None:
     store = InMemoryMappingStore()
     blind = Pseudonymizer(store, analyzer=lambda _text: [])  # No detecta nada; la regex sigue cazando emails.
-    result = ingest(env, "meeting_transcripts", pseudonymizer=blind)
+    result = ingest(env, "meeting_transcripts", pseudonymizer=blind, references=CorpusReferences())
     tagged = [d for d in result.documents if d.metadata.extra.get("format") == "tagged"]
     assert tagged and all(d.metadata.extra["speaker"] == d.metadata.extra["role"] for d in tagged)
     assert result.report["speakers_masked_by_role"] == len(tagged)

@@ -1,6 +1,6 @@
 # Insights para otros proyectos con LLMs
 
-Prácticas aprendidas en las sesiones 2–6 del estimador, ordenadas por tema. Cada una sigue la
+Prácticas aprendidas en las sesiones 2–7 del estimador, ordenadas por tema. Cada una sigue la
 plantilla **principio · por qué · cuándo no**: el «cuándo no» es lo que la hace útil en otro
 proyecto. Entre paréntesis, la sesión de origen; «vídeo N» es la grabación de esa sesión (detalle en `memory/videos/`). Es una lista de comprobación rápida: cada
 elemento se mantiene en dos líneas.
@@ -289,6 +289,92 @@ elemento se mantiene en dos líneas.
   p50/p95, huérfanos y obesos; las estrategias con LLM cuestan mucho para +0,04 de coseno.
 - **Un modelo de embeddings y una dimensión por índice** (vídeo 7). Por qué: pgvector rechaza otra dimensión, pero
   dos modelos con la misma no dan error y sus cosenos no significan nada. Matryoshka reduce bytes: vuelve a medir el umbral.
+
+- **Quitar el campo no quita el dato: busca el valor en la prosa** (7). Por qué: el cliente estaba minimizado y seguía en
+  propuestas y reuniones. Cuándo no: nunca; el propio campo da el directorio para buscarlo.
+- **«Cero fugas» solo vale para lo que se buscó** (7). Por qué: se comprobaron personas y códigos, no organizaciones ni
+  mayúsculas. Cuándo no: nunca; escribe qué tipos cubre la comprobación.
+- **Un mismo objeto, un solo id opaco entre fuentes** (7). Por qué: con el nombre de la fuente en la sal, la propuesta y su
+  presupuesto dejaron de enlazar. Cuándo no: cuando el enlace en sí es sensible.
+- **Cuidado con enriquecer: el metadato puede contener la respuesta del golden** (7). Por qué: enlazar reunión y
+  presupuesto regalaría el acierto. Cuándo no: metadatos que la consulta real también tendría.
+- **Cuenta textos distintos antes de elegir la granularidad del chunk** (7). Por qué: 1.023 fases eran 50 textos;
+  solo discriminaba la cabecera. Cuándo no: entidades con descripción propia.
+- **Un turno de conversación no es un chunk** (7). Por qué: p50 de 33 tokens y 505 de 1.226 repetidos; puntúan alto
+  sin decir nada. Cuándo no: turnos largos y autónomos.
+- **Calcula el techo del golden antes de medir** (7). Por qué: 17 de 150 consultas no tenían ningún relevante en el
+  índice y parecían fallos del buscador. Cuándo no: nunca.
+- **Un golden que busca el propio documento mide léxico, no analogía** (7). Por qué: en producción ese presupuesto aún
+  no existe. Excluye fuente propia y fechas futuras. Cuándo no: buscadores de documentos conocidos.
+- **Invierte en este orden: híbrida, troceo, reranker, modelo mayor, LLM en la consulta** (7, x-rag-lab). Por qué:
+  0,67 → 0,91 sin cambiar de modelo. Cuándo no: si BM25 y vectorial fallan las mismas preguntas.
+- **La híbrida no siempre gana: mide las tres** (7, x-rag-lab). Por qué: fundir es promediar (0,77 frente a 0,79 de
+  BM25). Cuándo no: corpus sin identificadores ni vocabulario raro.
+- **En el sanity check manda el margen, no el valor** (7). Por qué: dos frases vagas dieron 0,54 y un par bueno 0,60;
+  el umbral se calibra con pares propios. Cuándo no: nunca.
+- **El embedder empareja por índice, exige N vectores y reintenta en un solo nivel** (7). Por qué: `zip` calla si
+  faltan y el SDK ya reintenta. Cuándo no: nunca.
+- **Los vectores y su caché son dato derivado: entran en el olvido** (7). Por qué: borrar el texto y dejar el vector
+  no es borrar. Cuándo no: corpus sin datos personales.
+- **Cuenta tokens con el tokenizador del modelo que vectoriza** (7). Por qué: 3-small usa `cl100k_base` y el resto del
+  servicio `o200k_base`. Cuándo no: estimaciones gruesas.
+- **El negativo que enseña es el difícil: mismo dominio, otra función** (7). Por qué: separar autenticación de una
+  migración es fácil; de un chat web, no. Cuándo no: solo se comprueba que el pipeline corre.
+- **Coseno que lanza error si cambian las dimensiones** (7). Por qué: con `zip` da un número falso; devolver 0
+  esconde el fallo para siempre. Cuándo no: nunca.
+- **Importa el modelo, no la métrica** (7). Por qué: con vectores normalizados las tres ordenan igual; lo que cambia
+  el resultado es idioma y dominio del entrenamiento. Cuándo no: modelos sin normalizar.
+- **Al comparar troceados, misma cabecera y coste completo** (7). Por qué: la referencia mezclaba estrategia y
+  cabecera, y no sumaba los embeddings. Cuándo no: nunca.
+- **Un experimento de pago no se lanza por omisión** (7). Por qué: «lista vacía = todas» en un endpoint sin
+  autenticación dispara una llamada LLM por chunk. Cuándo no: estrategias sin coste.
+- **Los umbrales de similitud no se trasladan entre modelos** (7, medido). Por qué: 0,65 fue «ajena» en gemini y «casi
+  igual» en 3-small. Cuándo no: nunca; cambiar de modelo obliga a recalibrar.
+- **Puntúa los cinco ejes antes de mirar rankings** (7). Por qué: una restricción dura (datos que no salen, idioma)
+  deja la lista en uno o dos. Cuándo no: prototipo con el modelo ya integrado.
+- **Mide un modelo de pesos abiertos por API antes de montar GPU** (7). Por qué: sabes qué pierdes si un contrato
+  prohíbe la API. Cuándo no: los datos de prueba no pueden salir.
+- **Un año en el texto no filtra** (7, medido). Por qué: «2024» y «2023» dieron 0,951; el mismo año y otro proyecto,
+  0,590. Cuándo no: nunca; cifras y fechas van a filtros.
+- **Recortar dimensiones exige renormalizar** (7, medido). Por qué: sin ello el producto escalar dio 0,128 en vez de
+  0,581; el coseno no cambia. Cuándo no: si el proveedor recorta con `dimensions`.
+- **Con índices pequeños, cambiar de modelo es barato** (7). Por qué: reindexar 95 k tokens cuesta 0,002 USD; el
+  miedo al bloqueo es de millones de vectores. Cuándo no: umbrales y golden sin guardar.
+- **Corre BM25 antes de embeber: si acierta todo, el golden no mide** (7, medido). Por qué: hit@5 = 1,00 sin vectores;
+  ninguna técnica podía mejorar. Cuándo no: nunca.
+- **Si el documento cabe en el chunk, todas las estrategias son la misma** (7, medido). Por qué: con 321 tokens de máximo,
+  fija y recursiva de 512 no cortan nada. Cuándo no: documentos largos; ahí se comparan.
+- **La cabecera del padre es la mejora más barata** (7, medido). Por qué: hit@5 pasó de 0,04 a 0,67 sin llamar a
+  ningún modelo. Cuándo no: chunks ya autónomos.
+- **Elige la unidad por la tarea: proyecto parecido o componente** (7). Por qué: son dos preguntas con dos índices; si
+  piden cifras, agrega con SQL. Cuándo no: una sola clase de consulta.
+- **Estrategia de troceado por tipo de documento, como tabla** (7). Por qué: el catálogo ya sabe el tipo; un agente que
+  decida solo añade coste. Cuándo no: fuentes sin tipo conocido.
+- **Evalúa en más de un corpus** (7). Por qué: el propio decide, el del curso reproduce su tabla y uno largo es donde el
+  troceado se nota. Cuándo no: el propio ya tiene documentos largos y variados.
+- **Inventaría todo el material local antes de fabricar datos** (7). Por qué: se iba a generar un corpus largo y ya había
+  163 k tokens de clases y 2.958 licitaciones reales. Cuándo no: nunca.
+- **Notas con marca de tiempo son un golden de recuperación gratis** (7, medido). Por qué: 467 consultas con su minuto;
+  BM25 va de 0,74 a 0,90 según el tamaño. Cuándo no: para calidad absoluta; las notas salen del mismo texto.
+- **Una clasificación pública (CPV) vale como relevancia graduada** (7, medido). Por qué: 17 % frente a 3 % al azar deja
+  margen para medir. Cuándo no: como verdad; es ruidosa.
+- **Compara troceados a presupuesto de contexto fijo** (7, medido). Por qué: 5 × 512 empata con 20 × 128; a igual k gana
+  siempre el chunk grande. Cuándo no: nunca.
+- **Segmenta por temas con ventanas y percentil, no con parejas y umbral fijo** (7). Por qué: «sí, claro» baja la
+  similitud sin cambiar de tema. Cuándo no: turnos largos y densos.
+- **El servidor decide cómo se trata cada documento** (7). Por qué: el catálogo ya sabe el tipo; un campo del cliente
+  elegiría el tratamiento de un dato confidencial. Cuándo no: servicio interno de un solo emisor.
+
+## Organización del código
+
+- **CAG, RAG y agéntico se componen solo en el conductor** (7). Por qué: la capa nueva es un paso más y no un import
+  cruzado. Cuándo no: servicios de pocos archivos.
+- **Un contrato de capas sin test se incumple** (7). Por qué: la referencia viola el suyo en la propia base y tiene un
+  ciclo. Cuándo no: nunca; basta `ast` y una lista de excepciones que solo encoge.
+- **Corta ciclos antes de mover carpetas** (7). Por qué: mover cambia 200 archivos y conserva el acoplamiento; bajar
+  lo compartido a una capa neutra lo elimina. Cuándo no: proyecto recién empezado.
+- **Devuelve el coste en el resultado, no en un atributo del objeto** (7). Por qué: en un singleton compartido lo pisa
+  la petición siguiente. Cuándo no: nunca.
 
 ## Forma de trabajo con agentes
 
