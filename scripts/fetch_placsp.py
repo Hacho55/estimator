@@ -317,7 +317,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("indica --month o --zip")
 
     if args.zip:
-        zip_path, source = args.zip, str(args.zip)
+        zip_path, source = args.zip, args.zip.name  # solo el nombre: la ruta local llevaría el usuario
         month = args.month or (re.search(r"(\d{6})", args.zip.name) or [None, None])[1]
     else:
         if not re.fullmatch(r"\d{6}", args.month):

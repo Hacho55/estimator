@@ -66,10 +66,10 @@ uv run pytest -m "presidio or postgres"         # usan estimador_test, nunca la 
 
 ## Pendiente y límites conocidos
 
-- **Licitaciones reales (PLACSP):** el parser y la nota de licencia están hechos
-  (`data/corpus/public_tenders/LICENSE_NOTES.md`), pero el servidor bloquea la descarga
-  automática con un WAF. Descargar un ZIP mensual a mano y ejecutar
-  `uv run python scripts/fetch_placsp.py --zip <ruta>`. La fuente sigue en `review`.
+- **Licitaciones reales (PLACSP):** hay una muestra local de 200 (octubre de 2026), fuera de git, que
+  se regenera con los pasos de [`LICENSE_NOTES.md`](../data/corpus/public_tenders/LICENSE_NOTES.md#regenerar-la-muestra).
+  La fuente sigue en `review`: faltan el aviso legal propio de la PLACSP, el parser de ingesta (solo existe
+  el conversor del script) y una selección menos sesgada.
 - **Olvido y reaparición:** el seudónimo es determinista; tras olvidar, otra ejecución con la
   misma sal reasigna el mismo seudónimo (aceptado, ADR 0007).
 - **Proyectos derivados obsoletos** en el backend no se borran (demo).

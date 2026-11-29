@@ -82,6 +82,9 @@ def test_zip_extremo_a_extremo(tmp_path):
         zf.writestr("b.atom", b'<!DOCTYPE x [<!ENTITY a "b">]><feed/>')
     out = tmp_path / "sample"
     assert placsp.main(["--zip", str(zp), "--out", str(out), "--limit", "1"]) == 0
+    manifest_text = (out / "_manifest.json").read_text(encoding="utf-8")
+    assert json.loads(manifest_text)["source_url"] == zp.name
+    assert str(tmp_path) not in manifest_text  # la ruta local llevaría el usuario
     manifest = json.loads((out / "_manifest.json").read_text())
     assert manifest["month"] == "202601" and manifest["cpv_filter"] == "72*"
     assert manifest["tenders_cpv72_unique"] == 2 and manifest["written"] == 1

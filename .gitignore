@@ -37,4 +37,5 @@ data/corpus/signed_contracts_pdf/
 data/corpus/rate_cards/
 data/corpus/effort_benchmarks/
 data/corpus/public_tenders/raw/
+data/corpus/public_tenders/sample/
 data/ingestion/

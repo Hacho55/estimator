@@ -2,7 +2,7 @@
 
 Prácticas aprendidas en las sesiones 2–6 del estimador, ordenadas por tema. Cada una sigue la
 plantilla **principio · por qué · cuándo no**: el «cuándo no» es lo que la hace útil en otro
-proyecto. Entre paréntesis, la sesión de origen. Es una lista de comprobación rápida: cada
+proyecto. Entre paréntesis, la sesión de origen; «vídeo N» es la grabación de esa sesión (detalle en `memory/videos/`). Es una lista de comprobación rápida: cada
 elemento se mantiene en dos líneas.
 
 ## Contexto y prompt
@@ -23,6 +23,14 @@ elemento se mantiene en dos líneas.
   la plantilla. Cuándo no: si el proveedor no cachea y la versión no se usa para comparar.
 - **Parciales `include` desde la primera variante** (5). Por qué: plantillas que comparten el
   80 % divergen en semanas si se copian. Cuándo no: con una sola plantilla.
+- **`max_tokens` acota los tokens de salida (no la entrada ni la longitud deseada)** (vídeo 1–2). Pide la longitud en el prompt (en
+  palabras, algo menos de lo deseado) y normaliza el motivo de parada por proveedor. Cuándo no: nunca.
+- **Barre el número de ejemplos antes de fijarlo** (vídeo 2). Por qué: de 0 a 1–3 ejemplos el score subió de
+  0,37 a 0,62; con 5 la latencia se triplicó. Cuándo no: sin ejemplos en el prompt.
+- **Prompt en inglés, salida en el idioma del usuario; dato en el formato más barato** (vídeo 1). Por qué:
+  menos tokens (Markdown/CSV < JSON compacto < XML). Cuándo no: matices léxicos del idioma local.
+- **En un prompt largo, una fase de chequeo al final** (vídeo 6). Por qué: corrige instrucciones del centro
+  que el modelo ignoraba (*lost in the middle*). Cuándo no: prompts cortos.
 
 ## Contexto dinámico
 
@@ -61,6 +69,10 @@ elemento se mantiene en dos líneas.
 - **Olvidar es diseño: revisión, caducidad y reset viven en tres sitios** (5). Por qué: sin
   políticas explícitas, los hechos viejos contaminan decisiones nuevas. Cuándo no: sesiones
   efímeras sin estado.
+- **El `system` se re-renderiza cada turno; no se guarda en el historial** (vídeo 5). Por qué: congelado,
+  no ve la memoria nueva. Cuándo no: system sin partes dinámicas.
+- **Las anclas las detecta un prompt, no un diccionario** (vídeo 5). Por qué: "no queremos Azure" no lo
+  atrapa una lista de palabras. Cuándo no: volumen alto con latencia crítica; ahí, heurística.
 
 ## Contratos, perfiles y seguridad
 
@@ -79,6 +91,14 @@ elemento se mantiene en dos líneas.
 - **Tacha en un único punto lo que se guarda** (5). Por qué: la vista, el historial y las cachés
   deben salir del mismo objeto ya filtrado; filtrar cada copia deja huecos. Cuándo no: no hay
   excepción.
+- **Modela el coste antes de construir y empieza por el modelo más barato** (vídeo 1). Por qué: el mismo
+  escenario cuesta ~213 USD/mes con un mini y ~5.000 con Sonnet. Cuándo no: la calidad mínima exige el grande.
+- **Modelo fijo por función; nada de elegir modelo por petición** (vídeo 2). Por qué: el mismo prompt no se
+  comporta igual entre familias. Los locales sirven para la fontanería, no para validar calidad.
+- **Un agregador unifica la llamada pero oculta parámetros que no aplican** (vídeo 1). Por qué: la
+  temperatura en Claude reciente no hace nada y no avisa. Cuándo no: un solo proveedor.
+- **Guarda con cada consumo la versión de precio aplicada** (vídeo 1). Por qué: los precios bajan y el coste
+  pasado recalculado miente. Cuándo no: sin informes de coste histórico.
 
 ## Fiabilidad y cachés
 
@@ -96,6 +116,12 @@ elemento se mantiene en dos líneas.
 - **Un cliente HTTP asíncrono queda atado a su bucle** (5). Por qué: mezclar bucles (scripts con
   varios `asyncio.run`, un framework de evals con el suyo) rompe con errores poco claros; o un
   bucle compartido, o un cliente por bucle. Cuándo no: código síncrono.
+- **Tres cachés distintas: exacta, semántica y de prefijo del proveedor** (vídeo 3). Por qué: la de prefijo
+  reutiliza la entrada, no la respuesta; escribir cuesta 1,25–2,5× y leer 5–10 %. TTL largo solo si se reutiliza.
+- **Caché semántica: grupo determinista y coseno dentro; el umbral es de producto** (vídeo 4). Por qué: 0,85
+  equilibrado, 0,80 agresivo; registra `similarity` y `threshold`. Cuándo no: respuestas que caducan.
+- **Forzar un modelo concreto se salta el fallback; un test por modelo** (vídeo 3). Por qué: el alias con dos
+  despliegues es lo que da la reserva. Cuándo no: un solo despliegue.
 
 ## Evaluación
 
@@ -130,6 +156,8 @@ elemento se mantiene en dos líneas.
   tokens, pero se sirvió en 7 de 18 llamadas. Cuándo no: acierto garantizado.
 - **Observabilidad desde el día uno** (3). Por qué: sin trazas ni scores no se itera con datos.
   Cuándo no: no hay excepción.
+- **Promete la precisión que permite la madurez del dato** (vídeo 2, 6). Por qué: ~60 % con documentos sin
+  tratar, ~80 % con catálogo, limpieza y PII, más un estado "a revisar". Cuándo no: datos ya curados.
 
 ## Orquestación y calidad
 
@@ -150,6 +178,12 @@ elemento se mantiene en dos líneas.
 - **Mide la latencia real antes de prometerla** (5). Por qué: el plan suponía < 25 s y la primera
   medición dio ~105 s: el tamaño de la salida manda más que el número de llamadas. Cuándo no:
   no hay excepción.
+- **Una responsabilidad por llamada y cuenta las llamadas por turno** (vídeo 5). Por qué: varias funciones en
+  un prompt se rompen entre sí; de 1 (monolito) a 3–7 con revisión. Cuándo no: tareas triviales.
+- **Encadenar llamadas no es un agente** (vídeo 5). Por qué: agente es un bucle que razona, actúa y se
+  evalúa; lo demás es un motor por fases. Cuándo no: no hay excepción.
+- **Actor-Critic-Boss: mejora poca y el crítico pequeño inventa fallos** (vídeo 5). Por qué: 5/8 → 6/8 casos
+  con 3–7 llamadas; un mini quemó tres rondas por un error inexistente. Cuándo no: error muy caro.
 
 ## Arquitectura: CAG, RAG e híbrido
 
@@ -244,6 +278,13 @@ elemento se mantiene en dos líneas.
   Por qué: el WAF es una decisión del dueño del dato. Cuándo no: nunca.
 - **Fija el contrato antes de repartir el trabajo entre agentes en paralelo** (6). Por qué: siete
   subagentes encajaron porque el director escribió esquemas e interfaces. Cuándo no: un solo agente.
+
+- **Vectoriza la descripción y enlaza el original por metadato; cifras y fechas a filtros** (vídeo 6–7). Por
+  qué: el vector no entiende números y una similitud alta no garantiza un fragmento útil. Cuándo no: texto corto.
+- **Chunking por defecto recursivo de 400–512 tokens con 10–20 % de solapamiento, y medido** (vídeo 7). Mide
+  p50/p95, huérfanos y obesos; las estrategias con LLM cuestan mucho para +0,04 de coseno.
+- **Un modelo de embeddings y una dimensión por índice** (vídeo 7). Por qué: pgvector rechaza otra dimensión, pero
+  dos modelos con la misma no dan error y sus cosenos no significan nada. Matryoshka reduce bytes: vuelve a medir el umbral.
 
 ## Forma de trabajo con agentes
 

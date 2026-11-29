@@ -42,10 +42,30 @@ El 2026-11-28 la descarga programática de
 devolvió una página HTML "Request Rejected" (WAF del servidor) en lugar del ZIP, con `httpx` y un User-Agent identificado.
 No se intentó esquivar el bloqueo. El script lo detecta (comprueba la firma ZIP) y aborta sin dejar ficheros.
 
-Alternativa: descargar el ZIP a mano desde el navegador (enlaces mensuales en la página de Hacienda "licitacionescontratante.aspx"),
-guardarlo en `raw/` (ignorado por git) y ejecutar:
-
-    uv run python scripts/fetch_placsp.py --zip data/corpus/public_tenders/raw/<fichero>.zip --limit 200
+La alternativa es la descarga manual, descrita en el apartado siguiente.
 
 Nota: el host real de descarga es `contrataciondelsectorpublico.gob.es` (el que enlazan las páginas oficiales), no
 `contrataciondelestado.es`; el script permite ambos.
+
+## Regenerar la muestra
+
+`raw/` (ZIP original) y `sample/` (muestra en JSON) están en `.gitignore`: un clon nuevo no las trae.
+
+1. Abrir en el navegador el ZIP del mes (el nombre lleva `AAAAMM`; probado con octubre de 2026, 194 MB):
+   `https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3_202610.zip`
+2. Guardarlo en `data/corpus/public_tenders/raw/` (crear antes: `mkdir -p data/corpus/public_tenders/raw`).
+3. Desde la raíz del repo (unos 30 s; borra los JSON que hubiera en `sample/`):
+
+       uv run python scripts/fetch_placsp.py --zip data/corpus/public_tenders/raw/licitacionesPerfilesContratanteCompleto3_202610.zip --limit 200
+
+4. Comprobar `sample/_manifest.json`. Con ese ZIP: 3.139 entradas CPV 72*, 1.951 licitaciones únicas, 200 escritas;
+   importes 100 %, enlaces a pliegos 93,5 %, importe adjudicado 53 %.
+
+El mismo ZIP da las mismas licitaciones; del manifiesto solo cambia `download_date`, que es la fecha de ejecución.
+
+Límites de la muestra (revisada el 2026-11-29):
+
+- Son las primeras 200 por orden de identificador, no una selección al azar.
+- 52 tienen el primer CPV fuera de 72* y 37 una descripción de menos de 40 caracteres: combinar título y descripción.
+- PII: 0 emails, DNI o teléfonos por regex y 3 adjudicatarios en blanco; los nombres de los pliegos no se han
+  revisado a fondo. Regenerarla no la incluye en el RAG: la fuente sigue en `review`.
