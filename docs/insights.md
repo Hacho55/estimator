@@ -292,6 +292,8 @@ elemento se mantiene en dos líneas.
 
 - **Quitar el campo no quita el dato: busca el valor en la prosa** (7). Por qué: el cliente estaba minimizado y seguía en
   propuestas y reuniones. Cuándo no: nunca; el propio campo da el directorio para buscarlo.
+- **Mide también lo que el detector tacha de más, y mira dónde cae** (7). Por qué: eran pocos casos, pero ponían un nombre
+  falso en la cabecera, que es lo que más pesa al buscar. Cuándo no: nunca.
 - **«Cero fugas» solo vale para lo que se buscó** (7). Por qué: se comprobaron personas y códigos, no organizaciones ni
   mayúsculas. Cuándo no: nunca; escribe qué tipos cubre la comprobación.
 - **Un mismo objeto, un solo id opaco entre fuentes** (7). Por qué: con el nombre de la fuente en la sal, la propuesta y su
@@ -346,6 +348,9 @@ elemento se mantiene en dos líneas.
   fija y recursiva de 512 no cortan nada. Cuándo no: documentos largos; ahí se comparan.
 - **La cabecera del padre es la mejora más barata** (7, medido). Por qué: hit@5 pasó de 0,04 a 0,67 sin llamar a
   ningún modelo. Cuándo no: chunks ya autónomos.
+- **Corta por posiciones, no buscando el trozo en el texto** (7). Por qué: con textos repetidos se atribuye al documento
+  equivocado y el olvido se queda corto. Cuándo no: nunca.
+- **Un huérfano se mide sin la cabecera** (7, medido). Por qué: con ella, 581 de 1.087 chunks parecían sanos. Cuándo no: nunca.
 - **Elige la unidad por la tarea: proyecto parecido o componente** (7). Por qué: son dos preguntas con dos índices; si
   piden cifras, agrega con SQL. Cuándo no: una sola clase de consulta.
 - **Estrategia de troceado por tipo de documento, como tabla** (7). Por qué: el catálogo ya sabe el tipo; un agente que

@@ -212,3 +212,17 @@ def test_presidio_real_over_seeded_files_if_present() -> None:
 def _quiet_logging():
     logging.getLogger().setLevel(logging.WARNING)
     yield
+
+
+def test_closed_labels_and_common_domain_words_are_not_people() -> None:
+    """Presidio tomaba «mvp», «Conector» o «Retrasos» por personas y metía un nombre falso en la cabecera del presupuesto."""
+    text = "Tipo de proyecto: mvp. Fase Backend: Conector con el ERP. Retrasos en la entrega. Firma Rosa Conector."
+    p, store = make(("PERSON", "mvp"), ("PERSON", "Conector"), ("PERSON", "Retrasos"), ("PERSON", "Rosa Conector"))
+    out = p.apply(text, source_name="s", source_id="r").text
+    assert out.startswith("Tipo de proyecto: mvp. Fase Backend: Conector con el ERP. Retrasos en la entrega. Firma ")
+    assert "Rosa" not in out  # Dentro de un nombre detectado entero sí es una persona.
+    p, _ = make(("PERSON", "Cadena"))
+    out = p.apply("Cadena de clínicas. Lo revisó Cadena. Firma: Cadena. Cadena aprobó.", source_name="s", source_id="r").text
+    assert out.startswith("Cadena de clínicas. Lo revisó ") and out.count("Cadena") == 1
+    p, _ = make(("PERSON", "Banca"))
+    assert "Banca" not in p.apply("Firma Banca hoy", source_name="s", source_id="r").text  # La etiqueta va en minúsculas.

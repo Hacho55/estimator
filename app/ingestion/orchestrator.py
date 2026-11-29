@@ -24,6 +24,7 @@ from typing import Any
 import structlog
 
 from app.config import get_settings
+from app.domain.labels import KNOWN_LABELS
 from app.ingestion.loaders.base import Loader, LoaderError
 from app.ingestion.locking import corpus_lock, file_lock
 from app.ingestion.normalizer import to_documents
@@ -148,19 +149,13 @@ def _free_key(base: str, taken: dict[str, Any]) -> str:
     return name
 
 
-# Vocabularios cerrados de las etiquetas que sirven de filtro. Aisladas, el detector las confunde con nombres («mvp»),
-# así que las conocidas se conservan y el resto se trata como texto libre.
+# Las etiquetas conocidas se conservan (aisladas, el detector las confunde con nombres); el resto se trata como texto libre.
 ROLE_FALLBACK = "participante"
-_KNOWN_LABELS = frozenset(
-    "administracion_publica aeroespacial agro banca defensa educacion energia industria legal logistica medios ong retail "
-    "salud seguros turismo datos_bi ia_ml integracion_erp_crm mantenimiento_evolutivo migracion_cloud movil mvp web "
-    "cliente comercial".split()
-) | {"responsable técnico"}
 
 
 def _scrub_label(value: str, apply: Callable[[str], str]) -> str | None:
     """Etiqueta conocida, o cualquier otra en la que no se detecte PII; si se detecta, ``None``: un nombre falso no es un filtro."""
-    if value.strip().casefold() in _KNOWN_LABELS:
+    if value.strip().casefold() in KNOWN_LABELS:
         return value
     return value if apply(value) == value else None
 

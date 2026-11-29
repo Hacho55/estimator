@@ -82,3 +82,4 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | el mismo cliente figura como autónomo y como empresa | es persona, en cualquier orden de lectura | `tests/test_corpus_references.py::test_the_kind_of_a_client_does_not_depend_on_the_reading_order` |
 | un email se solapa con un nombre de cliente | gana el email (queda mapeado) y el resto se tacha | `tests/test_corpus_references.py::test_structured_identifiers_win_over_a_client_name` |
 | el detector propone un nombre más largo que el registrado | gana el registrado y lo que sobra se tacha | `tests/test_corpus_references.py::test_the_registered_name_wins_over_a_longer_guess` |
+| el detector toma por persona una etiqueta cerrada o una palabra del dominio («mvp», «Conector») | se conserva (`app/domain/labels.py`) | `tests/test_pii_pseudonymizer.py::test_closed_labels_and_common_domain_words_are_not_people` |

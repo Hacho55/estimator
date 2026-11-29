@@ -20,6 +20,7 @@ from typing import Any
 import structlog
 
 from app.config import get_settings
+from app.domain.labels import COMMON_WORDS, KNOWN_LABELS
 from app.ingestion.pii.clients import ORGANIZATION, PERSON, ClientDirectory, affiliations
 from app.ingestion.pii.hashing import budget_ref, value_hmac
 from app.persistence.repositories import MappingStore
@@ -103,13 +104,27 @@ def _regex_spans(text: str) -> list[Span]:
     return [Span(label, m.start(), m.end(), score) for pattern, label, score in _REGEX_NET for m in pattern.finditer(text)]
 
 
+_PHRASE_START = re.compile(r"(?:^|[.:;,(]\s*|\n)$")
+_PREPOSITION_NEXT = re.compile(r"\s+(?:de|del|con|en|para)\b")
+
+
+def _is_not_a_name(text: str, start: int, end: int) -> bool:
+    """Tecnologías; etiquetas tal como las escribe el código (en minúsculas); y palabras del dominio que abren una frase y
+    siguen con una preposición («Cadena de clínicas»). «Lo firmó Cadena» o «Cadena aprobó» sí son personas."""
+    value = text[start:end]
+    if detector.is_tech_term(value) or value in KNOWN_LABELS:
+        return True
+    opens = bool(_PHRASE_START.search(text[:start])) and bool(_PREPOSITION_NEXT.match(text, end))
+    return opens and value.casefold() in COMMON_WORDS
+
+
 def _spans(text: str, analyzer: Analyzer, threshold: float, clients: ClientDirectory) -> list[Span]:
     spans: list[Span] = []
     for item in analyzer(text):
         label = CANONICAL.get(item.entity_type)
         if label is None or item.score < threshold:
             continue
-        if label == "PERSON" and detector.is_tech_term(text[item.start : item.end]):
+        if label == "PERSON" and _is_not_a_name(text, item.start, item.end):
             continue
         spans.append(Span(label, item.start, item.end, item.score))
     # Las organizaciones se tachan sin mapear; los autónomos son personas y siguen el camino de PERSON.

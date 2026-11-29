@@ -21,3 +21,4 @@ página en el mismo commit. Los que dependen del modelo real están en `evals/`.
 | Limpieza, normalización y validación | [limpieza.md](limpieza.md) |
 | Seudonimización y derecho al olvido | [seudonimizacion.md](seudonimizacion.md) |
 | Ingesta: pipeline y API | [ingesta.md](ingesta.md) |
+| Troceado para recuperación | [troceado.md](troceado.md) |
