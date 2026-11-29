@@ -405,6 +405,10 @@ componentes con 388 huérfanos; contextual, 60 chunks de 106 tokens. Con `gpt-4o
 0,17 USD por lo mismo (×37). **Gasto acumulado: ≈ 0,85 USD**, casi todo de lanzar dos veces esa prueba con el modelo principal por omisión; de
 ahí el tope por dinero. Segmentación por palabras frente a recursiva en las clases: empate (0,857 y 0,861 a 2.560 tokens).
 
+**F6 hecha**, salvo el golden de analogía (D-7.7, sin respuesta: hueco declarado). E1–E7 en [`experiments-session-7.md`](experiments-session-7.md);
+ADR 0009; `docs/session-7.md`; `scripts/preflight_s07.py`. Tres cosas que no se esperaban: 3-large a 1536 mejora a 3-small en licitaciones (decisión
+pendiente); la cabecera **no** ayuda a la vectorial en el golden débil de A; y el SDK de Langfuse trazaba también el cliente «sin trazas» (corregido).
+
 ### Fases
 
 | Fase | Qué | Criterio de hecho |
@@ -416,7 +420,7 @@ ahí el tope por dinero. Segmentación por palabras frente a recursiva en las cl
 | **F3 · Similitud y modelos** (hecha, 2026-11-29) | `scripts/compare.py`; parejas en inglés, español y cruzadas; tabla de modelos y Matryoshka de §3.4 reproducible; `docs/embedding-sanity-check.md` | Margen positivo frente al negativo difícil; norma ± 1e-3 |
 | **F4 · Evaluador** (hecha, 2026-11-29) | Cargadores locales de C y D; BM25; hit@k y MRR a presupuesto de contexto fijo, precisión@5 por CPV; huella de corpus, preguntas y k; línea base y aviso | Reproduce §3.6; romper algo a propósito dispara el aviso |
 | **F5 · Estrategias con modelo** (hecha, 2026-11-29) | Segmentación por temas (con *TextTiling* de base), semántica, proposicional, contextual; degradados contados; nada de pago por omisión | Coste y fallos en el resultado; tabla del directo reproducida sobre B |
-| **F6 · Experimentos y cierre** | E1–E7; ADR 0009; registro rápido; `AGENTS.md`, CHANGELOG, preflight; golden de analogía si D-7.7 | Cada decisión de §4 con su número; revisión externa sin críticos; CI en verde |
+| **F6 · Experimentos y cierre** (hecha salvo D-7.7, 2026-11-29) | E1–E7; ADR 0009; registro rápido; `AGENTS.md`, CHANGELOG, preflight; golden de analogía si D-7.7 | Cada decisión de §4 con su número; revisión externa sin críticos; CI en verde |
 
 Dependencias: F0 y FN primero (independientes entre sí) → F1 → F2 → F3; F4 tras F1; F5 tras F2 y F4; F6 al final.
 Cada fase es un commit o más, con su revisión externa.

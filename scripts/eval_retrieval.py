@@ -15,11 +15,13 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from app.config import get_settings  # noqa: E402
-from app.domain.similarity import dot_product, normalize  # noqa: E402
+from app.domain.similarity import normalize  # noqa: E402
 from app.errors import ServiceError  # noqa: E402
 from app.rag.analysis.bm25 import Bm25  # noqa: E402
 from app.rag.analysis.retrieval import Incomparable, Retriever, compare, corpus_digest, evaluate, to_baseline  # noqa: E402
@@ -49,32 +51,35 @@ def bm25_retriever(chunks: list[Chunk]) -> Retriever:
     return lambda query, limit: [chunks[i] for i, _ in index.rank(query, limit)]
 
 
-async def vector_retriever(corpus: EvalCorpus, chunks: list[Chunk], dimensions: int | None) -> tuple[Retriever, EmbeddingRun]:
+async def vector_retriever(
+    corpus: EvalCorpus, chunks: list[Chunk], dimensions: int | None, *, identity: EmbeddingIdentity | None = None
+) -> tuple[Retriever, EmbeddingRun]:
     """Búsqueda exacta por coseno. Embebe de una vez chunks y preguntas; la caché de eval es aparte de la del producto."""
     if corpus.local_only:
         raise LocalOnly(f"el corpus «{corpus.name}» no puede enviarse al proveedor de embeddings (D-7.14)")
     from app.services import llm_client
 
     settings = get_settings()
-    identity = EmbeddingIdentity(model=settings.EMBEDDING_MODEL, dimensions=dimensions or settings.EMBEDDING_DIMS)
+    identity = identity or EmbeddingIdentity(model=settings.EMBEDDING_MODEL, dimensions=dimensions or settings.EMBEDDING_DIMS)
 
     async def embed_many(texts: list[str]):
-        return await llm_client.embed_many(texts, dimensions=dimensions)
+        return await llm_client.embed_many(texts, model=identity.model, dimensions=dimensions)
 
     embedder = Embedder(embed_many, identity, cache=VectorCache(EVAL_CACHE))
     run = await embedder.embed(chunks)
-    # Norma 1 exacta: el producto escalar es el coseno y se puede ordenar sin recalcular normas.
-    vectors = [(e.chunk, normalize(e.embedding)) for e in run.chunks]
+    if not run.chunks:
+        return (lambda query, limit: []), run
+    # Norma 1 exacta: el producto escalar es el coseno. numpy, solo en este script de evaluación.
+    matrix = np.array([normalize(e.embedding) for e in run.chunks], dtype=np.float64)
     questions = {q.text for q in corpus.questions}
     asked = await embed_many(sorted(questions))
-    query_vectors = {text: normalize(v) for text, v in zip(sorted(questions), asked.vectors, strict=True)}
+    query_vectors = {text: np.array(normalize(v)) for text, v in zip(sorted(questions), asked.vectors, strict=True)}
     run.input_tokens += asked.input_tokens
     run.calls += asked.calls
 
     def retrieve(query: str, limit: int) -> list[Chunk]:
-        target = query_vectors[query]
-        scored = sorted(((dot_product(target, v), i) for i, (_, v) in enumerate(vectors)), key=lambda item: (-item[0], item[1]))
-        return [vectors[i][0] for _, i in scored[:limit]]
+        order = np.argsort(-(matrix @ query_vectors[query]), kind="stable")[:limit]
+        return [run.chunks[int(i)].chunk for i in order]
 
     return retrieve, run
 

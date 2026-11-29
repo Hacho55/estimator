@@ -312,6 +312,10 @@ elemento se mantiene en dos líneas.
   0,67 → 0,91 sin cambiar de modelo. Cuándo no: si BM25 y vectorial fallan las mismas preguntas.
 - **La híbrida no siempre gana: mide las tres** (7, x-rag-lab). Por qué: fundir es promediar (0,77 frente a 0,79 de
   BM25). Cuándo no: corpus sin identificadores ni vocabulario raro.
+- **Da el intervalo, no solo la media** (7, medido). Por qué: −0,8 puntos de 256 dimensiones era ruido y +3,2 de otro modelo, no; el
+  bootstrap por pregunta lo separa. Cuándo no: nunca con menos de mil preguntas.
+- **Escribe lo que contradice tu hipótesis** (7, medido). Por qué: la cabecera y 3-small eran decisiones tomadas; los números no las
+  respaldaron del todo. Cuándo no: nunca.
 - **En el sanity check manda el margen, no el valor** (7). Por qué: dos frases vagas dieron 0,54 y un par bueno 0,60;
   el umbral se calibra con pares propios. Cuándo no: nunca.
 - **El embedder empareja por índice, exige N vectores y reintenta en un solo nivel** (7). Por qué: `zip` calla si
@@ -332,8 +336,8 @@ elemento se mantiene en dos líneas.
   cabecera, y no sumaba los embeddings. Cuándo no: nunca.
 - **Pon el tope en dinero, no solo en llamadas** (7, medido). Por qué: el modelo por omisión costó 37 veces más por la misma
   tabla; el precio lo decide una variable de otro fichero. Cuándo no: nunca.
-- **Los embeddings no pasan por las trazas** (7). Por qué: cada lote lleva cien textos del corpus y la traza no los necesita.
-  Cuándo no: depuración puntual con datos públicos.
+- **Un SDK de observabilidad puede parchear toda la librería** (7). Por qué: el cliente «sin trazas» trazaba igual; se vio por un
+  fallo al cerrar el proceso. Comprueba con un espía que no sale nada. Cuándo no: nunca, si hay datos que no deben salir.
 - **Un experimento de pago no se lanza por omisión** (7). Por qué: «lista vacía = todas» en un endpoint sin
   autenticación dispara una llamada LLM por chunk. Cuándo no: estrategias sin coste.
 - **Los umbrales de similitud no se trasladan entre modelos** (7, medido). Por qué: 0,65 fue «ajena» en gemini y «casi
@@ -352,8 +356,8 @@ elemento se mantiene en dos líneas.
   ninguna técnica podía mejorar. Cuándo no: nunca.
 - **Si el documento cabe en el chunk, todas las estrategias son la misma** (7, medido). Por qué: con 321 tokens de máximo,
   fija y recursiva de 512 no cortan nada. Cuándo no: documentos largos; ahí se comparan.
-- **La cabecera del padre es la mejora más barata** (7, medido). Por qué: hit@5 pasó de 0,04 a 0,67 sin llamar a
-  ningún modelo. Cuándo no: chunks ya autónomos.
+- **La cabecera del padre ayuda si el chunk no se identifica solo** (7, medido). Por qué: fases sueltas, de 0,04 a 0,67; con un
+  bloque de resumen en el índice, quitarla recuperó más. Cuándo no: chunks autónomos; mídelo, gasta contexto en cada uno.
 - **Corta por posiciones, no buscando el trozo en el texto** (7). Por qué: con textos repetidos se atribuye al documento
   equivocado y el olvido se queda corto. Cuándo no: nunca.
 - **Un huérfano se mide sin la cabecera** (7, medido). Por qué: con ella, 581 de 1.087 chunks parecían sanos. Cuándo no: nunca.

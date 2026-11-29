@@ -39,9 +39,10 @@ class FakeEmbeddings:
     def __init__(self, *, dims: int = DIMS, cost: str | None = "0.001", mutate=None, fail: Exception | None = None, served=lambda: "m") -> None:
         self.dims, self.cost, self.mutate, self.fail, self.served = dims, cost, mutate, fail, served
         self.calls: list[dict] = []
-        self.with_raw_response = SimpleNamespace(create=self.create)
 
-    async def create(self, **kwargs):
+    async def post(self, path, *, cast_to, body):
+        assert path == "/embeddings" and cast_to is httpx.Response
+        kwargs = body
         self.calls.append(kwargs)
         if self.fail is not None:
             raise self.fail
@@ -49,16 +50,19 @@ class FakeEmbeddings:
         data = [SimpleNamespace(index=i, embedding=unit(len(text), dims)) for i, text in enumerate(kwargs["input"])][::-1]
         if self.mutate:
             data = self.mutate(data)
-        usage = SimpleNamespace(prompt_tokens=10 * len(kwargs["input"]))
+        payload = {
+            "object": "list", "model": self.served(), "usage": {"prompt_tokens": 10 * len(kwargs["input"]), "total_tokens": 1},
+            "data": [{"object": "embedding", "index": d.index, "embedding": d.embedding} for d in data],
+        }
         headers = {"x-litellm-response-cost": self.cost} if self.cost else {}
-        return SimpleNamespace(parse=lambda: SimpleNamespace(data=data, usage=usage, model=self.served()), headers=headers)
+        return httpx.Response(200, json=payload, headers=headers)
 
 
 @pytest.fixture
 def proxy(monkeypatch):
     def install(**kwargs) -> FakeEmbeddings:
         fake = FakeEmbeddings(**kwargs)
-        monkeypatch.setattr(llm_client.embedding_client, "embeddings", fake, raising=False)
+        monkeypatch.setattr(llm_client.embedding_client, "post", fake.post)
         monkeypatch.setattr(get_settings(), "EMBEDDING_DIMS", DIMS)
         return fake
 

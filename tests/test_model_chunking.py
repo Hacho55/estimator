@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -33,6 +37,7 @@ from evals import retrieval_corpora
 from scripts import eval_retrieval
 from tests.test_chunking import BUDGET, budget, corpus, turn
 
+ROOT = Path(__file__).resolve().parents[1]
 TOPICS = {
     "pagos": "El módulo de pagos con Redsys cobra tarjetas, reembolsos y recibos domiciliados.",
     "hotel": "Las habitaciones del hotel se reservan por fechas con desayuno y cancelación.",
@@ -310,10 +315,63 @@ def test_the_text_travels_as_data_and_cannot_close_its_tag() -> None:
     assert "propositions" in render_chunking_prompt("propositions", document="", header="h", fragment="f")[0]
 
 
-def test_embeddings_do_not_go_through_tracing() -> None:
-    """Cada lote lleva cien textos del corpus: la traza no los necesita."""
-    assert type(llm_client.embedding_client).__module__.startswith("openai")
-    assert llm_client.embedding_client is not llm_client.client
+TRACING = """
+import asyncio, json, os, threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Proxy(BaseHTTPRequestHandler):
+    def do_POST(self):
+        sent = json.loads(self.rfile.read(int(self.headers["content-length"])))
+        if "chat" in self.path:
+            assert (sent["response_format"], sent["max_tokens"], sent["temperature"], sent["model"]) == ({"type": "json_object"}, 5, 0, "m")
+        usage = {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}
+        body = {"object": "list", "model": "m", "usage": usage, "data": [{"object": "embedding", "index": 0, "embedding": [1.0] + [0.0] * 1535}]}
+        if "chat" in self.path:
+            choice = {"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": "{}"}}
+            body = {"id": "x", "object": "chat.completion", "created": 1, "model": "m", "choices": [choice], "usage": usage}
+        data = json.dumps(body).encode()
+        self.send_response(200)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+    def log_message(self, *args):
+        pass
+
+server = HTTPServer(("127.0.0.1", 0), Proxy)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+os.environ["LITELLM_BASE_URL"] = f"http://127.0.0.1:{server.server_port}/v1"
+
+from app.services import llm_client
+from langfuse import Langfuse
+seen = []
+for name in ("start_observation", "start_as_current_observation"):
+    original = getattr(Langfuse, name)
+    def spy(self, *args, _original=original, **kwargs):
+        seen.append(1)
+        return _original(self, *args, **kwargs)
+    setattr(Langfuse, name, spy)
+
+async def main():
+    await llm_client.embed_many(["texto del corpus"], model="m")
+    await llm_client.complete_untraced([{"role": "user", "content": "texto del corpus"}], {"type": "json_object"}, model="m", max_tokens=5)
+    offline = len(seen)
+    await llm_client.embedding_client.embeddings.create(model="m", input="x")  # Por el camino normal, el mismo cliente sí traza.
+    return [offline, len(seen)]
+
+print(json.dumps(asyncio.run(main())), flush=True)
+os._exit(0)
+"""
+
+
+def test_offline_calls_leave_no_trace_even_with_the_patched_sdk() -> None:
+    """``langfuse.openai`` parchea toda la librería: un cliente normal también traza. La última llamada prueba que el espía mira."""
+    env = {**os.environ, "LANGFUSE_PUBLIC_KEY": "pk-test", "LANGFUSE_SECRET_KEY": "sk-test", "LANGFUSE_BASE_URL": "http://127.0.0.1:9",
+           "LITELLM_API_KEY": "x", "EMBEDDING_DIMS": "1536"}
+    done = subprocess.run([sys.executable, "-c", TRACING], cwd=ROOT, env=env, capture_output=True, text=True, check=False, timeout=120)
+    assert done.returncode == 0, done.stderr[-1500:]
+    offline, after_traced = json.loads(done.stdout.strip().splitlines()[-1])
+    assert offline == 0 and after_traced > 0
 
 
 # ----------------------------------------------------------------------------- corpus que no salen

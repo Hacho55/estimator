@@ -31,7 +31,9 @@ Resultado: **híbrido**. CAG para tarifas, reglas y plantillas; RAG para el hist
 - *Lost in the middle* no apareció con este modelo y esta tarea (aguja con palabra única). Lo
   "perdido en el medio" lo quitaba el código: truncado del adjunto y selección por orden.
 - El contrafactual "RAG ≈ 0,05 USD por turno" no incluye embeddings, BBDD vectorial ni operación.
-  Se mide en la sesión 7.
+  Medido en la sesión 7 (parcial): el índice completo del histórico son 32 k tokens, ≈ 0,0006 USD con 3-small; una consulta de
+  reunión (≈ 220 tokens) cuesta ≈ 0,000005 USD, y cinco proyectos recuperados son ≈ 1.300 tokens de contexto, frente a los 14–108 k del CAG. Falta la
+  BBDD vectorial y la operación (sesión 8): el coste de RAG está en el contexto y la salida, no en los embeddings.
 - La salida truncada (30 % de turnos con 16 k) es un frente aparte.
 
 ## Calcularlo

@@ -22,3 +22,8 @@ CLI `scripts/eval_retrieval.py`; líneas base sin texto en `evals/retrieval_base
 | el feed trae DOCTYPE | se rechaza | `tests/test_retrieval_eval.py::test_a_doctype_in_the_feed_is_rejected` |
 | falta el material local | error claro | `tests/test_retrieval_eval.py::test_missing_local_material_is_a_clear_error` |
 | el CLI encuentra un retroceso | sale con código 2 | `tests/test_retrieval_eval.py::test_the_cli_saves_compares_and_fails_on_a_regression` |
+| se comparan dos modelos | la diferencia es por pregunta y lleva intervalo | `tests/test_session7_experiments.py::test_the_bootstrap_is_paired_and_gives_an_interval` |
+| se busca un umbral | los empates valen la mitad en la AUC; el corte se elige con una mitad y se informa con la otra | `tests/test_session7_experiments.py::test_auc_gives_half_credit_to_ties_and_the_cut_separates` |
+| se muestrean pares | al azar, distintos, acotados y reproducibles | `tests/test_session7_experiments.py::test_pairs_are_random_distinct_bounded_and_reproducible` |
+| una reunión no está seudonimizada | el experimento para antes de llamar al modelo | `tests/test_session7_experiments.py::test_unpseudonymized_meetings_stop_the_history_before_any_call` |
+| faltan líneas base o corpus | el preflight falla | `tests/test_session7_experiments.py::test_preflight_fails_without_baselines_or_corpus` |

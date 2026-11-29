@@ -10,6 +10,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Corregido
 
+- Trazas: el trabajo offline (embeddings y troceado con modelo) ya no deja ninguna traza en Langfuse. El SDK parchea toda la librería de OpenAI, así que se usa la petición de bajo nivel; además evita un fallo de segmentación al cerrar los scripts.
 - Seudonimización: las etiquetas cerradas (`mvp`, `migracion_cloud`…) y unas pocas palabras del dominio ya no se sustituyen por nombres falsos (40 presupuestos tenían uno en la cabecera). Vocabularios en `app/domain/labels.py`. Hay que reingerir.
 - Trazas: los scripts que usan Langfuse pasan por `observability.langfuse_client`, que registra siempre antes las máscaras de PII; `get_settings` deja de configurar trazas.
 - Ingesta (sesión 7, F0): los nombres de cliente ya no quedan en el texto de propuestas y reuniones (`<CLIENTE>`; los autónomos, como personas, también en mayúsculas); la ingesta de fuentes con PII falla con `references_unavailable` si no puede leer el histórico entero; un `BUDGET-…` citado recibe el mismo `ref-…` que su documento, y las propuestas heredan sector, tipo y `extra.budget_ref` del presupuesto publicado. Hay que reingerir `meeting_transcripts` y `proposals_docx`.
@@ -32,6 +33,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Experimentos E1–E7 (sesión 7, F6): `scripts/session7_experiments.py`, `docs/experiments-session-7.md`, ADR 0009, `docs/session-7.md` y `scripts/preflight_s07.py`.
 - Estrategias con modelo (sesión 7, F5): segmentación por temas (`topic_tiling`, gratis, y `topic`), semántica, proposicional y contextual, con degradados contados y tope de unidades y de dinero; `CHUNKING_MODEL` (por defecto, uno barato); `compare_chunkers.py --source course`. Los embeddings ya no pasan por las trazas. Prompts `chunking/v1`.
 - Evaluación de la recuperación (sesión 7, F4): BM25, acierto a presupuesto de contexto fijo, líneas base sin texto con aviso de retroceso y dos corpus locales (clases, que no salen del equipo, y licitaciones).
 - Similitud y modelos (sesión 7, F3): `scripts/compare.py` (dos textos o prueba de cordura), parejas versionadas en `evals/embedding_pairs.yaml` y `docs/embedding-sanity-check.md`.

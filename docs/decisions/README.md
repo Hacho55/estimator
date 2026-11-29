@@ -14,5 +14,6 @@ agrupadas aquí por tema.
 | [0006](0006-hibrido-cag-rag.md) | Híbrido: CAG para lo estable, RAG para el histórico | Sesión 6 |
 | [0007](0007-datos-y-privacidad.md) | Datos del corpus, validación y privacidad | Sesión 6 |
 | [0008](0008-capas.md) | Capas con contrato comprobado | Sesión 7, D-7.11 |
+| [0009](0009-troceado-y-embeddings.md) | Troceado, modelo de embeddings y contrato del índice | Sesión 7 |
 
 Las herramientas (D1, D4, D5) están en 0001 (contexto dinámico) y en 0003 (backend de negocio).

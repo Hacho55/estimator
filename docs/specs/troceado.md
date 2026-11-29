@@ -46,7 +46,7 @@ Estrategia por tipo: `STRATEGY_BY_KIND` en `registry.py`. CLI: `scripts/compare_
 | se elige el modelo de troceado | es `CHUNKING_MODEL`, barato; nunca el principal por omisión | `tests/test_model_chunking.py::test_the_chunking_model_is_the_cheap_one_and_never_the_main_by_default` |
 | el modelo responde mal | respuesta vacía y su coste cuenta | `tests/test_model_chunking.py::test_a_bad_or_failed_answer_is_empty_and_its_cost_still_counts` |
 | el fragmento trae etiquetas o instrucciones | viaja como dato y no puede cerrar su bloque | `tests/test_model_chunking.py::test_the_text_travels_as_data_and_cannot_close_its_tag` |
-| se calculan embeddings | no pasan por las trazas | `tests/test_model_chunking.py::test_embeddings_do_not_go_through_tracing` |
+| se llama al modelo para trabajo offline (embeddings, troceado) | no queda ninguna traza, aunque el SDK esté parcheado | `tests/test_model_chunking.py::test_offline_calls_leave_no_trace_even_with_the_patched_sdk` |
 | se pide una estrategia de pago sobre las clases | `LocalOnly` (D-7.14) | `tests/test_model_chunking.py::test_no_paid_strategy_runs_on_the_classes` |
 | se lee la muestra del curso | conserva los componentes, sin cliente y sin cifras salvo que se pidan | `tests/test_model_chunking.py::test_the_course_sample_keeps_components_and_takes_figures_only_if_asked` |
 | un coste no se informa | no oculta lo ya conocido y el tope actúa | `tests/test_model_chunking.py::test_an_unreported_cost_does_not_hide_the_known_one` |

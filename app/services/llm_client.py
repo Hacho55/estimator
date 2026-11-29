@@ -8,10 +8,15 @@ from __future__ import annotations
 
 import math
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass
 
+import httpx
 from openai import APIConnectionError, APIError, APITimeoutError
 from openai import AsyncOpenAI as PlainAsyncOpenAI
+from openai.types import CreateEmbeddingResponse
+from openai.types.chat import ChatCompletion
+from pydantic import BaseModel
 
 from app.config import derive_provider, get_settings
 from app.domain.similarity import is_unit
@@ -52,7 +57,7 @@ def _build_embedding_client() -> PlainAsyncOpenAI:
 
 
 client = _build_client()
-# Sin Langfuse, para el trabajo offline sobre el corpus: la traza no necesita cien textos por lote.
+# Para el trabajo offline sobre el corpus. Que no se trace depende de ``_untraced_post``, no del cliente.
 embedding_client = _build_embedding_client()
 
 
@@ -530,24 +535,38 @@ async def complete_with_tools(
     return ToolTurn(result=result, tool_calls=calls, assistant_message=assistant)
 
 
+async def _untraced_post(path: str, schema: type[BaseModel], body: dict) -> tuple[BaseModel, Mapping[str, str]]:
+    """Petición de bajo nivel. ``langfuse.openai`` parchea los métodos ``create`` de **toda** la librería, también los de un
+    cliente normal: es la única forma de que el texto del corpus no acabe en una traza. Conserva los reintentos del SDK."""
+    raw = await embedding_client.post(path, cast_to=httpx.Response, body=body)
+    try:
+        return schema.model_validate_json(raw.content), raw.headers
+    except ValueError:
+        raise MalformedResponse from None
+
+
+class MalformedResponse(ValueError):
+    """Respuesta 200 que no tiene la forma esperada. Sin el cuerpo: puede repetir el texto enviado."""
+
+
 async def complete_untraced(messages: list[dict], response_format: dict, *, model: str, max_tokens: int) -> LLMResult:
     """Para trabajos offline sobre el corpus: sin Langfuse (no captura el texto) y sin modelo de reserva, que lo mandaría a otro
     proveedor y escondería el coste del primer intento. Registra modelo, tokens, coste y latencia."""
     started = time.perf_counter()
     try:
-        raw = await embedding_client.chat.completions.with_raw_response.create(
-            model=model, messages=messages, response_format=response_format, max_tokens=max_tokens, temperature=0
+        response, headers = await _untraced_post(
+            "/chat/completions", ChatCompletion,
+            {"model": model, "messages": messages, "response_format": response_format, "max_tokens": max_tokens, "temperature": 0},
         )
-        response = raw.parse()
-    except (APITimeoutError, APIConnectionError, APIError) as exc:
+        choice = response.choices[0]
+    except (APITimeoutError, APIConnectionError, APIError, MalformedResponse, IndexError) as exc:
         log_event("offline_completion_failed", model=model, error_type=_error_label(exc))
         raise LLMUnavailableError(f"LiteLLM no pudo completar la llamada ({_error_label(exc)}).") from None
     tokens_in, tokens_out, total, cached, created = _usage_details(response.usage)
-    choice = response.choices[0]
     result = LLMResult(
         content=choice.message.content or "", model=model, finish_reason=choice.finish_reason, input_tokens=tokens_in,
         output_tokens=tokens_out, total_tokens=total, cached_tokens=cached, cache_creation_tokens=created,
-        cost_usd=_known_cost(raw.headers), latency_ms=round((time.perf_counter() - started) * 1000, 1),
+        cost_usd=_known_cost(headers), latency_ms=round((time.perf_counter() - started) * 1000, 1),
     )
     _log_ok(result, fallback_used=False)
     return result
@@ -614,10 +633,13 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
     for batch in batches:
         call_started = time.perf_counter()
         try:
-            raw = await embedding_client.embeddings.with_raw_response.create(
-                model=chosen, input=batch, encoding_format="float", **({"dimensions": dimensions} if dimensions else {})
+            response, headers = await _untraced_post(
+                "/embeddings", CreateEmbeddingResponse,
+                {"model": chosen, "input": batch, "encoding_format": "float", **({"dimensions": dimensions} if dimensions else {})},
             )
-            response = raw.parse()
+        except MalformedResponse:
+            log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type="MalformedResponse")
+            raise InvalidEmbeddingsError("la respuesta del proxy no tiene la forma esperada") from None
         except (APITimeoutError, APIConnectionError, APIError) as exc:
             log_event("embedding_batch_failed", model=chosen, texts=len(batch), error_type=_error_label(exc))
             raise _as_embedding_error(exc) from None
@@ -626,7 +648,7 @@ async def embed_many(texts: list[str], *, model: str | None = None, dimensions: 
         if served is not None and answered != served:
             raise InvalidEmbeddingsError("el proxy sirvió lotes con modelos distintos: sus vectores no se comparan")
         served = answered
-        call_cost = _known_cost(raw.headers)
+        call_cost = _known_cost(headers)
         used = int(getattr(response.usage, "prompt_tokens", 0) or 0)
         vectors += got
         tokens += used

@@ -53,7 +53,7 @@ La conclusión del experimento de contexto está en `experiments/CONCLUSIONES.md
 
 `tests/` prueba el código con el modelo simulado; `evals/` prueba el sistema con el modelo real sobre el golden dataset (`evals/golden_dataset.yaml`), cuesta dinero y no corre en el job principal. Las propiedades que comprueban las evals viven en `app/evaluation/properties.py`. Ver `docs/evals.md`.
 
-Antes de dar un cambio por terminado: `uv run python scripts/check_structure.py`, `uv run ruff check .`, `uv run pytest`. Si tocas ingesta, PII o persistencia: `uv run python scripts/preflight_s06.py`, `uv run pytest -m presidio` y, con `docker compose up -d estimator-postgres`, `uv run alembic upgrade head && uv run pytest -m postgres`. Si cambió el prompt o los ejemplos, `uv run python scripts/run_experiment.py --dry-run` y, con credenciales, `uv run pytest evals -m "eval and not slow"`.
+Antes de dar un cambio por terminado: `uv run python scripts/check_structure.py`, `uv run ruff check .`, `uv run pytest`. Si tocas troceado, embeddings o evaluación: `uv run python scripts/preflight_s07.py` y, con el material local, `uv run python scripts/eval_retrieval.py --corpus classes --strategy recursive`. Si tocas ingesta, PII o persistencia: `uv run python scripts/preflight_s06.py`, `uv run pytest -m presidio` y, con `docker compose up -d estimator-postgres`, `uv run alembic upgrade head && uv run pytest -m postgres`. Si cambió el prompt o los ejemplos, `uv run python scripts/run_experiment.py --dry-run` y, con credenciales, `uv run pytest evals -m "eval and not slow"`.
 
 Cada cambio se anota en `CHANGELOG.md`, en `[Unreleased]`. Un cambio de prompt incluye su `prompt_version`.
 
