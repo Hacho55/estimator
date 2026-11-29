@@ -23,3 +23,4 @@ página en el mismo commit. Los que dependen del modelo real están en `evals/`.
 | Ingesta: pipeline y API | [ingesta.md](ingesta.md) |
 | Troceado para recuperación | [troceado.md](troceado.md) |
 | Embeddings y su caché | [embeddings.md](embeddings.md) |
+| Evaluación de la recuperación | [recuperacion.md](recuperacion.md) |

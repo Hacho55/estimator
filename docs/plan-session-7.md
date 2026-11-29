@@ -396,6 +396,10 @@ vectores sin texto, incluida en el olvido. Comprobado contra el proxy real con t
 **F3 hecha.** Siete configuraciones de modelo sobre 22 parejas. Con negativos del dominio, 3-small a 1536 sigue siendo la elección: 3-large no
 gana en las difíciles y bge-m3 invierte dos. Informe: `docs/embedding-sanity-check.md`. Gasto: < 0,001 USD (estimado; el proxy no lo informa).
 
+**F4 hecha.** 467 preguntas sobre las clases y 400 sobre las licitaciones, con línea base BM25. A presupuesto de contexto fijo el resultado
+de §3.6 se invierte: en las clases, con 1.280 tokens, recursiva de 64 acierta 0,861 y la de 512, 0,807; con 2.560, 0,895 y 0,861. El chunk
+grande solo parecía mejor porque gastaba más. Las clases con buscador vectorial se rechazan en el código (D-7.14).
+
 ### Fases
 
 | Fase | Qué | Criterio de hecho |
@@ -405,7 +409,7 @@ gana en las difíciles y bge-m3 invierte dos. Informe: `docs/embedding-sanity-ch
 | **F1 · Contratos y troceado sin red** (hecha, 2026-11-29) | `Chunk`, `ChunkMetadata`, `ChunkingResult`; `Chunker`, registro, enrutado por catálogo; estructural, fija (con `step`), recursiva, ventana de frases, jerárquica; política de chunks largos; `cl100k_base`; spec viva | Puro y determinista; misma cabecera para todas; ids únicos con estrategia y versión; tests sin red |
 | **F2 · Embedder** (hecha, 2026-11-29) | `llm_client.embed_many`: lotes por nº y tokens, emparejado por `index`, dimensión y norma comprobadas, coste por `usage`, un solo nivel de reintentos, log sin texto; caché por huella y su borrado en el olvido; coseno único que lanza error | Tests con cliente falso: desorden, faltantes, dimensión, 429, > 8.191; el olvido borra los vectores |
 | **F3 · Similitud y modelos** (hecha, 2026-11-29) | `scripts/compare.py`; parejas en inglés, español y cruzadas; tabla de modelos y Matryoshka de §3.4 reproducible; `docs/embedding-sanity-check.md` | Margen positivo frente al negativo difícil; norma ± 1e-3 |
-| **F4 · Evaluador** | Cargadores locales de C y D; BM25; hit@k y MRR a presupuesto de contexto fijo, precisión@5 por CPV; huella de corpus, preguntas y k; línea base y aviso | Reproduce §3.6; romper algo a propósito dispara el aviso |
+| **F4 · Evaluador** (hecha, 2026-11-29) | Cargadores locales de C y D; BM25; hit@k y MRR a presupuesto de contexto fijo, precisión@5 por CPV; huella de corpus, preguntas y k; línea base y aviso | Reproduce §3.6; romper algo a propósito dispara el aviso |
 | **F5 · Estrategias con modelo** | Segmentación por temas (con *TextTiling* de base), semántica, proposicional, contextual; degradados contados; nada de pago por omisión | Coste y fallos en el resultado; tabla del directo reproducida sobre B |
 | **F6 · Experimentos y cierre** | E1–E7; ADR 0009; registro rápido; `AGENTS.md`, CHANGELOG, preflight; golden de analogía si D-7.7 | Cada decisión de §4 con su número; revisión externa sin críticos; CI en verde |
 

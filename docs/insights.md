@@ -365,8 +365,8 @@ elemento se mantiene en dos líneas.
   BM25 va de 0,74 a 0,90 según el tamaño. Cuándo no: para calidad absoluta; las notas salen del mismo texto.
 - **Una clasificación pública (CPV) vale como relevancia graduada** (7, medido). Por qué: 17 % frente a 3 % al azar deja
   margen para medir. Cuándo no: como verdad; es ruidosa.
-- **Compara troceados a presupuesto de contexto fijo** (7, medido). Por qué: 5 × 512 empata con 20 × 128; a igual k gana
-  siempre el chunk grande. Cuándo no: nunca.
+- **Compara troceados a presupuesto de contexto fijo** (7, medido). Por qué: a igual k ganaba el chunk de 2.048 (0,90 frente a
+  0,74); con los mismos tokens gana el de 64 (0,86 frente a 0,81 del de 512 con 1.280 tokens). Cuándo no: nunca.
 - **Segmenta por temas con ventanas y percentil, no con parejas y umbral fijo** (7). Por qué: «sí, claro» baja la
   similitud sin cambiar de tema. Cuándo no: turnos largos y densos.
 - **El servidor decide cómo se trata cada documento** (7). Por qué: el catálogo ya sabe el tipo; un campo del cliente

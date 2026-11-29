@@ -1,0 +1,167 @@
+"""Evalúa una recuperación sobre los corpus locales y la compara con su línea base.
+
+    uv run python scripts/eval_retrieval.py --corpus classes --strategy recursive --size 512
+    uv run python scripts/eval_retrieval.py --corpus tenders --strategy whole --retriever vector   # llama al modelo (céntimos)
+    uv run python scripts/eval_retrieval.py --corpus classes --strategy recursive --save-baseline
+
+Las clases no salen del equipo: con ``--retriever vector`` se rechazan siempre (D-7.14).
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from app.config import get_settings  # noqa: E402
+from app.domain.similarity import dot_product, normalize  # noqa: E402
+from app.errors import ServiceError  # noqa: E402
+from app.rag.analysis.bm25 import Bm25  # noqa: E402
+from app.rag.analysis.retrieval import Incomparable, Retriever, compare, corpus_digest, evaluate, to_baseline  # noqa: E402
+from app.rag.chunking.base import ChunkTooLarge  # noqa: E402
+from app.rag.chunking.registry import STRATEGIES, build  # noqa: E402
+from app.rag.embedding.cache import VectorCache  # noqa: E402
+from app.rag.embedding.embedder import Embedder  # noqa: E402
+from app.schemas.chunking import Chunk  # noqa: E402
+from app.schemas.embedding import EmbeddingIdentity, EmbeddingRun  # noqa: E402
+from app.schemas.retrieval_eval import Baseline, RetrievalRun  # noqa: E402
+from evals.retrieval_corpora import LOADERS, CorpusMissing, EvalCorpus  # noqa: E402
+
+BASELINES = ROOT / "evals" / "retrieval_baselines.json"
+EVAL_CACHE = ROOT / "data" / "ingestion" / "embeddings" / "eval"
+BUDGETS = (640, 1280, 2560, 5120)
+MAIN_BUDGET = 2560
+
+
+class LocalOnly(PermissionError):
+    """El corpus no puede salir del equipo."""
+
+
+def bm25_retriever(chunks: list[Chunk]) -> Retriever:
+    index = Bm25([chunk.text for chunk in chunks])
+    return lambda query, limit: [chunks[i] for i, _ in index.rank(query, limit)]
+
+
+async def vector_retriever(corpus: EvalCorpus, chunks: list[Chunk], dimensions: int | None) -> tuple[Retriever, EmbeddingRun]:
+    """Búsqueda exacta por coseno. Embebe de una vez chunks y preguntas; la caché de eval es aparte de la del producto."""
+    if corpus.local_only:
+        raise LocalOnly(f"el corpus «{corpus.name}» no puede enviarse al proveedor de embeddings (D-7.14)")
+    from app.services import llm_client
+
+    settings = get_settings()
+    identity = EmbeddingIdentity(model=settings.EMBEDDING_MODEL, dimensions=dimensions or settings.EMBEDDING_DIMS)
+
+    async def embed_many(texts: list[str]):
+        return await llm_client.embed_many(texts, dimensions=dimensions)
+
+    embedder = Embedder(embed_many, identity, cache=VectorCache(EVAL_CACHE))
+    run = await embedder.embed(chunks)
+    # Norma 1 exacta: el producto escalar es el coseno y se puede ordenar sin recalcular normas.
+    vectors = [(e.chunk, normalize(e.embedding)) for e in run.chunks]
+    questions = {q.text for q in corpus.questions}
+    asked = await embed_many(sorted(questions))
+    query_vectors = {text: normalize(v) for text, v in zip(sorted(questions), asked.vectors, strict=True)}
+    run.input_tokens += asked.input_tokens
+    run.calls += asked.calls
+
+    def retrieve(query: str, limit: int) -> list[Chunk]:
+        target = query_vectors[query]
+        scored = sorted(((dot_product(target, v), i) for i, (_, v) in enumerate(vectors)), key=lambda item: (-item[0], item[1]))
+        return [vectors[i][0] for _, i in scored[:limit]]
+
+    return retrieve, run
+
+
+def summary(run: RetrievalRun) -> str:
+    cells = [f"{run.strategy}", run.retriever, str(run.chunks), str(run.answered)]
+    cells += [f"{run.hit_rate(b):.3f}" for b in run.fingerprint.budgets] + [f"{run.mrr:.3f}"]
+    cells.append("" if run.precision is None else f"{run.precision:.3f}")
+    return "| " + " | ".join(cells) + " |"
+
+
+def header(run: RetrievalRun) -> str:
+    budgets = (f"hit@{b}tok" for b in run.fingerprint.budgets)
+    names = ["estrategia", "buscador", "chunks", "preguntas", *budgets, "MRR", f"precisión@{run.fingerprint.k}"]
+    return "| " + " | ".join(names) + " |\n|" + "---|" * len(names)
+
+
+def load_baselines() -> dict[str, Baseline]:
+    if not BASELINES.exists():
+        return {}
+    return {name: Baseline.model_validate(data) for name, data in json.loads(BASELINES.read_text(encoding="utf-8")).items()}
+
+
+def save_baseline(run: RetrievalRun) -> None:
+    stored = {name: b.model_dump() for name, b in load_baselines().items()}
+    stored[run.name] = to_baseline(run, MAIN_BUDGET).model_dump()
+    BASELINES.write_text(json.dumps(stored, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def run_eval(
+    corpus: EvalCorpus, strategy: str, retriever: str, params: dict, dimensions: int | None = None
+) -> tuple[RetrievalRun, EmbeddingRun | None]:
+    if not corpus.questions:
+        raise CorpusMissing(f"el corpus «{corpus.name}» no tiene preguntas evaluables")
+    chunker = build(strategy, **params)
+    result = chunker.chunk(corpus.sources)
+    spent = None
+    if retriever == "vector":
+        search, spent = asyncio.run(vector_retriever(corpus, result.chunks, dimensions))
+    else:
+        search = bm25_retriever(result.chunks)
+    label = retriever if not dimensions else f"{retriever}-{dimensions}"
+    run = evaluate(
+        search, corpus.questions, name=corpus.name, corpus_name=corpus.name, retriever_name=label, strategy=result.strategy,
+        chunks=len(result.chunks), corpus=corpus_digest(corpus.sources), budgets=BUDGETS,
+    )
+    return run, spent
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Evalúa una recuperación sobre los corpus locales.")
+    parser.add_argument("--corpus", choices=sorted(LOADERS), required=True)
+    parser.add_argument("--strategy", choices=sorted(STRATEGIES), required=True)
+    parser.add_argument("--retriever", choices=["bm25", "vector"], default="bm25")
+    parser.add_argument("--size", type=int, help="tokens por chunk, en las estrategias que lo admiten")
+    parser.add_argument("--dimensions", type=int, help="con vector: recorte Matryoshka en origen")
+    parser.add_argument("--save-baseline", action="store_true")
+    parser.add_argument("--margin", type=float, default=2.0, help="puntos de caída que se toleran")
+    args = parser.parse_args(argv)
+    params = {"size": args.size} if args.size else {}
+    try:
+        corpus = LOADERS[args.corpus]()
+        run, spent = run_eval(corpus, args.strategy, args.retriever, params, args.dimensions)
+    except (CorpusMissing, LocalOnly, ChunkTooLarge, ServiceError, TypeError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    print(header(run))
+    print(summary(run))
+    print(f"Una pregunta vale {run.point:.2f} puntos.")
+    if spent is not None:
+        print(f"Embeddings: {spent.embedded} textos nuevos, {spent.cached} de caché, {spent.input_tokens} tokens, coste {spent.cost_usd}.")
+    if args.save_baseline:
+        save_baseline(run)
+        print(f"Línea base guardada en {BASELINES.relative_to(ROOT)}.")
+        return 0
+    baseline = load_baselines().get(run.name)
+    if baseline is None:
+        return 0
+    try:
+        result = compare(run, baseline, margin=args.margin)
+    except Incomparable as exc:
+        print(f"No comparable con la línea base: {exc}", file=sys.stderr)
+        return 1
+    print(f"Frente a {baseline.strategy} ({baseline.retriever}): {result.points:+.2f} puntos; {len(result.lost)} pierde, {len(result.gained)} gana.")
+    if result.regressed:
+        print(f"RETROCESO de más de {args.margin} puntos. Pierde: {', '.join(result.lost[:10])}", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

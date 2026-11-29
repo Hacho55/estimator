@@ -32,6 +32,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Evaluación de la recuperación (sesión 7, F4): BM25, acierto a presupuesto de contexto fijo, líneas base sin texto con aviso de retroceso y dos corpus locales (clases, que no salen del equipo, y licitaciones).
 - Similitud y modelos (sesión 7, F3): `scripts/compare.py` (dos textos o prueba de cordura), parejas versionadas en `evals/embedding_pairs.yaml` y `docs/embedding-sanity-check.md`.
 - Embeddings por lotes (sesión 7, F2): `llm_client.embed_many`, similitud única con errores explícitos, caché local de vectores por huella y su borrado en el derecho al olvido (`vectors_removed`).
 - Troceado para recuperación (sesión 7, F1): contratos `Chunk`/`ChunkingResult`, siete estrategias sin red con cabecera única, estrategia por tipo de documento, estadísticos y `scripts/compare_chunkers.py`.
