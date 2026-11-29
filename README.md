@@ -373,6 +373,18 @@ La configuración de una ejecución va en `.env`. El comportamiento del producto
 
 Los ejemplos van en un orden fijo. Reordenarlos por petición rompería la caché del prefijo. Cuando haya retrieval, el orden podrá cambiar y los ejemplos quedarán fuera de ese prefijo.
 
+## Embeddings y troceado (sesión 7)
+
+```bash
+uv run python scripts/compare.py --text-a "OAuth 2.0 backend" --text-b "Servicio de autorización con JWT"
+uv run python scripts/compare.py --pairs                                    # prueba de cordura
+uv run python scripts/compare_chunkers.py --source historical_budgets       # estrategias, sin red
+```
+
+`compare.py` llama al modelo (céntimos) y necesita `.env`; en contenedor, los mismos comandos con `docker compose run --rm <servicio>`.
+Informe: [docs/embedding-sanity-check.md](docs/embedding-sanity-check.md). Especificación: [troceado](docs/specs/troceado.md) y
+[embeddings](docs/specs/embeddings.md).
+
 ## Gestión del contexto
 
 El prompt sigue este orden, de mayor a menor atención del modelo:

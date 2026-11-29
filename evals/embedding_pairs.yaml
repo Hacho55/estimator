@@ -1,0 +1,26 @@
+# Prueba de cordura de los embeddings: parejas de textos inventados, sin datos del corpus.
+# expect: near (misma idea, otras palabras) · hard (mismo dominio, otra función) · far (ajena) · open (sin expectativa).
+# hard y far se comparan con la near de su grupo: importa el margen, no el valor absoluto.
+pairs:
+  - {id: en-a-near, group: en-a, expect: near, a: "OAuth 2.0 authentication backend with JWT tokens for fintech mobile app", b: "Authorization service using JSON Web Tokens for a banking application"}
+  - {id: en-a-far, group: en-a, expect: far, a: "OAuth 2.0 authentication backend with JWT tokens for fintech mobile app", b: "Database migration from MySQL to PostgreSQL with zero downtime"}
+  - {id: en-c-open, group: en-c, expect: open, a: "Backend services", b: "API development"}
+  - {id: en-1-near, group: en-1, expect: near, a: "User authentication API with role-based access control", b: "Login service backend with permission management"}
+  - {id: en-1-hard, group: en-1, expect: hard, a: "User authentication API with role-based access control", b: "Real-time WebSocket chat module with message persistence"}
+  - {id: en-3-open, group: en-3, expect: open, a: "Performance optimization for high-traffic endpoints", b: "Caching strategy for database-heavy queries"}
+  - {id: es-a-near, group: es-a, expect: near, a: "Backend de autenticación OAuth 2.0 con tokens JWT para app móvil fintech", b: "Servicio de autorización con JSON Web Tokens para una aplicación bancaria"}
+  - {id: es-a-far, group: es-a, expect: far, a: "Backend de autenticación OAuth 2.0 con tokens JWT para app móvil fintech", b: "Migración de base de datos de MySQL a PostgreSQL sin parada de servicio"}
+  - {id: es-c-open, group: es-c, expect: open, a: "Servicios de backend", b: "Desarrollo de API"}
+  - {id: es-1-near, group: es-1, expect: near, a: "API de autenticación de usuarios con control de acceso por roles", b: "Backend de inicio de sesión con gestión de permisos"}
+  - {id: es-1-hard, group: es-1, expect: hard, a: "API de autenticación de usuarios con control de acceso por roles", b: "Módulo de chat en tiempo real por WebSocket con persistencia de mensajes"}
+  - {id: es-3-open, group: es-3, expect: open, a: "Optimización de rendimiento para endpoints con mucho tráfico", b: "Estrategia de caché para consultas pesadas a base de datos"}
+  - {id: es-dom1-near, group: es-dom1, expect: near, a: "Aplicación móvil para reservar citas médicas", b: "App para que los pacientes pidan hora en la clínica desde el teléfono"}
+  - {id: es-dom1-hard, group: es-dom1, expect: hard, a: "Aplicación móvil para reservar citas médicas", b: "Aplicación móvil para el seguimiento de flotas de reparto"}
+  - {id: es-dom2-near, group: es-dom2, expect: near, a: "Integración del ERP con la tienda en línea", b: "Sincronizar pedidos y existencias entre SAP y el comercio electrónico"}
+  - {id: es-dom2-hard, group: es-dom2, expect: hard, a: "Integración del ERP con la tienda en línea", b: "Migración del ERP a la nube"}
+  - {id: es-dom3-near, group: es-dom3, expect: near, a: "Cuadro de mando de ventas con Power BI", b: "Informes de negocio para dirección comercial"}
+  - {id: es-dom3-hard, group: es-dom3, expect: hard, a: "Cuadro de mando de ventas con Power BI", b: "Portal de ventas para distribuidores con pago en línea"}
+  - {id: x-a-near, group: x-a, expect: near, a: "Backend de autenticación OAuth 2.0 con tokens JWT para app móvil fintech", b: "Authorization service using JSON Web Tokens for a banking application"}
+  - {id: x-a-far, group: x-a, expect: far, a: "Backend de autenticación OAuth 2.0 con tokens JWT para app móvil fintech", b: "Database migration from MySQL to PostgreSQL with zero downtime"}
+  - {id: num-year, group: num, expect: open, a: "Presupuesto de 2024 para una app móvil", b: "Presupuesto de 2023 para una app móvil"}
+  - {id: num-other, group: num, expect: open, a: "Presupuesto de 2024 para una app móvil", b: "Presupuesto de 2024 para una migración de datos"}

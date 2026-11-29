@@ -31,3 +31,11 @@ llamada inyectada. Similitud: `app/domain/similarity.py`. Contratos: `app/schema
 | hay un olvido mientras se calculan los vectores | los tardíos no se guardan (`StaleCorpus`) | `tests/test_embeddings.py::test_a_forget_during_the_call_discards_the_late_vectors` |
 | la llamada falla, o se hace una vista previa | no queda nada que olvidar y no se crea nada | `tests/test_embeddings.py::test_a_failed_call_leaves_nothing_to_forget_and_a_preview_creates_nothing` |
 | un vector no mide lo que dice su identidad | no valida | `tests/test_embeddings.py::test_vectors_must_measure_what_their_identity_says` |
+| se evalúa un modelo con las parejas | el margen es la cercana de su grupo menos la difícil o ajena; si no es positivo, se señala | `tests/test_embedding_sanity.py::test_margins_compare_each_group_with_its_own_near_pair` |
+| las parejas son incoherentes | no validan | `tests/test_embedding_sanity.py::test_an_incoherent_pair_set_is_rejected` |
+| se usan las parejas versionadas | hay español, inglés, cruce de idiomas y negativos difíciles del dominio | `tests/test_embedding_sanity.py::test_the_versioned_pairs_cover_both_languages_and_the_domain_with_hard_negatives` |
+| se usa `compare.py` con dos textos | imprime la similitud | `tests/test_embedding_sanity.py::test_the_cli_compares_two_texts` |
+| se regenera el informe | conserva el comentario a mano | `tests/test_embedding_sanity.py::test_the_report_keeps_the_handwritten_comment` |
+| faltan argumentos o el modelo no se conoce | sale con error de uso | `tests/test_embedding_sanity.py::test_the_cli_rejects_incomplete_or_unknown_arguments` |
+| no se pasan modelos a `--pairs` | se comprueba el configurado en el servicio | `tests/test_embedding_sanity.py::test_without_models_the_configured_one_is_checked` |
+| una pareja ajena supera a la cercana | cuenta como fallo | `tests/test_embedding_sanity.py::test_far_negatives_also_count` |

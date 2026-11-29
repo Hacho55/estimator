@@ -322,8 +322,8 @@ elemento se mantiene en dos líneas.
   no es borrar. Cuándo no: corpus sin datos personales.
 - **Cuenta tokens con el tokenizador del modelo que vectoriza** (7). Por qué: 3-small usa `cl100k_base` y el resto del
   servicio `o200k_base`. Cuándo no: estimaciones gruesas.
-- **El negativo que enseña es el difícil: mismo dominio, otra función** (7). Por qué: separar autenticación de una
-  migración es fácil; de un chat web, no. Cuándo no: solo se comprueba que el pipeline corre.
+- **El negativo que enseña es el difícil y del dominio** (7, medido). Por qué: contra lo ajeno separan todos; entre «integrar el
+  ERP» y «migrar el ERP», un modelo falló y el elegido bajó de 0,44 a 0,08. Cuándo no: solo se comprueba que el pipeline corre.
 - **Coseno que lanza error si cambian las dimensiones** (7). Por qué: con `zip` da un número falso; devolver 0
   esconde el fallo para siempre. Cuándo no: nunca.
 - **Importa el modelo, no la métrica** (7). Por qué: con vectores normalizados las tres ordenan igual; lo que cambia
