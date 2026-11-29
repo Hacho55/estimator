@@ -14,6 +14,10 @@ load_dotenv()
 APP_VERSION = "0.1.0"
 
 
+DEMO_PSEUDONYM_SALT = "dev-only-salt-change-me-0123456789"
+MIN_SALT_CHARS = 32
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
@@ -52,7 +56,8 @@ class Settings(BaseSettings):
     # Token de servicio de la API de ingesta (/api/v2/ingestion). Sin él (o con menos de 32 caracteres) responde 503.
     INGESTION_SERVICE_TOKEN: SecretStr = SecretStr("")
     # Sal del HMAC de la tabla de correspondencias y de los ids opacos. Es un secreto.
-    PSEUDONYM_HASH_SALT: SecretStr = SecretStr("dev-only-salt-change-me-0123456789")
+    # El valor por defecto es público: solo vale para demos y tests en memoria (ver ``require_private_salt``).
+    PSEUDONYM_HASH_SALT: SecretStr = SecretStr(DEMO_PSEUDONYM_SALT)
     PSEUDONYM_FAKER_LOCALE: str = "es_ES"
     # Modelo spaCy en español para Presidio. Sin él, Presidio no detecta nombres (fase 5, §5.2).
     PRESIDIO_SPACY_MODEL: str = "es_core_news_md"

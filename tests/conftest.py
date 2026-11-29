@@ -5,6 +5,7 @@ import os
 os.environ["LITELLM_API_KEY"] = "test-key"
 os.environ["LITELLM_BASE_URL"] = "https://example.invalid"
 os.environ["APP_ENV"] = "development"
+os.environ["PSEUDONYM_HASH_SALT"] = "sal-solo-para-tests-0123456789-abcdef"
 os.environ["LANGFUSE_PUBLIC_KEY"] = ""
 os.environ["LANGFUSE_SECRET_KEY"] = ""
 os.environ["LANGFUSE_TRACING_ENABLED"] = "false"

@@ -34,8 +34,8 @@ INJECTION_PATTERNS = (
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
 PHONE_RE = re.compile(r"(?:\+\d{1,3}[\s-]?)?(?:\d[\s-]?){8,}\d")
 IBAN_RE = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b", re.IGNORECASE)
-DNI_RE = re.compile(r"\b\d{8}[A-Z]\b", re.IGNORECASE)
-NIE_RE = re.compile(r"\b[XYZ]\d{7}[A-Z]\b", re.IGNORECASE)
+DNI_RE = re.compile(r"\b\d{2}\.?\d{3}\.?\d{3}[-\s]?[A-Z]\b", re.IGNORECASE)  # 12345678Z, 12.345.678-Z
+NIE_RE = re.compile(r"\b[XYZ][-\s]?\d\.?\d{3}\.?\d{3}[-\s]?[A-Z]\b", re.IGNORECASE)  # X1234567L, X-1.234.567-L
 
 _PRESIDIO = None
 _PRESIDIO_TRIED = False
@@ -135,7 +135,7 @@ TECH_ALLOW_LIST = frozenset(
         "SendGrid Auth0 Keycloak GraphQL Celery Airflow Spark Snowflake Tableau Power BI Looker "
         "OpenAI LangChain Vercel Netlify Heroku Cloudflare Sentry Datadog Grafana Prometheus "
         "Zapier Notion Contentful Strapi Sanity Algolia Mapbox Unity Electron Tauri Expo "
-        "Bootstrap Tailwind"
+        "Bootstrap Tailwind PyTorch"
     ).split()
 )
 _TOKEN = re.compile(r"[\w.+#-]+")

@@ -67,6 +67,8 @@ MAX_PSEUDONYM_ATTEMPTS = 1000
 
 
 class MappingStore(Protocol):
+    persistent: bool  # ¿Sobreviven las correspondencias al proceso? Si no, sus documentos no se podrían olvidar.
+
     def get(self, entity_type: str, value_hmac: str) -> MappingRow | None: ...
     def get_or_create(
         self, entity_type: str, value_hmac: str, pseudonym_for: PseudonymFactory, source: dict[str, str]
@@ -131,6 +133,8 @@ class InMemoryJobsRepository:
 
 
 class InMemoryMappingStore:
+    persistent = False
+
     def __init__(self) -> None:
         self._rows: dict[int, MappingRow] = {}
         self._next_id = 1
@@ -245,6 +249,8 @@ class SqlJobsRepository:
 
 
 class SqlMappingStore:
+    persistent = True
+
     def __init__(self, session: Session) -> None:
         self._s = session
 

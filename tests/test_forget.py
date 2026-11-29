@@ -50,7 +50,17 @@ def _seed(store: MappingStore, tmp_path: Path):
 def check_forget_end_to_end(store: MappingStore, tmp_path: Path, audit) -> None:
     dump, pseudonym, p = _seed(store, tmp_path)
     assert NAME not in dump.read_text(encoding="utf-8")
-    report = forget_subject([NAME], store=store, documents_dir=dump, operator="dpo", salt=SALT, pseudonymizer=p)
+    if store.persistent:  # Con tabla persistente el olvido revisa la carpeta canónica, una instantánea por fuente.
+        folder = Path(get_settings().INGESTION_DOCUMENTS_DIR)
+        folder.mkdir(parents=True)
+        for line in dump.read_text(encoding="utf-8").splitlines():
+            with (folder / f"{json.loads(line)['metadata']['source_name']}.jsonl").open("a", encoding="utf-8") as handle:
+                handle.write(line + "\n")
+        dump.unlink()
+        report = forget_subject([NAME], store=store, operator="dpo", salt=SALT, pseudonymizer=p)
+        dump.write_text("".join(f.read_text(encoding="utf-8") for f in sorted(folder.glob("*.jsonl"))), encoding="utf-8")
+    else:
+        report = forget_subject([NAME], store=store, documents_dir=dump, operator="dpo", salt=SALT, pseudonymizer=p)
 
     assert report.mappings_deleted == 1 and store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)]) == []
     assert {s["source_name"] for s in report.sources} == {"actas", "presupuestos"} and len(report.sources) == 2
@@ -204,13 +214,15 @@ def test_forget_in_a_real_corpus_dump_if_present() -> None:
 
 
 @pytest.mark.postgres
-def test_forget_end_to_end_postgres(tmp_path) -> None:
+def test_forget_end_to_end_postgres(tmp_path, monkeypatch) -> None:
     from sqlalchemy import text
     from sqlalchemy.orm import Session
 
     from app.persistence.database import get_engine
     from app.persistence.repositories import SqlMappingStore
 
+    monkeypatch.setenv("INGESTION_DOCUMENTS_DIR", str(tmp_path / "documents"))
+    get_settings.cache_clear()
     engine = get_engine()
     try:
         with engine.connect() as conn:

@@ -1,7 +1,8 @@
 """CLI de la ingesta: ``python -m app.ingestion.run <fuente> [--in-memory]``.
 
 Síncrono. Con Postgres (por defecto) deja el job y los seudónimos en la BBDD; con ``--in-memory``
-usa repositorios en memoria y no persiste nada salvo los ficheros de salida.
+usa repositorios en memoria y escribe en ``data/ingestion/demo``, nunca en la carpeta canónica: sin correspondencias
+guardadas esos documentos no se podrían olvidar.
 """
 
 from __future__ import annotations

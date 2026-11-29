@@ -71,6 +71,7 @@ class Span:
     start: int
     end: int
     score: float = 1.0
+    generic: bool = False  # Resto de un solapamiento sin valor fiable: se tacha con ``<TIPO>`` y no se mapea.
 
 
 @dataclass(frozen=True)
@@ -113,12 +114,44 @@ def _spans(text: str, analyzer: Analyzer, threshold: float) -> list[Span]:
 
 
 def resolve_overlaps(spans: list[Span]) -> list[Span]:
-    """Gana el span más largo (a igualdad, el de más puntuación y el primero); los solapados se descartan."""
+    """Ganan los estructurados (email, DNI…) sobre PERSON y, entre iguales, el más largo, el de más puntuación y el primero."""
     chosen: list[Span] = []
-    for span in sorted(spans, key=lambda s: (-(s.end - s.start), -s.score, s.start)):
+    for span in sorted(spans, key=lambda s: (s.entity_type == "PERSON", -(s.end - s.start), -s.score, s.start)):
         if span.end > span.start and all(span.end <= c.start or span.start >= c.end for c in chosen):
             chosen.append(span)
     return sorted(chosen, key=lambda s: s.start)
+
+
+def _leftover_spans(text: str, spans: list[Span], chosen: list[Span]) -> list[Span]:
+    """Tramos detectados que ningún ganador cubre: se publica la unión de lo detectado, nunca un resto en claro."""
+    taken = list(chosen)
+    rest: list[Span] = []
+    for span in sorted(set(spans) - set(chosen), key=lambda s: (-(s.end - s.start), -s.score, s.start)):
+        pieces = [(span.start, span.end)]
+        for other in taken:
+            pieces = [
+                (a, b)
+                for start, end in pieces
+                for a, b in ((start, min(end, other.start)), (max(start, other.end), end))
+                if a < b
+            ]
+        for start, end in pieces:
+            while start < end and not text[start].isalnum():
+                start += 1
+            while end > start and not text[end - 1].isalnum():
+                end -= 1
+            if start == end:
+                continue
+            whole = not (start and text[start - 1].isalnum() and text[start].isalnum()) and not (
+                end < len(text) and text[end - 1].isalnum() and text[end].isalnum()
+            )
+            # Si otro span desborda al nombre no se sabe cuál es el valor completo: se tacha y no queda nada que olvidar.
+            cut = any(o.start < span.end < o.end or o.start < span.start < o.end for o in chosen)
+            mappable = span.entity_type == "PERSON" and whole and not cut
+            piece = Span(span.entity_type, start, end, span.score, generic=not mappable)
+            rest.append(piece)
+            taken.append(piece)
+    return rest
 
 
 class Pseudonymizer:
@@ -130,6 +163,10 @@ class Pseudonymizer:
         self._faker: Any = None
         # Índice inverso de esta ejecución: (tipo, seudónimo) → HMAC. Guarda contra colisiones.
         self._used: dict[tuple[str, str], str] = {}
+
+    def uses(self, store: MappingStore) -> bool:
+        """¿Escribe en ``store`` con la sal de la configuración? Si no, el olvido no encontraría sus filas."""
+        return self._store is store and self._salt in (None, get_settings().PSEUDONYM_HASH_SALT.get_secret_value())
 
     # ------------------------------------------------------------------ generadores
 
@@ -189,11 +226,15 @@ class Pseudonymizer:
     def apply(self, text: str, *, source_name: str, source_id: str) -> PseudonymResult:
         if self._analyzer is None:
             self._analyzer = presidio_analyzer()
-        spans = resolve_overlaps(_spans(text, self._analyzer, get_settings().PII_SCORE_THRESHOLD))
+        found = _spans(text, self._analyzer, get_settings().PII_SCORE_THRESHOLD)
+        chosen = resolve_overlaps(found)
+        spans = sorted(chosen + _leftover_spans(text, found, chosen), key=lambda s: s.start)
         source = {"source_name": source_name, "source_id": source_id}
         # De derecha a izquierda: sustituir no invalida los desplazamientos de los span anteriores.
         for span in reversed(spans):
-            text = text[: span.start] + self._replacement(span.entity_type, text[span.start : span.end], source) + text[span.end :]
+            value = text[span.start : span.end]
+            new = f"<{span.entity_type}>" if span.generic else self._replacement(span.entity_type, value, source)
+            text = text[: span.start] + new + text[span.end :]
         entities = sorted({s.entity_type for s in spans})
         log.info("pseudonymized", source_name=source_name, entities=entities, replacements=len(spans))
         return PseudonymResult(text=text, entities=entities)

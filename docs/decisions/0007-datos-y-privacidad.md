@@ -45,6 +45,15 @@ que no detectaba nombres en español.
   misma lista de excepciones (`is_tech_term`). Si Presidio está degradado, la ingesta **falla**
   en vez de seudonimizar solo con regex: un corpus con nombres reales no puede pasar en silencio.
 
+- **Garantías del olvido** (revisión posterior). Solo entra en el corpus canónico lo que se puede olvidar: la ingesta
+  persistente exige una sal propia (32+ caracteres, no la del repositorio) y el modo en memoria escribe en una carpeta
+  de demo. Ingesta y olvido se excluyen con un bloqueo de corpus, y el olvido se niega si no ve las instantáneas de
+  todas las fuentes afectadas. El bloqueo es local (`flock`): con varias máquinas haría falta uno en Postgres. La sal no
+  se versiona en la tabla: rotarla con procesos en marcha mezclaría generaciones; se rota con todo parado y reingestando. La cobertura del olvido se acredita por el nombre
+  `<fuente>.jsonl`, sin huella: protege de errores de operación, no de alguien que sustituya instantáneas a propósito.
+- **Búsqueda por subcadena al purgar.** Se mantiene: puede borrar de más una página de la misma fuente (se recupera
+  reingiriendo), pero exigir límites de palabra podría dejar atrás un seudónimo pegado a otra palabra.
+
 ## Alternativas descartadas
 
 - **Tabla reversible con el original cifrado:** no hace falta revertir para olvidar; guardar el

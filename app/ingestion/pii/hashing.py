@@ -10,10 +10,24 @@ from __future__ import annotations
 import hashlib
 import hmac
 import re
+from itertools import product
 
-from app.config import get_settings
+from app.config import DEMO_PSEUDONYM_SALT, MIN_SALT_CHARS, get_settings
 
 _SPACES = re.compile(r"\s+")
+
+
+class InsecureSaltError(Exception):
+    """La sal configurada es pública o demasiado corta para guardar correspondencias reales."""
+
+
+def require_private_salt() -> None:
+    """Exige una sal propia: con la del repositorio cualquiera podría comprobar si un email o DNI está en la tabla."""
+    salt = get_settings().PSEUDONYM_HASH_SALT.get_secret_value().strip()
+    # Mínimo estructural, no prueba de aleatoriedad: generarla con ``openssl rand -hex 32``.
+    repeated = any(len(salt) % n == 0 and salt == salt[:n] * (len(salt) // n) for n in range(1, len(salt) // 2 + 1))
+    if salt == DEMO_PSEUDONYM_SALT or len(salt) < MIN_SALT_CHARS or len(set(salt)) < 8 or repeated:
+        raise InsecureSaltError(f"define PSEUDONYM_HASH_SALT con {MIN_SALT_CHARS}+ caracteres aleatorios")
 
 
 def _salt_bytes(salt: str | None) -> bytes:
@@ -25,10 +39,50 @@ def normalize_value(value: str) -> str:
     return _SPACES.sub(" ", value.strip()).casefold()
 
 
+def canonical_value(entity_type: str, value: str) -> str:
+    """Forma única por tipo: teléfonos sin separadores ni prefijo español, DNI/NIE sin separadores; el resto, ``normalize_value``."""
+    if entity_type == "PHONE":
+        digits = re.sub(r"\D", "", value)
+        digits = digits.removeprefix("00")
+        if len(digits) == 11 and digits.startswith("34"):
+            digits = digits[2:]
+        return digits or normalize_value(value)
+    if entity_type == "DNI":
+        return re.sub(r"[\W_]", "", value).casefold() or normalize_value(value)
+    return normalize_value(value)
+
+
+def _hmac(entity_type: str, normalized: str, salt: str | None) -> str:
+    return hmac.new(_salt_bytes(salt), f"{entity_type}\x1f{normalized}".encode(), hashlib.sha256).hexdigest()
+
+
 def value_hmac(entity_type: str, value: str, *, salt: str | None = None) -> str:
-    """HMAC-SHA256 hexadecimal (64 caracteres) del valor normalizado, separado por tipo."""
-    message = f"{entity_type}\x1f{normalize_value(value)}".encode()
-    return hmac.new(_salt_bytes(salt), message, hashlib.sha256).hexdigest()
+    """HMAC-SHA256 hexadecimal (64 caracteres) del valor canónico, separado por tipo."""
+    return _hmac(entity_type, canonical_value(entity_type, value), salt)
+
+
+def legacy_value_hmac(entity_type: str, value: str, *, salt: str | None = None) -> str:
+    """HMAC anterior a ``canonical_value``: el olvido también lo busca, para las filas ya guardadas."""
+    return _hmac(entity_type, normalize_value(value), salt)
+
+
+def legacy_variants(entity_type: str, value: str) -> list[str]:
+    """Formas habituales con las que pudo guardarse el valor antes de ``canonical_value``."""
+    canonical = canonical_value(entity_type, value)
+    variants = [value]
+    if entity_type == "PHONE" and len(canonical) == 9:
+        for groups in ((9,), (3, 3, 3), (3, 2, 2, 2), (2, 3, 2, 2)):
+            parts, at = [], 0
+            for size in groups:
+                parts.append(canonical[at : at + size])
+                at += size
+            # Cada hueco con su propio separador, como admitía el reconocedor (``612 345-678``).
+            for seps in product(("", " ", "-", "."), repeat=len(parts) - 1):
+                body = parts[0] + "".join(sep + part for sep, part in zip(seps, parts[1:], strict=True))
+                variants += [f"{prefix}{body}" for prefix in ("", "+34", "+34 ", "+34-")]
+    elif entity_type == "DNI":
+        variants += [canonical, f"{canonical[:-1]}-{canonical[-1]}", f"{canonical[:-1]} {canonical[-1]}"]
+    return list(dict.fromkeys(variants))
 
 
 def opaque_id(source_name: str, original_id: str, *, salt: str | None = None) -> str:

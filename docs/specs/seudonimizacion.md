@@ -13,7 +13,7 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | se procesa dos veces en tablas nuevas y orden inverso | los seudónimos son idénticos | `tests/test_pii_pseudonymizer.py::test_deterministic_across_fresh_stores_and_independent_of_order` |
 | se seudonimizan 2000 nombres | no hay dos iguales | `tests/test_pii_pseudonymizer.py::test_no_collisions_over_2000_names` |
 | un seudónimo candidato ya lo usa otro HMAC | se rederiva con un contador | `tests/test_pii_pseudonymizer.py::test_collision_guard_rederives_with_counter` |
-| los spans se solapan | gana el más largo y se sustituye de derecha a izquierda | `tests/test_pii_pseudonymizer.py::test_replacement_right_to_left_with_overlaps` |
+| los spans se solapan | ganan los estructurados sobre PERSON y, entre iguales, el más largo; se sustituye de derecha a izquierda | `tests/test_pii_pseudonymizer.py::test_replacement_right_to_left_with_overlaps` |
 | el texto trae códigos de cliente, presupuesto, DNI, teléfono o IBAN | se sustituyen; el IBAN pasa a `<IBAN>` y no se guarda | `tests/test_pii_pseudonymizer.py::test_domain_codes_and_regex_net_without_analyzer_help` |
 | el texto trae años, importes o cifras sueltas | no se toman por teléfonos | `tests/test_pii_pseudonymizer.py::test_years_and_amounts_are_not_phones` |
 | Presidio etiqueta una tecnología como persona | se conserva | `tests/test_pii_pseudonymizer.py::test_technology_names_are_kept` |
@@ -34,10 +34,38 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | se olvida por email | se encuentra con otra capitalización | `tests/test_forget.py::test_forget_by_email_variant` |
 | se usa el CLI | imprime el informe sin nombres | `tests/test_forget.py::test_cli_in_memory_prints_report_without_names` |
 | Postgres tras `alembic upgrade head` | el olvido de punta a punta funciona igual | `tests/test_forget.py::test_forget_end_to_end_postgres` |
-| la fuente tiene PII | también se seudonimizan el título, la sección y cada cadena de `metadata.extra` (listas y diccionarios anidados); formato, hora, rol, tecnologías, versión y cifras no se tocan | `tests/test_ingestion_hardening.py::test_metadata_extra_title_and_section_are_pseudonymized_recursively` |
+| la fuente tiene PII | también se seudonimizan el título, la sección y cada cadena de `metadata.extra` (listas y diccionarios anidados); formato, hora, versión y cifras no se tocan | `tests/test_ingestion_hardening.py::test_metadata_extra_title_and_section_are_pseudonymized_recursively` |
 | se olvida a un sujeto sin carpeta de documentos | un olvido real se rechaza (`documents_dir_missing`) salvo `--no-documents`; el dry-run sí se permite | `tests/test_forget.py::test_real_forget_without_the_documents_directory_is_refused` |
 | se usa el CLI de olvido sin carpeta de documentos | sale con código 2; con `--no-documents` funciona | `tests/test_forget.py::test_cli_refuses_without_documents_and_accepts_no_documents` |
 | el seudónimo aparece en el título o en `extra` de un documento de una fuente afectada | el documento se elimina; uno de otra fuente no | `tests/test_forget.py::test_pseudonym_is_found_anywhere_in_the_serialized_document` |
 | ingesta y olvido reescriben el mismo JSONL | se serializan con un bloqueo `flock` sobre un hermano `.lock`; el olvido lee, decide y reescribe bajo un solo bloqueo | `tests/test_forget.py::test_forget_and_ingestion_writer_are_serialized_by_a_file_lock` |
 | dos valores distintos reciben el mismo candidato de seudónimo (en memoria) | el segundo toma el candidato del intento siguiente | `tests/test_persistence.py::test_in_memory_pseudonym_collision_takes_the_next_candidate` |
 | se borran las correspondencias y se audita el olvido (en memoria) | en un solo paso: `MappingStore.forget` | `tests/test_persistence.py::test_in_memory_forget_deletes_and_audits_together` |
+| se ingiere con tabla persistente y la sal es la del repositorio, corta o trivial | el job falla con `insecure_salt` y no se publica nada | `tests/test_ingestion_privacy.py::test_persistent_ingestion_requires_a_private_salt` |
+| se ingiere en memoria | escribe en `data/ingestion/demo`; apuntar a la carpeta canónica falla (`in_memory_canonical_dir`) | `tests/test_ingestion_privacy.py::test_in_memory_runs_never_touch_the_canonical_directory` |
+| las rutas revisadas no cubren alguna fuente afectada | el olvido se rechaza sin borrar nada (`documents_not_covered`); el dry-run la lista | `tests/test_ingestion_privacy.py::test_forget_refuses_a_directory_that_does_not_cover_the_sources` |
+| una fuente nunca llegó a publicar | `--missing-ok <fuente>` permite olvidar | `tests/test_ingestion_privacy.py::test_missing_ok_allows_a_source_that_never_published` |
+| el CLI recibe `--documents` | purga esa copia además de la carpeta canónica, no en su lugar | `tests/test_ingestion_privacy.py::test_cli_documents_option_adds_to_the_canonical_directory` |
+| el olvido no encuentra ninguna correspondencia | avisa por stderr (variantes o sal equivocadas) | `tests/test_ingestion_privacy.py::test_cli_warns_when_nothing_matches` |
+| un olvido coincide con una ingesta en curso | espera a que publique (`corpus_lock`) y borra también lo publicado | `tests/test_ingestion_privacy.py::test_forget_waits_for_a_running_ingestion_and_then_finds_its_documents` |
+| un documento contiene U+2028 | el olvido no parte el registro JSONL | `tests/test_ingestion_privacy.py::test_unicode_line_separator_does_not_break_the_purge` |
+| se olvida por otra forma del mismo teléfono | comparte HMAC (sin separadores ni +34) | `tests/test_ingestion_privacy.py::test_phone_variants_share_the_mapping` |
+| se olvida por otra forma del mismo DNI | comparte HMAC (sin separadores) | `tests/test_ingestion_privacy.py::test_dni_variants_share_the_mapping` |
+| la correspondencia es anterior a la forma canónica | el olvido también la encuentra | `tests/test_ingestion_privacy.py::test_mappings_stored_before_the_canonical_form_are_still_found` |
+| dos detecciones se solapan en parte | se cubre la unión; el resto sin valor fiable pasa a `<TIPO>` | `tests/test_ingestion_privacy.py::test_partial_overlap_leaves_nothing_detected_in_clear` |
+| un nombre completo queda fuera del email que lo solapa | conserva su correspondencia | `tests/test_ingestion_privacy.py::test_the_whole_name_left_by_an_overlap_keeps_its_mapping` |
+| sobra un tramo estructurado | se tacha de forma genérica | `tests/test_ingestion_privacy.py::test_structured_leftover_is_redacted_generically` |
+| hay PII en claves de `extra`, rol, tecnologías, sector o tipo | las claves se seudonimizan; una etiqueta con PII se descarta y las del vocabulario cerrado se conservan | `tests/test_ingestion_privacy.py::test_labels_and_derived_keys_never_carry_pii` |
+| la sal tiene 31 o 32 caracteres | se rechaza con 31 y se acepta con 32 | `tests/test_ingestion_privacy.py::test_salt_length_limit` |
+| la ingesta persistente recibe otra tabla, otra sal u otra carpeta | falla (`pseudonymizer_mismatch`, `non_canonical_dir`) sin publicar | `tests/test_ingestion_privacy.py::test_persistent_ingestion_rejects_another_store_salt_or_directory` |
+| una copia adicional cubre una fuente que falta en la carpeta canónica | el olvido se rechaza igualmente | `tests/test_ingestion_privacy.py::test_an_extra_copy_does_not_stand_in_for_the_canonical_snapshot` |
+| el volcado es un enlace simbólico | se purga el fichero real | `tests/test_ingestion_privacy.py::test_purging_through_a_symlink_rewrites_the_real_file` |
+| el olvido cae tras vaciar el fichero | repetirlo termina el trabajo | `tests/test_ingestion_privacy.py::test_forget_is_retryable_after_the_last_document_is_gone` |
+| con tabla persistente se pasa otra ruta al olvido | se purga además de la canónica, nunca en su lugar | `tests/test_ingestion_privacy.py::test_with_a_persistent_store_an_explicit_path_never_replaces_the_canonical_one` |
+| solo queda un extracto de la fuente en la carpeta canónica | no acredita la instantánea: el olvido se rechaza | `tests/test_ingestion_privacy.py::test_an_extract_does_not_prove_the_snapshot_was_reviewed` |
+| el DNI o NIE llega con puntos o guiones | se detecta al ingerir y comparte HMAC | `tests/test_ingestion_privacy.py::test_formatted_identifiers_are_detected_at_ingestion` |
+| el rol se descarta por llevar PII | también sale de la cabecera del turno | `tests/test_ingestion_privacy.py::test_a_role_dropped_for_pii_is_also_removed_from_the_turn_header` |
+| un enlace con otro nombre apunta a la instantánea | no acredita la fuente | `tests/test_ingestion_privacy.py::test_a_symlink_named_differently_does_not_cover_the_source` |
+| se ejecuta un dry-run sin carpeta | no crea ficheros ni bloqueos | `tests/test_ingestion_privacy.py::test_dry_run_creates_nothing` |
+| el dry-run revisa una copia sin `.lock` | la lee sin crear nada | `tests/test_ingestion_privacy.py::test_dry_run_reads_a_copy_without_creating_a_lock` |
+| se olvida con `--no-documents` durante una ingesta | espera al bloqueo de corpus | `tests/test_ingestion_privacy.py::test_no_documents_still_waits_for_a_running_ingestion` |

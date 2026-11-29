@@ -25,10 +25,11 @@ import structlog
 
 from app.config import get_settings
 from app.ingestion.loaders.base import Loader, LoaderError
-from app.ingestion.locking import file_lock
+from app.ingestion.locking import corpus_lock, file_lock
 from app.ingestion.normalizer import to_documents
 from app.ingestion.parsers.base import ParsedUnit, ParseError, ParseResult, ParserRegistry
 from app.ingestion.pii import Pseudonymizer, opaque_id
+from app.ingestion.pii.hashing import InsecureSaltError, require_private_salt
 from app.persistence.repositories import JobCounts, JobsRepository, MappingStore
 from app.schemas.ingestion import BudgetRecord, CatalogSource, DataCatalog, Document
 
@@ -104,26 +105,83 @@ def write_documents(documents: list[Document], path: Path) -> list[Document]:
 
 # --------------------------------------------------------------------------- seudonimización
 
-# Claves técnicas de ``metadata.extra`` que no se seudonimizan (formato, marcas, rol, tecnologías, versión).
-# ``speaker`` se trata aparte (se deriva del contenido ya seudonimizado) y ``field_unknown`` son nombres de campo.
-_TECHNICAL_EXTRA_KEYS = frozenset({"format", "timestamp", "role", "technologies", "version", "speaker", "field_unknown"})
+# Claves de ``metadata.extra`` cuyo valor genera el código, no el origen (formato, hora validada, versión, nombres de campo).
+# ``speaker`` se trata aparte: se deriva del contenido ya seudonimizado.
+_TECHNICAL_EXTRA_KEYS = frozenset({"format", "timestamp", "version", "speaker", "field_unknown"})
+# Nombres de campo que escribe el código en el primer nivel; cualquier otra clave viene del origen y se sanea.
+_FIXED_EXTRA_KEYS = _TECHNICAL_EXTRA_KEYS | {
+    "role", "technologies", "turn", "hours_by_phase", "total_hours", "duration_weeks_min", "duration_weeks_max",
+    "team_size", "estimated_hours", "actual_hours",
+}
 
 
 def _scrub(value: Any, apply: Callable[[str], str]) -> Any:
-    """Seudonimiza cada cadena de un valor anidado (listas y diccionarios). Números y claves técnicas, intactos."""
+    """Seudonimiza cada cadena de un valor anidado, **también las claves** (p. ej. nombres de fase). Números, intactos."""
     if isinstance(value, str):
         return apply(value)
     if isinstance(value, list):
         return [_scrub(item, apply) for item in value]
     if isinstance(value, dict):
-        return {key: item if key in _TECHNICAL_EXTRA_KEYS else _scrub(item, apply) for key, item in value.items()}
+        cleaned: dict[str, Any] = {}
+        for key, item in value.items():
+            cleaned[_free_key(apply(str(key)), cleaned)] = _scrub(item, apply)
+        return cleaned
     return value
+
+
+def _free_key(base: str, taken: dict[str, Any]) -> str:
+    """Dos claves distintas no se pisan si acaban con el mismo texto."""
+    name, number = base, 2
+    while name in taken:
+        name, number = f"{base} ({number})", number + 1
+    return name
+
+
+# Vocabularios cerrados de las etiquetas que sirven de filtro. Aisladas, el detector las confunde con nombres («mvp»),
+# así que las conocidas se conservan y el resto se trata como texto libre.
+ROLE_FALLBACK = "participante"
+_KNOWN_LABELS = frozenset(
+    "administracion_publica aeroespacial agro banca defensa educacion energia industria legal logistica medios ong retail "
+    "salud seguros turismo datos_bi ia_ml integracion_erp_crm mantenimiento_evolutivo migracion_cloud movil mvp web "
+    "cliente comercial".split()
+) | {"responsable técnico"}
+
+
+def _scrub_label(value: str, apply: Callable[[str], str]) -> str | None:
+    """Etiqueta conocida, o cualquier otra en la que no se detecte PII; si se detecta, ``None``: un nombre falso no es un filtro."""
+    if value.strip().casefold() in _KNOWN_LABELS:
+        return value
+    return value if apply(value) == value else None
+
+
+def _scrub_extra(extra: dict[str, Any], apply: Callable[[str], str]) -> dict[str, Any]:
+    cleaned: dict[str, Any] = {}
+    for key, item in extra.items():
+        if key in _TECHNICAL_EXTRA_KEYS:
+            cleaned[key] = item
+        elif key == "role" and isinstance(item, str):
+            cleaned[key] = _scrub_label(item, apply) or ROLE_FALLBACK
+        elif key == "technologies" and isinstance(item, list):
+            cleaned[key] = [t for t in item if isinstance(t, str) and _scrub_label(t, apply)]
+        else:
+            name = key if key in _FIXED_EXTRA_KEYS else _free_key(apply(key), cleaned)
+            cleaned[name] = _scrub(item, apply)
+    return cleaned
 
 
 def _pseudonymize(document: Document, pseudonymizer: Pseudonymizer, entity_docs: Counter[str]) -> int:
     """Seudonimiza contenido, títulos y hablante. Devuelve cuántos hablantes hubo que enmascarar a mano."""
     meta = document.metadata
     try:
+        role = meta.extra.get("role")
+        apply_here = lambda text: pseudonymizer.apply(text, source_name=meta.source_name, source_id=meta.source_id).text  # noqa: E731
+        if isinstance(role, str) and _scrub_label(role, apply_here) is None:
+            # El rol lleva PII: se quita de la cabecera del turno antes de seudonimizar, por si el turno solo lo detecta a medias.
+            # La cabecera se reconstruye con los campos del parser, no se vuelve a extraer del texto (un rol puede llevar paréntesis).
+            speaker = meta.extra.get("speaker")
+            prefix = f"{speaker} ({role}): "
+            if isinstance(speaker, str) and document.content.startswith(prefix):
+                document.content = f"{speaker} ({ROLE_FALLBACK}): {document.content[len(prefix):]}"
         result = pseudonymizer.apply(document.content, source_name=meta.source_name, source_id=meta.source_id)
         entity_docs.update(result.entities)
         document.content = result.text
@@ -135,7 +193,11 @@ def _pseudonymize(document: Document, pseudonymizer: Pseudonymizer, entity_docs:
             value = getattr(meta, name)
             if value:
                 setattr(meta, name, apply(value))
-        meta.extra = {key: item if key in _TECHNICAL_EXTRA_KEYS else _scrub(item, apply) for key, item in meta.extra.items()}
+        for name in ("sector", "project_type"):
+            value = getattr(meta, name)
+            if value:
+                setattr(meta, name, _scrub_label(value, apply))
+        meta.extra = _scrub_extra(meta.extra, apply)
     except Exception as exc:  # noqa: BLE001 - Presidio caído, modelo ausente…
         raise IngestionError("pii_failure", f"la seudonimización falló: {type(exc).__name__}") from exc
     masked = 0
@@ -293,6 +355,31 @@ def _run(
     return IngestionResult(job_id, source.name, counts, report, documents, output_path, quarantine_path)
 
 
+def demo_dir() -> Path:
+    """Salida de las ejecuciones sin Postgres, fuera de la carpeta canónica."""
+    return default_documents_dir().parent / "demo"
+
+
+def _output_dirs(
+    store: MappingStore, pseudonymizer: Pseudonymizer | None, write_dir: Path | None, quarantine_dir: Path | None
+) -> tuple[Path, Path | None]:
+    canonical = default_documents_dir()
+    if store.persistent:
+        try:
+            require_private_salt()
+        except InsecureSaltError as exc:
+            raise IngestionError("insecure_salt", str(exc)) from exc
+        if pseudonymizer is not None and not pseudonymizer.uses(store):
+            raise IngestionError("pseudonymizer_mismatch", "el seudonimizador usa otra tabla u otra sal")
+        if write_dir is not None and write_dir.resolve() != canonical.resolve():
+            raise IngestionError("non_canonical_dir", "con tabla persistente solo se publica en la carpeta que revisa el olvido")
+        return canonical, quarantine_dir
+    output = write_dir or demo_dir() / "documents"
+    if output.resolve() == canonical.resolve():
+        raise IngestionError("in_memory_canonical_dir", "una tabla en memoria no puede escribir en la carpeta canónica")
+    return output, quarantine_dir or (None if write_dir else demo_dir() / "quarantine")
+
+
 def run_ingestion(
     source_name: str,
     *,
@@ -306,7 +393,11 @@ def run_ingestion(
     quarantine_dir: str | Path | None = None,
     job_id: uuid.UUID | None = None,
 ) -> IngestionResult:
-    """Ejecuta una ingesta. Con ``job_id`` retoma un job ya creado (la API); sin él crea uno (CLI)."""
+    """Ejecuta una ingesta. Con ``job_id`` retoma un job ya creado (la API); sin él crea uno (CLI).
+
+    Con una tabla no persistente todo va a la carpeta de demo (``demo_dir``): el corpus canónico solo
+    recibe documentos cuyas correspondencias sobreviven. Con una persistente se exige una sal propia.
+    """
     try:
         source = check_source(catalog, source_name)
     except IngestionRejected as exc:
@@ -317,10 +408,15 @@ def run_ingestion(
         job_id = jobs.create(source_name).job_id
     jobs.mark_running(job_id)
     try:
-        result = _run(
-            source, catalog, job_id, loader=loader, registry=registry, mapping_store=mapping_store, pseudonymizer=pseudonymizer,
-            write_dir=Path(write_dir) if write_dir else None, quarantine_dir=Path(quarantine_dir) if quarantine_dir else None,
+        output_dir, quarantine = _output_dirs(
+            mapping_store, pseudonymizer, Path(write_dir) if write_dir else None, Path(quarantine_dir) if quarantine_dir else None
         )
+        # Desde antes de registrar correspondencias hasta publicar: un olvido no puede colarse en medio.
+        with corpus_lock(output_dir):
+            result = _run(
+                source, catalog, job_id, loader=loader, registry=registry, mapping_store=mapping_store,
+                pseudonymizer=pseudonymizer, write_dir=output_dir, quarantine_dir=quarantine,
+            )
     except Exception as exc:
         code = exc.code if isinstance(exc, IngestionError | LoaderError) else "internal_error"
         log.error("ingestion_failed", source_name=source_name, error_code=code, error_type=type(exc).__name__)

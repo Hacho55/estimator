@@ -17,15 +17,18 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tempfile
+from collections.abc import Iterable
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import structlog
 
 from app.config import get_settings
-from app.ingestion.locking import file_lock
-from app.ingestion.pii.hashing import value_hmac
+from app.ingestion.locking import corpus_lock, file_lock
+from app.ingestion.pii.hashing import canonical_value, legacy_value_hmac, legacy_variants, value_hmac
 from app.ingestion.pii.pseudonymizer import PHONE_ES_RE, Pseudonymizer
 from app.persistence.repositories import MappingRow, MappingStore
 from app.services import guardrails
@@ -41,21 +44,23 @@ class ForgetReport:
     mappings_deleted: int = 0
     sources: list[dict[str, str]] = field(default_factory=list)
     documents_removed: list[str] = field(default_factory=list)
+    missing_sources: list[str] = field(default_factory=list)  # Fuentes afectadas sin instantánea en las rutas revisadas.
 
 
 def _entity_types(name: str) -> list[str]:
     types = ["PERSON"]
     if "@" in name and guardrails.EMAIL_RE.fullmatch(name.strip()):
         types.append("EMAIL")
-    if guardrails.DNI_RE.fullmatch(name.strip()) or guardrails.NIE_RE.fullmatch(name.strip()):
+    if re.fullmatch(r"(?:\d{8}|[xyz]\d{7})[a-z]", canonical_value("DNI", name)):
         types.append("DNI")
-    if PHONE_ES_RE.fullmatch(name.strip()):
+    if PHONE_ES_RE.fullmatch(name.strip()) or re.fullmatch(r"[+\d\s().-]{9,}", name.strip()):
         types.append("PHONE")
     return types
 
 
 def _jsonl_files(path: Path) -> list[Path]:
-    return sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
+    files = sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
+    return list(dict.fromkeys(file.resolve() for file in files))
 
 
 @dataclass
@@ -82,12 +87,16 @@ def _purge_documents(path: Path, subjects: list[_Subject], *, dry_run: bool) -> 
 
     Afecta a un sujeto un documento cuya fuente (``source_id``) está entre las registradas **y** que contiene
     su seudónimo en cualquier parte del documento serializado (contenido, título, ``extra``…), no solo en ``content``.
+    Se busca por subcadena a propósito: puede borrar de más una página de la misma fuente (se recupera reingiriendo),
+    pero no deja atrás un seudónimo pegado a otra palabra.
     """
     for file in _jsonl_files(path):
         if not file.exists():
             continue
-        with file_lock(file):
-            lines = [line for line in file.read_text(encoding="utf-8").splitlines() if line.strip()]  # Instantánea única.
+        # En la vista previa basta leer: los escritores publican con reemplazo atómico y no hace falta crear un ``.lock``.
+        with nullcontext() if dry_run else file_lock(file):
+            # Instantánea única; solo ``\n`` separa registros (U+2028 es texto válido dentro de una cadena).
+            lines = [line for line in file.read_text(encoding="utf-8").split("\n") if line.strip()]
             kept: list[str] = []
             for line in lines:
                 doc = json.loads(line)
@@ -109,32 +118,73 @@ def _purge_documents(path: Path, subjects: list[_Subject], *, dry_run: bool) -> 
                     raise
 
 
+def _covered_sources(folder: Path) -> set[str]:
+    """Fuentes con instantánea en la carpeta canónica: cada ``<fuente>.jsonl`` que publica la ingesta, aunque esté vacío.
+
+    Cuenta la entrada tal cual (sin resolver): un enlace con otro nombre no acredita nada, y un extracto con documentos
+    de una fuente no prueba que se haya revisado su instantánea completa.
+    """
+    if not folder.is_dir():
+        return set()
+    return {entry.stem for entry in folder.glob("*.jsonl") if entry.is_file() and not entry.is_symlink()}
+
+
 def forget_subject(
-    names: list[str], *, store: MappingStore, documents_dir: str | Path | None = None, skip_documents: bool = False,
+    names: list[str], *, store: MappingStore, documents_dir: str | Path | list[str | Path] | None = None, skip_documents: bool = False,
     operator: str, dry_run: bool = False, salt: str | None = None, pseudonymizer: Pseudonymizer | None = None,
+    missing_ok: Iterable[str] = (),
 ) -> ForgetReport:
     """Olvida a un sujeto a partir de las variantes de su nombre (o su email, DNI, teléfono).
 
-    ``documents_dir`` por defecto es ``INGESTION_DOCUMENTS_DIR``. Sin esa carpeta un olvido real se rechaza
-    (``ForgetError``) salvo ``skip_documents=True`` explícito: olvidar solo la tabla dejaría los seudónimos en el corpus.
+    Con tabla persistente se revisa siempre ``INGESTION_DOCUMENTS_DIR`` y ``documents_dir`` solo añade copias que purgar;
+    en memoria (demo y tests) ``documents_dir`` es la ruta principal. Un olvido real persistente se rechaza
+    (``ForgetError``) sin tocar nada si falta la carpeta o la instantánea ``<fuente>.jsonl`` de alguna fuente afectada:
+    borrar la correspondencia dejaría documentos que ya nadie podría localizar. Excepciones explícitas: ``skip_documents=True``
+    y ``missing_ok`` (fuentes que se sabe que no tienen instantánea, p. ej. una ingesta que nunca llegó a publicar).
 
-    Orden (reintentable): 1) reescribir los documentos, bajo bloqueo; 2) por sujeto, borrar las correspondencias y
-    auditar en una sola transacción. Si el proceso cae entre 1 y 2, repetir el comando termina el trabajo: las
-    correspondencias siguen ahí, los documentos ya no y el borrado es idempotente.
+    Todo ocurre bajo ``corpus_lock``, el mismo que toma la ingesta. Orden (reintentable): 1) reescribir los documentos;
+    2) por sujeto, borrar las correspondencias y auditar en una sola transacción. Si el proceso cae entre 1 y 2,
+    repetir el comando termina el trabajo: las correspondencias siguen ahí y el borrado es idempotente.
     """
-    report = ForgetReport(operator=operator, dry_run=dry_run)
-    directory: Path | None = None
-    if not skip_documents:
-        directory = Path(documents_dir) if documents_dir is not None else Path(get_settings().INGESTION_DOCUMENTS_DIR)
-        if not directory.exists():
-            if not dry_run:
-                raise ForgetError("documents_dir_missing", f"no existe la carpeta de documentos ({directory}); usa --no-documents si es a propósito")
-            directory = None
+    canonical = Path(get_settings().INGESTION_DOCUMENTS_DIR).resolve()
+    if documents_dir is None:
+        given: list[Path] = []
+    else:
+        given = [Path(p) for p in (documents_dir if isinstance(documents_dir, list) else [documents_dir])]
+    # Rutas físicas: purgar un enlace dejaría el original. Con tabla persistente la principal es siempre la canónica:
+    # cualquier otra ruta es una copia más que purgar, nunca su sustituta.
+    resolved = [p.resolve() for p in given]
+    primary = canonical if store.persistent or not resolved else resolved[0]
+    copies = [p for p in dict.fromkeys(resolved) if p != primary]
+    if skip_documents:  # Sin leer documentos, pero sin colarse entre el registro y la publicación de una ingesta.
+        held = corpus_lock(canonical) if store.persistent and canonical.parent.is_dir() and not dry_run else nullcontext()
+        with held:
+            return _forget_locked(names, store=store, primary=None, copies=[], operator=operator, dry_run=dry_run,
+                                  salt=salt, pseudonymizer=pseudonymizer, missing_ok=set(missing_ok), check_coverage=False)
+    # El dry-run no bloquea ni crea nada: es una vista previa y puede ir por detrás de una ingesta en curso.
+    lock = nullcontext() if dry_run else corpus_lock(canonical, *(p.parent if p.is_file() else p for p in [primary, *copies]))
+    with lock:
+        if not dry_run:  # Dentro del bloqueo: una primera ingesta en curso aún no ha creado la carpeta.
+            for path in [primary, *copies]:
+                if not path.exists():
+                    raise ForgetError("documents_dir_missing", f"no existe la carpeta de documentos ({path}); usa --no-documents si es a propósito")
+        return _forget_locked(
+            names, store=store, primary=primary, copies=[p for p in copies if p.exists()], operator=operator,
+            dry_run=dry_run, salt=salt, pseudonymizer=pseudonymizer, missing_ok=set(missing_ok), check_coverage=store.persistent,
+        )
 
+
+def _forget_locked(
+    names: list[str], *, store: MappingStore, primary: Path | None, copies: list[Path], operator: str, dry_run: bool,
+    salt: str | None, pseudonymizer: Pseudonymizer | None, missing_ok: set[str], check_coverage: bool,
+) -> ForgetReport:
+    report = ForgetReport(operator=operator, dry_run=dry_run)
     subjects: list[_Subject] = []
     seen_ids: set[int] = set()
     for name in names:
-        hmacs = [value_hmac(t, name, salt=salt) for t in _entity_types(name)]
+        types = _entity_types(name)
+        hmacs = [value_hmac(t, name, salt=salt) for t in types]
+        hmacs += [legacy_value_hmac(t, v, salt=salt) for t in types for v in legacy_variants(t, name)]
         rows: list[MappingRow] = [r for r in store.find_by_hmacs(hmacs) if r.id not in seen_ids]
         seen_ids.update(r.id for r in rows)
         sources = [dict(s) for r in rows for s in r.sources]
@@ -143,8 +193,20 @@ def forget_subject(
                 report.sources.append(s)
         subjects.append(_Subject(hmacs, rows, {s["source_id"] for s in sources}, [r.pseudonym for r in rows]))
 
-    if directory is not None and any(s.rows for s in subjects):
-        _purge_documents(directory, [s for s in subjects if s.rows], dry_run=dry_run)
+    # Solo con tabla persistente: en memoria (demo) las correspondencias mueren con el proceso y no hay corpus que cubrir.
+    if check_coverage and primary is not None and report.sources:
+        affected = {s["source_name"] for s in report.sources}
+        report.missing_sources = sorted(affected - _covered_sources(primary) - missing_ok)  # Una copia no acredita la canónica.
+        if report.missing_sources and not dry_run:
+            raise ForgetError(
+                "documents_not_covered",
+                f"faltan las instantáneas de {', '.join(report.missing_sources)}; no se ha borrado nada "
+                "(--missing-ok <fuente> si esa fuente no tiene documentos)",
+            )
+    affected_subjects = [s for s in subjects if s.rows]
+    if affected_subjects:
+        for path in [primary, *copies] if primary is not None and primary.exists() else copies:
+            _purge_documents(path, affected_subjects, dry_run=dry_run)
 
     for subject in subjects:
         removed = subject.documents

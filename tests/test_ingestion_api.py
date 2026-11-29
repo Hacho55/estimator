@@ -162,6 +162,8 @@ def test_api_flow_with_sql_repositories(corpus, tmp_path, monkeypatch) -> None:
     except Exception as exc:  # noqa: BLE001
         pytest.skip(f"Postgres o migraciones no disponibles: {exc}")
     catalog = real_catalog()
+    monkeypatch.setenv("INGESTION_DOCUMENTS_DIR", str(tmp_path / "documents"))  # La persistente solo publica en la canónica.
+    get_settings.cache_clear()
 
     def runner(job_id, source_name):  # Sesión propia, como en producción.
         with get_session_factory()() as session:

@@ -252,6 +252,10 @@ elemento se mantiene en dos líneas.
 
 - **Guarda el HMAC del dato personal, no el dato** (6, en vivo). Mismo original, mismo seudónimo; el
   olvido recalcula el HMAC y borra. Cuándo no: si hay que revertir de verdad (entonces cifrado).
+- **Publica en el corpus solo lo que puedas olvidar** (6). Por qué: una demo sin tabla, una sal pública o un olvido que
+  no ve la instantánea dejan documentos imposibles de localizar. Cuándo no: corpus sin PII.
+- **Seudonimiza también claves y etiquetas, contra un vocabulario cerrado** (6). Por qué: un nombre de fase lleva un email y
+  «mvp» aislado parece un nombre; una etiqueta con PII se descarta, no se inventa. Cuándo no: campos generados por código.
 - **La ingesta responde 202 con `job_id` y estado consultable** (6, en vivo). Por qué: el backend la
   dispara y no espera; la consulta online nunca carga con ella. Cuándo no: cargas de segundos.
 - **El catálogo se comprueba en la API y en el orquestador** (6, en vivo). Por qué: una fuente

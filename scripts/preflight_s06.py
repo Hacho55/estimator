@@ -63,6 +63,13 @@ def check_catalog() -> str:
     return f"{get_settings().CATALOG_PATH}" + (f" ({len(sources)} fuentes)" if sources is not None else "")
 
 
+def check_salt() -> str:
+    from app.ingestion.pii.hashing import require_private_salt
+
+    require_private_salt()
+    return "PSEUDONYM_HASH_SALT propia"
+
+
 def check_postgres() -> str:
     from sqlalchemy import inspect
 
@@ -98,6 +105,7 @@ def main() -> int:
         ("Paquetes clave", check_packages),
         ("Presidio + es_core_news_md", check_presidio),
         ("Catálogo válido", check_catalog),
+        ("Sal de seudónimos", check_salt),
         ("Postgres y migraciones", check_postgres),
     ]
     if args.api_url:
