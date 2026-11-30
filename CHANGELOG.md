@@ -4,6 +4,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Unreleased]
 
+### Añadido
+
+- Plan de la sesión 8 (`docs/plan-session-8.md`) y ADR 0010: almacén vectorial en Postgres (`documents` y `chunks`), ingesta en una transacción con 409, búsqueda por coseno sin índice vectorial y olvido que llega a las tablas. Sin cambio de prompt.
+
+### Cambiado
+
+- `AGENTS.md`: un endpoint nuevo no se versiona por obligación; si el enunciado del curso fija la ruta, se usa tal cual. Solo un cambio incompatible de un contrato publicado va a una versión nueva.
+
 ### Eliminado
 
 - Streamlit y Chainlit dejan de ser clientes del estimador. El front en `web/` queda como única interfaz.

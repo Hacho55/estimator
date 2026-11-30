@@ -16,7 +16,7 @@ Material de enseñanza en `/Users/horaciosuarez/DEVS/AI-Eng/lidr-ai-engineering`
 
 ## Qué archivo se toca
 
-- Contrato HTTP o campos de la respuesta: `app/schemas/`. Cambios que rompan el contrato van a `/api/v2`, no a v1. Los `operation_id` no se renombran.
+- Contrato HTTP o campos de la respuesta: `app/schemas/`. Un contrato publicado no se rompe: el cambio incompatible va a una versión nueva y la anterior sigue (así nació `/api/v2` del formulario). Un endpoint nuevo no se versiona por obligación: si el enunciado del curso fija la ruta, se usa tal cual (`/sessions`, `/embeddings/ingest`, `/search`). Las rutas ya publicadas no se mueven y los `operation_id` no se renombran.
 - Texto del prompt: `app/prompts/estimation/<versión>/*.j2`. No se edita una carpeta ya publicada: una versión nueva es una carpeta nueva. Orden, segmentos y caché del prefijo: `app/services/prompt_builder.py`. Carga: `app/prompts/loader.py`.
 - Forma de los ejemplos dentro del prompt: `app/context/preprocessing.py`.
 - Datos de referencia, sin lógica ni formato: `app/context/examples.py` (ejemplos) y `app/domain/rates.py` (tarifas). Reglas de negocio puras (horas, roles, fechas): `app/domain/normalize.py`.
