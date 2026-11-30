@@ -379,6 +379,20 @@ elemento se mantiene en dos líneas.
   similitud sin cambiar de tema. Cuándo no: turnos largos y densos.
 - **El servidor decide cómo se trata cada documento** (7). Por qué: el catálogo ya sabe el tipo; un campo del cliente
   elegiría el tratamiento de un dato confidencial. Cuándo no: servicio interno de un solo emisor.
+- **El corpus limpio es la única puerta al índice** (8). Por qué: una ingesta que acepte cualquier JSON se salta la
+  seudonimización; se compara con el registro canónico y se trocea esa copia. Cuándo no: datos públicos sin PII.
+- **El 409 del duplicado lo pone un `UNIQUE`, no la comprobación previa** (8). Por qué: con dos ingestas a la vez la
+  comprobación deja pasar las dos; `ON CONFLICT DO NOTHING` devuelve el id ganador. Cuándo no: un solo escritor.
+- **La huella del índice se comprueba al escribir y al leer, no con un `WHERE`** (8). Por qué: un filtro esconde la mezcla
+  de modelos en vez de impedirla, y releerla en la instantánea del ranking evita distancias de dos modelos. Cuándo no: nunca.
+- **Olvido e ingesta se coordinan en Postgres, no con un `flock`** (8). Por qué: el bloqueo de fichero no cruza bien un
+  volumen montado; un advisory lock compartido/exclusivo sí. Cuándo no: un solo proceso en una sola máquina.
+- **Mide el ranking antes de culparlo** (8, medido). Por qué: 15 ms de SQL sin índice frente a 400–600 ms de embeber la
+  consulta; el índice no es lo primero. Cuándo no: corpus de cientos de miles de chunks.
+- **Un umbral de distancia no detecta lo que falta** (8, medido). Por qué: «restaurant reservations» quedó a 0,49 y un
+  videojuego en español a 0,68; el idioma pesa más que el dominio. Cuándo no: consultas y corpus en el mismo idioma, calibrado.
+- **Revisa si una regla del proyecto te aparta del enunciado** (8). Por qué: «lo nuevo va a v2» no estaba escrito así y
+  movió rutas sin motivo. Cuándo no: contratos ya publicados.
 
 ## Organización del código
 

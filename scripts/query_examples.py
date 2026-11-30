@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import json
 import os
 import subprocess
 import sys
@@ -22,6 +21,7 @@ from collections import defaultdict
 from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -35,6 +35,10 @@ from app.schemas.ingestion import Document  # noqa: E402
 CORPUS_FILE = "historical_budgets.jsonl"
 CANDIDATES: tuple[str, ...] = ()  # Nada de sondear: el token y los documentos solo van a una URL elegida a mano.
 DUPLICATE = "Document already ingested"
+KNOWN_ERRORS = frozenset(
+    {"not_in_corpus", "index_identity_mismatch", "ingest_conflict", "embedding_unavailable", "validation_error", "unauthorized", "ingestion_disabled"}
+)
+PLAIN_HTTP_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "ai_service"})
 PREVIEW_CHARS = 120
 K = 5
 
@@ -82,17 +86,30 @@ def read_corpus(directory: Path) -> list[Document]:
 
 
 def diagnose(response: httpx.Response) -> str:
-    """Estado y ``error``/``detail`` del cuerpo; nunca el contenido que se envió."""
+    """Solo el estado y, si es uno de nuestros códigos, su ``error``; nunca ``detail`` ni texto libre del servidor."""
+    parts = [f"HTTP {response.status_code}"]
     try:
         body = response.json()
     except ValueError:
-        return f"HTTP {response.status_code} (cuerpo no JSON)"
-    if not isinstance(body, dict):
-        return f"HTTP {response.status_code}"
-    detail = body.get("detail")
-    detail = detail if isinstance(detail, str) else json.dumps(detail, ensure_ascii=False)[:300] if detail is not None else ""
-    parts = [f"HTTP {response.status_code}", f"error={body['error']}" if "error" in body else "", f"detail={detail}" if detail else ""]
-    return " ".join(part for part in parts if part)
+        return f"{parts[0]} (cuerpo no JSON)"
+    if isinstance(body, dict):
+        if body.get("error") in KNOWN_ERRORS:
+            parts.append(f"error={body['error']}")
+        elif body.get("detail") == DUPLICATE:
+            parts.append(f"detail={DUPLICATE}")
+    return " ".join(parts)
+
+
+def check_base_url(base_url: str) -> None:
+    """El token y los documentos solo viajan por https, salvo a la propia máquina o al servicio de compose."""
+    if not base_url:
+        return
+    parts = urlsplit(base_url)
+    if parts.scheme == "https" and parts.hostname:
+        return
+    if parts.scheme == "http" and parts.hostname in PLAIN_HTTP_HOSTS:
+        return
+    raise ScriptError("ESTIMATOR_BASE_URL debe ser https://, o http:// solo para localhost, 127.0.0.1, ::1 o ai_service.")
 
 
 def is_duplicate(response: httpx.Response) -> bool:
@@ -165,6 +182,7 @@ async def _responds(url: str) -> bool:
 @asynccontextmanager
 async def connect(base_url: str = "", candidates: Sequence[str] = CANDIDATES) -> AsyncIterator[tuple[httpx.AsyncClient, str]]:
     """Cliente HTTP hacia el API accesible o, si no hay ninguno, hacia la app en el mismo proceso."""
+    check_base_url(base_url)
     found = None
     for url in [base_url] if base_url else candidates:
         if await _responds(url):

@@ -385,6 +385,58 @@ uv run python scripts/compare_chunkers.py --source historical_budgets       # es
 Informe: [docs/embedding-sanity-check.md](docs/embedding-sanity-check.md). Especificación: [troceado](docs/specs/troceado.md) y
 [embeddings](docs/specs/embeddings.md).
 
+## Persistencia vectorial y búsqueda (sesión 8)
+
+Postgres + pgvector con Alembic (`documents` y `chunks`), ingesta en una transacción y búsqueda por coseno.
+Decisión: [ADR 0010](docs/decisions/0010-almacen-vectorial.md). Especificación: [vector-store](docs/specs/vector-store.md).
+Plan: [plan-session-8.md](docs/plan-session-8.md).
+
+```bash
+docker compose up -d estimator-postgres            # el servicio "postgres" del enunciado
+docker compose exec estimator-postgres psql -U estimador -d estimador -c "SELECT version();"
+docker compose run --rm ai_service alembic upgrade head      # el entrypoint ya migra antes de cada comando
+docker compose run --rm ai_service python query_examples.py  # ingesta idempotente + 10 consultas
+```
+
+`.env` necesita `LITELLM_API_KEY` (sin ella la API no arranca), `INGESTION_SERVICE_TOKEN` (32 caracteres o más) y
+`AUTH_MODE=off`; si falta el corpus limpio, el script lo genera y entonces hace falta `PSEUDONYM_HASH_SALT`. Salida real:
+[output_examples.txt](output_examples.txt) (127 presupuestos, 1.214 chunks).
+
+```bash
+# Ingesta de una línea del JSONL: `source_path` es el `content.id` (el `id` del documento), y `content` la línea entera.
+head -1 data/corpus/historical_budgets.jsonl | jq '{source_path: .id, document_type: "historical_budget", content: .}' |
+  curl -s localhost:8000/embeddings/ingest -H "Authorization: Bearer $INGESTION_SERVICE_TOKEN" -H "Content-Type: application/json" -d @-
+# Búsqueda; con AUTH_MODE=jwt añade -H "Authorization: Bearer <JWT del backend de negocio>"
+curl -s localhost:8000/search -H "Content-Type: application/json" -d '{"query": "app móvil de citas", "k": 5}'
+```
+
+| Ruta | Entrada | Salida |
+|---|---|---|
+| `POST /embeddings/ingest` (`Authorization: Bearer <INGESTION_SERVICE_TOKEN>`) | `source_path`, `document_type: "historical_budget"`, `content` | 200 `document_id`, `chunks_created`, `embedding_dimension`, `ingestion_time_ms` · 409 `{"detail": "Document already ingested", "document_id": N}` |
+| `POST /search` | `query`, `k` (1–50) | `query`, `k`, `search_time_ms`, `results[]` con `chunk_id`, `document_id`, `chunk_type`, `content`, `distance`, `metadata` |
+
+**Por qué dos tablas y no una.** Un presupuesto produce N chunks. Con una tabla, los datos del documento se repiten en cada
+fila y no hay integridad referencial. Con dos y `ON DELETE CASCADE`, borrar un presupuesto borra sus chunks: es lo que usa el
+derecho al olvido.
+
+**Por qué `metadata` en JSONB.** Lo estable (tipo de documento y de chunk, fechas) va en columnas tipadas. Lo que el troceador
+enriquece (sector, fase, tecnologías, horas, huella del índice) cambia con cada estrategia: en JSONB, con índice GIN, se consulta
+por cualquier clave sin una migración por clave nueva.
+
+**Por qué `cosine_distance` (`<=>`) y no L2 ni producto interno.** Los embeddings de OpenAI vienen normalizados, así que los
+tres ordenan igual (lo comprueba `tests/test_embeddings.py`). Coseno es la convención de RAG y es la clase de operadores que
+usará el índice HNSW del directo (`vector_cosine_ops`): si operador e índice no coinciden, Postgres ignora el índice sin avisar.
+
+**Por qué todavía no hay índice vectorial.** El sequential scan es la línea base con la que el directo medirá HNSW. Con 1.214
+chunks, el ranking tarda unos 15 ms en SQL (`EXPLAIN ANALYZE`, Seq Scan + top-N heapsort): casi todo `search_time_ms`
+(400–600 ms) es embeber la consulta.
+
+**Dónde nos apartamos del enunciado, y por qué.** `content` tiene que ser el registro del corpus limpio y seudonimizado que
+indica `source_path` (otro → 422 `not_in_corpus`): no se indexa nada que no haya pasado la ingesta de la sesión 6.
+`ix_documents_source_path` es único, para que dos ingestas iguales a la vez den 409 y no dupliquen. Se guardan dos unidades,
+`project` y `budget_component` (ADR 0009). La ingesta pide el token de servicio. Alembic se queda síncrono (`psycopg`): las
+migraciones no ganan nada con `alembic init -t async`; la app usa `asyncpg`. El servicio se llama `estimator-postgres`.
+
 ## Gestión del contexto
 
 El prompt sigue este orden, de mayor a menor atención del modelo:

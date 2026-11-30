@@ -7,6 +7,7 @@ Nunca se registra el texto de la consulta ni el de los chunks.
 
 from __future__ import annotations
 
+import asyncio
 import time
 from collections.abc import Sequence
 from contextlib import AbstractAsyncContextManager
@@ -15,6 +16,7 @@ from typing import Any, Protocol
 import structlog
 
 from app.errors import IndexIdentityMismatchError
+from app.privacy.detector import redact_pii
 from app.rag.embedding.embedder import EmbedMany
 from app.schemas.embedding import EmbeddingIdentity
 from app.schemas.vector_search import SearchRequest, SearchResponse, SearchResult
@@ -51,7 +53,9 @@ class VectorSearcher:
         stored = await self._store.vector_fingerprints()  # Una sola lectura: [] es un almacén sin vectores.
         if stored:
             self._check(stored)
-            batch = await self._embed_many([request.query])
+            # La consulta puede traer datos personales: se embebe tachada (el motor degradado usa regex).
+            redacted, _, _ = await asyncio.to_thread(redact_pii, request.query)  # spaCy es CPU: fuera del event loop.
+            batch = await self._embed_many([redacted])
             if batch.identity != self._identity or len(batch.vectors) != 1:
                 raise IndexIdentityMismatchError("El modelo respondió con otra identidad que la del índice.")
             async with self._store.snapshot() as snapshot:

@@ -226,6 +226,17 @@ def test_openapi_documents_the_error_responses_of_both_routes():
         for status, code in (("401", "unauthorized"), ("422", "validation_error"), ("503", "embedding_unavailable")):
             assert status in responses and code in responses[status]["description"], (path, status)
             assert "ErrorResponse" in str(responses[status])
+    ingest = app.openapi()["paths"]["/embeddings/ingest"]["post"]["responses"]
+    refs = lambda status: {c["schema"]["$ref"].rsplit("/", 1)[-1] for c in _schemas(ingest[status])}  # noqa: E731
+    assert refs("401") == {"ServiceTokenErrorResponse"}
+    assert refs("503") == {"ServiceTokenErrorResponse", "ErrorResponse"}
+
+
+def _schemas(response):
+    """Los esquemas de una respuesta, sea ``$ref`` directo o ``anyOf``/``oneOf``."""
+    schema = response["content"]["application/json"]["schema"]
+    options = schema.get("anyOf") or schema.get("oneOf") or [schema]
+    return [{"schema": option} for option in options]
 
 
 def test_one_project_chunk_and_one_component_chunk_per_phase(http, env):

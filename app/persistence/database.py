@@ -14,12 +14,12 @@ from app.config import async_database_url, get_settings, sync_database_url
 
 @lru_cache
 def get_engine() -> Engine:
-    return create_engine(sync_database_url(get_settings().DATABASE_URL), pool_pre_ping=True)
+    return create_engine(sync_database_url(get_settings().DATABASE_URL), pool_pre_ping=True, hide_parameters=True)
 
 
 @lru_cache
 def get_async_engine() -> AsyncEngine:
-    return create_async_engine(async_database_url(get_settings().DATABASE_URL), pool_pre_ping=True)
+    return create_async_engine(async_database_url(get_settings().DATABASE_URL), pool_pre_ping=True, hide_parameters=True)
 
 
 @lru_cache

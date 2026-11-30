@@ -100,6 +100,15 @@ Los objetivos del plan eran < 12 s (developer) y < 25 s (pm). La primera medici�
 con creces porque el actor genera unos 5.000 tokens de salida: es lo primero que hay que
 revisar (`docs/evals.md`).
 
+## Almacén vectorial (sesión 8)
+
+`POST /embeddings/ingest` (token de servicio) y `POST /search` (llamante online), sin versión. Ingesta en una transacción:
+bloqueo consultivo compartido del corpus → registro canónico (422 si no coincide) → duplicado (409) → huella del índice →
+`documents` (`ON CONFLICT`) → chunks `project` y `budget_component` → un lote de embeddings → `chunks` → commit. Búsqueda:
+huellas (sin vectores, 200 vacío sin modelo) → embedding de la consulta → instantánea `REPEATABLE READ` que relee la huella y
+ordena por `cosine_distance`. El olvido toma el bloqueo exclusivo y borra `documents` (cascada) antes que el JSONL.
+`services/` recibe el almacén como `Protocol`; `persistence/vector_store.py` lo implementa. ADR 0010.
+
 ## Pipeline offline de ingesta (sesión 6)
 
 Separado del turno online: no comparte petición ni latencia. Lo dispara el backend de negocio

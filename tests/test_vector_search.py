@@ -57,6 +57,15 @@ def test_exact_keys_and_ascending_distance(setup):
     assert embedder.calls == [["app de citas"]]
 
 
+def test_the_query_is_embedded_without_its_personal_data_but_echoed_as_sent(setup):
+    client, _, embedder = setup
+    query = "app de citas para ana@example.com o llamar al +34 612 345 678"
+    body = client.post("/search", json={"query": query, "k": 2}).json()
+    sent = embedder.calls[0][0]
+    assert "ana@example.com" not in sent and "612 345 678" not in sent and sent.startswith("app de citas")
+    assert body["query"] == query
+
+
 def test_k_defaults_to_five_and_a_vector_less_chunk_never_appears(setup):
     client, *_ = setup
     body = client.post("/search", json={"query": "x"}).json()

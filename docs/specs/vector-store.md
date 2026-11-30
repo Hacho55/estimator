@@ -43,6 +43,11 @@ Plan: [`plan-session-8.md`](../plan-session-8.md). ADR 0010. Ingesta: `app/servi
 | hay chunks y no hay clave del modelo | 503 `embedding_unavailable` | `tests/test_vector_search.py::test_data_and_no_model_key_is_503` |
 | la huella cambia mientras se embebe la consulta | 409 `index_identity_mismatch`, no distancias incompatibles | `tests/test_vector_search_postgres.py::test_a_fingerprint_that_changes_while_the_query_is_embedded_gives_409_not_distances` |
 | `AUTH_MODE=jwt` y no hay token | 401, sin tocar el almacén ni el modelo | `tests/test_vector_search.py::test_jwt_mode_without_a_token_is_401_and_the_store_is_untouched` |
+| la consulta lleva email o teléfono | se embebe tachada (`redact_pii`) y `query` devuelve lo enviado | `tests/test_vector_search.py::test_the_query_is_embedded_without_its_personal_data_but_echoed_as_sent` |
+| `ESTIMATOR_BASE_URL` es `http://` remoto | `query_examples.py` aborta antes de conectar; solo `https://` o http a `localhost`, `127.0.0.1`, `::1`, `ai_service` | `tests/test_query_examples.py::test_a_remote_plain_http_base_url_is_rejected_before_connecting` |
+| falla una petición del script | el diagnóstico imprime estado y códigos `error` conocidos, nunca `detail` | `tests/test_query_examples.py::test_the_diagnosis_prints_only_the_status_and_known_codes` |
+| una `DATABASE_URL` no se puede parsear | `ValueError` fijo sin la URL ni su contraseña | `tests/test_vector_store_schema.py::test_a_rejected_url_does_not_leak_its_password` |
+| se crean los motores SQLAlchemy | `hide_parameters` activo: los errores no llevan valores | `tests/test_vector_store_schema.py::test_database_engines_hide_sql_parameters` |
 | se consulta el contrato | ruta `POST /search` sin versión, `operation_id` `search_chunks` | `tests/test_vector_search.py::test_the_route_is_unversioned_with_its_operation_id` |
 | se compila la consulta de ranking | el único filtro es `embedding IS NOT NULL`, ordena por `<=>`, sin índice vectorial | `tests/test_vector_search.py::test_the_ranking_query_only_excludes_null_vectors_and_orders_by_cosine_distance` |
 | `k` no es un entero estricto (`true`, `"5"`, `5.0`) | 422; 1 y 50 se aceptan | `tests/test_vector_search.py::test_k_is_strict_and_its_bounds_are_accepted` |

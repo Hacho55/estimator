@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import importlib.util
 import json
 import subprocess
@@ -55,12 +56,14 @@ async def test_ingest_skips_the_literal_409_and_counts_new_and_existing(ingest_e
 
 async def test_another_409_aborts_with_a_diagnosis_and_without_the_content(ingest_env):
     documents, *_ = ingest_env
-    other = httpx.MockTransport(lambda r: httpx.Response(409, json={"error": "index_identity_mismatch", "detail": "otro modelo"}))
+    other = httpx.MockTransport(
+        lambda r: httpx.Response(409, json={"error": "index_identity_mismatch", "detail": documents[0].content[:60]})
+    )
     async with _client(other) as client:
         with pytest.raises(qe.ScriptError) as caught:
             await qe.ingest_all(client, documents, TOKEN)
     message = str(caught.value)
-    assert "409" in message and "index_identity_mismatch" in message and documents[0].content[:30] not in message
+    assert "409" in message and "index_identity_mismatch" in message and documents[0].content[:30] not in message and "detail" not in message
 
 
 async def test_a_409_with_a_different_detail_is_not_a_duplicate():
@@ -134,6 +137,39 @@ async def test_without_a_reachable_server_it_uses_the_in_process_app():
     with pytest.raises(qe.ScriptError, match="ESTIMATOR_BASE_URL"):
         async with qe.connect("http://127.0.0.1:9"):
             pass
+
+
+def test_a_remote_plain_http_base_url_is_rejected_before_connecting(monkeypatch):
+    probes = []
+
+    async def never(url):
+        probes.append(url)
+        return True
+
+    monkeypatch.setattr(qe, "_responds", never)
+    for bad in ("http://example.com", "ftp://localhost", "localhost:8000", "http://evil.localhost.example.com"):
+        with pytest.raises(qe.ScriptError, match="https"):
+            qe.check_base_url(bad)
+    for good in ("https://example.com", "http://localhost:8000", "http://127.0.0.1:8000", "http://[::1]:8000", "http://ai_service:8000"):
+        qe.check_base_url(good)
+
+    async def attempt():
+        async with qe.connect("http://example.com"):
+            pass
+
+    with pytest.raises(qe.ScriptError, match="https"):
+        asyncio.run(attempt())
+    assert probes == []
+
+
+def test_the_diagnosis_prints_only_the_status_and_known_codes():
+    leaky = httpx.Response(422, json={"error": "validation_error", "detail": "Ana Pérez, calle Mayor 1, ana@example.com"})
+    assert qe.diagnose(leaky) == "HTTP 422 error=validation_error"
+    free = httpx.Response(500, json={"error": "texto libre del documento", "detail": "secreto"})
+    assert qe.diagnose(free) == "HTTP 500"
+    dup = httpx.Response(409, json={"detail": "Document already ingested", "document_id": 7})
+    assert qe.diagnose(dup) == "HTTP 409 detail=Document already ingested"
+    assert qe.diagnose(httpx.Response(502, text="<html>")) == "HTTP 502 (cuerpo no JSON)"
 
 
 def test_the_root_wrapper_runs_the_script():

@@ -51,7 +51,10 @@ class DatabaseSettings(BaseSettings):
     @classmethod
     def check_database_url(cls, value: str) -> str:
         # psycopg y asyncpg no interpretan igual las opciones de la URL: no se admiten.
-        url = make_url(value)
+        try:
+            url = make_url(value)
+        except Exception:  # noqa: BLE001 - el mensaje de SQLAlchemy puede incluir la URL con su contraseña
+            raise ValueError("DATABASE_URL no es una URL válida de SQLAlchemy.") from None
         if url.drivername not in _DRIVERS:
             raise ValueError("DATABASE_URL debe ser postgresql, postgresql+psycopg o postgresql+asyncpg.")
         if url.query:

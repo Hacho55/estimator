@@ -384,7 +384,7 @@ class SqlMappingStore:
         """Bloqueo de sesión en una conexión física propia, fuera del pool: espera a las ingestas (compartido).
 
         Cerrar la conexión libera el bloqueo aunque el ``unlock`` falle, y nunca vuelve al pool con él tomado."""
-        engine = create_engine(self._s.get_bind().engine.url, poolclass=NullPool)
+        engine = create_engine(self._s.get_bind().engine.url, poolclass=NullPool, hide_parameters=True)
         conn = engine.connect()
         try:
             conn.execute(text("SELECT pg_advisory_lock(:k)"), {"k": CORPUS_LOCK_KEY})

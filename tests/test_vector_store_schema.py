@@ -94,6 +94,26 @@ def test_a_rejected_url_does_not_leak_its_password():
     with pytest.raises(ValidationError) as error:
         Settings(DATABASE_URL="postgresql+psycopg://u:secreto-muy-largo@h:5432/db?sslmode=require")
     assert "secreto-muy-largo" not in str(error.value)
+    with pytest.raises(ValidationError) as unparseable:
+        Settings(DATABASE_URL="postgresql://u:secreto-muy-largo@h:no-es-puerto/db")
+    assert "secreto-muy-largo" not in str(unparseable.value) and "no es una URL válida" in str(unparseable.value)
+
+
+def test_database_engines_hide_sql_parameters(monkeypatch):
+    from app.config import get_settings
+    from app.persistence import database
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql+asyncpg://u:p@h:5432/db")
+    get_settings.cache_clear()
+    database.get_async_engine.cache_clear()
+    database.get_engine.cache_clear()
+    try:
+        assert database.get_async_engine().sync_engine.hide_parameters is True
+        assert database.get_engine().hide_parameters is True
+    finally:
+        database.get_async_engine.cache_clear()
+        database.get_engine.cache_clear()
+        get_settings.cache_clear()
 
 
 def test_settings_accept_asyncpg_url():
