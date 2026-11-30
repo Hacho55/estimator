@@ -63,3 +63,13 @@ Plan: [`plan-session-8.md`](../plan-session-8.md). ADR 0010. Ingesta: `app/servi
 | falla el barrido de cachés tras el borrado SQL | el SQL queda borrado, las correspondencias siguen y repetir termina | `tests/test_vector_forget.py::test_a_failing_cache_sweep_leaves_the_sql_deleted_and_the_mappings_to_retry` |
 | el olvido barre las cachés | el primer barrido es posterior al borrado SQL | `tests/test_vector_forget.py::test_the_first_cache_sweep_happens_after_the_sql_delete` |
 | falla el token de servicio | 401 `{"error": "unauthorized"}`; 503 `{"error": "ingestion_disabled"}`; ambos como `ServiceTokenErrorResponse` en OpenAPI | `tests/test_vector_ingest.py::test_the_service_token_errors_have_the_real_bodies_and_are_in_openapi` |
+| el 409 es el literal de duplicado | `query_examples.py` lo cuenta como ya ingerido y sigue | `tests/test_query_examples.py::test_ingest_skips_the_literal_409_and_counts_new_and_existing` |
+| el 409 es otro (`index_identity_mismatch`) o el 409 literal trae `document_id` no entero | aborta con estado y `error`/`detail`, sin el contenido del documento | `tests/test_query_examples.py::test_another_409_aborts_with_a_diagnosis_and_without_the_content` |
+| el 409 no cumple el literal exacto | no se trata como duplicado | `tests/test_query_examples.py::test_a_409_with_a_different_detail_is_not_a_duplicate` |
+| la ingesta devuelve 422 | `query_examples.py` aborta con salida distinta de 0 | `tests/test_query_examples.py::test_a_422_aborts` |
+| falta `INGESTION_SERVICE_TOKEN` (< 32 caracteres) | `query_examples.py` aborta antes de llamar al API | `tests/test_query_examples.py::test_without_an_ingestion_token_it_aborts_before_calling` |
+| un original tiene varias versiones | `query_examples.py` ingiere una por `source_id`, la de mayor autoridad | `tests/test_query_examples.py::test_it_picks_one_document_per_source_with_the_highest_authority` |
+| se formatea una consulta | cabecera con ángulo y `search_time_ms`; por resultado `chunk_id`, distancia a 4 decimales, `chunk_type` y ≤ 120 caracteres en una línea | `tests/test_query_examples.py::test_the_format_has_id_distance_type_and_a_short_single_line` |
+| se ejecuta el ejercicio completo sin servidor | ingiere, lanza las 10 consultas y escribe `--output` | `tests/test_query_examples.py::test_the_full_flow_runs_in_process_and_writes_the_output` |
+| no hay servidor accesible | usa la app en el mismo proceso (`ASGITransport`); con `ESTIMATOR_BASE_URL` caído, error | `tests/test_query_examples.py::test_without_a_reachable_server_it_uses_the_in_process_app` |
+| se ejecuta `query_examples.py` de la raíz | delega en `scripts/query_examples.py` | `tests/test_query_examples.py::test_the_root_wrapper_runs_the_script` |

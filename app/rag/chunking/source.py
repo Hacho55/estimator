@@ -199,6 +199,11 @@ def _order(document: Document) -> tuple[int, str]:
     return (turn if isinstance(turn, int) else page or 0, document.id)
 
 
+def best_budget(group: Iterable[Document]) -> Document:
+    """De las versiones de un presupuesto, la de mayor autoridad (luego versión e id)."""
+    return max(group, key=lambda d: (AUTHORITY_RANK.get(d.metadata.authority, -1), _version(d), d.id))
+
+
 def build_sources(documents: Iterable[Document], options: RenderOptions | None = None) -> list[SourceDocument]:
     """Un documento por original. De un presupuesto con varias autoridades queda la mayor (``actual`` sobre ``signed``…)."""
     options = options or RenderOptions()
@@ -213,8 +218,7 @@ def build_sources(documents: Iterable[Document], options: RenderOptions | None =
             raise UnknownDocumentKind(f"no hay tratamiento para {key[1]}: parsers {sorted(parsers)}")
         kind = KIND_BY_PARSER[parsers.pop()]
         if kind == "budget":
-            best = max(group, key=lambda d: (AUTHORITY_RANK.get(d.metadata.authority, -1), _version(d), d.id))
-            sources.append(_budget(best, options))
+            sources.append(_budget(best_budget(group), options))
         else:
             sources.append(_grouped(kind, sorted(group, key=_order), options))
     return sources
