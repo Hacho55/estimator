@@ -112,7 +112,7 @@ def test_the_format_has_id_distance_type_and_a_short_single_line():
     assert len(preview) <= 120 and preview.endswith("…") and "\n" not in preview
 
 
-async def test_the_full_flow_runs_in_process_and_writes_the_output(ingest_env, monkeypatch, tmp_path, capsys):
+async def test_the_full_flow_runs_in_process_and_writes_the_output(presidio_ready, ingest_env, monkeypatch, tmp_path, capsys):
     documents, *_ = ingest_env
     corpus = tmp_path / "docs"
     corpus.mkdir()
@@ -202,3 +202,8 @@ def test_a_base_url_with_credentials_is_rejected_without_printing_them():
 
 def test_a_strange_error_body_is_reduced_to_the_status():
     assert qe.diagnose(httpx.Response(503, json={"error": {"code": "raro"}})) == "HTTP 503"
+
+
+def test_a_search_blocked_by_the_detector_is_told_apart():
+    response = httpx.Response(503, json={"error": "pii_unavailable", "detail": "texto del servidor"})
+    assert qe.diagnose(response) == "HTTP 503 error=pii_unavailable"

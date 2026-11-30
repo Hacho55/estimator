@@ -15,6 +15,13 @@ from app.services.vector_search import VectorSearcher
 from tests.vector_helpers import IDENTITY, FakeSearchStore, axis
 
 
+@pytest.fixture(autouse=True)
+def _detector(request):
+    """Detector disponible salvo en los tests que prueban su ausencia o el motor real."""
+    if "degraded" not in request.node.name and "presidio" not in request.keywords:
+        request.getfixturevalue("presidio_ready")
+
+
 class QueryEmbedder:
     def __init__(self, vector):
         self.vector, self.calls = vector, []
@@ -64,6 +71,48 @@ def test_the_query_is_embedded_without_its_personal_data_but_echoed_as_sent(setu
     sent = embedder.calls[0][0]
     assert "ana@example.com" not in sent and "612 345 678" not in sent and sent.startswith("app de citas")
     assert body["query"] == query
+
+
+def test_a_degraded_detector_blocks_the_search_and_nothing_is_sent(setup):
+    """Sin Presidio (el job principal no lo carga) solo actúan las regex, que no ven nombres: 503 y el proveedor no recibe nada."""
+    client, store, embedder = setup
+    response = client.post("/search", json={"query": "presupuesto de Ana Pérez", "k": 2})
+    assert response.status_code == 503 and response.json()["error"] == "pii_unavailable"
+    assert "Ana" not in response.text and embedder.calls == [] and store.nearest_calls == 0
+
+
+def test_a_degraded_detector_that_fails_while_analysing_blocks_the_search(setup, monkeypatch):
+    import app.privacy.detector as detector
+
+    def broken(text, engine):
+        raise RuntimeError("falla al analizar")
+
+    monkeypatch.setattr(detector, "_PRESIDIO", ("analizador", "anonimizador", {}))
+    monkeypatch.setattr(detector, "_presidio_redact", broken)
+    monkeypatch.setattr(detector, "_PII_STATUS", dict(detector._PII_STATUS))
+    client, _, embedder = setup
+    response = client.post("/search", json={"query": "presupuesto de Ana Pérez", "k": 2})
+    assert response.status_code == 503 and response.json()["error"] == "pii_unavailable" and embedder.calls == []
+
+
+def test_a_degraded_detector_does_not_matter_if_the_store_is_empty():
+    embedder = QueryEmbedder(axis(0))
+    app.dependency_overrides[router.get_vector_searcher] = lambda: VectorSearcher(FakeSearchStore(), embedder, IDENTITY)
+    try:
+        with TestClient(app) as client:
+            response = client.post("/search", json={"query": "Ana Pérez"})
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200 and response.json()["results"] == [] and embedder.calls == []
+
+
+@pytest.mark.presidio
+def test_a_person_name_never_reaches_the_provider(setup):
+    client, _, embedder = setup
+    body = client.post("/search", json={"query": "presupuesto que firmó María López para una app", "k": 2})
+    sent = embedder.calls[0][0]
+    assert body.status_code == 200 and "<PERSONA>" in sent and "app" in sent
+    assert "María" not in sent and "López" not in sent
 
 
 def test_k_defaults_to_five_and_a_vector_less_chunk_never_appears(setup):

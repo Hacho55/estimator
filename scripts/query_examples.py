@@ -5,7 +5,7 @@
 
 Por defecto monta la app en el mismo proceso con ``httpx.ASGITransport``, sin el lifespan; solo va por red a la URL que se
 indique en ``ESTIMATOR_BASE_URL`` (p. ej. ``http://localhost:8000``), porque le envía el token de ingesta y los documentos
-(la ingesta y la búsqueda no necesitan Presidio). Llama al modelo de
+(la ingesta no necesita Presidio; la búsqueda sí, y lo carga en la primera consulta). Llama al modelo de
 embeddings (céntimos). Necesita ``INGESTION_SERVICE_TOKEN`` (≥ 32 caracteres) y, si el corpus no existe, ``PSEUDONYM_HASH_SALT``.
 """
 
@@ -37,7 +37,7 @@ CANDIDATES: tuple[str, ...] = ()  # Nada de sondear: el token y los documentos s
 DUPLICATE = "Document already ingested"
 KNOWN_ERRORS = frozenset(
     {"not_in_corpus", "index_identity_mismatch", "ingest_conflict", "forget_pending", "corpus_not_registered",
-     "embedding_unavailable", "validation_error", "unauthorized", "ingestion_disabled"}
+     "embedding_unavailable", "pii_unavailable", "validation_error", "unauthorized", "ingestion_disabled"}
 )
 PLAIN_HTTP_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "ai_service"})
 PREVIEW_CHARS = 120
@@ -197,7 +197,7 @@ async def connect(base_url: str = "", candidates: Sequence[str] = CANDIDATES) ->
         return
     if base_url:
         raise ScriptError(f"ESTIMATOR_BASE_URL={base_url} no responde en /health.")
-    from app.main import app  # Sin lifespan: ni la ingesta ni la búsqueda necesitan calentar Presidio.
+    from app.main import app  # Sin lifespan: la primera búsqueda carga Presidio.
 
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://estimator", timeout=120.0) as client:

@@ -46,8 +46,8 @@ cambió después de fijarla, con las mismas cifras que `main`.
 - **La base del olvido y la de la ingesta:** cada registro tiene que caer en la ventana de un job completado del histórico de esa base
   (±1 minuto). Es una comprobación por hora, no una firma: dos bases que ingieren a la vez no se distinguen.
   La revisión externa lo señaló como crítico; cerrarlo del todo pide registrar cada documento publicado con su huella en su job.
-- **Presidio caído:** la consulta de `/search` se tacha solo con regex y un nombre propio saldría al proveedor. Es la misma política
-  que el resto del camino online; `/health` lo marca como `degraded`. La revisión externa lo señaló como crítico.
+- **Presidio caído:** `/search` responde 503 (`pii_unavailable`) y no envía la consulta: es más estricta que el resto del camino online,
+  que sigue con regex. Un nombre que Presidio no reconozca sí saldría.
 - **Una búsqueda en vuelo** puede devolver un chunk borrado por un olvido que termina mientras tanto.
 - **Muchas ingestas a la vez** ocupan conexiones del pool de la búsqueda mientras esperan turno.
 

@@ -20,7 +20,7 @@ from app.services.vector_index import index_fingerprint
 from app.services.vector_search import VectorSearcher
 from tests.vector_helpers import IDENTITY, axis
 
-pytestmark = pytest.mark.postgres
+pytestmark = [pytest.mark.postgres, pytest.mark.usefixtures("presidio_ready")]
 
 FINGERPRINT = index_fingerprint(IDENTITY)
 

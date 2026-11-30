@@ -15,7 +15,7 @@ from typing import Any, Protocol
 
 import structlog
 
-from app.errors import IndexIdentityMismatchError
+from app.errors import IndexIdentityMismatchError, PiiUnavailableError
 from app.privacy.detector import redact_pii
 from app.rag.embedding.embedder import EmbedMany
 from app.schemas.embedding import EmbeddingIdentity
@@ -53,8 +53,11 @@ class VectorSearcher:
         stored = await self._store.vector_fingerprints()  # Una sola lectura: [] es un almacén sin vectores.
         if stored:
             self._check(stored)
-            # La consulta puede traer datos personales: se embebe tachada (el motor degradado usa regex).
-            redacted, _, _ = await asyncio.to_thread(redact_pii, request.query)  # spaCy es CPU: fuera del event loop.
+            # La consulta puede traer datos personales: se embebe tachada. Solo Presidio ve los nombres; con el respaldo de regex
+            # uno saldría al proveedor, así que no se envía nada (503). spaCy es CPU: fuera del event loop.
+            redacted, _, engine = await asyncio.to_thread(redact_pii, request.query)
+            if engine != "presidio":
+                raise PiiUnavailableError
             batch = await self._embed_many([redacted])
             if batch.identity != self._identity or len(batch.vectors) != 1:
                 raise IndexIdentityMismatchError("El modelo respondió con otra identidad que la del índice.")

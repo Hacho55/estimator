@@ -43,6 +43,7 @@ auditoría del olvido). El directo añadirá índices vectoriales, filtros, bús
 
 - **Un olvido a medias bloquea la reindexación** (`vector_forget_pending`, migración 0004): una fila por original y correspondencia,
   escrita en la transacción que borra los vectores y que cae en cascada con la correspondencia, el último paso del olvido.
+- **Sin detector de nombres no se busca** (503): la consulta es texto libre y va a un proveedor externo.
 - **Cada registro tiene que haber salido de una ingesta de esta base** (su hora cae en un job completado del histórico): si no, el
   olvido buscaría sus correspondencias en otra.
 

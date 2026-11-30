@@ -340,3 +340,33 @@ def test_without_a_name_detector_no_text_reaches_langfuse(monkeypatch):
                   "langfuse.observation.model.name": "gpt", "gen_ai.prompt": "Ana", "n": 1}
     patch = _mask_otel_spans(params=SimpleNamespace(spans={"s": SimpleNamespace(attributes=attributes)})).span_patches["s"]
     assert patch.set_attributes == {"lista": (UNMASKABLE,), "langfuse.observation.input": UNMASKABLE, "gen_ai.prompt": UNMASKABLE}
+
+
+def test_whoever_arrives_while_presidio_loads_waits_for_it(monkeypatch):
+    """Sin el bloqueo, una segunda petición durante la carga veía «sin motor» y trataba el texto solo con regex."""
+    import threading
+
+    import app.privacy.detector as detector
+
+    started, release, seen, loads = threading.Event(), threading.Event(), [], []
+    engine = ("analizador", "anonimizador", {})
+
+    def load():
+        loads.append(1)
+        started.set()
+        release.wait(5)
+        monkeypatch.setattr(detector, "_PRESIDIO", engine)
+
+    monkeypatch.setattr(detector, "_PRESIDIO", None)
+    monkeypatch.setattr(detector, "_PRESIDIO_TRIED", False)
+    monkeypatch.setattr(detector, "_load_presidio", load)
+    threads = [threading.Thread(target=lambda: seen.append(detector._presidio_engine())) for _ in range(2)]
+    threads[0].start()
+    assert started.wait(5)
+    threads[1].start()
+    threads[1].join(0.3)
+    assert seen == []  # El segundo espera en vez de seguir sin motor.
+    release.set()
+    for thread in threads:
+        thread.join(5)
+    assert seen == [engine, engine] and len(loads) == 1  # Y no lo vuelve a cargar.

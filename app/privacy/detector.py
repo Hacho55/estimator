@@ -7,6 +7,7 @@ las trazas (``app/observability.py``) y la seudonimización del corpus (``app/in
 from __future__ import annotations
 
 import re
+import threading
 
 import structlog
 
@@ -22,6 +23,7 @@ NIE_RE = re.compile(r"\b[XYZ][-\s]?\d\.?\d{3}\.?\d{3}[-\s]?[A-Z]\b", re.IGNORECA
 
 _PRESIDIO = None
 _PRESIDIO_TRIED = False
+_PRESIDIO_LOCK = threading.Lock()
 
 
 def _regex_redact(text: str) -> tuple[str, list[str]]:
@@ -92,10 +94,19 @@ def _presidio_engine():
     Sin ``NlpEngineProvider`` explícito, Presidio carga el modelo inglés y cada análisis en
     español falla: arrancaba "listo" y solo actuaban las regex (plan sesión 6, §5.2).
     """
-    global _PRESIDIO, _PRESIDIO_TRIED
-    if _PRESIDIO_TRIED:
-        return _PRESIDIO
-    _PRESIDIO_TRIED = True
+    global _PRESIDIO_TRIED
+    if not _PRESIDIO_TRIED:
+        with _PRESIDIO_LOCK:  # Quien llega durante la carga espera: no puede tomar por caído un motor que aún arranca.
+            if not _PRESIDIO_TRIED:
+                try:
+                    _load_presidio()
+                finally:
+                    _PRESIDIO_TRIED = True
+    return _PRESIDIO
+
+
+def _load_presidio() -> None:
+    global _PRESIDIO
     settings = get_settings()
     try:
         from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
@@ -147,7 +158,6 @@ def _presidio_engine():
         code = exc.code if isinstance(exc, _PiiInitError) else "init_error"
         _set_status("regex", "degraded", code)  # Código estable en /health; el detalle, al log.
         log.error("presidio_unavailable", reason=code, detail=str(exc), model=settings.PRESIDIO_SPACY_MODEL)
-    return _PRESIDIO
 
 
 def presidio_analyzer():

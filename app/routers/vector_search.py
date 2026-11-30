@@ -97,7 +97,7 @@ async def ingest_embeddings(request: IngestRequest, indexer: VectorIndexer = Dep
         401: {"model": ErrorResponse, "description": "`unauthorized`: sin token válido (con `AUTH_MODE=jwt`)."},
         409: {"model": ErrorResponse, "description": "`index_identity_mismatch`: el índice es de otro modelo o estrategia."},
         422: {"model": ErrorResponse, "description": "`validation_error`: consulta vacía o `k` fuera de 1–50."},
-        503: {"model": ErrorResponse, "description": "`embedding_unavailable`: no hay clave del modelo."},
+        503: {"model": ErrorResponse, "description": "`embedding_unavailable`: no hay clave del modelo. `pii_unavailable`: sin detector de nombres."},
     },
     dependencies=[Depends(get_caller)],
 )

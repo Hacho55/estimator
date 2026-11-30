@@ -168,6 +168,14 @@ class EmbeddingUnavailableError(ServiceError):
         super().__init__("No hay clave del modelo de embeddings configurada (LITELLM_API_KEY).")
 
 
+class PiiUnavailableError(ServiceError):
+    status_code = 503
+    code = "pii_unavailable"
+
+    def __init__(self) -> None:
+        super().__init__("El detector de nombres no está disponible: la consulta no se envía al proveedor. Mira `pii` en /health.")
+
+
 class DocumentAlreadyIngested(Exception):
     """El ``source_path`` ya está en el almacén. El router lo traduce al 409 literal del enunciado."""
 

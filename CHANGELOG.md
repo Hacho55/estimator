@@ -6,6 +6,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- `/search` responde 503 `pii_unavailable` si Presidio no está disponible o falla: la consulta no se envía al proveedor. La carga de Presidio espera a quien llega a la vez, en vez de dejarlo solo con regex. Sin cambio de prompt.
 - Sesión 8, revisión tras el cierre: migración `0004` (`vector_forget_pending`): un olvido a medias bloquea la reindexación (409 `forget_pending`); la ingesta vectorial exige que cada registro saliera de una ingesta completada en esa base (409 `corpus_not_registered`); `AI_SERVICE_DATABASE_URL` en compose. Corregido el test que tumbaba la CI sin `.env` y las conclusiones sin base de insights y del registro. Sin cambio de prompt.
 - Sesión 8, revisión final: `/search` tacha PII (`redact_pii`) antes de embeber la consulta y devuelve `query` tal como llegó; `DATABASE_URL` no parseable da un error fijo sin la URL; `hide_parameters=True` en los motores; `query_examples.py` exige https salvo localhost/`ai_service` y `diagnose` solo imprime estado y códigos conocidos; `preflight_s08.py` valida 5 filas por consulta, fragmentos ≤ 120 y healthcheck (`tests/test_preflight_s08.py`); test de `$ref` de OpenAPI; ejemplos `curl` en el README y límites aceptados en `docs/session-8.md`. Sin cambio de prompt.
 - Sesión 8, F6: sección del README (dos tablas, JSONB, coseno, sin índice vectorial y dónde nos apartamos del enunciado), `scripts/preflight_s08.py` con los siete entregables, `docs/session-8.md`, arquitectura e insights. Sin cambio de prompt.

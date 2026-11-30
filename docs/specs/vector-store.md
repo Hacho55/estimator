@@ -37,6 +37,10 @@ Plan: [`plan-session-8.md`](../plan-session-8.md). ADR 0010. Ingesta: `app/servi
 | falta `k` | vale 5; un chunk sin vector no aparece | `tests/test_vector_search.py::test_k_defaults_to_five_and_a_vector_less_chunk_never_appears` |
 | hay un chunk sin vector o `k` mayor que los chunks | el nulo no aparece y salen todos los demás | `tests/test_vector_search_postgres.py::test_a_null_embedding_never_appears_and_a_large_k_returns_everything` |
 | `k` fuera de 1–50, consulta vacía, en blanco o de más de 2000 caracteres | 422 de validación, sin tocar el almacén ni el modelo | `tests/test_vector_search.py::test_invalid_requests_are_422` |
+| Presidio no está disponible y hay vectores | 503 `pii_unavailable`; no se envía nada al proveedor | `tests/test_vector_search.py::test_a_degraded_detector_blocks_the_search_and_nothing_is_sent` |
+| Presidio falla al analizar la consulta | 503 `pii_unavailable`; no se envía nada | `tests/test_vector_search.py::test_a_degraded_detector_that_fails_while_analysing_blocks_the_search` |
+| Presidio no está disponible y no hay vectores | 200 vacío | `tests/test_vector_search.py::test_a_degraded_detector_does_not_matter_if_the_store_is_empty` |
+| la consulta lleva un nombre de persona | el proveedor no lo recibe | `tests/test_vector_search.py::test_a_person_name_never_reaches_the_provider` |
 | el almacén está vacío y la clave está vacía | 200 sin resultados y sin llamar al modelo | `tests/test_vector_search.py::test_an_empty_store_is_an_empty_200_without_the_model_even_without_a_key` |
 | el almacén está vacío (Postgres) | 200 sin resultados sin llamar al modelo | `tests/test_vector_search_postgres.py::test_an_empty_store_never_reaches_the_model` |
 | la huella guardada no es la configurada | 409 `index_identity_mismatch`, sin pagar el embedding | `tests/test_vector_search.py::test_another_fingerprint_is_409_without_paying_the_embedding` |
