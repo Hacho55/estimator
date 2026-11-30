@@ -208,6 +208,23 @@ async def test_forgetting_a_subject_removes_their_vectors_and_the_real_jsonl_end
         _cleanup(sync_engine, subject_hmac, operator)
 
 
+async def test_a_preview_leaves_no_pending_mark(factory, sync_engine, uid):
+    doc = make_document(f"{uid}v")
+    await _ingest(factory, doc)
+    _, subject_hmac = _subject(sync_engine, uid, doc, f"Pseudo{uid.replace('-', '')}")
+    try:
+        with Session(sync_engine, expire_on_commit=False) as session:
+            store = SqlMappingStore(session)
+            (row,) = store.find_by_hmacs([subject_hmac])
+            store.forget_vector_sources([doc.metadata.source_id], dry_run=True, pending=[(doc.metadata.source_id, row.id)])
+            left = session.execute(
+                text("SELECT count(*) FROM vector_forget_pending WHERE source_id = :s"), {"s": doc.metadata.source_id}
+            ).scalar_one()
+        assert left == 0 and (await _counts(factory, doc.metadata.source_id))[0] == 1
+    finally:
+        _cleanup(sync_engine, subject_hmac, f"op-{uid}")
+
+
 async def test_no_documents_leaves_the_corpus_so_a_later_ingest_can_reindex_the_original(factory, sync_engine, uid, documents_dir):
     """Límite aceptado de ``--no-documents``: borra vectores y correspondencias, pero el JSONL conserva el documento."""
     doc = make_document(f"{uid}n")

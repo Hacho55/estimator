@@ -45,6 +45,7 @@ cambió después de fijarla, con las mismas cifras que `main`.
 - **Un umbral de distancia no sirve**, con estas diez consultas, para decir «no está en el corpus». Lo verá la evaluación formal.
 - **La base del olvido y la de la ingesta:** cada registro tiene que caer en la ventana de un job completado del histórico de esa base
   (±1 minuto). Es una comprobación por hora, no una firma: dos bases que ingieren a la vez no se distinguen.
+  La revisión externa lo señaló como crítico; cerrarlo del todo pide registrar cada documento publicado con su huella en su job.
 - **Presidio caído:** la consulta de `/search` se tacha solo con regex y un nombre propio saldría al proveedor. Es la misma política
   que el resto del camino online; `/health` lo marca como `degraded`. La revisión externa lo señaló como crítico.
 - **Una búsqueda en vuelo** puede devolver un chunk borrado por un olvido que termina mientras tanto.

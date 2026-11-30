@@ -98,6 +98,14 @@ def test_a_corpus_generated_against_another_database_is_rejected(http, env):
     assert env.embedder.calls == [] and env.store.documents == {}
 
 
+def test_a_duplicate_is_the_literal_409_even_if_its_job_is_gone(http, env):
+    first = http.post("/embeddings/ingest", json=_body()).json()
+    env.store.registered = False
+    response = http.post("/embeddings/ingest", json=_body())
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Document already ingested", "document_id": first["document_id"]}
+
+
 def test_a_failing_embedder_leaves_nothing_behind(http, env):
     env.embedder.fail = True
     with pytest.raises(RuntimeError):

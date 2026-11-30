@@ -103,7 +103,7 @@ revisar (`docs/evals.md`).
 ## Almacén vectorial (sesión 8)
 
 `POST /embeddings/ingest` (token de servicio) y `POST /search` (llamante online), sin versión. Ingesta en una transacción:
-bloqueo consultivo compartido del corpus → registro canónico (422 si no coincide) → olvido pendiente y base del corpus (409) → duplicado (409) → huella del índice →
+bloqueo consultivo compartido del corpus → registro canónico (422 si no coincide) → olvido pendiente (409) → duplicado (409) → base del corpus (409) → huella del índice →
 `documents` (`ON CONFLICT`) → chunks `project` y `budget_component` → un lote de embeddings → `chunks` → commit. Búsqueda:
 huellas (sin vectores, 200 vacío sin modelo) → embedding de la consulta → instantánea `REPEATABLE READ` que relee la huella y
 ordena por `cosine_distance`. El olvido toma el bloqueo exclusivo y borra `documents` (cascada) antes que el JSONL,

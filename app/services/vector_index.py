@@ -110,10 +110,10 @@ class VectorIndexer:
                 raise NotInCorpusError
             if await tx.forget_pending(canonical.metadata.source_id):
                 raise ForgetPendingError
-            if not await tx.corpus_registered(canonical.metadata.source_name, canonical.metadata.ingested_at):
-                raise CorpusNotRegisteredError
             if (existing := await tx.find_document_id(source_path)) is not None:
                 raise DocumentAlreadyIngested(existing)
+            if not await tx.corpus_registered(canonical.metadata.source_name, canonical.metadata.ingested_at):
+                raise CorpusNotRegisteredError
             fingerprint = index_fingerprint(self._identity)
             stored = await tx.index_fingerprints()
             # Vacía: primera ingesta. Una huella igual: sigue. Varias, un nulo u otra: el índice no es de esta configuración.

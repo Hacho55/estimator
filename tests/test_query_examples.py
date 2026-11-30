@@ -194,9 +194,10 @@ def test_by_default_it_never_probes_the_network():
 
 
 def test_a_base_url_with_credentials_is_rejected_without_printing_them():
-    with pytest.raises(qe.ScriptError) as error:
-        qe.check_base_url("https://usuario:secreto-largo@estimador.example")
-    assert "secreto-largo" not in str(error.value)
+    for bad in ("https://usuario:secreto-largo@estimador.example", "https://estimador.example/?token=secreto-largo"):
+        with pytest.raises(qe.ScriptError) as error:
+            qe.check_base_url(bad)
+        assert "secreto-largo" not in str(error.value)
 
 
 def test_a_strange_error_body_is_reduced_to_the_status():

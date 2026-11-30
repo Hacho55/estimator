@@ -106,8 +106,8 @@ def check_base_url(base_url: str) -> None:
     if not base_url:
         return
     parts = urlsplit(base_url)
-    if parts.username or parts.password:
-        raise ScriptError("ESTIMATOR_BASE_URL no admite usuario ni contraseña: se imprimiría en la salida.")
+    if parts.username or parts.password or parts.query or parts.fragment:
+        raise ScriptError("ESTIMATOR_BASE_URL no admite credenciales ni parámetros: se imprimirían en la salida.")
     if parts.scheme == "https" and parts.hostname:
         return
     if parts.scheme == "http" and parts.hostname in PLAIN_HTTP_HOSTS:
@@ -176,7 +176,7 @@ async def search_all(client: httpx.AsyncClient, queries: Sequence[tuple[str, str
 
 async def _responds(url: str) -> bool:
     try:
-        async with httpx.AsyncClient(base_url=url, timeout=3.0, trust_env=False) as probe:
+        async with httpx.AsyncClient(base_url=url, timeout=3.0, trust_env=url.startswith("https")) as probe:
             return (await probe.get("/health")).status_code == 200
     except httpx.HTTPError:
         return False
@@ -192,7 +192,7 @@ async def connect(base_url: str = "", candidates: Sequence[str] = CANDIDATES) ->
             found = url
             break
     if found:
-        async with httpx.AsyncClient(base_url=found, timeout=120.0, trust_env=False) as client:
+        async with httpx.AsyncClient(base_url=found, timeout=120.0, trust_env=found.startswith("https")) as client:
             yield client, f"servidor {found}"
         return
     if base_url:
