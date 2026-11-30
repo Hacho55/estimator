@@ -1,0 +1,81 @@
+"""Repositorio del almacén vectorial (ADR 0010). Async; el servicio lo conoce solo como ``Protocol``."""
+
+from __future__ import annotations
+
+from collections.abc import AsyncIterator, Sequence
+from contextlib import asynccontextmanager
+from typing import Any
+
+from sqlalchemy import select, text
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from app.persistence.models import VECTOR_DIMENSIONS, VectorChunk, VectorDocument
+
+# Bloqueos consultivos de Postgres (a nivel de transacción, entre procesos). Fijos: son parte del protocolo.
+# La ingesta toma el primero compartido; el olvido (F4) lo tomará exclusivo y esperará a las ingestas en curso.
+CORPUS_LOCK_KEY = 8_100_000_000_000_001
+# Serializa la comprobación de la huella y el insert: dos primeras ingestas con huellas distintas no pasan las dos.
+INDEX_LOCK_KEY = 8_100_000_000_000_002
+
+
+class _SqlTransaction:
+    dimensions = VECTOR_DIMENSIONS
+
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def lock_for_ingest(self) -> None:
+        await self._session.execute(text("SELECT pg_advisory_xact_lock_shared(:k)"), {"k": CORPUS_LOCK_KEY})
+        await self._session.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": INDEX_LOCK_KEY})
+
+    async def find_document_id(self, source_path: str) -> int | None:
+        return await _find_document_id(self._session, source_path)
+
+    async def index_fingerprints(self) -> list[dict[str, Any] | None]:
+        """Huellas distintas guardadas: ``[]`` con la tabla vacía, una con un índice sano; más de una o un nulo, estado inválido."""
+        rows = await self._session.execute(text("SELECT DISTINCT metadata->'index' FROM chunks"))
+        return [row[0] for row in rows]
+
+    async def insert_document(self, source_path: str, document_type: str, metadata: dict[str, Any]) -> int | None:
+        """Id del documento nuevo, o ``None`` si otra ingesta ganó el ``source_path``. Cualquier otro error se propaga."""
+        statement = (
+            insert(VectorDocument)
+            .values(source_path=source_path, document_type=document_type, metadata_=metadata)
+            .on_conflict_do_nothing(index_elements=["source_path"])
+            .returning(VectorDocument.id)
+        )
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def add_chunks(self, document_id: int, rows: Sequence[dict[str, Any]]) -> None:
+        self._session.add_all(
+            [
+                VectorChunk(
+                    document_id=document_id, chunk_type=row["chunk_type"], content=row["content"],
+                    embedding=row["embedding"], metadata_=row["metadata"],
+                )
+                for row in rows
+            ]
+        )
+        await self._session.flush()
+
+
+async def _find_document_id(session: AsyncSession, source_path: str) -> int | None:
+    return (await session.execute(select(VectorDocument.id).where(VectorDocument.source_path == source_path))).scalar_one_or_none()
+
+
+class SqlVectorStore:
+    dimensions = VECTOR_DIMENSIONS
+
+    def __init__(self, session_factory: async_sessionmaker[AsyncSession]) -> None:
+        self._factory = session_factory
+
+    @asynccontextmanager
+    async def transaction(self) -> AsyncIterator[_SqlTransaction]:
+        """Commit al salir; cualquier excepción deshace todo."""
+        async with self._factory() as session, session.begin():
+            yield _SqlTransaction(session)
+
+    async def find_document_id(self, source_path: str) -> int | None:
+        async with self._factory() as session:
+            return await _find_document_id(session, source_path)

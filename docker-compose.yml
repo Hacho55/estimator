@@ -33,7 +33,7 @@ services:
       POSTGRES_PASSWORD: estimador
       POSTGRES_DB: estimador
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - estimator_postgres_data:/var/lib/postgresql/data
     healthcheck:

@@ -112,3 +112,46 @@ class PromptVersionError(ServiceError):
 class InputRejectedError(ServiceError):
     status_code = 422
     code = "input_rejected"
+
+
+class NotInCorpusError(ServiceError):
+    status_code = 422
+    code = "not_in_corpus"
+
+    def __init__(self) -> None:
+        super().__init__(
+            "El documento no está en el corpus limpio o no coincide con él. "
+            "Solo se indexa lo que pasó la ingesta de la sesión 6 (POST /api/v2/ingestion/runs)."
+        )
+
+
+class IndexIdentityMismatchError(ServiceError):
+    status_code = 409
+    code = "index_identity_mismatch"
+
+    def __init__(self, message: str | None = None) -> None:
+        super().__init__(message or "El índice se hizo con otro modelo, dimensión o estrategia. Vacía las tablas y reingiere.")
+
+
+class IngestConflictError(ServiceError):
+    status_code = 409
+    code = "ingest_conflict"
+
+    def __init__(self) -> None:
+        super().__init__("Otra ingesta del mismo documento no llegó a guardarse; repite la petición.")
+
+
+class EmbeddingUnavailableError(ServiceError):
+    status_code = 503
+    code = "embedding_unavailable"
+
+    def __init__(self) -> None:
+        super().__init__("No hay clave del modelo de embeddings configurada (LITELLM_API_KEY).")
+
+
+class DocumentAlreadyIngested(Exception):
+    """El ``source_path`` ya está en el almacén. El router lo traduce al 409 literal del enunciado."""
+
+    def __init__(self, document_id: int) -> None:
+        self.document_id = document_id
+        super().__init__(f"document already ingested: {document_id}")

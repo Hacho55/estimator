@@ -37,8 +37,29 @@ def async_database_url(url: str) -> str:
     return _with_driver(url, "postgresql+asyncpg")
 
 
-class Settings(BaseSettings):
+DEFAULT_DATABASE_URL = "postgresql+psycopg://estimador:estimador@localhost:5433/estimador"
+
+
+class DatabaseSettings(BaseSettings):
+    """Solo la BBDD: Alembic y el entrypoint de ``ai_service`` no necesitan la clave del modelo. ``Settings`` la hereda."""
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)  # DATABASE_URL lleva contraseña
+
+    DATABASE_URL: str = DEFAULT_DATABASE_URL
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def check_database_url(cls, value: str) -> str:
+        # psycopg y asyncpg no interpretan igual las opciones de la URL: no se admiten.
+        url = make_url(value)
+        if url.drivername not in _DRIVERS:
+            raise ValueError("DATABASE_URL debe ser postgresql, postgresql+psycopg o postgresql+asyncpg.")
+        if url.query:
+            raise ValueError("DATABASE_URL no admite opciones de consulta (por ejemplo sslmode): psycopg y asyncpg las leen distinto.")
+        return value
+
+
+class Settings(DatabaseSettings):
 
     APP_NAME: str = "Estimador CAG"
     APP_ENV: Literal["development", "staging", "production"] = "development"
@@ -67,7 +88,6 @@ class Settings(BaseSettings):
     GUARDRAILS_MODE: Literal["log", "enforce"] = "log"
     PII_SCORE_THRESHOLD: float = Field(0.5, ge=0, le=1)
     # Sesión 6 · ingesta offline (ADR 0006/0007). Postgres con pgvector, servicio estimator-postgres.
-    DATABASE_URL: str = "postgresql+psycopg://estimador:estimador@localhost:5433/estimador"
     CATALOG_PATH: str = "data/catalog/catalog.yaml"
     INGESTION_DATA_ROOT: str = "data/corpus"
     INGESTION_QUARANTINE_DIR: str = "data/ingestion/quarantine"
@@ -143,17 +163,6 @@ class Settings(BaseSettings):
     LANGFUSE_PUBLIC_KEY: str = ""
     LANGFUSE_SECRET_KEY: SecretStr = SecretStr("")
     LANGFUSE_BASE_URL: str = "https://cloud.langfuse.com"
-
-    @field_validator("DATABASE_URL")
-    @classmethod
-    def check_database_url(cls, value: str) -> str:
-        # psycopg y asyncpg no interpretan igual las opciones de la URL: no se admiten.
-        url = make_url(value)
-        if url.drivername not in _DRIVERS:
-            raise ValueError("DATABASE_URL debe ser postgresql, postgresql+psycopg o postgresql+asyncpg.")
-        if url.query:
-            raise ValueError("DATABASE_URL no admite opciones de consulta (por ejemplo sslmode): psycopg y asyncpg las leen distinto.")
-        return value
 
     @field_validator("LITELLM_BASE_URL", "LANGFUSE_BASE_URL")
     @classmethod

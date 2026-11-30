@@ -24,3 +24,4 @@ página en el mismo commit. Los que dependen del modelo real están en `evals/`.
 | Troceado para recuperación | [troceado.md](troceado.md) |
 | Embeddings y su caché | [embeddings.md](embeddings.md) |
 | Evaluación de la recuperación | [recuperacion.md](recuperacion.md) |
+| Almacén vectorial: ingesta | [vector-store.md](vector-store.md) |

@@ -8,7 +8,7 @@ import pgvector.sqlalchemy
 from sqlalchemy import create_engine
 
 from alembic import context
-from app.config import get_settings, sync_database_url
+from app.config import DatabaseSettings, sync_database_url
 from app.persistence.models import Base
 
 config = context.config
@@ -16,7 +16,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
-URL = sync_database_url(get_settings().DATABASE_URL)
+URL = sync_database_url(DatabaseSettings().DATABASE_URL)
 
 
 def run_migrations_offline() -> None:

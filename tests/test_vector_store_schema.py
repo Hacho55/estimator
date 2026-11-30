@@ -98,3 +98,10 @@ def test_a_rejected_url_does_not_leak_its_password():
 
 def test_settings_accept_asyncpg_url():
     assert Settings(DATABASE_URL="postgresql+asyncpg://u:p@h:5432/db").DATABASE_URL.endswith("/db")
+
+
+def test_database_settings_load_without_the_model_key(monkeypatch):
+    from app.config import DatabaseSettings
+
+    monkeypatch.delenv("LITELLM_API_KEY")
+    assert DatabaseSettings(_env_file=None).DATABASE_URL.startswith("postgresql")
