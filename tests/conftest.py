@@ -81,7 +81,7 @@ def fake_llm(monkeypatch):
     return {"scripts": scripts, "calls": calls}
 
 
-TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log"
+TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log, chunks, documents"
 
 
 def truncate_test_tables(session) -> None:
@@ -102,8 +102,9 @@ def postgres_test_database():
     from sqlalchemy.engine import make_url
 
     from alembic import command
+    from app.config import sync_database_url
 
-    url = make_url(os.environ["DATABASE_URL"])
+    url = make_url(sync_database_url(os.environ["DATABASE_URL"]))
     assert url.database and url.database.endswith("_test")
     try:
         admin = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")

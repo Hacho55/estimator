@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from logging.config import fileConfig
 
+import pgvector.sqlalchemy
 from sqlalchemy import create_engine
 
 from alembic import context
-from app.config import get_settings
+from app.config import get_settings, sync_database_url
 from app.persistence.models import Base
 
 config = context.config
@@ -15,7 +16,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
-URL = get_settings().DATABASE_URL
+URL = sync_database_url(get_settings().DATABASE_URL)
 
 
 def run_migrations_offline() -> None:
@@ -27,6 +28,7 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     engine = create_engine(URL)
     with engine.connect() as connection:
+        connection.dialect.ischema_names["vector"] = pgvector.sqlalchemy.Vector
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():
             context.run_migrations()

@@ -6,6 +6,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Añadido
 
+- Sesión 8, F1: dependencias `asyncpg` y `pgvector`; servicio `ai_service` en compose (con entrypoint que sincroniza el entorno y aplica las migraciones); migración `0003` con `documents` y `chunks` (`ix_documents_source_path` único, GIN en `chunks.metadata`) y su ORM; motor y sesión async en `app/persistence/database.py`; `DATABASE_URL` admite `psycopg` y `asyncpg` (sin opciones de consulta) y deriva la URL síncrona y la asíncrona. Sin índice vectorial. Sin cambio de prompt.
 - Plan de la sesión 8 (`docs/plan-session-8.md`) y ADR 0010: almacén vectorial en Postgres (`documents` y `chunks`), ingesta en una transacción con 409, búsqueda por coseno sin índice vectorial y olvido que llega a las tablas. Sin cambio de prompt.
 
 ### Cambiado

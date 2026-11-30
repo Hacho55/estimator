@@ -7,6 +7,7 @@ from typing import Literal
 from dotenv import load_dotenv
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 # Langfuse lee LANGFUSE_* de os.environ. pydantic-settings no las exporta.
 load_dotenv()
@@ -18,8 +19,26 @@ DEMO_PSEUDONYM_SALT = "dev-only-salt-change-me-0123456789"
 MIN_SALT_CHARS = 32
 
 
+_DRIVERS = {"postgresql", "postgresql+psycopg", "postgresql+asyncpg"}
+
+
+def _with_driver(url: str, driver: str) -> str:
+    """Cambia solo el driver: usuario, contraseña, host, puerto y base quedan igual."""
+    return make_url(url).set(drivername=driver).render_as_string(hide_password=False)
+
+
+def sync_database_url(url: str) -> str:
+    """URL para Alembic y la persistencia síncrona (psycopg)."""
+    return _with_driver(url, "postgresql+psycopg")
+
+
+def async_database_url(url: str) -> str:
+    """URL para el camino online (asyncpg)."""
+    return _with_driver(url, "postgresql+asyncpg")
+
+
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)  # DATABASE_URL lleva contraseña
 
     APP_NAME: str = "Estimador CAG"
     APP_ENV: Literal["development", "staging", "production"] = "development"
@@ -124,6 +143,17 @@ class Settings(BaseSettings):
     LANGFUSE_PUBLIC_KEY: str = ""
     LANGFUSE_SECRET_KEY: SecretStr = SecretStr("")
     LANGFUSE_BASE_URL: str = "https://cloud.langfuse.com"
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def check_database_url(cls, value: str) -> str:
+        # psycopg y asyncpg no interpretan igual las opciones de la URL: no se admiten.
+        url = make_url(value)
+        if url.drivername not in _DRIVERS:
+            raise ValueError("DATABASE_URL debe ser postgresql, postgresql+psycopg o postgresql+asyncpg.")
+        if url.query:
+            raise ValueError("DATABASE_URL no admite opciones de consulta (por ejemplo sslmode): psycopg y asyncpg las leen distinto.")
+        return value
 
     @field_validator("LITELLM_BASE_URL", "LANGFUSE_BASE_URL")
     @classmethod

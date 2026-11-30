@@ -37,12 +37,36 @@ services:
     volumes:
       - estimator_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U estimador -d estimador"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U estimador -d estimador"]  # por TCP: el servidor temporal del init no escucha
       interval: 5s
       timeout: 3s
       retries: 10
 
+  # Servicio de la sesión 8 (ADR 0010): el estimador contra Postgres con asyncpg.
+  # El entrypoint prepara entorno y esquema antes de ejecutar cualquier comando.
+  ai_service:
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    working_dir: /srv
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      UV_PROJECT_ENVIRONMENT: /venv
+      PATH: /venv/bin:/usr/local/bin:/usr/bin:/bin
+      DATABASE_URL: postgresql+asyncpg://estimador:estimador@estimator-postgres:5432/estimador
+    depends_on:
+      estimator-postgres:
+        condition: service_healthy
+    entrypoint: ["sh", "scripts/docker/ai_service_entrypoint.sh"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"  # solo esta máquina: AUTH_MODE=off por defecto
+    volumes:
+      - .:/srv
+      - ai_service_venv:/venv
+
 volumes:
+  ai_service_venv:
   redis_data:
   business_data:
   estimator_postgres_data:
