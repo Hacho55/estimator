@@ -121,3 +121,49 @@ class _FakeTransaction:
 
     async def add_chunks(self, document_id, rows):
         self._store.chunks += [{**row, "document_id": document_id} for row in rows]
+
+
+class FakeSearchStore:
+    """Almacén de lectura en memoria: filas ``(id, document_id, chunk_type, content, metadata, embedding)``."""
+
+    dimensions = 1536
+
+    def __init__(self, rows=(), *, fingerprint=None) -> None:
+        from app.services.vector_index import index_fingerprint
+
+        self.fingerprint = fingerprint if fingerprint is not None else index_fingerprint(IDENTITY)
+        self.rows = [
+            (i, 100 + i, ctype, f"texto {i}", {"index": self.fingerprint}, emb) for i, (ctype, emb) in enumerate(rows, start=1)
+        ]
+        self.touched = 0
+        self.nearest_calls = 0
+
+    @asynccontextmanager
+    async def snapshot(self):
+        self.touched += 1
+        yield self
+
+    async def vector_fingerprints(self):
+        self.touched += 1
+        out: list = []
+        for r in self.rows:
+            if r[5] is not None and r[4].get("index") not in out:
+                out.append(r[4].get("index"))
+        return out
+
+    async def nearest(self, vector, k):
+        self.nearest_calls += 1
+        from app.schemas.vector_search import SearchResult
+
+        def dist(e):
+            dot = sum(a * b for a, b in zip(vector, e, strict=True))
+            return 1 - dot / ((sum(a * a for a in vector) ** 0.5) * (sum(b * b for b in e) ** 0.5))
+
+        live = sorted((r for r in self.rows if r[5] is not None), key=lambda r: dist(r[5]))[:k]
+        return [SearchResult(chunk_id=r[0], document_id=r[1], chunk_type=r[2], content=r[3], metadata=r[4], distance=dist(r[5])) for r in live]
+
+
+def axis(i: int, dims: int = 1536) -> list[float]:
+    vector = [0.0] * dims
+    vector[i] = 1.0
+    return vector

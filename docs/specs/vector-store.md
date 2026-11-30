@@ -2,7 +2,7 @@
 
 Plan: [`plan-session-8.md`](../plan-session-8.md). ADR 0010. Ingesta: `app/services/vector_index.py` (recibe el almacén como
 `Protocol`), repositorio en `app/persistence/vector_store.py`, corpus en `app/ingestion/corpus.py` y ruta en
-`app/routers/vector_search.py` (`POST /embeddings/ingest`, sin versión). La búsqueda y el olvido se añaden en F3 y F4.
+`app/routers/vector_search.py` (`POST /embeddings/ingest`, sin versión). Búsqueda: `POST /search` (`app/services/vector_search.py`). El olvido se añade en F4.
 
 | Cuando… | Entonces… | Test |
 |---|---|---|
@@ -32,3 +32,22 @@ Plan: [`plan-session-8.md`](../plan-session-8.md). ADR 0010. Ingesta: `app/servi
 | falla un `INSERT` por otra causa que el `source_path` repetido | el error se propaga, no se confunde con perder la carrera | `tests/test_vector_ingest_postgres.py::test_another_integrity_error_is_not_swallowed_as_a_lost_race` |
 | hay una ingesta embebiendo | el bloqueo compartido del corpus está tomado (el olvido no entra) y se suelta al terminar | `tests/test_vector_ingest_postgres.py::test_the_shared_corpus_lock_is_held_while_embedding_and_released_after` |
 | no hay clave del modelo ni `.env` | `DatabaseSettings` carga solo con la BBDD (Alembic y `ai_service` arrancan) | `tests/test_vector_store_schema.py::test_database_settings_load_without_the_model_key` |
+| se busca | los k más cercanos por `<=>`, ordenados por distancia creciente, con las claves exactas | `tests/test_vector_search.py::test_exact_keys_and_ascending_distance` |
+| se busca con vectores conocidos | el orden es el esperado y la distancia coincide con el coseno calculado a mano | `tests/test_vector_search_postgres.py::test_results_come_in_distance_order_and_match_the_hand_computed_cosine` |
+| falta `k` | vale 5; un chunk sin vector no aparece | `tests/test_vector_search.py::test_k_defaults_to_five_and_a_vector_less_chunk_never_appears` |
+| hay un chunk sin vector o `k` mayor que los chunks | el nulo no aparece y salen todos los demás | `tests/test_vector_search_postgres.py::test_a_null_embedding_never_appears_and_a_large_k_returns_everything` |
+| `k` fuera de 1–50, consulta vacía, en blanco o de más de 2000 caracteres | 422 de validación, sin tocar el almacén ni el modelo | `tests/test_vector_search.py::test_invalid_requests_are_422` |
+| el almacén está vacío y la clave está vacía | 200 sin resultados y sin llamar al modelo | `tests/test_vector_search.py::test_an_empty_store_is_an_empty_200_without_the_model_even_without_a_key` |
+| el almacén está vacío (Postgres) | 200 sin resultados sin llamar al modelo | `tests/test_vector_search_postgres.py::test_an_empty_store_never_reaches_the_model` |
+| la huella guardada no es la configurada | 409 `index_identity_mismatch`, sin pagar el embedding | `tests/test_vector_search.py::test_another_fingerprint_is_409_without_paying_the_embedding` |
+| hay chunks y no hay clave del modelo | 503 `embedding_unavailable` | `tests/test_vector_search.py::test_data_and_no_model_key_is_503` |
+| la huella cambia mientras se embebe la consulta | 409 `index_identity_mismatch`, no distancias incompatibles | `tests/test_vector_search_postgres.py::test_a_fingerprint_that_changes_while_the_query_is_embedded_gives_409_not_distances` |
+| `AUTH_MODE=jwt` y no hay token | 401, sin tocar el almacén ni el modelo | `tests/test_vector_search.py::test_jwt_mode_without_a_token_is_401_and_the_store_is_untouched` |
+| se consulta el contrato | ruta `POST /search` sin versión, `operation_id` `search_chunks` | `tests/test_vector_search.py::test_the_route_is_unversioned_with_its_operation_id` |
+| se compila la consulta de ranking | el único filtro es `embedding IS NOT NULL`, ordena por `<=>`, sin índice vectorial | `tests/test_vector_search.py::test_the_ranking_query_only_excludes_null_vectors_and_orders_by_cosine_distance` |
+| `k` no es un entero estricto (`true`, `"5"`, `5.0`) | 422; 1 y 50 se aceptan | `tests/test_vector_search.py::test_k_is_strict_and_its_bounds_are_accepted` |
+| el modelo responde con otra identidad de la misma dimensión | 409 `index_identity_mismatch` y no se calcula ninguna distancia | `tests/test_vector_search.py::test_a_batch_with_another_identity_of_the_same_dimension_is_409_and_nothing_is_ranked` |
+| se borra todo mientras se embebe la consulta | 200 sin resultados, no 409 | `tests/test_vector_search.py::test_everything_deleted_while_embedding_is_an_empty_200_not_a_409` |
+| se busca con `k` menor que los chunks | salen exactamente los `k` primeros (`LIMIT` real) | `tests/test_vector_search_postgres.py::test_results_come_in_distance_order_and_match_the_hand_computed_cosine` |
+| se abre la instantánea de búsqueda | `SHOW transaction_isolation` da `repeatable read` | `tests/test_vector_search_postgres.py::test_the_ranking_runs_in_a_repeatable_read_snapshot` |
+| se lee la especificación OpenAPI | `/search` y `/embeddings/ingest` declaran 401, 422 y 503 con `ErrorResponse` | `tests/test_vector_ingest.py::test_openapi_documents_the_error_responses_of_both_routes` |

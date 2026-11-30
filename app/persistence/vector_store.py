@@ -6,17 +6,52 @@ from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
 from typing import Any
 
-from sqlalchemy import select, text
+from sqlalchemy import Select, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.persistence.models import VECTOR_DIMENSIONS, VectorChunk, VectorDocument
+from app.schemas.vector_search import SearchResult
 
 # Bloqueos consultivos de Postgres (a nivel de transacción, entre procesos). Fijos: son parte del protocolo.
 # La ingesta toma el primero compartido; el olvido (F4) lo tomará exclusivo y esperará a las ingestas en curso.
 CORPUS_LOCK_KEY = 8_100_000_000_000_001
 # Serializa la comprobación de la huella y el insert: dos primeras ingestas con huellas distintas no pasan las dos.
 INDEX_LOCK_KEY = 8_100_000_000_000_002
+
+
+_FINGERPRINTS_WITH_VECTOR = "SELECT DISTINCT metadata->'index' FROM chunks WHERE embedding IS NOT NULL"
+
+
+def ranking_statement(vector: Sequence[float], k: int) -> Select[Any]:
+    """Los k más cercanos por coseno (``<=>``). Único filtro: sin vector no hay distancia (los demás son del directo)."""
+    distance = VectorChunk.embedding.cosine_distance(list(vector))
+    return (
+        select(
+            VectorChunk.id, VectorChunk.document_id, VectorChunk.chunk_type, VectorChunk.content, VectorChunk.metadata_,
+            distance.label("distance"),
+        )
+        .where(VectorChunk.embedding.is_not(None))
+        .order_by(distance)
+        .limit(k)
+    )
+
+
+class _SqlSnapshot:
+    """Lectura con una sola instantánea (``REPEATABLE READ``): la huella y el ranking ven lo mismo."""
+
+    def __init__(self, session: AsyncSession) -> None:
+        self._session = session
+
+    async def vector_fingerprints(self) -> list[dict[str, Any] | None]:
+        return [row[0] for row in await self._session.execute(text(_FINGERPRINTS_WITH_VECTOR))]
+
+    async def nearest(self, vector: Sequence[float], k: int) -> list[SearchResult]:
+        rows = await self._session.execute(ranking_statement(vector, k))
+        return [
+            SearchResult(chunk_id=r[0], document_id=r[1], chunk_type=r[2], content=r[3], metadata=r[4], distance=float(r[5]))
+            for r in rows
+        ]
 
 
 class _SqlTransaction:
@@ -75,6 +110,16 @@ class SqlVectorStore:
         """Commit al salir; cualquier excepción deshace todo."""
         async with self._factory() as session, session.begin():
             yield _SqlTransaction(session)
+
+    @asynccontextmanager
+    async def snapshot(self) -> AsyncIterator[_SqlSnapshot]:
+        async with self._factory() as session, session.begin():
+            await session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
+            yield _SqlSnapshot(session)
+
+    async def vector_fingerprints(self) -> list[dict[str, Any] | None]:
+        async with self._factory() as session:
+            return await _SqlSnapshot(session).vector_fingerprints()
 
     async def find_document_id(self, source_path: str) -> int | None:
         async with self._factory() as session:

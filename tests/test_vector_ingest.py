@@ -201,6 +201,15 @@ def test_openapi_documents_both_409_shapes():
     assert "index_identity_mismatch" in responses["409"]["description"] and "ingest_conflict" in responses["409"]["description"]
 
 
+def test_openapi_documents_the_error_responses_of_both_routes():
+    paths = app.openapi()["paths"]
+    for path in ("/embeddings/ingest", "/search"):
+        responses = paths[path]["post"]["responses"]
+        for status, code in (("401", "unauthorized"), ("422", "validation_error"), ("503", "embedding_unavailable")):
+            assert status in responses and code in responses[status]["description"], (path, status)
+            assert "ErrorResponse" in str(responses[status])
+
+
 def test_one_project_chunk_and_one_component_chunk_per_phase(http, env):
     assert http.post("/embeddings/ingest", json=_body()).status_code == 200
     projects = [c for c in env.store.chunks if c["chunk_type"] == "project"]
