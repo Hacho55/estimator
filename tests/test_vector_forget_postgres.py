@@ -12,8 +12,9 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.orm import Session
 
+import app.ingestion.pii.forget as forget_module
 from app.config import async_database_url, get_settings, sync_database_url
-from app.errors import NotInCorpusError
+from app.errors import ForgetPendingError, NotInCorpusError
 from app.ingestion.corpus import find_corpus_document
 from app.ingestion.pii import forget_subject, value_hmac
 from app.persistence.repositories import SqlMappingStore
@@ -46,6 +47,25 @@ async def uid(factory):
     yield value
     async with factory() as session:  # Solo lo de este test; los chunks caen en cascada.
         await session.execute(text("DELETE FROM documents WHERE source_path LIKE :p"), {"p": f"%{value}%"})
+        await session.commit()
+
+
+@pytest.fixture(autouse=True)
+async def _registered_corpus(factory):
+    """La ingesta vectorial exige un job completado del histórico en esta base; solo se borra el de este test."""
+    job_id = uuid.uuid4()
+    async with factory() as session:
+        await session.execute(
+            text(
+                "INSERT INTO ingestion_jobs (job_id, source_name, status, started_at, finished_at) "
+                "VALUES (:i, 'historical_budgets', 'completed', '2026-11-28 23:59:59+00', '2026-11-29 00:00:05+00')"
+            ),
+            {"i": job_id},
+        )
+        await session.commit()
+    yield job_id
+    async with factory() as session:
+        await session.execute(text("DELETE FROM ingestion_jobs WHERE job_id = :i"), {"i": job_id})
         await session.commit()
 
 
@@ -206,3 +226,47 @@ async def test_no_documents_leaves_the_corpus_so_a_later_ingest_can_reindex_the_
         assert (await _counts(factory, doc.metadata.source_id))[0] == 1  # Vuelve a entrar.
     finally:
         _cleanup(sync_engine, subject_hmac, operator)
+
+
+async def test_after_a_forget_that_fails_half_way_the_original_cannot_come_back_until_it_is_repeated(
+    factory, sync_engine, uid, documents_dir, monkeypatch
+):
+    """SQL borrado y confirmado, JSONL sin purgar: la ingesta de en medio se rechaza, y otro olvido del mismo original no la abre."""
+    doc = make_document(f"{uid}p")
+    pseudonym, operator = f"Pseudo{uid.replace('-', '')}", f"op-{uid}"
+    canonical = _write_corpus(documents_dir, doc, pseudonym)
+    await _ingest(factory, canonical)
+    name, subject_hmac = _subject(sync_engine, uid, doc, pseudonym)
+    other_name, other_hmac = _subject(sync_engine, f"{uid}-otro", doc, f"Otro{uid.replace('-', '')}")
+    real = forget_module._purge_documents
+
+    def broken(*args, **kwargs):
+        raise OSError("disco")
+
+    def forget(subject):
+        with Session(sync_engine, expire_on_commit=False) as session:
+            return forget_subject([subject], store=SqlMappingStore(session), operator=operator, salt=SALT)
+
+    try:
+        monkeypatch.setattr(forget_module, "_purge_documents", broken)
+        with pytest.raises(OSError):
+            forget(name)
+        monkeypatch.setattr(forget_module, "_purge_documents", real)
+        assert find_corpus_document(documents_dir, canonical.id) == canonical  # El corpus aún lo tiene.
+        embedder = FakeEmbedder()
+        with pytest.raises(ForgetPendingError):
+            await _ingest(factory, canonical, embedder)
+        forget(other_name)  # Otro sujeto del mismo original: su olvido termina, el primero sigue pendiente.
+        with pytest.raises(ForgetPendingError):
+            await _ingest(factory, canonical, embedder)
+        assert embedder.calls == [] and await _counts(factory, doc.metadata.source_id) == (0, 0)
+        assert forget(name).mappings_deleted == 1  # El reintento termina la purga y retira la marca.
+        assert find_corpus_document(documents_dir, canonical.id) is None
+        async with factory() as session:
+            left = (
+                await session.execute(text("SELECT count(*) FROM vector_forget_pending WHERE source_id = :s"), {"s": doc.metadata.source_id})
+            ).scalar_one()
+        assert left == 0
+    finally:
+        _cleanup(sync_engine, subject_hmac, operator)
+        _cleanup(sync_engine, other_hmac, operator)

@@ -25,6 +25,7 @@ class RecordingStore(InMemoryMappingStore):
     def __init__(self) -> None:
         super().__init__()
         self.events: list[str] = []
+        self.pending: set[tuple[str, int]] = set()
         self.vector_rows: dict[str, int] = {}  # source_id -> chunks (un documento por fuente)
 
     @contextmanager
@@ -39,7 +40,9 @@ class RecordingStore(InMemoryMappingStore):
         self.events.append("find")
         return super().find_by_hmacs(hmacs)
 
-    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool, pending: Iterable[tuple[str, int]] = ()) -> tuple[int, int]:
+        if not dry_run:
+            self.pending |= set(pending)
         hit = [s for s in set(source_ids) if s in self.vector_rows]
         counts = (len(hit), sum(self.vector_rows[s] for s in hit))
         self.events.append(f"vectors:{'dry' if dry_run else 'delete'}")
@@ -49,7 +52,9 @@ class RecordingStore(InMemoryMappingStore):
         return counts
 
     def forget(self, ids, **kwargs):
+        ids = list(ids)
         self.events.append("mappings")
+        self.pending = {(s, m) for s, m in self.pending if m not in ids}  # Como el ON DELETE CASCADE.
         return super().forget(ids, **kwargs)
 
 
@@ -96,6 +101,7 @@ def test_a_real_forget_takes_the_lock_first_then_deletes_vectors_then_documents_
     assert purged_after and all("vectors:delete" in seen and "mappings" not in seen for seen in purged_after)
     assert (report.vector_documents_removed, report.vector_chunks_removed) == (2, 6)
     assert store.vector_rows == {"otro-original": 2} and _jsonl_docs(folder) == 0 and report.mappings_deleted == 1
+    assert store.pending == set()
 
 
 def test_dry_run_counts_vectors_but_neither_locks_nor_deletes(world) -> None:
@@ -112,23 +118,24 @@ def test_no_documents_also_deletes_vectors_under_the_lock(world) -> None:
     assert store.events[0] == "lock" and store.events[-1] == "unlock"
     assert store.events.index("find") < store.events.index("vectors:delete") < store.events.index("mappings")
     assert report.vector_documents_removed == 2 and store.vector_rows == {"otro-original": 2}
-    assert _jsonl_docs(folder) == 2  # --no-documents no toca los JSONL.
+    assert _jsonl_docs(folder) == 2 and store.pending == set()  # --no-documents no toca los JSONL ni deja marca.
 
 
 def test_a_crash_between_the_sql_delete_and_the_jsonl_purge_is_finished_by_repeating(world, monkeypatch) -> None:
-    store, folder, _ = world
+    store, folder, ids = world
     real = forget_module._purge_documents
     monkeypatch.setattr(forget_module, "_purge_documents", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("cae el proceso")))
     with pytest.raises(RuntimeError):
         forget_subject([NAME], store=store, operator="dpo", salt=SALT)
     assert store.vector_rows == {"otro-original": 2} and _jsonl_docs(folder) == 2  # SQL hecho, JSONL y correspondencias no.
+    assert {source_id for source_id, _ in store.pending} == set(ids.values())  # Nadie puede reindexarlos mientras tanto.
     assert store.events[-1] == "unlock"  # El bloqueo se suelta aunque el proceso falle.
     assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)])
     monkeypatch.setattr(forget_module, "_purge_documents", real)
     report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
     assert report.vector_documents_removed == 0 and report.vector_chunks_removed == 0  # Idempotente.
     assert _jsonl_docs(folder) == 0 and report.mappings_deleted == 1
-    assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)]) == []
+    assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)]) == [] and store.pending == set()
 
 
 def test_the_first_cache_sweep_happens_after_the_sql_delete(world, monkeypatch) -> None:

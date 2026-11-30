@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator, Sequence
 from contextlib import asynccontextmanager
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import Select, select, text
@@ -61,11 +62,25 @@ class _SqlTransaction:
         self._session = session
 
     async def lock_for_ingest(self) -> None:
-        await self._session.execute(text("SELECT pg_advisory_xact_lock_shared(:k)"), {"k": CORPUS_LOCK_KEY})
+        # Primero la cola de ingestas: quien espera turno no retiene el bloqueo del corpus ni frena a un olvido.
         await self._session.execute(text("SELECT pg_advisory_xact_lock(:k)"), {"k": INDEX_LOCK_KEY})
+        await self._session.execute(text("SELECT pg_advisory_xact_lock_shared(:k)"), {"k": CORPUS_LOCK_KEY})
 
     async def find_document_id(self, source_path: str) -> int | None:
         return await _find_document_id(self._session, source_path)
+
+    async def forget_pending(self, source_id: str) -> bool:
+        statement = text("SELECT EXISTS (SELECT 1 FROM vector_forget_pending WHERE source_id = :s)")
+        return bool((await self._session.execute(statement, {"s": source_id})).scalar_one())
+
+    async def corpus_registered(self, source_name: str, ingested_at: datetime) -> bool:
+        """¿Salió este registro de una ingesta completada en esta base? Si no, sus correspondencias están en otra y el olvido no
+        llegaría aquí. ``ingested_at`` lo pone la ingesta y cae dentro de su job; el margen cubre relojes distintos."""
+        statement = text(
+            "SELECT EXISTS (SELECT 1 FROM ingestion_jobs WHERE source_name = :s AND status = 'completed' "
+            "AND CAST(:at AS timestamptz) BETWEEN started_at - interval '1 minute' AND finished_at + interval '1 minute')"
+        )
+        return bool((await self._session.execute(statement, {"s": source_name, "at": ingested_at})).scalar_one())
 
     async def index_fingerprints(self) -> list[dict[str, Any] | None]:
         """Huellas distintas guardadas: ``[]`` con la tabla vacía, una con un índice sano; más de una o un nulo, estado inválido."""

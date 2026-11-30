@@ -22,9 +22,15 @@ es la línea base del directo.
 
 ## Resultados (2026-11-30)
 
-127 presupuestos (uno por original), 1.214 chunks, 85 s de ingesta, ≈0,002 USD. El ranking tarda unos 15 ms en SQL; casi todo
-`search_time_ms` es embeber la consulta. La directa sale a 0,18, la reformulación a 0,38, el dominio ajeno en español a 0,68; las
-consultas en inglés quedan entre 0,49 y 0,60 aunque sean del dominio. Varios de los cinco resultados son del mismo presupuesto.
+127 presupuestos (uno por original), 1.214 chunks, 85 s de ingesta, ≈0,002 USD (estimado). El ranking tarda unos 15 ms en SQL. En un
+clon limpio con un servidor de embeddings falso, nueve de las diez búsquedas tardan 15–17 ms (la primera, 799 ms: lo más probable,
+la carga de Presidio): con el modelo real, el resto de los 400–600 ms es embeber. La directa sale a 0,18, la reformulación a 0,38 y el dominio ajeno
+en español a 0,68. Las dos consultas que están en los dos idiomas quedan ≈0,1 más lejos en inglés. Son diez consultas sin golden: no
+miden calidad. Varios de los cinco resultados son del mismo presupuesto.
+
+Clon limpio y volumen nuevo (sin `.env` propio): el comando de la entrega genera el corpus, migra, ingiere y busca; repetirlo da 127
+duplicados. `eval_retrieval`: licitaciones, 0 puntos de diferencia; clases, no comparable con la línea base porque el material local
+cambió después de fijarla, con las mismas cifras que `main`.
 
 ## Límites aceptados
 
@@ -33,12 +39,16 @@ consultas en inglés quedan entre 0,49 y 0,60 aunque sean del dominio. Varios de
 - **La ingesta serializa**: el bloqueo exclusivo del índice se mantiene durante el embedding. A esta escala no importa.
 - **El embedding va dentro de la transacción**, como pide el enunciado; en producción se embebería antes.
 - **`.env` local sin `INGESTION_SERVICE_TOKEN`**: las dos ejecuciones usaron uno temporal. Para el comando de compose hay que añadirlo.
-- **Olvido a medias**: si falla tras borrar el SQL y antes de purgar el JSONL, hasta repetirlo una ingesta puede reindexar ese original.
-- **Dos `DATABASE_URL`**: el olvido usa la del host y `ai_service` la de compose; deben apuntar a la misma base (por defecto, `estimator-postgres`).
 - **`/search` solo autentica**: cualquier llamante válido lee el corpus seudonimizado; los permisos por perfil llegan con su integración.
 - **Un documento republicado con el mismo id da 409**: para refrescarlo hay que borrarlo antes (olvido o borrado manual).
 - **El entrypoint migra en cada arranque sin coordinarse**: no arranques varios contenedores a la vez sobre una base sin migrar.
-- **Un umbral de distancia no sirve** para decir «no está en el corpus» (inglés contra español). Lo verá la evaluación formal.
+- **Un umbral de distancia no sirve**, con estas diez consultas, para decir «no está en el corpus». Lo verá la evaluación formal.
+- **La base del olvido y la de la ingesta:** cada registro tiene que caer en la ventana de un job completado del histórico de esa base
+  (±1 minuto). Es una comprobación por hora, no una firma: dos bases que ingieren a la vez no se distinguen.
+- **Presidio caído:** la consulta de `/search` se tacha solo con regex y un nombre propio saldría al proveedor. Es la misma política
+  que el resto del camino online; `/health` lo marca como `degraded`. La revisión externa lo señaló como crítico.
+- **Una búsqueda en vuelo** puede devolver un chunk borrado por un olvido que termina mientras tanto.
+- **Muchas ingestas a la vez** ocupan conexiones del pool de la búsqueda mientras esperan turno.
 
 ## Comandos
 

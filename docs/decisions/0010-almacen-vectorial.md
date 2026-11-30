@@ -41,6 +41,11 @@ auditoría del olvido). El directo añadirá índices vectoriales, filtros, bús
 - **Capas (ADR 0008):** ORM y repositorio en `persistence`; ingesta y búsqueda en `services`, que reciben el almacén como
   `Protocol`; el router lo cablea. Sin aristas nuevas entre paquetes.
 
+- **Un olvido a medias bloquea la reindexación** (`vector_forget_pending`, migración 0004): una fila por original y correspondencia,
+  escrita en la transacción que borra los vectores y que cae en cascada con la correspondencia, el último paso del olvido.
+- **Cada registro tiene que haber salido de una ingesta de esta base** (su hora cae en un job completado del histórico): si no, el
+  olvido buscaría sus correspondencias en otra.
+
 ## Alternativas descartadas
 
 - **Una sola tabla** con los metadatos del documento repetidos en cada chunk: se pierde la integridad referencial y el

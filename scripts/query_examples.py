@@ -36,7 +36,8 @@ CORPUS_FILE = "historical_budgets.jsonl"
 CANDIDATES: tuple[str, ...] = ()  # Nada de sondear: el token y los documentos solo van a una URL elegida a mano.
 DUPLICATE = "Document already ingested"
 KNOWN_ERRORS = frozenset(
-    {"not_in_corpus", "index_identity_mismatch", "ingest_conflict", "embedding_unavailable", "validation_error", "unauthorized", "ingestion_disabled"}
+    {"not_in_corpus", "index_identity_mismatch", "ingest_conflict", "forget_pending", "corpus_not_registered",
+     "embedding_unavailable", "validation_error", "unauthorized", "ingestion_disabled"}
 )
 PLAIN_HTTP_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "ai_service"})
 PREVIEW_CHARS = 120
@@ -93,7 +94,7 @@ def diagnose(response: httpx.Response) -> str:
     except ValueError:
         return f"{parts[0]} (cuerpo no JSON)"
     if isinstance(body, dict):
-        if body.get("error") in KNOWN_ERRORS:
+        if isinstance(body.get("error"), str) and body["error"] in KNOWN_ERRORS:
             parts.append(f"error={body['error']}")
         elif body.get("detail") == DUPLICATE:
             parts.append(f"detail={DUPLICATE}")
@@ -105,6 +106,8 @@ def check_base_url(base_url: str) -> None:
     if not base_url:
         return
     parts = urlsplit(base_url)
+    if parts.username or parts.password:
+        raise ScriptError("ESTIMATOR_BASE_URL no admite usuario ni contraseña: se imprimiría en la salida.")
     if parts.scheme == "https" and parts.hostname:
         return
     if parts.scheme == "http" and parts.hostname in PLAIN_HTTP_HOSTS:
@@ -173,7 +176,7 @@ async def search_all(client: httpx.AsyncClient, queries: Sequence[tuple[str, str
 
 async def _responds(url: str) -> bool:
     try:
-        async with httpx.AsyncClient(base_url=url, timeout=3.0) as probe:
+        async with httpx.AsyncClient(base_url=url, timeout=3.0, trust_env=False) as probe:
             return (await probe.get("/health")).status_code == 200
     except httpx.HTTPError:
         return False
@@ -189,7 +192,7 @@ async def connect(base_url: str = "", candidates: Sequence[str] = CANDIDATES) ->
             found = url
             break
     if found:
-        async with httpx.AsyncClient(base_url=found, timeout=120.0) as client:
+        async with httpx.AsyncClient(base_url=found, timeout=120.0, trust_env=False) as client:
             yield client, f"servidor {found}"
         return
     if base_url:

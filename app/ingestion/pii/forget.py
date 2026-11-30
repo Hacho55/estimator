@@ -233,8 +233,12 @@ def _forget_locked(
                 "(--missing-ok <fuente> si esa fuente no tiene documentos)",
             )
     affected_ids = {s["source_id"] for s in report.sources}
-    # El SQL primero y confirmado: si el proceso cae después, las correspondencias siguen ahí y el reintento lo repite sin efecto.
-    report.vector_documents_removed, report.vector_chunks_removed = store.forget_vector_sources(affected_ids, dry_run=dry_run)
+    # El SQL primero y confirmado, con la marca de pendiente: si el proceso cae después, nadie reindexa estos originales y el
+    # reintento (las correspondencias siguen ahí) termina. La marca cae con la correspondencia, que es lo último que se borra.
+    pending = [(source["source_id"], row.id) for subject in subjects for row in subject.rows for source in row.sources]
+    report.vector_documents_removed, report.vector_chunks_removed = store.forget_vector_sources(
+        affected_ids, dry_run=dry_run, pending=pending,
+    )
     if store.persistent:
         # Antes que los documentos: si el proceso cae después, el reintento aún sabe a qué originales afecta.
         report.vectors_removed = sum(cache.forget_sources(affected_ids, dry_run=dry_run) for cache in _vector_caches(copies))

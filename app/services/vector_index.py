@@ -10,11 +10,19 @@ import asyncio
 import time
 from collections.abc import Callable, Sequence
 from contextlib import AbstractAsyncContextManager
+from datetime import datetime
 from typing import Any, Protocol
 
 import structlog
 
-from app.errors import DocumentAlreadyIngested, IndexIdentityMismatchError, IngestConflictError, NotInCorpusError
+from app.errors import (
+    CorpusNotRegisteredError,
+    DocumentAlreadyIngested,
+    ForgetPendingError,
+    IndexIdentityMismatchError,
+    IngestConflictError,
+    NotInCorpusError,
+)
 from app.rag.chunking.registry import build
 from app.rag.chunking.source import build_sources
 from app.rag.embedding.embedder import Embedder, EmbedMany
@@ -36,6 +44,8 @@ class VectorTransaction(Protocol):
 
     async def lock_for_ingest(self) -> None: ...
     async def find_document_id(self, source_path: str) -> int | None: ...
+    async def forget_pending(self, source_id: str) -> bool: ...
+    async def corpus_registered(self, source_name: str, ingested_at: datetime) -> bool: ...
     async def index_fingerprints(self) -> list[dict[str, Any] | None]: ...
     async def insert_document(self, source_path: str, document_type: str, metadata: dict[str, Any]) -> int | None: ...
     async def add_chunks(self, document_id: int, rows: Sequence[dict[str, Any]]) -> None: ...
@@ -98,6 +108,10 @@ class VectorIndexer:
             canonical = await asyncio.to_thread(self._read_corpus, source_path)
             if canonical is None or request.content.id != source_path or request.content != canonical:
                 raise NotInCorpusError
+            if await tx.forget_pending(canonical.metadata.source_id):
+                raise ForgetPendingError
+            if not await tx.corpus_registered(canonical.metadata.source_name, canonical.metadata.ingested_at):
+                raise CorpusNotRegisteredError
             if (existing := await tx.find_document_id(source_path)) is not None:
                 raise DocumentAlreadyIngested(existing)
             fingerprint = index_fingerprint(self._identity)

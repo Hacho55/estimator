@@ -76,7 +76,7 @@ def get_vector_searcher() -> VectorSearcher:
             "model": DuplicateDocumentResponse | ErrorResponse,
             "description": (
                 "Duplicado: `{detail: 'Document already ingested', document_id}`. "
-                "Otro conflicto: `{error: 'index_identity_mismatch' | 'ingest_conflict', detail}`."
+                "Otro conflicto: `{error: 'index_identity_mismatch' | 'ingest_conflict' | 'forget_pending' | 'corpus_not_registered', detail}`."
             ),
         },
     },

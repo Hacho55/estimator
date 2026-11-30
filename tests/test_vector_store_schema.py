@@ -123,5 +123,6 @@ def test_settings_accept_asyncpg_url():
 def test_database_settings_load_without_the_model_key(monkeypatch):
     from app.config import DatabaseSettings
 
-    monkeypatch.delenv("LITELLM_API_KEY")
-    assert DatabaseSettings(_env_file=None).DATABASE_URL.startswith("postgresql")
+    with monkeypatch.context() as patch:  # Se deshace antes del cierre de la fixture global, que carga Settings.
+        patch.delenv("LITELLM_API_KEY")
+        assert DatabaseSettings(_env_file=None).DATABASE_URL.startswith("postgresql")

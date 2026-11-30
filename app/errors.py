@@ -141,6 +141,25 @@ class IngestConflictError(ServiceError):
         super().__init__("Otra ingesta del mismo documento no llegó a guardarse; repite la petición.")
 
 
+class ForgetPendingError(ServiceError):
+    status_code = 409
+    code = "forget_pending"
+
+    def __init__(self) -> None:
+        super().__init__("Hay un olvido sin terminar sobre este original. Repite el comando de olvido antes de reindexarlo.")
+
+
+class CorpusNotRegisteredError(ServiceError):
+    status_code = 409
+    code = "corpus_not_registered"
+
+    def __init__(self) -> None:
+        super().__init__(
+            "Este registro del corpus no salió de una ingesta de esta base de datos: el olvido no alcanzaría estos vectores. "
+            "Ejecuta aquí `python -m app.ingestion.run historical_budgets` o corrige DATABASE_URL."
+        )
+
+
 class EmbeddingUnavailableError(ServiceError):
     status_code = 503
     code = "embedding_unavailable"

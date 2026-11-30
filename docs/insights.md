@@ -387,10 +387,14 @@ elemento se mantiene en dos líneas.
   de modelos en vez de impedirla, y releerla en la instantánea del ranking evita distancias de dos modelos. Cuándo no: nunca.
 - **Olvido e ingesta se coordinan en Postgres, no con un `flock`** (8). Por qué: el bloqueo de fichero no cruza bien un
   volumen montado; un advisory lock compartido/exclusivo sí. Cuándo no: un solo proceso en una sola máquina.
-- **Mide el ranking antes de culparlo** (8, medido). Por qué: 15 ms de SQL sin índice frente a 400–600 ms de embeber la
-  consulta; el índice no es lo primero. Cuándo no: corpus de cientos de miles de chunks.
-- **Un umbral de distancia no detecta lo que falta** (8, medido). Por qué: «restaurant reservations» quedó a 0,49 y un
-  videojuego en español a 0,68; el idioma pesa más que el dominio. Cuándo no: consultas y corpus en el mismo idioma, calibrado.
+- **Mide el ranking antes de culparlo** (8, medido). Por qué: con embeddings locales la búsqueda entera tarda 15–17 ms sin índice,
+  frente a 400–600 ms con el modelo remoto. Cuándo no: corpus de cientos de miles de chunks.
+- **Un umbral de distancia no separa lo que falta** (8, diez consultas). Por qué: la ajena del enunciado quedó a 0,49 y su
+  «directa», a 0,59. La misma consulta en inglés queda ≈0,1 más lejos. Cuándo no: calibrado con un golden, que aquí no hay.
+- **Prueba en un clon sin `.env` antes de subir** (8). Por qué: un test que borraba la clave pasaba en local porque `.env` la
+  reponía, y la CI cayó. Cuándo no: nunca.
+- **Un olvido a medias deja marca** (8). Por qué: entre borrar los vectores y purgar el corpus, otra ingesta los repone; la marca
+  va por correspondencia y cae con ella. Cuándo no: borrado en una sola transacción.
 - **Revisa si una regla del proyecto te aparta del enunciado** (8). Por qué: «lo nuevo va a v2» no estaba escrito así y
   movió rutas sin motivo. Cuándo no: contratos ya publicados.
 

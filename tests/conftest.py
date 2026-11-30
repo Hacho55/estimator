@@ -81,7 +81,7 @@ def fake_llm(monkeypatch):
     return {"scripts": scripts, "calls": calls}
 
 
-TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log, chunks, documents"
+TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log, chunks, documents, vector_forget_pending"
 
 
 def truncate_test_tables(session) -> None:

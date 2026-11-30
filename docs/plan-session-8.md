@@ -197,3 +197,4 @@ La regla: todo lo que el revisor comprueba se hace literal; lo nuestro va donde 
 | se olvida un sujeto | sus `documents` y `chunks` desaparecen y el informe los cuenta |
 | se revisa la migración y la búsqueda | ni índice vectorial ni filtros |
 | se borra un `document` | sus `chunks` caen por cascada |
+| el olvido falla a mitad, o el corpus es de otra base | 409 `forget_pending` / `corpus_not_registered` |

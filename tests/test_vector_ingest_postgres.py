@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import uuid
 
 import pytest
@@ -11,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.config import async_database_url, get_settings
-from app.errors import DocumentAlreadyIngested, IndexIdentityMismatchError
+from app.errors import CorpusNotRegisteredError, DocumentAlreadyIngested, IndexIdentityMismatchError
 from app.persistence.vector_store import CORPUS_LOCK_KEY, SqlVectorStore
 from app.schemas.embedding import EmbeddingIdentity
 from app.schemas.vector_search import IngestRequest
@@ -35,6 +36,25 @@ async def uid(factory):
     yield value
     async with factory() as session:  # Solo las filas de este test; los chunks caen en cascada.
         await session.execute(text("DELETE FROM documents WHERE source_path LIKE :p"), {"p": f"%test-{value}%"})
+        await session.commit()
+
+
+@pytest.fixture(autouse=True)
+async def _registered_corpus(factory):
+    """La ingesta vectorial exige un job completado del histórico en esta base; solo se borra el de este test."""
+    job_id = uuid.uuid4()
+    async with factory() as session:
+        await session.execute(
+            text(
+                "INSERT INTO ingestion_jobs (job_id, source_name, status, started_at, finished_at) "
+                "VALUES (:i, 'historical_budgets', 'completed', '2026-11-28 23:59:59+00', '2026-11-29 00:00:05+00')"
+            ),
+            {"i": job_id},
+        )
+        await session.commit()
+    yield job_id
+    async with factory() as session:
+        await session.execute(text("DELETE FROM ingestion_jobs WHERE job_id = :i"), {"i": job_id})
         await session.commit()
 
 
@@ -148,3 +168,49 @@ async def test_the_shared_corpus_lock_is_held_while_embedding_and_released_after
     release.set()
     await task
     assert await exclusive_available() is True
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "DELETE FROM ingestion_jobs WHERE job_id = :i",
+        "UPDATE ingestion_jobs SET status = 'failed' WHERE job_id = :i",
+        "UPDATE ingestion_jobs SET source_name = 'rate_cards' WHERE job_id = :i",
+        # Un job completado del histórico, pero de otra publicación: no acredita este registro.
+        "UPDATE ingestion_jobs SET started_at = '2026-11-01 00:00:00+00', finished_at = '2026-11-01 00:00:05+00' WHERE job_id = :i",
+    ],
+    ids=["sin job", "fallido", "otra fuente", "otra publicación"],
+)
+async def test_a_record_not_produced_by_this_database_is_rejected_before_the_model(factory, uid, _registered_corpus, change):
+    async with factory() as session:
+        await session.execute(text(change), {"i": _registered_corpus})
+        await session.commit()
+    doc, embedder = make_document(f"test-{uid}"), FakeEmbedder()
+    with pytest.raises(CorpusNotRegisteredError):
+        await _indexer(factory, {doc.id: doc}, embedder).ingest(_request(doc))
+    assert embedder.calls == [] and await _count(factory, doc.id) == 0
+
+
+async def test_each_chunk_keeps_the_vector_of_its_own_text(factory, uid):
+    sent: dict[str, int] = {}
+
+    class ByText(FakeEmbedder):
+        async def __call__(self, texts):
+            batch = await super().__call__(texts)
+            vectors = []
+            for position, value in enumerate(texts):
+                sent[value] = position
+                vectors.append([1.0 if i == position else 0.0 for i in range(1536)])
+            return batch.model_copy(update={"vectors": vectors})
+
+    doc = make_document(f"test-{uid}")
+    await _indexer(factory, {doc.id: doc}, ByText()).ingest(_request(doc))
+    async with factory() as session:
+        rows = (
+            await session.execute(
+                text("SELECT c.content, c.embedding::text FROM chunks c JOIN documents d ON d.id = c.document_id WHERE d.source_path = :p"),
+                {"p": doc.id},
+            )
+        ).all()
+    assert len(rows) > 2 and len(sent) > 2
+    assert all(json.loads(vector).index(1) == sent[content] for content, vector in rows)

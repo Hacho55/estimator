@@ -84,6 +84,20 @@ def test_content_outside_the_corpus_or_different_is_422_without_the_model(http, 
     assert env.embedder.calls == [] and env.store.documents == {}
 
 
+def test_an_original_with_a_pending_forget_is_not_reindexed(http, env):
+    env.store.pending.add(DOC.metadata.source_id)
+    response = http.post("/embeddings/ingest", json=_body())
+    assert response.status_code == 409 and response.json()["error"] == "forget_pending"
+    assert env.embedder.calls == [] and env.store.documents == {}
+
+
+def test_a_corpus_generated_against_another_database_is_rejected(http, env):
+    env.store.registered = False
+    response = http.post("/embeddings/ingest", json=_body())
+    assert response.status_code == 409 and response.json()["error"] == "corpus_not_registered"
+    assert env.embedder.calls == [] and env.store.documents == {}
+
+
 def test_a_failing_embedder_leaves_nothing_behind(http, env):
     env.embedder.fail = True
     with pytest.raises(RuntimeError):

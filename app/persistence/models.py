@@ -96,3 +96,13 @@ class VectorChunk(Base):
         "metadata", JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class VectorForgetPending(Base):
+    """Originales con un olvido sin terminar: no se reindexan. La fila cae al borrar la correspondencia, el último paso del olvido."""
+
+    __tablename__ = "vector_forget_pending"
+
+    source_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    mapping_id: Mapped[int] = mapped_column(Integer, ForeignKey("pseudonym_mappings.id", ondelete="CASCADE"), primary_key=True)
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

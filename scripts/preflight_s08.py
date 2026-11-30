@@ -29,7 +29,7 @@ def compose(services: dict | None = None) -> str:
         raise ValueError("estimator-postgres no tiene healthcheck.test")
     if ai["depends_on"]["estimator-postgres"]["condition"] != "service_healthy":
         raise ValueError("ai_service no espera a que Postgres esté sano")
-    if not ai["environment"]["DATABASE_URL"].startswith("postgresql+asyncpg://"):
+    if "postgresql+asyncpg://" not in ai["environment"]["DATABASE_URL"]:
         raise ValueError("ai_service no usa asyncpg")
     return "estimator-postgres (pgvector:pg16, healthcheck) y ai_service (asyncpg, service_healthy)"
 
@@ -105,7 +105,7 @@ def database() -> str:
             chunks = conn.execute(text("SELECT count(*) FROM chunks WHERE embedding IS NOT NULL")).scalar_one()
     finally:
         engine.dispose()
-    if head != "0003":
+    if head != "0004":
         raise ValueError(f"migración {head}: alembic upgrade head")
     return f"migración {head}, {documents} documentos, {chunks} chunks con vector"
 

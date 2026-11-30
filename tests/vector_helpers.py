@@ -67,17 +67,19 @@ class FakeStore:
     def __init__(self) -> None:
         self.documents: dict[str, int] = {}
         self.chunks: list[dict] = []
+        self.pending: set[str] = set()
+        self.registered = True
         self._next_id = 1
         self._lock = asyncio.Lock()
 
     @asynccontextmanager
     async def transaction(self):
-        snapshot = copy.deepcopy((self.documents, self.chunks, self._next_id))
         tx = _FakeTransaction(self)
         try:
             yield tx
         except BaseException:
-            self.documents, self.chunks, self._next_id = snapshot
+            if tx.before is not None:  # Copia tomada ya con el bloqueo: no deshace lo que confirmó otra ingesta.
+                self.documents, self.chunks, self._next_id = tx.before
             raise
         finally:
             tx.release()
@@ -90,11 +92,13 @@ class _FakeTransaction:
     def __init__(self, store: FakeStore) -> None:
         self._store = store
         self._held = False
+        self.before = None
         self.dimensions = store.dimensions
 
     async def lock_for_ingest(self) -> None:
         await self._store._lock.acquire()
         self._held = True
+        self.before = copy.deepcopy((self._store.documents, self._store.chunks, self._store._next_id))
 
     def release(self) -> None:
         if self._held:
@@ -103,6 +107,12 @@ class _FakeTransaction:
 
     async def find_document_id(self, source_path: str) -> int | None:
         return self._store.documents.get(source_path)
+
+    async def forget_pending(self, source_id):
+        return source_id in self._store.pending
+
+    async def corpus_registered(self, source_name, ingested_at):
+        return self._store.registered
 
     async def index_fingerprints(self):
         distinct: list = []

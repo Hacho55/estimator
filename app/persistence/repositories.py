@@ -85,9 +85,11 @@ class MappingStore(Protocol):
     def forget(self, ids: Iterable[int], *, subject_hmac: str, documents_affected: list[Any], operator: str) -> int:
         """Borra las correspondencias y escribe la auditoría de una vez (una transacción en SQL)."""
         ...
-    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool, pending: Iterable[tuple[str, int]] = ()) -> tuple[int, int]:
         """Borra los ``documents`` cuyo ``metadata->>'source_id'`` está entre los ids (los ``chunks`` caen en cascada).
 
+        ``pending``: pares (original, correspondencia) que, en la misma transacción, quedan como olvido sin terminar; no se
+        reindexan hasta que ``forget`` borre esa correspondencia.
         Devuelve ``(documentos, chunks)``; con ``dry_run`` cuenta sin borrar. Idempotente."""
         ...
     def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
@@ -195,7 +197,7 @@ class InMemoryMappingStore:
             }
         )
 
-    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool, pending: Iterable[tuple[str, int]] = ()) -> tuple[int, int]:
         return 0, 0  # Sin tablas vectoriales.
 
     def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
@@ -361,7 +363,7 @@ class SqlMappingStore:
             raise
         return deleted
 
-    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool, pending: Iterable[tuple[str, int]] = ()) -> tuple[int, int]:
         wanted = sorted(set(source_ids))
         if not wanted:
             return 0, 0
@@ -373,6 +375,11 @@ class SqlMappingStore:
             ).scalar_one()
             if not dry_run:
                 self._s.execute(text(f"DELETE FROM documents WHERE {where}"), {"ids": wanted})  # Los chunks caen por ON DELETE CASCADE.
+                for source_id, mapping_id in sorted(set(pending)):
+                    self._s.execute(
+                        text("INSERT INTO vector_forget_pending (source_id, mapping_id) VALUES (:s, :m) ON CONFLICT DO NOTHING"),
+                        {"s": source_id, "m": mapping_id},
+                    )
             self._s.commit()
         except Exception:
             self._s.rollback()

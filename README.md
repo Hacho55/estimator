@@ -396,6 +396,7 @@ docker compose up -d estimator-postgres            # el servicio "postgres" del 
 docker compose exec estimator-postgres psql -U estimador -d estimador -c "SELECT version();"
 docker compose run --rm ai_service alembic upgrade head      # el entrypoint ya migra antes de cada comando
 docker compose run --rm ai_service python query_examples.py  # ingesta idempotente + 10 consultas
+docker compose up -d ai_service                              # servidor en localhost:8000, para los curl
 ```
 
 `.env` necesita `LITELLM_API_KEY` (sin ella la API no arranca), `INGESTION_SERVICE_TOKEN` (32 caracteres o más) y
@@ -404,7 +405,7 @@ docker compose run --rm ai_service python query_examples.py  # ingesta idempoten
 
 ```bash
 # Ingesta de una línea del JSONL: `source_path` es el `content.id` (el `id` del documento), y `content` la línea entera.
-head -1 data/corpus/historical_budgets.jsonl | jq '{source_path: .id, document_type: "historical_budget", content: .}' |
+head -1 data/ingestion/documents/historical_budgets.jsonl | jq '{source_path: .id, document_type: "historical_budget", content: .}' |
   curl -s localhost:8000/embeddings/ingest -H "Authorization: Bearer $INGESTION_SERVICE_TOKEN" -H "Content-Type: application/json" -d @-
 # Búsqueda; con AUTH_MODE=jwt añade -H "Authorization: Bearer <JWT del backend de negocio>"
 curl -s localhost:8000/search -H "Content-Type: application/json" -d '{"query": "app móvil de citas", "k": 5}'
@@ -428,8 +429,8 @@ tres ordenan igual (lo comprueba `tests/test_embeddings.py`). Coseno es la conve
 usará el índice HNSW del directo (`vector_cosine_ops`): si operador e índice no coinciden, Postgres ignora el índice sin avisar.
 
 **Por qué todavía no hay índice vectorial.** El sequential scan es la línea base con la que el directo medirá HNSW. Con 1.214
-chunks, el ranking tarda unos 15 ms en SQL (`EXPLAIN ANALYZE`, Seq Scan + top-N heapsort): casi todo `search_time_ms`
-(400–600 ms) es embeber la consulta.
+chunks, el ranking tarda unos 15 ms en SQL (`EXPLAIN ANALYZE`, Seq Scan + top-N heapsort): y con embeddings
+locales la búsqueda entera, 15–17 ms: casi todo `search_time_ms` (400–600 ms) es embeber la consulta.
 
 **Dónde nos apartamos del enunciado, y por qué.** `content` tiene que ser el registro del corpus limpio y seudonimizado que
 indica `source_path` (otro → 422 `not_in_corpus`): no se indexa nada que no haya pasado la ingesta de la sesión 6.
