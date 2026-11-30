@@ -32,6 +32,7 @@ analizador de Presidio de `guardrails` más regex y reconocedores de dominio (`C
 | se ejecuta con `--dry-run` | no cambia nada ni audita | `tests/test_forget.py::test_dry_run_changes_nothing` |
 | el sujeto no existe | no pasa nada | `tests/test_forget.py::test_unknown_subject_is_a_noop` |
 | se olvida por email | se encuentra con otra capitalización | `tests/test_forget.py::test_forget_by_email_variant` |
+| se olvida con el almacén vectorial | el orden es bloqueo, SQL, JSONL y correspondencias, y es reintentable | `tests/test_vector_forget.py::test_a_crash_between_the_sql_delete_and_the_jsonl_purge_is_finished_by_repeating` |
 | se usa el CLI | imprime el informe sin nombres | `tests/test_forget.py::test_cli_in_memory_prints_report_without_names` |
 | Postgres tras `alembic upgrade head` | el olvido de punta a punta funciona igual | `tests/test_forget.py::test_forget_end_to_end_postgres` |
 | la fuente tiene PII | también se seudonimizan el título, la sección y cada cadena de `metadata.extra` (listas y diccionarios anidados); formato, hora, versión y cifras no se tocan | `tests/test_ingestion_hardening.py::test_metadata_extra_title_and_section_are_pseudonymized_recursively` |

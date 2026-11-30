@@ -16,7 +16,14 @@ from app.persistence.vector_store import SqlVectorStore
 from app.routers.ingestion import require_service_token
 from app.schemas.embedding import EmbeddingBatch, EmbeddingIdentity
 from app.schemas.estimation import ErrorResponse
-from app.schemas.vector_search import DuplicateDocumentResponse, IngestRequest, IngestResponse, SearchRequest, SearchResponse
+from app.schemas.vector_search import (
+    DuplicateDocumentResponse,
+    IngestRequest,
+    IngestResponse,
+    SearchRequest,
+    SearchResponse,
+    ServiceTokenErrorResponse,
+)
 from app.security.caller import get_caller
 from app.services import llm_client
 from app.services.vector_index import VectorIndexer
@@ -56,9 +63,15 @@ def get_vector_searcher() -> VectorSearcher:
     operation_id="ingest_embeddings",
     response_model=IngestResponse,
     responses={
-        401: {"model": ErrorResponse, "description": "`unauthorized`: falta el token de servicio o no es válido."},
+        401: {"model": ServiceTokenErrorResponse, "description": "`unauthorized`: falta el token de servicio o no es válido."},
         422: {"model": ErrorResponse, "description": "`validation_error` o `not_in_corpus`."},
-        503: {"model": ErrorResponse, "description": "`ingestion_disabled` (sin token de servicio configurado) o `embedding_unavailable`."},
+        503: {
+            "model": ServiceTokenErrorResponse | ErrorResponse,
+            "description": (
+                "`{error: 'ingestion_disabled'}` (sin token de servicio configurado) "
+                "o `ErrorResponse` con `embedding_unavailable` (sin clave del modelo)."
+            ),
+        },
         409: {
             "model": DuplicateDocumentResponse | ErrorResponse,
             "description": (

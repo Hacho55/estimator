@@ -33,6 +33,12 @@ class DuplicateDocumentResponse(_Strict):
     document_id: int
 
 
+class ServiceTokenErrorResponse(BaseModel):
+    """401/503 del token de servicio: ``{"error": "unauthorized" | "ingestion_disabled"}``, sin ``detail``."""
+
+    error: Literal["unauthorized", "ingestion_disabled"]
+
+
 class SearchRequest(_Strict):
     query: str = Field(max_length=2000)
     k: int = Field(default=5, strict=True, ge=1, le=50)

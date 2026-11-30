@@ -14,7 +14,7 @@ from app.persistence.models import VECTOR_DIMENSIONS, VectorChunk, VectorDocumen
 from app.schemas.vector_search import SearchResult
 
 # Bloqueos consultivos de Postgres (a nivel de transacción, entre procesos). Fijos: son parte del protocolo.
-# La ingesta toma el primero compartido; el olvido (F4) lo tomará exclusivo y esperará a las ingestas en curso.
+# La ingesta toma el primero compartido; el olvido lo toma exclusivo (``SqlMappingStore.exclusive_corpus_lock``) y espera a las ingestas en curso.
 CORPUS_LOCK_KEY = 8_100_000_000_000_001
 # Serializa la comprobación de la huella y el insert: dos primeras ingestas con huellas distintas no pasan las dos.
 INDEX_LOCK_KEY = 8_100_000_000_000_002

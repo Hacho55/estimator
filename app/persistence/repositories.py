@@ -8,17 +8,23 @@ from __future__ import annotations
 
 import threading
 import uuid
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
+from contextlib import AbstractContextManager, contextmanager, nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from typing import Any, Protocol
 
-from sqlalchemy import delete, select, update
+import structlog
+from sqlalchemy import create_engine, delete, select, text, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+from sqlalchemy.pool import NullPool
 
 from app.persistence.models import PSEUDONYM_UNIQUE, ForgetAuditLog, IngestionJob, PseudonymMapping
+from app.persistence.vector_store import CORPUS_LOCK_KEY
+
+log = structlog.get_logger(__name__)
 
 
 @dataclass(frozen=True)
@@ -78,6 +84,14 @@ class MappingStore(Protocol):
     def log_forget(self, *, subject_hmac: str, mappings_deleted: int, documents_affected: list[Any], operator: str) -> None: ...
     def forget(self, ids: Iterable[int], *, subject_hmac: str, documents_affected: list[Any], operator: str) -> int:
         """Borra las correspondencias y escribe la auditoría de una vez (una transacción en SQL)."""
+        ...
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+        """Borra los ``documents`` cuyo ``metadata->>'source_id'`` está entre los ids (los ``chunks`` caen en cascada).
+
+        Devuelve ``(documentos, chunks)``; con ``dry_run`` cuenta sin borrar. Idempotente."""
+        ...
+    def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
+        """Bloqueo exclusivo del corpus (el mismo que toma compartido la ingesta vectorial): espera a las ingestas en curso."""
         ...
 
 
@@ -180,6 +194,12 @@ class InMemoryMappingStore:
                 "operator": operator,
             }
         )
+
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+        return 0, 0  # Sin tablas vectoriales.
+
+    def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
+        return nullcontext()
 
     def forget(self, ids: Iterable[int], *, subject_hmac: str, documents_affected: list[Any], operator: str) -> int:
         with self._lock:
@@ -340,3 +360,43 @@ class SqlMappingStore:
             self._s.rollback()
             raise
         return deleted
+
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+        wanted = sorted(set(source_ids))
+        if not wanted:
+            return 0, 0
+        try:
+            where = "metadata->>'source_id' = ANY(:ids)"
+            documents = self._s.execute(text(f"SELECT count(*) FROM documents WHERE {where}"), {"ids": wanted}).scalar_one()
+            chunks = self._s.execute(
+                text(f"SELECT count(*) FROM chunks WHERE document_id IN (SELECT id FROM documents WHERE {where})"), {"ids": wanted}
+            ).scalar_one()
+            if not dry_run:
+                self._s.execute(text(f"DELETE FROM documents WHERE {where}"), {"ids": wanted})  # Los chunks caen por ON DELETE CASCADE.
+            self._s.commit()
+        except Exception:
+            self._s.rollback()
+            raise
+        return int(documents), int(chunks)
+
+    @contextmanager
+    def exclusive_corpus_lock(self) -> Iterator[None]:
+        """Bloqueo de sesión en una conexión física propia, fuera del pool: espera a las ingestas (compartido).
+
+        Cerrar la conexión libera el bloqueo aunque el ``unlock`` falle, y nunca vuelve al pool con él tomado."""
+        engine = create_engine(self._s.get_bind().engine.url, poolclass=NullPool)
+        conn = engine.connect()
+        try:
+            conn.execute(text("SELECT pg_advisory_lock(:k)"), {"k": CORPUS_LOCK_KEY})
+            conn.commit()  # Cierra la transacción; el bloqueo de sesión sigue en la conexión.
+            yield
+        finally:
+            try:
+                conn.rollback()
+                conn.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": CORPUS_LOCK_KEY})
+                conn.commit()
+            except Exception:  # noqa: BLE001
+                log.warning("corpus_unlock_failed")  # Cerrar la conexión lo libera igualmente.
+            finally:
+                conn.close()
+                engine.dispose()

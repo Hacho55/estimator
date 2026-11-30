@@ -39,7 +39,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name", action="append", required=True, help="variante del nombre (repetible)")
     parser.add_argument("--operator", required=True, help="quién ejecuta el olvido (auditoría)")
     parser.add_argument("--documents", help="otra copia JSONL que purgar (fichero o carpeta), además de INGESTION_DOCUMENTS_DIR")
-    parser.add_argument("--no-documents", action="store_true", help="olvidar solo la tabla, sin tocar documentos (explícito)")
+    parser.add_argument(
+        "--no-documents", action="store_true",
+        help="olvidar correspondencias y vectores, sin tocar los JSONL (explícito). Límite: el corpus conserva los documentos "
+        "y una ingesta posterior podría reindexarlos",
+    )
     parser.add_argument("--missing-ok", action="append", default=[], metavar="FUENTE", help="fuente sin instantánea a propósito (repetible)")
     parser.add_argument("--dry-run", action="store_true", help="solo informa, no borra ni audita")
     parser.add_argument("--in-memory", action="store_true", help="tabla en memoria (demo)")

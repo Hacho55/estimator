@@ -1,0 +1,157 @@
+"""El olvido llega a ``documents``/``chunks``: orden de las operaciones, vista previa y reintento (sin BBDD)."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+import pytest
+
+import app.ingestion.pii.forget as forget_module
+from app.config import get_settings
+from app.ingestion.pii import Pseudonymizer, forget_subject, opaque_id, value_hmac
+from app.persistence.repositories import InMemoryMappingStore
+from app.rag.embedding.cache import VectorCache
+from tests.test_forget import NAME, SALT, _analyzer
+
+
+class RecordingStore(InMemoryMappingStore):
+    """Tabla persistente falsa que anota el orden de las operaciones y simula las filas vectoriales por ``source_id``."""
+
+    persistent = True
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.events: list[str] = []
+        self.vector_rows: dict[str, int] = {}  # source_id -> chunks (un documento por fuente)
+
+    @contextmanager
+    def exclusive_corpus_lock(self) -> Iterator[None]:
+        self.events.append("lock")
+        try:
+            yield
+        finally:
+            self.events.append("unlock")
+
+    def find_by_hmacs(self, hmacs):
+        self.events.append("find")
+        return super().find_by_hmacs(hmacs)
+
+    def forget_vector_sources(self, source_ids: Iterable[str], *, dry_run: bool) -> tuple[int, int]:
+        hit = [s for s in set(source_ids) if s in self.vector_rows]
+        counts = (len(hit), sum(self.vector_rows[s] for s in hit))
+        self.events.append(f"vectors:{'dry' if dry_run else 'delete'}")
+        if not dry_run:
+            for s in hit:
+                del self.vector_rows[s]
+        return counts
+
+    def forget(self, ids, **kwargs):
+        self.events.append("mappings")
+        return super().forget(ids, **kwargs)
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    """Una persona en dos fuentes, instantáneas canónicas por fuente y filas vectoriales de ambos originales."""
+    monkeypatch.setenv("INGESTION_DOCUMENTS_DIR", str(tmp_path / "documents"))
+    get_settings.cache_clear()
+    store = RecordingStore()
+    p = Pseudonymizer(store, salt=SALT, analyzer=_analyzer)
+    folder = tmp_path / "documents"
+    folder.mkdir()
+    ids = {}
+    for i, source in enumerate(("actas", "presupuestos")):
+        sid = opaque_id(source, f"x-{i}", salt=SALT)
+        ids[source] = sid
+        out = p.apply(f"Contacto {NAME}.", source_name=source, source_id=sid)
+        doc = {"id": f"doc-{i}", "content": out.text, "metadata": {"source_id": sid, "source_name": source}}
+        (folder / f"{source}.jsonl").write_text(json.dumps(doc, ensure_ascii=False) + "\n", encoding="utf-8")
+        store.vector_rows[sid] = 3
+    store.vector_rows["otro-original"] = 2
+    store.events.clear()
+    yield store, folder, ids
+    get_settings.cache_clear()
+
+
+def _jsonl_docs(folder: Path) -> int:
+    return sum(len([line for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]) for f in folder.glob("*.jsonl"))
+
+
+def test_a_real_forget_takes_the_lock_first_then_deletes_vectors_then_documents_then_mappings(world, monkeypatch) -> None:
+    store, folder, _ = world
+    purged_after: list[list[str]] = []
+    real = forget_module._purge_documents
+
+    def spy(path, subjects, *, dry_run):
+        purged_after.append(list(store.events))
+        return real(path, subjects, dry_run=dry_run)
+
+    monkeypatch.setattr(forget_module, "_purge_documents", spy)
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert store.events[0] == "lock" and store.events[-1] == "unlock"
+    assert store.events.index("find") < store.events.index("vectors:delete") < store.events.index("mappings")
+    assert purged_after and all("vectors:delete" in seen and "mappings" not in seen for seen in purged_after)
+    assert (report.vector_documents_removed, report.vector_chunks_removed) == (2, 6)
+    assert store.vector_rows == {"otro-original": 2} and _jsonl_docs(folder) == 0 and report.mappings_deleted == 1
+
+
+def test_dry_run_counts_vectors_but_neither_locks_nor_deletes(world) -> None:
+    store, folder, ids = world
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT, dry_run=True)
+    assert "lock" not in store.events and "vectors:delete" not in store.events and "mappings" not in store.events
+    assert (report.vector_documents_removed, report.vector_chunks_removed) == (2, 6)
+    assert set(ids.values()) <= set(store.vector_rows) and _jsonl_docs(folder) == 2
+
+
+def test_no_documents_also_deletes_vectors_under_the_lock(world) -> None:
+    store, folder, _ = world
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT, skip_documents=True)
+    assert store.events[0] == "lock" and store.events[-1] == "unlock"
+    assert store.events.index("find") < store.events.index("vectors:delete") < store.events.index("mappings")
+    assert report.vector_documents_removed == 2 and store.vector_rows == {"otro-original": 2}
+    assert _jsonl_docs(folder) == 2  # --no-documents no toca los JSONL.
+
+
+def test_a_crash_between_the_sql_delete_and_the_jsonl_purge_is_finished_by_repeating(world, monkeypatch) -> None:
+    store, folder, _ = world
+    real = forget_module._purge_documents
+    monkeypatch.setattr(forget_module, "_purge_documents", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("cae el proceso")))
+    with pytest.raises(RuntimeError):
+        forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert store.vector_rows == {"otro-original": 2} and _jsonl_docs(folder) == 2  # SQL hecho, JSONL y correspondencias no.
+    assert store.events[-1] == "unlock"  # El bloqueo se suelta aunque el proceso falle.
+    assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)])
+    monkeypatch.setattr(forget_module, "_purge_documents", real)
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert report.vector_documents_removed == 0 and report.vector_chunks_removed == 0  # Idempotente.
+    assert _jsonl_docs(folder) == 0 and report.mappings_deleted == 1
+    assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)]) == []
+
+
+def test_the_first_cache_sweep_happens_after_the_sql_delete(world, monkeypatch) -> None:
+    store, _, _ = world
+    real = VectorCache.forget_sources
+
+    def spy(self, source_ids, *, dry_run=False):
+        store.events.append("cache")
+        return real(self, source_ids, dry_run=dry_run)
+
+    monkeypatch.setattr(VectorCache, "forget_sources", spy)
+    forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert "cache" in store.events and store.events.index("vectors:delete") < store.events.index("cache") < store.events.index("mappings")
+
+
+def test_a_failing_cache_sweep_leaves_the_sql_deleted_and_the_mappings_to_retry(world, monkeypatch) -> None:
+    store, folder, _ = world
+    real = VectorCache.forget_sources
+    monkeypatch.setattr(VectorCache, "forget_sources", lambda *a, **k: (_ for _ in ()).throw(OSError("disco")))
+    with pytest.raises(OSError):
+        forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert store.vector_rows == {"otro-original": 2} and store.events[-1] == "unlock" and "mappings" not in store.events
+    assert store.find_by_hmacs([value_hmac("PERSON", NAME, salt=SALT)]) and _jsonl_docs(folder) == 2
+    monkeypatch.setattr(VectorCache, "forget_sources", real)
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert report.mappings_deleted == 1 and _jsonl_docs(folder) == 0

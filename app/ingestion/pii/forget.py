@@ -45,6 +45,8 @@ class ForgetReport:
     mappings_deleted: int = 0
     sources: list[dict[str, str]] = field(default_factory=list)
     documents_removed: list[str] = field(default_factory=list)
+    vector_documents_removed: int = 0  # De ``documents`` (almacén vectorial); con ``dry_run``, los que se borrarían.
+    vector_chunks_removed: int = 0  # Sus ``chunks``, en cascada.
     vectors_removed: int = 0  # De la caché de embeddings: dato derivado de los originales afectados.
     missing_sources: list[str] = field(default_factory=list)  # Fuentes afectadas sin instantánea en las rutas revisadas.
 
@@ -152,9 +154,13 @@ def forget_subject(
     borrar la correspondencia dejaría documentos que ya nadie podría localizar. Excepciones explícitas: ``skip_documents=True``
     y ``missing_ok`` (fuentes que se sabe que no tienen instantánea, p. ej. una ingesta que nunca llegó a publicar).
 
-    Todo ocurre bajo ``corpus_lock``, el mismo que toma la ingesta. Orden (reintentable): 1) reescribir los documentos;
-    2) por sujeto, borrar las correspondencias y auditar en una sola transacción. Si el proceso cae entre 1 y 2,
-    repetir el comando termina el trabajo: las correspondencias siguen ahí y el borrado es idempotente.
+    Todo ocurre bajo ``corpus_lock`` (el de ficheros que toma la ingesta) y, en un olvido real persistente, bajo el
+    bloqueo exclusivo de Postgres (``store.exclusive_corpus_lock``), tomado antes de leer nada: espera a las ingestas
+    vectoriales en curso y las que llegan después ya ven el JSONL purgado. Orden (reintentable): 1) borrar de
+    ``documents``/``chunks`` los originales afectados (y confirmar); 2) cachés de vectores y reescritura de los
+    documentos; 3) por sujeto, borrar las correspondencias y auditar en una sola transacción. Si el proceso cae
+    entre 1 y 3, repetir el comando termina el trabajo: las correspondencias siguen ahí y el borrado es idempotente.
+    No se informa éxito antes de terminar todo.
     """
     canonical = Path(get_settings().INGESTION_DOCUMENTS_DIR).resolve()
     if documents_dir is None:
@@ -166,6 +172,19 @@ def forget_subject(
     resolved = [p.resolve() for p in given]
     primary = canonical if store.persistent or not resolved else resolved[0]
     copies = [p for p in dict.fromkeys(resolved) if p != primary]
+    # Antes de leer correspondencias o documentos: así espera a las ingestas vectoriales en curso (solo un olvido real).
+    exclusive = store.exclusive_corpus_lock() if store.persistent and not dry_run else nullcontext()
+    with exclusive:
+        return _forget_documents(
+            names, store=store, skip_documents=skip_documents, operator=operator,
+            dry_run=dry_run, salt=salt, pseudonymizer=pseudonymizer, missing_ok=missing_ok, canonical=canonical, primary=primary, copies=copies,
+        )
+
+
+def _forget_documents(
+    names: list[str], *, store: MappingStore, skip_documents: bool, operator: str, dry_run: bool,
+    salt: str | None, pseudonymizer: Pseudonymizer | None, missing_ok: Iterable[str], canonical: Path, primary: Path, copies: list[Path],
+) -> ForgetReport:
     if skip_documents:  # Sin leer documentos, pero sin colarse entre el registro y la publicación de una ingesta.
         held = corpus_lock(canonical) if store.persistent and canonical.parent.is_dir() and not dry_run else nullcontext()
         with held:
@@ -214,6 +233,8 @@ def _forget_locked(
                 "(--missing-ok <fuente> si esa fuente no tiene documentos)",
             )
     affected_ids = {s["source_id"] for s in report.sources}
+    # El SQL primero y confirmado: si el proceso cae después, las correspondencias siguen ahí y el reintento lo repite sin efecto.
+    report.vector_documents_removed, report.vector_chunks_removed = store.forget_vector_sources(affected_ids, dry_run=dry_run)
     if store.persistent:
         # Antes que los documentos: si el proceso cae después, el reintento aún sabe a qué originales afecta.
         report.vectors_removed = sum(cache.forget_sources(affected_ids, dry_run=dry_run) for cache in _vector_caches(copies))

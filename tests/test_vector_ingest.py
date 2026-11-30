@@ -118,6 +118,24 @@ def test_without_a_configured_token_it_is_503_and_the_corpus_is_not_read(env, mo
     assert env.reads == [] and env.embedder.calls == []
 
 
+def test_the_service_token_errors_have_the_real_bodies_and_are_in_openapi(env, monkeypatch):
+    with TestClient(app) as anonymous:
+        unauthorized = anonymous.post("/embeddings/ingest", json=_body())
+    assert unauthorized.status_code == 401 and unauthorized.json() == {"error": "unauthorized"}
+    monkeypatch.setenv("INGESTION_SERVICE_TOKEN", "")
+    get_settings.cache_clear()
+    with TestClient(app) as client:
+        disabled = client.post("/embeddings/ingest", json=_body(), headers={"Authorization": f"Bearer {TOKEN}"})
+    assert disabled.status_code == 503 and disabled.json() == {"error": "ingestion_disabled"}
+    responses = app.openapi()["paths"]["/embeddings/ingest"]["post"]["responses"]
+    plain_401 = str(responses["401"]).replace("ServiceTokenErrorResponse", "")
+    assert "ServiceTokenErrorResponse" in str(responses["401"]) and "ErrorResponse" not in plain_401
+    assert "ServiceTokenErrorResponse" in str(responses["503"]) and "ingestion_disabled" in responses["503"]["description"]
+    assert "embedding_unavailable" in responses["503"]["description"]
+    schemas = app.openapi()["components"]["schemas"]
+    assert list(schemas["ServiceTokenErrorResponse"]["properties"]) == ["error"]
+
+
 def test_another_document_type_is_a_validation_error(http, env):
     response = http.post("/embeddings/ingest", json=_body(document_type="meeting"))
     assert response.status_code == 422 and response.json()["error"] == "validation_error"
