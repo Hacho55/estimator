@@ -32,6 +32,14 @@ Clon limpio y volumen nuevo (sin `.env` propio): el comando de la entrega genera
 duplicados. `eval_retrieval`: licitaciones, 0 puntos de diferencia; clases, no comparable con la línea base porque el material local
 cambió después de fijarla, con las mismas cifras que `main`.
 
+## Dónde nos apartamos del enunciado
+
+`content` tiene que ser el registro del corpus limpio y seudonimizado que
+indica `source_path` (otro → 422 `not_in_corpus`): no se indexa nada que no haya pasado la ingesta de la sesión 6.
+`ix_documents_source_path` es único, para que dos ingestas iguales a la vez den 409 y no dupliquen. Se guardan dos unidades,
+`project` y `budget_component` (ADR 0009). La ingesta pide el token de servicio. Alembic se queda síncrono (`psycopg`): las
+migraciones no ganan nada con `alembic init -t async`; la app usa `asyncpg`. El servicio se llama `estimator-postgres`.
+
 ## Límites aceptados
 
 - **Sin `LITELLM_API_KEY` la API no arranca**; las migraciones sí. Con la clave vacía, solo falla (503) lo que embebe.
@@ -57,4 +65,28 @@ cambió después de fijarla, con las mismas cifras que `main`.
 uv run python scripts/preflight_s08.py
 docker compose run --rm ai_service python query_examples.py
 uv run pytest -m postgres
+```
+
+Con Docker, de principio a fin, y una ingesta y una búsqueda a mano:
+
+```bash
+docker compose up -d estimator-postgres            # el servicio "postgres" del enunciado
+docker compose exec estimator-postgres psql -U estimador -d estimador -c "SELECT version();"
+docker compose run --rm ai_service alembic upgrade head      # el entrypoint ya migra antes de cada comando
+docker compose run --rm ai_service python query_examples.py  # ingesta idempotente + 10 consultas
+docker compose up -d ai_service                              # servidor en localhost:8000, para los curl
+```
+
+`.env` necesita `LITELLM_API_KEY` (sin ella la API no arranca), `INGESTION_SERVICE_TOKEN` (32 caracteres o más) y
+`AUTH_MODE=off`; si falta el corpus limpio, el script lo genera y entonces hace falta `PSEUDONYM_HASH_SALT`. Salida real:
+[output_examples.txt](../output_examples.txt) (127 presupuestos, 1.214 chunks).
+
+```bash
+# El token vive en .env; esta terminal no lo tiene hasta exportarlo.
+export INGESTION_SERVICE_TOKEN="$(grep '^INGESTION_SERVICE_TOKEN=' .env | tail -1 | cut -d= -f2-)"
+# Ingesta de una línea del JSONL: `source_path` es el `content.id` (el `id` del documento), y `content` la línea entera.
+head -1 data/ingestion/documents/historical_budgets.jsonl | jq '{source_path: .id, document_type: "historical_budget", content: .}' |
+  curl -s localhost:8000/embeddings/ingest -H "Authorization: Bearer $INGESTION_SERVICE_TOKEN" -H "Content-Type: application/json" -d @-
+# Búsqueda; con AUTH_MODE=jwt añade -H "Authorization: Bearer <JWT del backend de negocio>"
+curl -s localhost:8000/search -H "Content-Type: application/json" -d '{"query": "app móvil de citas", "k": 5}'
 ```
