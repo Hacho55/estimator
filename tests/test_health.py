@@ -31,7 +31,6 @@ def test_local_front_origin_can_call_the_api(client, path):
 
 EXPECTED_ROUTES = {
     ("GET", "/health"),
-    ("GET", "/context"),
     ("POST", "/estimate"),
     ("POST", "/estimate/stream"),
     ("POST", "/estimate/preview"),
@@ -68,6 +67,7 @@ RETIRED_ROUTES = [
     ("POST", "/api/v2/conversations"),
     ("GET", "/api/v2/prompts"),
     ("GET", "/api/v1/context"),
+    ("GET", "/context"),
     ("POST", "/api/v2/ingestion/runs"),
     ("GET", "/api/v2/ingestion/jobs/x"),
 ]

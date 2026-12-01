@@ -1,4 +1,4 @@
-"""Backend de negocio: JWT del usuario con su tier y la API interna de proyectos similares."""
+"""Backend de negocio: JWT del usuario con su tier y la API interna solo con el token de servicio."""
 
 from __future__ import annotations
 
@@ -73,28 +73,11 @@ def test_unknown_user_and_unknown_tier_are_rejected(backend) -> None:
     assert bad.status_code == 422
 
 
-def test_similar_projects_requires_the_internal_token(backend) -> None:
-    body = {"technologies": ["React"], "scope_summary": "CRM con contactos"}
-    assert backend.post("/api/internal/similar_projects", json=body).status_code == 401
+def test_internal_api_requires_the_service_token(backend) -> None:
+    assert backend.get("/api/internal/budgets").status_code == 401
     user_token = _login(backend, "u-dev")["token"]  # Un token de usuario no vale para la API interna.
-    assert (
-        backend.post("/api/internal/similar_projects", json=body, headers={"Authorization": f"Bearer {user_token}"}).status_code
-        == 401
-    )
-
-
-def test_similar_projects_ranks_and_hides_internal_fields(backend) -> None:
-    response = backend.post(
-        "/api/internal/similar_projects",
-        json={"technologies": ["Next.js", "Stripe"], "scope_summary": "reservas con pagos en línea y panel", "team_size": 2},
-        headers={"Authorization": f"Bearer {INTERNAL}"},
-    )
-    projects = response.json()["projects"]
-    assert projects[0]["project_id"] == "p-102"
-    assert {"deviation_pct", "actual_hours", "materialized_risks"} <= set(projects[0])
-    assert "client_name" not in projects[0] and "margin_pct" not in projects[0]
-    assert all(project["project_id"] != "p-109" for project in projects)  # Cancelados no cuentan.
-    assert len(projects) <= 5
+    assert backend.get("/api/internal/budgets", headers={"Authorization": f"Bearer {user_token}"}).status_code == 401
+    assert backend.get("/api/internal/budgets", headers={"Authorization": f"Bearer {INTERNAL}"}).status_code == 200
 
 
 def test_the_estimator_never_imports_the_business_backend() -> None:

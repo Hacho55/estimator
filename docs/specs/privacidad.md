@@ -1,6 +1,6 @@
 # Privacidad: detección de PII
 
-Motor único para la entrada, la salida, los adjuntos, las herramientas y las trazas
+Motor único para la entrada, la salida, los adjuntos y las trazas
 (`app/privacy/detector.py`). Plan de la sesión 6, §5.2.
 
 | Cuando… | Entonces… | Test |

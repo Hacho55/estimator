@@ -56,6 +56,12 @@ _ERRORS = {
     operation_id="create_session",
     response_model=SessionCreated,
     responses={401: {"model": ErrorResponse}, 404: {"model": ErrorResponse}},
+    summary="Crear una sesión (gratis)",
+    description=(
+        "Devuelve el `session_id` que usan los turnos. El cuerpo es opcional: `previous_session_id` archiva una sesión "
+        "anterior y, con `inherit_memory: true`, la nueva empieza con sus hechos del proyecto pero sin su conversación. "
+        "Con `AUTH_MODE=jwt`, solo quien la crea puede usarla."
+    ),
 )
 async def create_session(
     request: SessionCreateRequest | None = Body(default=None),
@@ -90,6 +96,13 @@ async def create_session(
     operation_id="get_session",
     response_model=SessionState,
     responses={401: {"model": ErrorResponse}, 404: {"model": ErrorResponse}},
+    summary="Ver una sesión (gratis)",
+    description=(
+        "Estado de la sesión: número de turnos, perfil, si está activa o archivada, la memoria del proyecto "
+        "(`project_metadata`: tecnologías, equipo, alcance, restricciones, opciones descartadas) y el registro de cada "
+        "cambio de memoria con la frase que lo justifica (`memory_log`). No devuelve el texto de la conversación. "
+        "404 si no existe o es de otro usuario."
+    ),
 )
 async def get_session(session_id: str, caller: CallerContext = Depends(get_caller)) -> SessionState:
     """Estado auditable: memoria, registro de cambios y ciclo de vida. Sin el texto del historial."""
@@ -115,13 +128,34 @@ async def get_session(session_id: str, caller: CallerContext = Depends(get_calle
     operation_id="estimate_session",
     response_model=SessionEstimateResponse,
     responses=_ERRORS,
+    summary="Un turno de conversación (pago)",
+    description=(
+        "Formulario multipart. En el primer turno, `transcript` es la reunión; después, lo que quieras cambiar o "
+        "preguntar («quita React», «¿qué equipo hace falta?»). `project_type` y `detail_level` son opcionales y se "
+        "recuerdan entre turnos. `attachments` admite PDF o Word.\n\n"
+        "En la respuesta, `kind` dice qué hizo: `estimation` (primera estimación), `estimation_update` (reestimó) o "
+        "`answer` (solo contestó, en `message`). `estimation` es la vista del perfil, `memory_changes` los hechos que "
+        "cambiaron y, en `pm` y `executive`, `review` la revisión de un segundo modelo. El perfil sale del token "
+        "(o de `DEFAULT_TIER` con `AUTH_MODE=off`), nunca del formulario. 409 si la sesión está archivada."
+    ),
 )
 async def estimate_session(
     session_id: str,
-    transcript: str = Form(),
-    project_type: str | None = Form(default=None),
-    detail_level: str | None = Form(default=None),
-    attachments: list[UploadFile] | None = File(default=None),
+    transcript: str = Form(
+        description="Primer turno: la transcripción de la reunión. Después: lo que quieras cambiar o preguntar.",
+    ),
+    project_type: str | None = Form(
+        default=None,
+        description="Tipo de proyecto: `mobile_app`, `web_saas`, `internal_tool` o `data_pipeline`. Se recuerda entre turnos.",
+    ),
+    detail_level: str | None = Form(
+        default=None,
+        description="Detalle del desglose: `summary`, `medium` o `detailed`. Se recuerda entre turnos.",
+    ),
+    attachments: list[UploadFile] | None = File(
+        default=None,
+        description="Documentos del proyecto en PDF o Word (opcional). Su texto se añade al turno.",
+    ),
     caller: CallerContext = Depends(get_caller),
 ) -> SessionEstimateResponse:
     """Un turno de sesión. El perfil (tier) sale del token del llamante, nunca del formulario."""
@@ -329,7 +363,6 @@ def _response(
             for item in attachments
         ],
         review=result.review,
-        tools=result.tools,
         model=result.model,
         provider=result.provider,
         prompt_version=result.prompt_version,
@@ -374,7 +407,6 @@ def _observe(
         cached_tokens=response.usage.cached_tokens,
         estimate_ms=result.latency_ms,
         extractor_ms=extraction.latency_ms,
-        tools_used=[item["tool"] for item in result.tools],
         review_decision=str(review.decision) if review else None,
         actor_calls=0 if result.cache_hit else (review.actor_calls if review else 1),
         actor_input_tokens=getattr(result.token_budget, "total_input", None),

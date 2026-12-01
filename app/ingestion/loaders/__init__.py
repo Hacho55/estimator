@@ -9,7 +9,7 @@ from app.schemas.ingestion import CatalogSource
 
 
 def loader_for(source: CatalogSource) -> Loader:
-    """Loader según el tipo de fuente del catálogo. ``python_module`` y ``runtime`` no se ingieren."""
+    """Loader según el tipo de fuente del catálogo. ``runtime`` no se ingiere."""
     if source.kind == "filesystem":
         return FilesystemLoader()
     if source.kind == "http":

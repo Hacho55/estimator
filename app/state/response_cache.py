@@ -39,7 +39,7 @@ def cache_key(
     dynamic: dict | None = None,
 ) -> str:
     payload = {
-        # Memoria, adjuntos, herramientas y crítico cambian la respuesta: forman parte de la clave.
+        # Memoria, adjuntos y crítico cambian la respuesta: forman parte de la clave.
         "dynamic": dynamic or {},
         "transcription": transcription,
         "model": model,

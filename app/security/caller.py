@@ -51,7 +51,12 @@ def caller_from_token(token: str) -> CallerContext:
     return CallerContext(user_id=str(payload["sub"]), tier=tier)
 
 
-def get_caller(authorization: str | None = Header(default=None)) -> CallerContext:
+def get_caller(
+    authorization: str | None = Header(
+        default=None,
+        description="`Bearer <JWT>` emitido por el backend de negocio. Solo con `AUTH_MODE=jwt`; con `AUTH_MODE=off` se ignora.",
+    ),
+) -> CallerContext:
     """Dependencia de FastAPI: quién llama y con qué perfil."""
     settings = get_settings()
     if settings.AUTH_MODE == "off":

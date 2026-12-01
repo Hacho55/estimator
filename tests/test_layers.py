@@ -34,20 +34,19 @@ ALLOWED: dict[str, set[str]] = {
     "tokens": {"schemas"},
     "tiers": {"schemas"},
     "prompts": {"config", "schemas", "errors"},
-    "context": {"config", "domain", "schemas", "tokens"},
+    "context": {"domain", "schemas"},
     # Piezas: no se conocen entre sí.
     "attachments": {"config", "errors", "schemas", "observability"},
     "security": {"config", "errors", "schemas"},
     "persistence": {"config", "schemas"},
-    "tools": {"config", "errors", "schemas", "observability"},
     "state": {"config", "domain", "errors", "observability", "schemas", "tokens"},
     "evaluation": {"domain", "schemas", "tiers"},
     # RAG (sesión 7): ni estado, ni revisión, ni cliente del modelo; el embedding se le inyecta.
     "rag": {"config", "domain", "schemas", "privacy", "observability", "errors"},
     # Conductor: el único sitio donde se encuentran las piezas de un turno.
-    "services": _BASE | {"context", "evaluation", "prompts", "state", "tiers", "tools", "rag"},
+    "services": _BASE | {"context", "evaluation", "prompts", "state", "tiers", "rag"},
     # Offline: no pasa por el conductor ni por HTTP.
-    "ingestion": {"attachments", "config", "context", "domain", "persistence", "privacy", "schemas", "rag"},
+    "ingestion": {"attachments", "config", "domain", "persistence", "privacy", "schemas", "rag"},
     # Transporte.
     "routers": _BASE | {"attachments", "ingestion", "persistence", "prompts", "security", "services", "state", "tiers"},
     "main": _BASE | {"attachments", "routers"},

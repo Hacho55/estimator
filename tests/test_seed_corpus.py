@@ -12,7 +12,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-from app.context.examples import ESTIMATION_EXAMPLES
 from app.domain.rates import RATE_CARD
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "seed_corpus.py"
@@ -77,8 +76,9 @@ def test_file_naming_and_layout(corpus_dir):
 
 def test_every_defect_is_where_the_manifest_says(corpus_dir, manifest):
     all_budgets = budgets(corpus_dir)
-    example = next(e for e in ESTIMATION_EXAMPLES if e["id"] == "inv-2024")
-    example_hours = sum(float(t["quantity"]) for t in example["tasks"])
+    # Primer ejemplo del prompt (inv-2024, app/prompts/estimation/examples.md): 175 horas.
+    example = {"title": "Plataforma web de inventario", "client_profile": "SaaS B2B de logística, unos 200 almacenes"}
+    example_hours = 175.0
     seen = set()
     for d in manifest["defects"]:
         assert d["expected_destination"] in {"repaired", "quarantine", "discard", "field_unknown", "pii_removed"}

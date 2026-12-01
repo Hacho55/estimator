@@ -19,7 +19,7 @@ import {
 } from "@/lib/session";
 import { DETAIL_LEVEL_OPTIONS, PROJECT_TYPE_OPTIONS, type DetailLevel, type FormValues, type ProjectType } from "@/lib/types";
 
-type ContextView = { system: string; text: string; previewUnavailable: boolean };
+type ContextView = { system: string; previewUnavailable: boolean };
 
 const EMPTY_FORM: FormValues = {
   description: "",
@@ -40,11 +40,9 @@ function plainContent(content: unknown): string {
 }
 
 // Prompt base: la plantilla genérica v4 sin tier, sin historial, memoria ni adjuntos.
+// Las tarifas y los ejemplos fijos van dentro del system (<rates> y <examples>).
 async function loadContext(form: FormValues, signal?: AbortSignal): Promise<ContextView> {
   const base = apiBase();
-  const contextResponse = await fetch(`${base}/context?include_text=true`, { signal });
-  if (!contextResponse.ok) throw new Error("No se pudo leer el contexto.");
-  const context = (await contextResponse.json()) as { text?: string | null };
   let system = "";
   let previewUnavailable = false;
   if (form.description.trim().length >= 50) {
@@ -55,12 +53,13 @@ async function loadContext(form: FormValues, signal?: AbortSignal): Promise<Cont
       signal,
     });
     if (previewResponse.status === 404) previewUnavailable = true;
-    else if (previewResponse.ok) {
+    else if (!previewResponse.ok) throw new Error("No se pudo leer el prompt.");
+    else {
       const preview = (await previewResponse.json()) as { messages?: { role: string; content: unknown }[] };
       system = plainContent(preview.messages?.find((item) => item.role === "system")?.content);
     }
   }
-  return { system, text: context.text ?? "", previewUnavailable };
+  return { system, previewUnavailable };
 }
 
 export default function Page() {
@@ -175,7 +174,7 @@ export default function Page() {
       loadContext(form, controller.signal)
         .then(setContext)
         .catch(() => {
-          if (!controller.signal.aborted) setContextError("No se pudo leer el contexto.");
+          if (!controller.signal.aborted) setContextError("No se pudo leer el prompt.");
         });
     }, 300);
     return () => {
@@ -297,15 +296,13 @@ export default function Page() {
           {contextOpen ? (
             <section className="context">
               {contextError ? <p className="error">{contextError}</p> : null}
-              <p className="meta">Plantilla genérica v4, sin tier, historial, memoria ni adjuntos.</p>
+              <p className="meta">Plantilla genérica v4, sin tier, historial, memoria ni adjuntos. Tarifas y ejemplos van en &lt;rates&gt; y &lt;examples&gt;.</p>
               <h2>System prompt base</h2>
               <pre>
                 {context?.previewUnavailable
                   ? "La vista previa del prompt solo está disponible en development."
                   : context?.system || "Hace falta una descripción de al menos 50 caracteres para armar el prompt."}
               </pre>
-              <h2>Contexto inyectado</h2>
-              <pre>{context?.text || "Cargando el contexto."}</pre>
             </section>
           ) : null}
 
@@ -337,12 +334,6 @@ export default function Page() {
                 <dt>Prompt</dt>
                 <dd>{result.prompt_version}</dd>
               </div>
-              {result.tools.length ? (
-                <div>
-                  <dt>Herramientas</dt>
-                  <dd>{result.tools.map((tool) => `${tool.tool}${tool.ok ? "" : " (falló)"}`).join(", ")}</dd>
-                </div>
-              ) : null}
               {result.attachments.length ? (
                 <div>
                   <dt>Adjuntos</dt>

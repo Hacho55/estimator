@@ -1,16 +1,16 @@
 ---
 name: add-estimation-example
-description: Añade o edita una estimación histórica en el contexto CAG del estimador. Úsala al incorporar un presupuesto de referencia, cambiar tarifas de un ejemplo o revisar si el bloque de contexto sigue cabiendo.
+description: Añade o edita una estimación de referencia en el contexto CAG del estimador. Úsala al incorporar un presupuesto de referencia, cambiar un ejemplo o revisar si el prompt sigue cabiendo.
 disable-model-invocation: true
 ---
 
 # Añadir un ejemplo
 
-Edita `ESTIMATION_EXAMPLES` en `app/context/examples.py`. Los datos van en bruto: sin costes ni totales calculados a mano.
+Los ejemplos son texto fijo en `app/prompts/estimation/examples.md` (ADR 0012): el modelo los recibe tal cual.
 
-- No repitas un sector que ya esté cubierto si puedes aportar otro (web, móvil, API, interno, e-commerce).
-- `year` dentro de `CONTEXT_MAX_AGE_YEARS`. Una estimación vieja sirve solo como caso que el filtro debe excluir.
-- Puedes dejar ruido (nombre de cliente, email, días, coma decimal, rol sin normalizar). El preprocesamiento lo quita. No hace falta limpiarlo en el dato.
-- Entre 5 y 7 ejemplos vigentes. Pasarse es la señal para migrar a RAG, no para seguir metiendo texto.
-- `uv run pytest tests/test_preprocessing.py` y `uv run python scripts/run_experiment.py --dry-run`.
-- Si el nuevo ejemplo no cabe en `CONTEXT_MAX_TOKENS`, el informe lo marca como excluido por presupuesto. Acórtalo o baja el detalle antes de darlo por bueno.
+- Escríbelos ya limpios: sin nombres de cliente, emails ni teléfonos; horas (no días), roles de `RATE_CARD` y totales calculados (horas por tarifa).
+- Mismo formato que los demás: separador `===== ESTIMACIÓN DE REFERENCIA N =====`, numeración seguida y el cierre `===== FIN DE ESTIMACIONES DE REFERENCIA =====`.
+- No repitas un sector que ya esté cubierto si puedes aportar otro (web, móvil, API, interno, e-commerce). Entre 5 y 7 ejemplos: pasarse es la señal para llevar los proyectos parecidos a RAG, no para seguir metiendo texto.
+- El archivo es compartido por todas las versiones del prompt, así que la regla de «una versión nueva es una carpeta nueva» no lo cubre: editarlo cambia el prompt, y la huella, de **todas** las versiones. Hazlo a propósito: actualiza `FINGERPRINTS` en `tests/prompts/test_prompt_fingerprints.py`, anota el cambio y las huellas nuevas en `CHANGELOG.md` y vuelve a pasar las evals (las anteriores dejan de valer).
+- Añade su `id`, `client_name` y `title` a `data/catalog/prompt_examples.yaml`: la ingesta manda a cuarentena el presupuesto del corpus que lo repita. Ese archivo se versiona y el repositorio es público: el cliente tiene que ser **ficticio**, como los actuales. Nunca un cliente o una persona real.
+- Verifica: `uv run pytest tests/prompts tests/test_prompt_builder.py` y mira el prompt con `POST /estimate/preview` (`token_budget.fits`).

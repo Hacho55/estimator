@@ -38,10 +38,9 @@ class PromptRenderRequest(BaseModel):
     detail_level: DetailLevel = DetailLevel.MEDIUM
     output_format: OutputFormat = OutputFormat.PHASES_TABLE
     project_metadata: str = ""  # Bloque JSON de la plantilla v3.
-    # Contexto dinámico de v4: memoria por campos, adjuntos, herramientas y crítico.
+    # Contexto dinámico de v4: memoria por campos, adjuntos y crítico.
     memory: dict | None = None
     attachments: list[dict] = Field(default_factory=list)
-    tool_results: list[dict] = Field(default_factory=list)
     critic_feedback: list[dict] = Field(default_factory=list)
 
 
@@ -54,9 +53,14 @@ class FormEstimationRequest(BaseModel):
         max_length=_settings.TRANSCRIPTION_MAX_CHARS,
         description="Descripción o transcripción del proyecto a estimar",
     )
-    project_type: ProjectType | None = None
-    detail_level: DetailLevel | None = None
-    output_format: OutputFormat | None = None
+    project_type: ProjectType | None = Field(default=None, description="Tipo de proyecto, si se conoce.")
+    detail_level: DetailLevel | None = Field(
+        default=None, description="Detalle del desglose: `summary`, `medium` o `detailed`."
+    )
+    output_format: OutputFormat | None = Field(
+        default=None,
+        description="Cómo se organiza el desglose: `phases_table` (por fases), `line_items` (partidas) o `narrative` (texto).",
+    )
 
 
 class DraftTask(BaseModel):
@@ -131,13 +135,6 @@ class UsageInfo(BaseModel):
     cache_creation_tokens: int | None = None
 
 
-class ContextMeta(BaseModel):
-    format: str
-    detail_level: str
-    examples: list[str]
-    prompt_version: str
-
-
 class EstimationResponse(BaseModel):
     estimation: str
     model: str
@@ -146,7 +143,6 @@ class EstimationResponse(BaseModel):
     estimation_structured: Estimation
     warnings: list[ValidationIssue]
     prompt_version: str
-    context: ContextMeta
     token_budget: "TokenBudget"
     usage: UsageInfo
     cost_usd: float | None = None

@@ -1,6 +1,6 @@
-"""Reglas de negocio de normalización: una sola implementación para el CAG y la ingesta.
+"""Reglas de negocio de normalización: una sola implementación.
 
-Pura y sin pandas: la usan el camino online (``app/context/preprocessing.py``) y la ingesta.
+Pura y sin pandas. Hoy la usa la ingesta; los ejemplos del CAG ya son texto limpio (ADR 0012).
 """
 
 from __future__ import annotations

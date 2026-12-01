@@ -1,9 +1,8 @@
 """Configuración por perfil (tier). Un único sitio, sin lógica de negocio.
 
 Cada tier declara su plantilla, sus dos schemas (lo que devuelve el modelo y lo
-que ve el cliente) y los pasos de su pipeline:
+que ve el cliente) y su revisión:
 
-- ``research``: herramientas antes de estimar (fase 1). ``tools`` dice cuáles.
 - ``review``: ``"acb"`` activa Actor-Critic-Boss (fase 5); ``"none"``, una sola pasada.
 
 Añadir un tier exige plantilla, schemas y casos de evaluación (heurística 3 de la
@@ -33,8 +32,6 @@ class TierConfig:
     template: str  # Archivo de system dentro de la carpeta de versión.
     turn_schema: type[BaseModel]  # Salida del modelo: kind, message y borrador.
     view_schema: type[BaseModel]  # Lo que recibe el cliente.
-    tools: tuple[str, ...] = ()
-    research: bool = False
     review: str = "none"
 
 
@@ -44,8 +41,6 @@ TIER_CONFIG: dict[Tier, TierConfig] = {
         template="system_developer.j2",
         turn_schema=DeveloperTurn,
         view_schema=DeveloperEstimate,
-        tools=("web_search", "find_similar_projects"),
-        research=True,
         review="none",
     ),
     Tier.PM: TierConfig(
@@ -53,8 +48,6 @@ TIER_CONFIG: dict[Tier, TierConfig] = {
         template="system_pm.j2",
         turn_schema=PmTurn,
         view_schema=PmEstimate,
-        tools=("find_similar_projects",),
-        research=True,
         review="acb",
     ),
     Tier.EXECUTIVE: TierConfig(
@@ -62,8 +55,6 @@ TIER_CONFIG: dict[Tier, TierConfig] = {
         template="system_executive.j2",
         turn_schema=ExecutiveTurn,
         view_schema=ExecutiveEstimate,
-        tools=("find_similar_projects",),
-        research=True,
         review="acb",
     ),
 }

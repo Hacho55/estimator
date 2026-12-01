@@ -103,7 +103,8 @@ def _context(request: PromptFields, *, rates: str, examples: str, version: str) 
         "project_metadata": getattr(request, "project_metadata", "") or "",
         "memory": as_data(getattr(request, "memory", None) or None),
         "attachments": as_data(getattr(request, "attachments", None) or []),
-        "tool_results": as_data(getattr(request, "tool_results", None) or []),
+        # Sin herramientas: las plantillas v4 publicadas conservan el hueco <tool_results>, siempre vacío.
+        "tool_results": [],
         "critic_feedback": as_data(getattr(request, "critic_feedback", None) or []),
     }
 
@@ -141,7 +142,7 @@ def has_template(version: str, name: str) -> bool:
 
 
 def has_turn_template(version: str) -> bool:
-    """Desde v4, el turno de seguimiento tiene plantilla propia (con adjuntos y herramientas)."""
+    """Desde v4, el turno de seguimiento tiene plantilla propia (con adjuntos y crítico)."""
     return (_BASE_DIR / "estimation" / version / "turn.j2").is_file()
 
 
@@ -218,15 +219,4 @@ def render_critic_prompt(
         )
         .strip()
     )
-    return system, user
-
-
-RESEARCH_PROMPT_VERSION = "v1"
-
-
-def render_research_prompt(*, transcript: str, memory: str) -> tuple[str, str]:
-    """Prompt de la fase de investigación (herramientas). No es una versión de estimación."""
-    folder = f"research/{RESEARCH_PROMPT_VERSION}"
-    system = _env.get_template(f"{folder}/system.j2").render().strip()
-    user = _env.get_template(f"{folder}/user.j2").render(transcript=as_data(transcript), memory=as_data(memory)).strip()
     return system, user

@@ -10,7 +10,6 @@ página en el mismo commit. Los que dependen del modelo real están en `evals/`.
 | Contexto dinámico: adjuntos y prompt v4 | [contexto-dinamico.md](contexto-dinamico.md) |
 | Perfiles (tiers) e identidad | [tiers.md](tiers.md) |
 | Ciclo de vida de la sesión | [ciclo-de-vida.md](ciclo-de-vida.md) |
-| Herramientas | [herramientas.md](herramientas.md) |
 | Revisión Actor-Critic-Boss | [revision.md](revision.md) |
 | Evaluación | [evaluacion.md](evaluacion.md) |
 | Observación por turno | [observacion.md](observacion.md) |

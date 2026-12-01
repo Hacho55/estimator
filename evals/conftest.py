@@ -92,7 +92,7 @@ def run(api):
 
 
 def _write_report() -> Path | None:
-    """Una fila por ejecución (caso, tier): decisión de la revisión, herramientas, coste y latencia.
+    """Una fila por ejecución (caso, tier): decisión de la revisión, coste y latencia.
 
     Es la base para decidir por datos si la revisión compensa en cada tier (fase 5, 5F).
     """
@@ -114,7 +114,6 @@ def _write_report() -> Path | None:
                 "review_decision": review.get("decision"),
                 "actor_calls": review.get("actor_calls"),
                 "open_issues": len(review.get("open_issues") or []),
-                "tools": [item["tool"] for item in final.get("tools") or []],
                 "warnings": [item["code"] for item in final.get("warnings") or []],
             }
         )

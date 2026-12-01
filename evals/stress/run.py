@@ -67,7 +67,6 @@ OBSERVATION_FIELDS = (
     "cached_tokens",
     "estimate_ms",
     "extractor_ms",
-    "tools_used",
     "review_decision",
     "actor_calls",
 )
@@ -287,7 +286,6 @@ def _row(unit: Unit, index: int, body: dict, snapshot: dict | None, wall_ms: flo
         "status": 200,
         "error": "",
     }
-    row["tools_used"] = ",".join(observation.get("tools_used") or [])
     # turn_index es el turno del escenario; el servidor no cuenta los turnos que fallaron.
     row["turn_index"] = index
     row["session_turn"] = observation.get("turn_index")

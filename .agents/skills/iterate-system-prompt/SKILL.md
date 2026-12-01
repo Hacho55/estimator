@@ -1,6 +1,6 @@
 ---
 name: iterate-system-prompt
-description: Itera el system prompt y el formato del contexto del estimador CAG. Úsala cuando se pida mejorar la calidad de las estimaciones, ajustar el prompt, comparar formatos de contexto o revisar warnings de una variante.
+description: Itera el system prompt del estimador CAG. Úsala cuando se pida mejorar la calidad de las estimaciones, ajustar el prompt o revisar los warnings de una versión.
 disable-model-invocation: true
 ---
 
@@ -13,10 +13,9 @@ Ciclo: ejecutar, evaluar, identificar, modificar, repetir.
 3. Diagnóstico:
    - Redacción o condicionales de formato/detalle: los `.j2` de la versión.
    - Orden, segmentos o punto de caché: `app/services/prompt_builder.py` (no la redacción).
-   - Precios descalibrados: revisa `RATE_CARD` (`app/domain/rates.py`) y los ejemplos en `app/context/examples.py`.
-   - Desglose genérico: sube el detalle de los ejemplos o usa `CONTEXT_DETAIL_LEVEL=full`.
-   - Información irrelevante: refuerza `<constraints>` / `<scope>` o quita campos en el preprocesamiento.
-4. Añade una variante en `experiments/variants.toml` con `prompt_version = "<carpeta>"` (una sola cosa distinta del baseline).
-5. `uv run python scripts/run_experiment.py --name <variante>` y compara el informe de `experiments/results/` con `baseline`.
+   - Precios descalibrados: revisa `RATE_CARD` (`app/domain/rates.py`) y los ejemplos en `app/prompts/estimation/examples.md` (skill `add-estimation-example`: cambia todas las versiones).
+   - Desglose genérico o información irrelevante: refuerza `<constraints>` / `<scope>` en los `.j2` de la versión nueva.
+4. Añade su huella a `FINGERPRINTS` en `tests/prompts/test_prompt_fingerprints.py` (la versión nueva no cambia las demás).
+5. Con credenciales, evalúa y compara con la versión anterior (`docs/evals.md`). Ojo con qué versión mide cada ruta: `LLM_PROMPT_VERSION` solo cambia `/estimate`; `/sessions` usa siempre `SESSION_PROMPT_VERSION` (`app/routers/sessions.py`, hoy `v4`), y las evals van por sesiones. Para medir una versión de sesión, cambia esa constante en la rama de prueba. Antes de comparar, comprueba que el `prompt_version` de las respuestas empieza por la carpeta que querías medir.
 6. Revisa en Langfuse la traza `generate-estimation` si hay claves: JSON válido a la primera, warnings, tokens, caché y coste.
 7. Anota el `prompt_version` nuevo (`<carpeta>-<hash>`) en `CHANGELOG.md`.

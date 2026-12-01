@@ -11,6 +11,7 @@ import hashlib
 from dataclasses import dataclass, field
 
 from app.config import derive_provider, get_settings
+from app.context.cag import get_context_block
 from app.prompts.loader import (
     as_data,
     has_turn_template,
@@ -43,7 +44,6 @@ class DynamicContext:
 
     memory: dict | None = None
     attachments: list[dict] = field(default_factory=list)
-    tool_results: list[dict] = field(default_factory=list)
     critic_feedback: list[dict] = field(default_factory=list)
 DEFAULT_DETAIL_LEVEL = DetailLevel.MEDIUM
 DEFAULT_OUTPUT_FORMAT = OutputFormat.PHASES_TABLE
@@ -122,7 +122,6 @@ def _render_request(
         project_metadata=project_metadata,
         memory=dynamic.memory,
         attachments=dynamic.attachments,
-        tool_results=dynamic.tool_results,
         critic_feedback=dynamic.critic_feedback,
     )
 
@@ -207,7 +206,6 @@ def ensure_alternation(messages: list[dict]) -> list[dict]:
 def apply_cache_strategy(
     messages: list[dict],
     provider: str,
-    context_block: ContextBlock,
     prompt_cache: str | None = None,
 ) -> list[dict]:
     mode = prompt_cache or get_settings().LLM_PROMPT_CACHE
@@ -225,10 +223,7 @@ def apply_cache_strategy(
     blocks = [{"type": "text", "text": segment["text"]} for segment in segments]
     # La memoria (si está) va después del punto de caché: cambia por turno.
     stable = [index for index, segment in enumerate(segments) if segment["segment"] != "memory"]
-    if context_block.examples_are_static:
-        blocks[stable[-1]]["cache_control"] = {"type": "ephemeral"}
-    else:
-        blocks[0]["cache_control"] = {"type": "ephemeral"}
+    blocks[stable[-1]]["cache_control"] = {"type": "ephemeral"}
     system["content"] = blocks
 
     # Punto de caché en el último mensaje del historial: si la memoria no cambió entre
@@ -269,12 +264,9 @@ def system_text_of(messages: list[dict]) -> str:
     return "\n\n".join(block.get("text", "") for block in content)
 
 
-def cacheable_text(messages: list[dict], context_block: ContextBlock) -> str:
+def cacheable_text(messages: list[dict]) -> str:
     """Lo que entra en la caché del prefijo. Nunca incluye la memoria."""
-    content = system_text_of(messages)
-    if context_block.examples_are_static:
-        return strip_memory(content)
-    return content.split("<examples>", 1)[0]
+    return strip_memory(system_text_of(messages))
 
 
 def repair_instruction(error: str, version: str = DEFAULT_PROMPT_VERSION) -> str:
@@ -290,9 +282,7 @@ def build_preview(
     output_format: OutputFormat = DEFAULT_OUTPUT_FORMAT,
     project_type=None,
 ) -> PromptPreview:
-    from app.context.preprocessing import get_context_block
-
-    block = context_block or get_context_block(transcription)
+    block = context_block or get_context_block()
     settings = get_settings()
     provider = derive_provider(settings.LLM_MODEL)
     messages = apply_cache_strategy(
@@ -305,7 +295,6 @@ def build_preview(
             project_type=project_type,
         ),
         provider,
-        block,
         settings.LLM_PROMPT_CACHE,
     )
     prefix = system_text_of(messages)
@@ -318,16 +307,13 @@ def build_preview(
         safety_margin=settings.CONTEXT_SAFETY_MARGIN_TOKENS,
         window=settings.MODEL_CONTEXT_WINDOW,
         model=settings.LLM_MODEL,
-        cacheable=cacheable_text(messages, block),
+        cacheable=cacheable_text(messages),
     )
     visible = []
     for message in messages:
         content = message["content"]
         visible.append(PromptMessage(role=message["role"], content=content))
-    versioned = prompt_version(
-        prefix if block.examples_are_static else cacheable_text(messages, block),
-        prompt_label,
-    )
+    versioned = prompt_version(prefix, prompt_label)
     return PromptPreview(
         messages=visible,
         prompt_version=versioned,

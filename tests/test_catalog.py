@@ -23,7 +23,7 @@ def _raw() -> dict:
 
 def test_real_catalog_validates() -> None:
     catalog = load_catalog(CATALOG)
-    assert len(catalog.sources) == 13
+    assert len(catalog.sources) == 11
 
 
 def test_review_without_reason_fails() -> None:
@@ -35,7 +35,7 @@ def test_review_without_reason_fails() -> None:
 
 def test_exclude_without_reason_fails() -> None:
     raw = _raw()
-    next(s for s in raw["sources"] if s["name"] == "web_search")["decision_reason"] = " "
+    next(s for s in raw["sources"] if s["name"] == "demo_transcripts")["decision_reason"] = " "
     with pytest.raises(ValidationError):
         DataCatalog.model_validate(raw)
 
@@ -90,5 +90,6 @@ def test_inspector_counts_files_and_records(tmp_path: Path) -> None:
     (tmp_path / "historical_budgets" / "a.json").write_text("{}", encoding="utf-8")
     facts = inspect_source(catalog.find("historical_budgets"), data_root=tmp_path)  # type: ignore[arg-type]
     assert facts["file_count"] == 1 and facts["formats_detected"] == ["json"]
-    assert inspect_source(catalog.find("historical_estimates_cag"), data_root=tmp_path)["records"] == 6  # type: ignore[arg-type]
-    assert inspect_source(catalog.find("web_search"), data_root=tmp_path)["estado"] == "no inspeccionable"  # type: ignore[arg-type]
+    examples = inspect_source(catalog.find("historical_estimates_cag"), data_root=tmp_path)  # type: ignore[arg-type]
+    assert examples["file_count"] == 1 and examples["formats_detected"] == ["md"]
+    assert inspect_source(catalog.find("session_attachments"), data_root=tmp_path)["estado"] == "no inspeccionable"  # type: ignore[arg-type]

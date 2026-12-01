@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import yaml
 
 from app.ingestion.catalog import load_catalog
-from app.schemas.ingestion import DataCatalog
+from app.schemas.ingestion import CatalogSource, DataCatalog
 
 ROOT = Path(__file__).resolve().parents[1]
 _SCRIPT = ROOT / "scripts" / "seed_corpus.py"
@@ -35,6 +35,13 @@ def build_small_corpus(out: Path) -> Path:
 
 def real_catalog() -> DataCatalog:
     return load_catalog(ROOT / "data" / "catalog" / "catalog.yaml")
+
+
+def backend_budgets_source() -> CatalogSource:
+    """Fuente HTTP de prueba: la exportación de presupuestos del backend de negocio (no está en el catálogo)."""
+    base = real_catalog().find("historical_budgets")
+    assert base is not None
+    return base.model_copy(update={"name": "backend_budgets", "kind": "http", "location": "http://backend.test/api/internal/budgets"})
 
 
 def seeded_identifiers(corpus: Path) -> list[str]:

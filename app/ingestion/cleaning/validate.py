@@ -16,13 +16,14 @@ import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from difflib import SequenceMatcher
+from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+import yaml
 from pydantic import ValidationError
 
 from app.config import get_settings
-from app.context.examples import ESTIMATION_EXAMPLES
 from app.domain import normalize
 from app.ingestion.cleaning import policy
 from app.ingestion.cleaning.clean import Repair, clean_budget
@@ -34,6 +35,26 @@ if TYPE_CHECKING:
 _SAFE_ID = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
 _SAFE_RUN_ID = re.compile(r"^[A-Za-z0-9_.-]{1,80}$")
 SIZE_BUCKETS = ((200, "S"), (800, "M"), (2000, "L"))
+PROMPT_EXAMPLES_PATH = Path(__file__).resolve().parents[3] / "data" / "catalog" / "prompt_examples.yaml"
+
+
+@lru_cache(maxsize=1)
+def _prompt_examples() -> list[dict[str, str]]:
+    """Cliente y título de cada ejemplo del prompt (``app/prompts/estimation/examples.md`` no los lleva).
+
+    Se valida al cargar: una clave mal escrita apagaría la regla de duplicados sin avisar.
+    """
+    data = yaml.safe_load(PROMPT_EXAMPLES_PATH.read_text(encoding="utf-8"))
+    if data is None:
+        data = []
+    if not isinstance(data, list):
+        raise ValueError(f"{PROMPT_EXAMPLES_PATH.name}: debe ser una lista de ejemplos.")
+    for position, item in enumerate(data, start=1):
+        if not isinstance(item, dict) or set(item) != {"id", "client_name", "title"}:
+            raise ValueError(f"{PROMPT_EXAMPLES_PATH.name}: la entrada {position} necesita exactamente id, client_name y title.")
+        if not all(isinstance(item[key], str) and item[key].strip() for key in item):
+            raise ValueError(f"{PROMPT_EXAMPLES_PATH.name}: la entrada {position} tiene un campo vacío.")
+    return data
 
 
 @dataclass
@@ -206,7 +227,7 @@ def _possible_duplicates(records: list[BudgetRecord]) -> dict[tuple[str, str, in
                     found[right.key].add(left.budget_id)
     examples = [
         (normalize.client_key(item["client_name"]), item["title"], item["id"])
-        for item in ESTIMATION_EXAMPLES
+        for item in _prompt_examples()
         if item.get("client_name")
     ]
     for record in records:

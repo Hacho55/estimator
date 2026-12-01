@@ -1,0 +1,8 @@
+# Clientes y títulos de los ejemplos del prompt: un registro del corpus que los repite va a cuarentena (validate.py).
+- {id: inv-2024, client_name: Logística Norte SL, title: Plataforma web de inventario}
+- {id: reservas-2025, client_name: Ana López, title: App móvil de reservas}
+- {id: erp-2024, client_name: Distribuciones Sol, title: Integración de pedidos con el ERP}
+- {id: rrhh-2023, client_name: Departamento de Personas, title: Portal interno de vacaciones}
+- {id: ecom-2025, client_name: Taller Alba, title: Tienda online con catálogo propio}
+# web-2017 ya no está en examples.md (era el ejemplo obsoleto); se conserva para que la cuarentena siga igual que antes.
+- {id: web-2017, client_name: Cliente Antiguo, title: Web corporativa estática}

@@ -41,7 +41,7 @@ EVAL_JUDGE_MODEL=openrouter/openai/gpt-4.1 uv run pytest evals -m judge
 Sin `LITELLM_API_KEY` todo se salta. La suite apaga las cachés (una respuesta guardada no
 mide nada), usa el canal real del tier (JWT) y escribe un informe por ejecución en
 `experiments/results/evals-<fecha>.json`: caso, tier, segundos, coste, decisión de la revisión,
-llamadas al actor, herramientas y avisos.
+llamadas al actor y avisos.
 
 ## Golden dataset
 
@@ -82,14 +82,9 @@ de la misma, y la fase 4 advierte que tiende a favorecer lo suyo. Los veredictos
 
 ## ¿Compensa la revisión Actor-Critic-Boss?
 
-`experiments/variants.toml` tiene las variantes `tier-*` con la revisión forzada a `acb` o
-`none`. Se comparan propiedades que pasan, coste, latencia y decisión de la revisión:
-
-```bash
-uv run python scripts/run_experiment.py --variant tier- --name tiers --langfuse
-```
-
-Con esos datos se confirma o se corrige la activación por tier de `app/tiers.py` (D14).
+Se midió con las variantes `tier-*` de `scripts/run_experiment.py` (revisión forzada a `acb` o `none`), retirado con el
+ADR 0012 junto con la selección de ejemplos que también medía. Para repetir la comparación, `ContextOverrides.review`
+sigue forzando la revisión en proceso; la activación por tier vive en `app/tiers.py` (D14).
 
 ## Primeras mediciones (2026-11-16)
 
@@ -140,13 +135,8 @@ El runner necesita el estimador en `AUTH_MODE=jwt` y firma con `STRESS_TOKEN_SEC
 uv run python -m evals.stress.run --variant A16 --set LLM_MAX_TOKENS=16000 --scenarios pivot --repeats 1 --output evals/stress/results_context_a.csv
 ```
 
-```bash
-uv run python -m evals.stress.context_run --block B --variant B1 --sizes 50,100,500,1000
-```
-
-```bash
-uv run python -m evals.stress.context_run --block C --dry-run
-```
+Los bloques B y C (`evals/stress/context_run.py`) se retiraron con el ADR 0012: medían la selección de ejemplos. Sus
+resultados siguen en `results_context.csv` y el informe se regenera con:
 
 ```bash
 uv run python -m evals.stress.context_report

@@ -1,4 +1,4 @@
-// Contrato de /sessions (sesión 5): vista por tier, memoria, revisión, herramientas y adjuntos.
+// Contrato de /sessions (sesión 5): vista por tier, memoria, revisión y adjuntos.
 import { apiBase } from "@/lib/readEstimateStream";
 
 export type Tier = "developer" | "pm" | "executive";
@@ -113,7 +113,6 @@ export type SessionEstimate = {
   warnings: { code: string; severity: string; message: string }[];
   attachments: { name: string; pages: number; chars: number; truncated: boolean; ms: number }[];
   review: ReviewTrace | null;
-  tools: { tool: string; ok: boolean; ms: number; error: string | null }[];
   model: string;
   prompt_version: string;
   usage: { input_tokens: number; output_tokens: number };

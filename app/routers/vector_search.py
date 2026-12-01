@@ -62,6 +62,14 @@ def get_vector_searcher() -> VectorSearcher:
     "/embeddings/ingest",
     operation_id="ingest_embeddings",
     response_model=IngestResponse,
+    summary="Indexar un documento del corpus (pago: milésimas)",
+    description=(
+        "Trocea un presupuesto del corpus limpio, calcula sus embeddings y lo guarda en Postgres en una sola "
+        "transacción. `source_path` es el id del documento en el corpus (`historical_budgets:<id>`) y `content`, el "
+        "documento tal como está en el JSONL del corpus. Solo entra lo que sale del corpus limpio y seudonimizado: un "
+        "texto distinto da 422 `not_in_corpus`. Repetir el mismo documento no lo duplica: responde 409 con su "
+        "`document_id`. Pide el token de servicio."
+    ),
     responses={
         401: {"model": ServiceTokenErrorResponse, "description": "`unauthorized`: falta el token de servicio o no es válido."},
         422: {"model": ErrorResponse, "description": "`validation_error` o `not_in_corpus`."},
@@ -93,6 +101,13 @@ async def ingest_embeddings(request: IngestRequest, indexer: VectorIndexer = Dep
     "/search",
     operation_id="search_chunks",
     response_model=SearchResponse,
+    summary="Buscar proyectos parecidos (pago: milésimas)",
+    description=(
+        "Convierte `query` en un embedding y devuelve los `k` trozos más cercanos (de 1 a 50; por defecto 5), del más "
+        "parecido al menos. Cada resultado trae `distance` (0 es idéntico; menor, más parecido), `chunk_type` "
+        "(`project`, el proyecto entero, o `budget_component`, una fase), `content` y `metadata`. No hay umbral: "
+        "siempre devuelve `k` resultados. Los datos personales de la consulta se tachan antes de enviarla al modelo."
+    ),
     responses={
         401: {"model": ErrorResponse, "description": "`unauthorized`: sin token válido (con `AUTH_MODE=jwt`)."},
         409: {"model": ErrorResponse, "description": "`index_identity_mismatch`: el índice es de otro modelo o estrategia."},

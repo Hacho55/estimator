@@ -58,41 +58,7 @@
           ]
         },
         {
-          "name": "1.2 Contexto CAG",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/context",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "context"
-              ]
-            },
-            "description": "Ejemplos que viajan en cada llamada y presupuesto de tokens."
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-                  "if (pm.response.code === 200) {",
-                  "const r = pm.response.json();",
-                  "pm.test('Hay ejemplos', () => pm.expect(r.examples_included.length).to.be.above(0));",
-                  "console.log(r.examples_included, r.token_budget);",
-                  "}"
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "1.3 Ver el prompt",
+          "name": "1.2 Ver el prompt",
           "request": {
             "method": "POST",
             "header": [
@@ -142,7 +108,7 @@
           ]
         },
         {
-          "name": "1.4 Texto demasiado corto → 422",
+          "name": "1.3 Texto demasiado corto → 422",
           "request": {
             "method": "POST",
             "header": [
@@ -1115,65 +1081,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "4.9 Proyectos similares (gratis)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{business_url}}/api/internal/similar_projects",
-              "host": [
-                "{{business_url}}"
-              ],
-              "path": [
-                "api",
-                "internal",
-                "similar_projects"
-              ]
-            },
-            "description": "Lo que consulta la herramienta `find_similar_projects`. Token interno: `business_internal_token`.",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"technologies\": [\n    \"HubSpot\",\n    \"Next.js\"\n  ],\n  \"scope_summary\": \"Landing con formulario integrado con HubSpot y blog\",\n  \"team_size\": 3\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{business_internal_token}}",
-                  "type": "string"
-                }
-              ]
-            }
-          },
-          "response": [],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-                  "if (pm.response.code === 200) {",
-                  "const r = pm.response.json();",
-                  "pm.test('Devuelve lista', () => pm.expect(r.projects).to.be.an('array'));",
-                  "}"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -1668,21 +1575,16 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "http://localhost:8000",
+      "value": "http://127.0.0.1:8000",
       "type": "string"
     },
     {
       "key": "business_url",
-      "value": "http://localhost:8100",
+      "value": "http://127.0.0.1:8100",
       "type": "string"
     },
     {
       "key": "ingestion_token",
-      "value": "",
-      "type": "string"
-    },
-    {
-      "key": "business_internal_token",
       "value": "",
       "type": "string"
     },

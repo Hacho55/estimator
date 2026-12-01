@@ -1,4 +1,4 @@
-"""Golden dataset tipado. Una sola fuente para la suite de evals y para run_experiment."""
+"""Golden dataset tipado. Una sola fuente para la suite de evals."""
 
 from __future__ import annotations
 

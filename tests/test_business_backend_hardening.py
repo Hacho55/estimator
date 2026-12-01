@@ -8,7 +8,7 @@ import os
 import pytest
 from fastapi.testclient import TestClient
 
-from business_backend import budgets, db, rules
+from business_backend import db
 from business_backend.config import get_business_settings
 from tests.test_business_backend_budgets import AUTH, FIXTURES, _env
 
@@ -53,28 +53,6 @@ def test_a_second_version_with_another_authority_coexists(db_path, tmp_path) -> 
     _write(folder, "a.json", authority="signed", version=1)
     _write(folder, "b.json", authority="actual", version=2)
     assert db.load_budget_documents(db_path, folder)["loaded"] == 2
-
-
-# --------------------------------------------------------------------------- 9: división por cero
-
-
-def test_public_metrics_has_no_deviation_without_a_usable_estimate() -> None:
-    base = {"id": "p", "title": "t", "technologies": [], "team_size": 1, "actual_hours": 100, "duration_weeks": 3, "materialized_risks": []}
-    for estimated in (0, -5, None):
-        assert rules.public_metrics({**base, "estimated_hours": estimated}, 0.5)["deviation_pct"] is None
-    assert rules.public_metrics({**base, "estimated_hours": 80}, 0.5)["deviation_pct"] == 25.0
-
-
-def test_sync_skips_rows_without_usable_estimated_hours(db_path, tmp_path) -> None:
-    folder = tmp_path / "raw"
-    folder.mkdir()
-    task = {"name": "x", "role": "backend", "quantity": 10, "unit": "hours"}
-    base = {"title": "Proyecto", "summary": "s", "duration_weeks": 4, "phases": [{"name": "f", "tasks": [task]}], "technologies": []}
-    _write(folder, "s.json", authority="signed", version=1, **{**base, "phases": [{"name": "f", "tasks": [{**task, "quantity": 0}]}]})
-    _write(folder, "a.json", authority="actual", version=2, estimated_hours=0, **base)
-    db.load_budget_documents(db_path, folder)
-    assert budgets.project_row("B", {**base, "estimated_hours": 0}, {**base, "phases": [{"name": "f", "tasks": [{**task, "quantity": 0}]}]}) is None
-    assert db.sync_projects_from_budgets(db_path) == {"synced": 0, "skipped": 1}
 
 
 # --------------------------------------------------------------------------- 10: enlaces simbólicos

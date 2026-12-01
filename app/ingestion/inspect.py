@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -12,7 +11,6 @@ from app.ingestion.catalog import load_catalog
 from app.schemas.ingestion import CatalogSource
 
 ROOT = Path(__file__).resolve().parents[2]
-_LIST_ATTRS = {"app.context.examples": "ESTIMATION_EXAMPLES"}
 
 
 def _resolve(location: str, data_root: Path) -> Path | None:
@@ -39,24 +37,10 @@ def _inspect_filesystem(source: CatalogSource, data_root: Path) -> dict[str, Any
     }
 
 
-def _inspect_python(source: CatalogSource) -> dict[str, Any]:
-    try:
-        module = importlib.import_module(source.location)
-    except ImportError as exc:
-        return {"estado": "no importable", "motivo": str(exc)}
-    attr = _LIST_ATTRS.get(source.location)
-    value = getattr(module, attr, None) if attr else None
-    if isinstance(value, list):
-        return {"estado": "ok", "records": len(value), "atributo": attr}
-    return {"estado": "ok", "records": None, "motivo": "el módulo no expone una lista conocida"}
-
-
 def inspect_source(source: CatalogSource, data_root: Path | None = None) -> dict[str, Any]:
     root = data_root or Path(get_settings().INGESTION_DATA_ROOT)
     if source.kind == "filesystem":
         return _inspect_filesystem(source, root)
-    if source.kind == "python_module":
-        return _inspect_python(source)
     if source.kind == "http":
         return {"estado": "no inspeccionable", "motivo": "requiere el servicio HTTP en marcha; no se llama desde el inspector"}
     return {"estado": "no inspeccionable", "motivo": "fuente en tiempo de ejecución; se declara a mano"}

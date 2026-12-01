@@ -1,6 +1,6 @@
 # Colección de Postman
 
-El flujo de la [guía de uso](../guia-uso.md) en 34 peticiones. Importa `estimador-cag.postman_collection.json` (Postman → Import). No hace falta crear un entorno.
+El flujo de la [guía de uso](../guia-uso.md) en 32 peticiones. Importa `estimador-cag.postman_collection.json` (Postman → Import). No hace falta crear un entorno.
 El nombre de cada carpeta o petición dice si es gratis o de pago. Las estimaciones y búsquedas se leen mejor en la pestaña **Visualize**.
 
 | Carpeta | Qué enseña | Necesita |
@@ -46,6 +46,6 @@ uv run uvicorn business_backend.main:app --port 8100
 AUTH_MODE=jwt uv run uvicorn app.main:app
 ```
 
-Pega `BUSINESS_INTERNAL_TOKEN` en la variable `business_internal_token` (solo lo usa 4.9). Con `AUTH_MODE=jwt`, las carpetas 3 y 6 también necesitan el token: lanza antes 4.1 y repítela cada 15 minutos.
+Con `AUTH_MODE=jwt`, las carpetas 3 y 6 también necesitan el token: lanza antes 4.1 y repítela cada 15 minutos.
 
 En 3.5 y 5.4 Postman puede pedirte elegir el archivo otra vez: las rutas son relativas a su carpeta de trabajo.

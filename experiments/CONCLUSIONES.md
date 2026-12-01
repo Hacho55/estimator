@@ -1,5 +1,7 @@
 # Conclusiones del experimento de contexto
 
+> Historia: `scripts/run_experiment.py`, `experiments/variants.toml` y la selección de ejemplos que medían se retiraron con el ADR 0012; los ejemplos son hoy texto fijo en `app/prompts/estimation/examples.md`.
+
 Este es el documento que hay que revisar. Resume la corrida del 26 de octubre de 2026 y la estrategia que queda elegida. El README apunta aquí.
 
 La orden fue `uv run python scripts/run_experiment.py --name contexto`. Son 8 variantes y 5 transcripciones, 40 llamadas. No se publicó en Langfuse: esa pasada no llevó `--langfuse`.

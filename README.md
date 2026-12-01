@@ -1,6 +1,24 @@
 # Estimador CAG
 
-Servicio FastAPI que recibe la transcripción de una reunión y devuelve una estimación de software. El contexto de referencia (tarifas y estimaciones históricas) viaja en cada llamada: es una arquitectura CAG, sin base de datos ni retrieval.
+Servicio FastAPI que recibe la transcripción de una reunión y devuelve una estimación de software. Las tarifas y cinco ejemplos fijos viajan en cada llamada (CAG). Aparte, el histórico de presupuestos se limpia, se seudonimiza y se indexa en Postgres con pgvector para buscarlo (`POST /search`); la estimación todavía no usa esa búsqueda (llega en la sesión 9). Para recorrerlo paso a paso: [docs/guia-uso.md](docs/guia-uso.md).
+
+## Diferencias con el curso y por qué
+
+El proyecto sigue lo que enseña el curso hasta la sesión 8. Donde va más allá, es por un motivo concreto; lo que no lo tenía se
+retiró ([ADR 0012](docs/decisions/0012-simplificar-como-el-curso.md)).
+
+| Pieza | En el curso | Aquí | Por qué |
+|---|---|---|---|
+| Totales de la estimación | El schema valida que cuadren y, si no, se vuelve a pedir al modelo | El código los recalcula con la tabla de tarifas y anota cada corrección en `warnings` | El modelo no hace la aritmética: sale siempre bien y no se paga otra llamada (experimento de la sesión 2) |
+| Perfil (`developer`, `pm`, `executive`) | Se decide con reglas en el servicio; sin autenticación | Va en un JWT que firma el backend de negocio | Si el cliente pudiera elegir su perfil, podría pedir la vista de otro ([ADR 0003](docs/decisions/0003-tiers.md)) |
+| Derecho al olvido | No existe | `python -m app.ingestion.forget` borra a una persona de correspondencias, corpus, índice y cachés | Si se guardan datos seudonimizados, hay que poder borrarlos ([ADR 0007](docs/decisions/0007-datos-y-privacidad.md)) |
+| Indexar (`POST /embeddings/ingest`) | Sin autenticación; 409 si ya existe | Además exige token de servicio y que el texto salga del corpus limpio | Así no entra al índice texto con datos personales sin seudonimizar ([ADR 0010](docs/decisions/0010-almacen-vectorial.md)) |
+| Medir el buscador | No hay métricas de recuperación | `scripts/eval_retrieval.py`: hit@k y MRR | Para elegir troceado con números, no a ojo (sesión 7) |
+| Observabilidad | Solo logs | Langfuse opcional (se apaga sin claves) | Ver coste y latencia por llamada; no cambia el comportamiento |
+| Rutas | Mezcla `/api/v1` y rutas sin prefijo | Todas en la raíz, una por función | Más simple de leer y de probar ([ADR 0011](docs/decisions/0011-api-sin-versiones.md)) |
+
+Retirado por no aportar al ejercicio: la selección de ejemplos (ahora texto fijo en `app/prompts/estimation/examples.md`),
+`GET /context` y las herramientas (búsqueda web y proyectos similares).
 
 ## Qué revisar para las conclusiones
 
@@ -86,7 +104,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | Variable | Obligatorio | Default | Valores | Qué ajusta |
 | --- | --- | --- | --- | --- |
 | `LITELLM_API_KEY` | sí | — | clave del proxy | Autenticación. Si falta, el proceso no arranca |
-| `LITELLM_BASE_URL` | no | proxy del curso | URL sin barra final | Dónde se envían las llamadas |
+| `LITELLM_BASE_URL` | sí | — | URL sin barra final | Tu proxy LiteLLM: dónde se envían las llamadas |
 | `LLM_MODEL` | no | `openrouter/openai/gpt-4o-mini` | nombre que entienda LiteLLM | Modelo. El proveedor sale del nombre |
 | `LLM_FALLBACK_MODEL` | no | vacío | otro nombre de LiteLLM | Un solo reintento con ese modelo si el principal agota los reintentos por timeout, corte, 429, 5xx o un 400 de formato. También es el modelo barato si `LLM_ROUTING=complexity` |
 | `LLM_ROUTING` | no | `off` | `off` o `complexity` | `complexity` manda al modelo barato solo una transcripción corta y con un requisito técnico como mucho. Ante la duda se queda en `LLM_MODEL` |
@@ -109,11 +127,6 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `LOG_LEVEL` | no | `DEBUG` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | Verbosidad |
 | `LOG_FORMAT` | no | `json` | `json` o `text` | Formato del log de negocio y de las líneas `llm_call_*`. `text` las pinta en consola |
 | `LOG_PROMPTS` | no | `false` | `true` o `false` | Si el log incluye la transcripción y los mensajes |
-| `CONTEXT_FORMAT` | no | `markdown` | `markdown`, `plain`, `json` | Cómo se escriben tarifas y ejemplos dentro del prompt |
-| `CONTEXT_DETAIL_LEVEL` | no | `standard` | `summary`, `standard`, `full` | Cuánto detalle lleva cada ejemplo |
-| `CONTEXT_MAX_EXAMPLES` | no | `7` | entero mayor que 0 | Cuántos ejemplos vigentes entran |
-| `CONTEXT_MAX_AGE_YEARS` | no | `4` | `0` o más | Antigüedad máxima. El ejemplo de 2017 queda fuera |
-| `CONTEXT_MAX_TOKENS` | no | `6000` | entero mayor que 0 | Techo del bloque de contexto. Si no cabe, baja el detalle y luego descarta ejemplos |
 | `MODEL_CONTEXT_WINDOW` | no | `128000` | entero mayor que 0 | Ventana del modelo, en tokens |
 | `CONTEXT_SAFETY_MARGIN_TOKENS` | no | `5000` | `0` o más | Hueco que se reserva antes de llamar al modelo |
 | `TRANSCRIPTION_MAX_CHARS` | no | `40000` | mayor que 50 | Largo máximo del texto de entrada |
@@ -127,12 +140,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `SESSION_IDLE_ARCHIVE_HOURS` | no | `24` | horas | Sin actividad, la sesión se archiva: no admite turnos (409) |
 | `SESSION_ARCHIVE_RETENTION_HOURS` | no | `72` | horas | Una sesión archivada se purga pasado este tiempo |
 | `METADATA_MODEL` | no | vacío (`LLM_MODEL`) | id de LiteLLM | Modelo del extractor de memoria de `/sessions` |
-| `TAVILY_API_KEY` | no | vacío | clave de Tavily | Sin ella, `web_search` no se ofrece |
-| `BUSINESS_BACKEND_URL`, `BUSINESS_BACKEND_TOKEN` | no | vacío | URL y token de servicio | Sin ellos, `find_similar_projects` no se ofrece |
-| `TOOLS_WEB_SEARCH`, `TOOLS_SIMILAR_PROJECTS` | no | `true` | `true`, `false` | Interruptores globales de cada herramienta |
-| `TOOLS_MAX_ITERATIONS`, `TOOLS_MAX_CALLS` | no | `3`, `4` | enteros | Vueltas del bucle de herramientas e invocaciones por turno |
-| `TOOL_RESULT_MAX_CHARS`, `TOOL_TIMEOUT_SECONDS` | no | `3000`, `8` | — | Recorte de cada resultado y tiempo máximo por herramienta |
-| `RESEARCH_MODEL` | no | vacío (`LLM_MODEL`) | id de LiteLLM | Modelo de la fase de investigación |
+| `BUSINESS_BACKEND_URL`, `BUSINESS_BACKEND_TOKEN` | no | vacío | URL y token de servicio | Solo para una fuente `http` del catálogo que lea `GET /api/internal/budgets`. El catálogo incluido no tiene ninguna: los presupuestos se leen del disco (`data/corpus/`) |
 | `ACB_ENABLED` | no | `true` | `true`, `false` | Interruptor global de la revisión Actor-Critic-Boss (se activa por tier) |
 | `CRITIC_MODEL` | no | vacío (`LLM_MODEL`) | id de LiteLLM | Modelo del crítico; mejor de otra familia que el actor |
 | `BOSS_MAX_ITERATIONS` | no | `2` | 1-3 | Llamadas al actor como máximo por turno revisado |
@@ -157,12 +165,11 @@ El SDK instalado es Langfuse Python 5, el vigente para Langfuse Cloud v4. `APP_E
 
 ## API
 
-Doce rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola.
+Once rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola. `GET /context` se retiró con el ADR 0012.
 
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
 | GET | `/health` | Estado del proceso y del detector de PII |
-| GET | `/context` | Ejemplos usados, presupuesto y caché |
 | POST | `/estimate` | Una descripción, una estimación |
 | POST | `/estimate/stream` | La misma petición, en eventos `token` y `estimate` |
 | POST | `/estimate/preview` | Prompt completo, sin llamar al modelo. Solo con `APP_ENV=development` |
@@ -176,14 +183,7 @@ Doce rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola.
 
 El cuerpo de `/estimate`, `/estimate/stream` y `/estimate/preview` es `{"description": "..."}` (50 caracteres o más). Son opcionales `project_type`, `detail_level` y `output_format`, y `prompt_version` va en la query. El stream responde con `token` y cierra con `estimate` (o `error`); un acierto de caché manda solo `estimate`.
 
-Ver el contexto que se inyectaría, sin gastar una llamada:
-
-```bash
-curl -s http://127.0.0.1:8000/context
-curl -s "http://127.0.0.1:8000/context?include_text=true"
-```
-
-Ver el prompt armado, solo en desarrollo:
+Ver el prompt armado, con las tarifas y los ejemplos, sin gastar una llamada (solo en desarrollo):
 
 ```bash
 curl -s -X POST http://127.0.0.1:8000/estimate/preview \
@@ -216,15 +216,6 @@ curl -s -X POST localhost:8000/sessions -H "Authorization: Bearer $TOKEN"
 ```bash
 curl -s -X POST "localhost:8000/sessions/$SESSION_ID/estimate" -H "Authorization: Bearer $TOKEN" -F transcript="$(cat data/transcripcion_reunion.md)" -F project_type=web_saas -F detail_level=medium
 ```
-
-### Herramientas: búsqueda web y proyectos similares
-
-Antes de estimar puede haber una fase de investigación (`app/services/research.py`): un bucle de *function calling* en una llamada aparte, para no tocar el camino de la estimación. El modelo decide si usa alguna herramienta; el servicio la ejecuta y su resultado entra en `<tool_results>` del mensaje del actor, como dato.
-
-- `web_search` (`app/tools/web_search.py`): Tavily, solo para lo sensible al tiempo (versiones, precios, benchmarks).
-- `find_similar_projects` (`app/tools/similar_projects.py`): proyectos cerrados del backend de negocio, por HTTP y con token de servicio.
-
-Qué se ofrece lo decide `app/services/tool_policy.py`: lo que declara el tier (developer: las dos; pm y executive: proyectos similares), que esté configurado y que el turno dé motivos. Si no queda ninguna, no hay llamada ni latencia extra. Un fallo de herramienta es un resultado con `error`, no un 5xx. Con resultados de herramientas el turno no se cachea. La respuesta lista `tools` y cada invocación tiene su span `tool:<nombre>`.
 
 ### Revisión Actor-Critic-Boss
 
@@ -272,7 +263,7 @@ Las rutas no llevan versión (ADR 0011). Un cambio incompatible se anota en `CHA
 
 ## Backend de negocio (demo)
 
-`business_backend/` es otro servicio, con su propia SQLite y sus reglas. Guarda los usuarios con su `tier` y el histórico de proyectos cerrados con sus horas reales. El estimador no lo importa ni abre su base de datos: le habla por HTTP con contrato.
+`business_backend/` es otro servicio, con su propia SQLite y sus reglas. Guarda los usuarios con su `tier` y los presupuestos históricos que se le cargan (`/api/internal/budgets`). El estimador no lo importa ni abre su base de datos: le habla por HTTP con contrato.
 
 ```bash
 uv run uvicorn business_backend.main:app --port 8100
@@ -283,7 +274,7 @@ uv run uvicorn business_backend.main:app --port 8100
 | `GET /api/users` | Usuarios de demostración (uno por tier) |
 | `POST /api/auth/demo-login` | `{"user_id": "u-pm"}` → JWT para el estimador (`sub`, `tier`, `aud=estimador`, 15 min) |
 | `PATCH /api/me/tier` | El usuario cambia su perfil; devuelve un token nuevo |
-| `POST /api/internal/similar_projects` | Proyectos cerrados parecidos y sus métricas reales (desviación, riesgos materializados). Solo con `BUSINESS_INTERNAL_TOKEN` |
+| `GET /api/internal/budgets` | Exportación de los presupuestos crudos para la ingesta. Solo con `BUSINESS_INTERNAL_TOKEN` |
 
 Necesita `AI_SERVICE_SECRET` (el mismo que el estimador) y `BUSINESS_INTERNAL_TOKEN`, de al menos 32 caracteres. Con Docker, `docker compose up business-backend`. Es autenticación de demostración, sin contraseñas.
 
@@ -295,7 +286,7 @@ Necesita `AI_SERVICE_SECRET` (el mismo que el estimador) y `BUSINESS_INTERNAL_TO
 | 422 | validación de FastAPI | La descripción tiene menos de 50 caracteres, enum inválido o falta el campo | Alarga el texto o revisa el JSON |
 | 422 | `input_rejected` | Inyección de prompt con `GUARDRAILS_MODE=enforce` | Quita esas frases; en `log` solo se registra |
 | 422 | `unknown_prompt_version` | La carpeta de prompt no existe | Usa una carpeta de `app/prompts/estimation/` (p. ej. `v4`) |
-| 413 | `context_budget_exceeded` | La petición no cabe en la ventana con el margen | Sube `MODEL_CONTEXT_WINDOW` si el modelo lo permite, baja `CONTEXT_MAX_TOKENS` o acorta la transcripción |
+| 413 | `context_budget_exceeded` | La petición no cabe en la ventana con el margen | Sube `MODEL_CONTEXT_WINDOW` si el modelo lo permite o acorta la transcripción |
 | 502 | `llm_unavailable` | El proxy no completó la llamada | Revisa la clave, `LITELLM_BASE_URL` y que el nombre de `LLM_MODEL` exista en el proxy |
 | 502 | `llm_output_truncated` | La respuesta llegó a `LLM_MAX_TOKENS` | Súbelo. 3000 se queda corto en una actualización |
 | 502 | `invalid_llm_output` | El JSON sigue siendo inválido después del reintento de reparación | Prueba `LLM_RESPONSE_FORMAT=json_object` |
@@ -311,7 +302,7 @@ Cliente (front Next → /sessions)
   → routers/sessions.py y estimations.py   validan y delegan
   → services/llm_service.py         generate_estimation() / stream
        → services/guardrails.py     entrada (inyección, PII) y salida
-       → context/preprocessing.py   formatea el contexto CAG
+       → context/cag.py             tarifas y ejemplos fijos (CAG)
        → prompts/loader.py          plantillas Jinja2 versionadas
        → services/prompt_builder.py orden, segmentos y caché del prefijo
        → state/response_cache.py    caché exacta (memoria)
@@ -322,7 +313,7 @@ Cliente (front Next → /sessions)
 
 El router no construye prompts ni traduce errores del modelo. Esos errores salen como `ServiceError` y `main.py` los convierte en HTTP. Conversaciones y caché exacta viven en `app/state/` (memoria del proceso). La caché semántica usa Redis si hay `REDIS_URL`.
 
-Las sesiones (`/sessions`) añaden identidad y tier (`app/security/`, `app/tiers.py`), adjuntos (`app/attachments/`), memoria (`app/state/memory.py`), herramientas (`app/tools/`, `research.py`), vista por tier (`tier_views.py`) y revisión (`critic.py`, `boss.py`, `review_loop.py`). El recorrido completo está en [docs/architecture.md](docs/architecture.md).
+Las sesiones (`/sessions`) añaden identidad y tier (`app/security/`, `app/tiers.py`), adjuntos (`app/attachments/`), memoria (`app/state/memory.py`), vista por tier (`tier_views.py`) y revisión (`critic.py`, `boss.py`, `review_loop.py`). El recorrido completo está en [docs/architecture.md](docs/architecture.md).
 
 Un worker. La caché exacta coincide en descripción, modelo, temperatura, versión del prompt e historial. La semántica solo mira el primer turno, con bucket por versión/formato/modelo. `SEMANTIC_CACHE_MODE=log` mide sin servir. Quien itera `stream_estimation` ve el markdown visible por trozos.
 
@@ -334,8 +325,7 @@ La configuración de una ejecución va en `.env`. El comportamiento del producto
 | --- | --- |
 | Modelo, temperatura, tope de salida, timeout, formato JSON, caché, tamaño del contexto, ventana y conversación | `.env`. Los defaults están en `app/config.py` |
 | Tarifas por hora y sus rangos | `RATE_CARD` en `app/domain/rates.py` |
-| Estimaciones históricas que el modelo usa de referencia | `ESTIMATION_EXAMPLES` en `app/context/examples.py`. Datos en bruto, sin costes calculados a mano |
-| Qué se considera obsoleto, cómo se anonimiza, cómo se pasa de días a horas y cómo se redacta cada nivel de detalle | `app/context/preprocessing.py` |
+| Estimaciones de referencia que el modelo usa como ejemplo | `app/prompts/estimation/examples.md`: texto fijo, el mismo en todas las versiones. Cambiarlo cambia la huella del prompt (`tests/prompts/test_prompt_fingerprints.py`); anótalo en `CHANGELOG.md`. Clientes y títulos para la regla de duplicados de la ingesta: `data/catalog/prompt_examples.yaml` |
 | Redacción del prompt (rol, formato, restricciones, recordatorio) | `app/prompts/estimation/<versión>/*.j2`. Versión nueva = carpeta nueva |
 | Orden, segmentos y marca de caché del prefijo | `app/services/prompt_builder.py` y `app/prompts/loader.py` |
 | Transporte hacia LiteLLM: reintentos, coste, embeddings | `app/services/llm_client.py` |
@@ -345,15 +335,13 @@ La configuración de una ejecución va en `.env`. El comportamiento del producto
 | Cuántos turnos del historial caben en una llamada | `app/state/conversations.py` (`select_history`), `CONVERSATION_MAX_TURNS` y `SESSION_MAX_TURNS` |
 | Caché semántica | `app/state/semantic_cache.py`, `SEMANTIC_CACHE_*`, `REDIS_URL` |
 | Campos de la petición o de la respuesta | `app/schemas/`. Un cambio incompatible se anota en `CHANGELOG.md` y adapta sus clientes (ADR 0011) |
-| Comparar formato, detalle, número de ejemplos o modelo | `experiments/variants.toml` y `uv run python scripts/run_experiment.py` |
 | Textos de prueba y rangos esperados | `data/transcripcion_reunion.md`, `data/transcripciones/` y `evals/golden_dataset.yaml` |
-| Qué tiers hay, su plantilla, herramientas y si llevan revisión | `app/tiers.py`; textos en `app/prompts/estimation/v4/system_<tier>.j2` y parciales |
+| Qué tiers hay, su plantilla y si llevan revisión | `app/tiers.py`; textos en `app/prompts/estimation/v4/system_<tier>.j2` y parciales |
 | Cómo se fusionan y olvidan los hechos de la sesión | `app/state/memory.py` (fusión) y `SESSION_*` (archivo y retención) |
-| Cuándo se ofrecen herramientas | `app/services/tool_policy.py` y `TOOLS_*` |
 | Criterios del crítico y reglas del Boss | `app/prompts/critic/<versión>/` y `app/services/boss.py` |
 | Propiedades que se comprueban (tests, evals y Langfuse) | `app/evaluation/properties.py` |
 
-Los ejemplos van en un orden fijo. Reordenarlos por petición rompería la caché del prefijo. Cuando haya retrieval, el orden podrá cambiar y los ejemplos quedarán fuera de ese prefijo.
+Los ejemplos son texto fijo y van siempre en el mismo orden: así el prefijo se puede cachear.
 
 ## Embeddings y troceado (sesión 7)
 
@@ -432,32 +420,26 @@ El prompt sigue este orden, de mayor a menor atención del modelo:
 4. Alcance (`<scope>`) y restricciones.
 5. Descripción del proyecto, en el mensaje de usuario.
 
-`context/examples.py` guarda los datos en bruto. `context/preprocessing.py` los valida, tira los obsoletos, anonimiza, normaliza unidades y roles, calcula costes y elige el nivel de detalle (`summary`, `standard`, `full`). El formato del bloque (`markdown`, `plain` o `json`) se cambia con `CONTEXT_FORMAT`.
+Los ejemplos son texto escrito a mano en `app/prompts/estimation/examples.md`, ya anonimizado y con los totales calculados: el modelo lo recibe tal cual ([ADR 0012](docs/decisions/0012-simplificar-como-el-curso.md)). La tabla de tarifas sale de `RATE_CARD` (`app/context/cag.py`).
 
 Hay un presupuesto de toda la ventana (`tiktoken`, codificación `o200k_base`). Si la petición no cabe, responde 413 antes de llamar al modelo. No recorta la transcripción en silencio.
 
 ## Caché del prompt
 
-El bloque de sistema es idéntico en todas las peticiones de un solo turno. OpenAI y Gemini cachean ese prefijo solos. Con un modelo de Anthropic y `LLM_PROMPT_CACHE=auto` se añade `cache_control`. `/context` dice si el prefijo llega al mínimo orientativo (1024 tokens). La confirmación es `usage.cached_tokens` en la segunda llamada igual.
+El bloque de sistema es idéntico en todas las peticiones de un solo turno. OpenAI y Gemini cachean ese prefijo solos. Con un modelo de Anthropic y `LLM_PROMPT_CACHE=auto` se añade `cache_control`. `token_budget.cacheable_tokens` de `/estimate/preview` dice si el prefijo llega al mínimo orientativo (1024 tokens). La confirmación es `usage.cached_tokens` en la segunda llamada igual.
 
 ## Dónde se ve cada cosa
 
 - La respuesta trae `prompt_version`, el presupuesto por bloque, los avisos, el coste y el `trace_id`.
-- `GET /context?include_text=true` muestra el texto que se inyecta y qué ejemplos se descartaron.
+- `POST /estimate/preview` muestra el prompt entero, con las tarifas y los ejemplos, sin llamar al modelo.
 - Cada petición escribe una línea JSON de log. La transcripción entra en ese log solo con `LOG_PROMPTS=true`.
 - En Langfuse, la traza `generate-estimation` tiene un tramo por etapa y la llamada al modelo es una generación propia (`generate-estimate`). Las conversaciones se agrupan por `session_id`.
 
 ## Experimentos
 
-Los casos salen del golden dataset (`evals/golden_dataset.yaml`, los de un turno sin adjuntos). `experiments/variants.toml` cambia una cosa cada vez (formato, detalle, número de ejemplos, modelo, caché) y, desde la sesión 5, el tier y la revisión (`tier-*`). `--variant` y `--case` filtran por prefijo.
-
-```bash
-uv run python scripts/run_experiment.py --dry-run
-uv run python scripts/run_experiment.py --name contexto
-uv run python scripts/run_experiment.py --name contexto --langfuse
-```
-
-`--dry-run` solo calcula tokens. Las otras dos llaman al modelo. Cada corrida escribe un informe en `experiments/results/`, y esa carpeta no se versiona. La lectura para la revisión, con la conclusión, está en [experiments/CONCLUSIONES.md](experiments/CONCLUSIONES.md).
+El experimento de contexto de la sesión 2 (formato, detalle y número de ejemplos) queda como historia: la conclusión está en
+[experiments/CONCLUSIONES.md](experiments/CONCLUSIONES.md) y sus scripts se retiraron con el ADR 0012, porque medían una
+selección de ejemplos que ya no existe.
 
 ## Tests y CI
 
@@ -487,4 +469,4 @@ GitHub Actions las lanza en PR a `main` (`evals-hard`, si hay `LITELLM_API_KEY` 
 
 ## Evolución
 
-Cuando haya demasiados ejemplos para meterlos todos, `build_context_block()` recibirá la lista que devuelva un retrieval y los ejemplos dejarán de formar parte del prefijo cacheable. Los embeddings ya pasan por `llm_client.embed`. `app/models/` queda reservado para los modelos de base de datos; Pydantic vive en `app/schemas/`.
+Cuando la estimación use la búsqueda (sesión 9), los proyectos parecidos llegarán por RAG en un bloque aparte; los ejemplos fijos seguirán en el prefijo cacheable. Los embeddings ya pasan por `llm_client.embed`. `app/models/` queda reservado para los modelos de base de datos; Pydantic vive en `app/schemas/`.

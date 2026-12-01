@@ -39,7 +39,9 @@ class IngestionAuthError(Exception):
         self.error = error
 
 
-def require_service_token(authorization: str | None = Header(default=None)) -> None:
+def require_service_token(
+    authorization: str | None = Header(default=None, description="`Bearer <INGESTION_SERVICE_TOKEN>`: el token de servicio de `.env`."),
+) -> None:
     """Token de servicio del backend de negocio. Sin token configurado la API está deshabilitada (503)."""
     expected = get_settings().INGESTION_SERVICE_TOKEN.get_secret_value()
     if len(expected) < MIN_TOKEN_CHARS:
@@ -129,6 +131,13 @@ def _to_job(row: JobRow) -> IngestionJob:
     "/runs",
     operation_id="start_ingestion_run",
     status_code=202,
+    summary="Lanzar una ingesta (gratis)",
+    description=(
+        "Limpia y seudonimiza una fuente del catálogo (`source_name`, por ejemplo `historical_budgets`) en segundo plano "
+        "y responde enseguida con 202 y un `job_id`. El avance se consulta en `GET /ingestion/jobs/{job_id}`. "
+        "404 si la fuente no está en el catálogo; 400 si el catálogo no la incluye, con el motivo "
+        "(`decision`, `decision_reason`). Pide el token de servicio."
+    ),
     response_model=IngestionJob,
     responses={400: {"model": IngestionErrorResponse}, 404: {"model": IngestionErrorResponse}},
 )
@@ -159,6 +168,12 @@ def start_ingestion_run(
 @router.get(
     "/jobs/{job_id}",
     operation_id="get_ingestion_job",
+    summary="Ver el estado de una ingesta (gratis)",
+    description=(
+        "`status` vale `pending`, `running`, `completed` o `failed`. Al terminar trae los recuentos (`documents_count`, "
+        "`quarantined_count`, `discarded_count`) o, si falló, `error_code`. 404 si el `job_id` no existe. "
+        "Pide el token de servicio."
+    ),
     response_model=IngestionJob,
     responses={404: {"model": IngestionErrorResponse}},
 )

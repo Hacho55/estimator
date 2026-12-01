@@ -12,10 +12,6 @@ echo "== health =="
 curl --fail --silent "$BASE/health"
 echo
 
-echo "== context =="
-curl --fail --silent "$BASE/context" | python3 -m json.tool | head -n 40
-echo
-
 post_estimate() {
   python3 - "$BASE" "$TRANSCRIPT" << 'PY'
 import json, os, sys, urllib.request

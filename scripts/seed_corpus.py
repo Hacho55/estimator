@@ -33,7 +33,6 @@ if str(ROOT) not in sys.path:
 
 import yaml  # noqa: E402
 
-from app.context.examples import ESTIMATION_EXAMPLES  # noqa: E402
 from app.domain.rates import RATE_CARD  # noqa: E402
 from evals.pdf import text_pdf  # noqa: E402
 
@@ -566,9 +565,14 @@ def make_projects(rng: random.Random, small: bool, clients: list[Client]) -> lis
         signed_hours = float(sum(t["hours"] for t in tasks))
         team, weeks = build_team(rng, tasks, signed_hours)
         if i == 0:
-            summary = ESTIMATION_EXAMPLES[0]["meeting_summary"]
-            profile = ESTIMATION_EXAMPLES[0]["client_profile"]
-            title = ESTIMATION_EXAMPLES[0]["title"]
+            # Copia del primer ejemplo del prompt (inv-2024): la ingesta debe mandarlo a cuarentena.
+            summary = (
+                "El cliente necesita una plataforma web para gestionar stock por almacén, "
+                "con roles de operario y supervisor, alertas de rotura y un panel de métricas. "
+                "El diseño de pantallas todavía no existe."
+            )
+            profile = "SaaS B2B de logística, unos 200 almacenes"
+            title = "Plataforma web de inventario"
             techs = ["React", "Node.js", "PostgreSQL"]
         else:
             profile = client.profile

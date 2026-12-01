@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from jinja2 import Environment, StrictUndefined, UndefinedError
 
-from app.context.preprocessing import build_context_block
+from app.context.cag import get_context_block
 from app.prompts.loader import (
     UnknownPromptVersionError,
     available_versions,
@@ -99,7 +99,7 @@ def test_available_versions_skips_incomplete_folders(tmp_path, monkeypatch) -> N
 
 
 def test_system_splits_into_cache_segments() -> None:
-    block = build_context_block()
+    block = get_context_block()
     messages = build_messages("Reunión suficientemente larga para estimar el proyecto descrito.", block)
     segments = messages[0]["segments"]
     assert [item["segment"] for item in segments] == ["static", "examples", "restrictions"]

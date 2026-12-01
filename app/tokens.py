@@ -7,7 +7,6 @@ import tiktoken
 from app.schemas.context import TokenBlock, TokenBudget
 
 OPENAI_ENCODING = "o200k_base"
-CACHE_MIN_TOKENS = 1024
 
 
 @lru_cache(maxsize=1)
@@ -40,7 +39,7 @@ def build_token_budget(
     extra_blocks: dict[str, str] | None = None,
     framing_tokens: int = 0,
 ) -> TokenBudget:
-    """Un bloque por fuente. ``extra_blocks``: contexto dinámico (adjuntos, herramientas, crítico)."""
+    """Un bloque por fuente. ``extra_blocks``: contexto dinámico (adjuntos, crítico)."""
     blocks = [
         TokenBlock(name="instructions", tokens=count_tokens(instructions)),
         TokenBlock(name="context", tokens=count_tokens(context)),

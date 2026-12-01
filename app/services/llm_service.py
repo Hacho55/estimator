@@ -16,7 +16,7 @@ from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 
 from app.config import derive_provider, get_settings
-from app.context.preprocessing import build_context_block, get_context_block
+from app.context.cag import get_context_block
 from app.errors import (
     ContextBudgetExceededError,
     InvalidLLMOutputError,
@@ -39,10 +39,9 @@ from app.observability import (
 )
 from app.privacy.detector import redact_pii
 from app.prompts.loader import UnknownPromptVersionError
-from app.schemas.context import ContextBlock, ContextInfo
+from app.schemas.context import ContextBlock
 from app.schemas.conversation import ChatMessage
 from app.schemas.estimation import (
-    ContextMeta,
     DetailLevel,
     EstimationResponse,
     OutputFormat,
@@ -73,7 +72,6 @@ from app.services.prompt_builder import (
     strip_memory,
     system_text_of,
 )
-from app.services.research import ResearchOutcome, run_research
 from app.services.review_loop import ESTIMATION_KINDS, run_review
 from app.services.tier_views import (
     build_view,
@@ -84,7 +82,6 @@ from app.services.tier_views import (
     to_estimation_draft,
 )
 from app.services.tier_views import history_content as tier_history_content
-from app.services.tool_policy import offered_tools
 from app.state.conversations import select_history
 from app.state.response_cache import CachedCompletion, cache_key, lookup, store
 from app.state.semantic_cache import (
@@ -95,7 +92,7 @@ from app.state.semantic_cache import (
 )
 from app.state.sessions import slide_history
 from app.tiers import TierConfig, resolve_tier_config
-from app.tokens import CACHE_MIN_TOKENS, build_token_budget, count_tokens
+from app.tokens import build_token_budget, count_tokens
 
 GATEWAY = "litellm"
 # Sesión 3 · routing: por debajo de esto, y con un solo requisito técnico, cabe el modelo barato.
@@ -140,9 +137,6 @@ def choose_model(transcription: str, *, has_history: bool) -> str:
 
 @dataclass
 class ContextOverrides:
-    format: str | None = None
-    detail_level: str | None = None  # Nivel del bloque CAG (summary/standard/full).
-    max_examples: int | None = None
     model: str | None = None
     prompt_cache: str | None = None
     prompt_version: str | None = None  # Carpeta de plantilla (v1, v2).
@@ -150,16 +144,12 @@ class ContextOverrides:
     output_format: object | None = None
     project_type: object | None = None
     project_metadata: str = ""  # Bloque JSON de v3.
-    dynamic: DynamicContext | None = None  # Memoria, adjuntos, herramientas y crítico (v4).
+    dynamic: DynamicContext | None = None  # Memoria, adjuntos y crítico (v4).
     session_window: bool = False  # Sesión: recorta por pares viejos, sin anclas.
     tier: str | None = None  # Perfil del llamante (app/tiers.py). None: contrato clásico de v1/v2.
     call_name: str = "generate-estimate"  # Nombre de la llamada en trazas (actor-2 en la revisión).
     defer_cache: bool = False  # Con revisión, solo se cachea la salida final aceptada.
     review: str | None = None  # "none" o "acb" fuerza la revisión (experimentos 5F); None = lo del tier.
-    # Solo experimentos (stress test, segunda corrida): corpus de referencia y tope de tokens
-    # propios. En producción van a None y el bloque CAG sale de examples.py con sus topes.
-    estimates: list | None = None
-    context_max_tokens: int | None = None
 
 
 @dataclass
@@ -171,7 +161,6 @@ class TurnResult:
     warnings: list[ValidationIssue]
     history_content: str
     prompt_version: str
-    context: ContextMeta
     token_budget: object
     usage: UsageInfo
     cost_usd: float | None
@@ -193,7 +182,6 @@ class TurnResult:
     attachments_used: list[dict] = field(default_factory=list)  # Adjuntos ya tachados que vio el modelo.
     cache_key: str | None = None
     review: ReviewTrace | None = None  # Auditoría Actor-Critic-Boss, si hubo revisión.
-    tools: list[dict] = field(default_factory=list)  # Herramientas usadas: tool, ok, ms, error.
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def to_estimation_response(self) -> EstimationResponse:
@@ -207,7 +195,6 @@ class TurnResult:
             estimation_structured=self.estimation,  # type: ignore[arg-type]
             warnings=self.warnings,
             prompt_version=self.prompt_version,
-            context=self.context,
             token_budget=self.token_budget,  # type: ignore[arg-type]
             usage=self.usage,
             cost_usd=self.cost_usd,
@@ -218,29 +205,6 @@ class TurnResult:
             trace_id=self.trace_id,
             created_at=self.created_at,
         )
-
-
-def _context_for(transcription: str, overrides: ContextOverrides | None) -> ContextBlock:
-    overrides = overrides or ContextOverrides()
-    custom = any(
-        value is not None
-        for value in (
-            overrides.format,
-            overrides.detail_level,
-            overrides.max_examples,
-            overrides.estimates,
-            overrides.context_max_tokens,
-        )
-    )
-    if not custom:
-        return get_context_block(transcription)
-    return build_context_block(
-        overrides.estimates,
-        fmt=overrides.format,
-        detail_level=overrides.detail_level,
-        max_examples=overrides.max_examples,
-        max_tokens=overrides.context_max_tokens,
-    )
 
 
 def _add_usage(left: UsageInfo, right: llm_client.LLMResult) -> UsageInfo:
@@ -321,8 +285,6 @@ async def generate_estimation(
     tags = [
         "estimation",
         "conversation" if session_id else "single-turn",
-        f"format:{overrides.format or settings.CONTEXT_FORMAT}",
-        f"detail:{overrides.detail_level or settings.CONTEXT_DETAIL_LEVEL}",
         f"cache:{overrides.prompt_cache or settings.LLM_PROMPT_CACHE}",
     ]
     # Observabilidad: abre la traza raíz. Sin claves, el bloque solo ejecuta _generate.
@@ -336,10 +298,6 @@ async def generate_estimation(
         {"model": model, "provider": provider},
         transcription=scrubbed,
     ):
-        research = await _research(scrubbed, conversation_history, overrides)
-        if research.results:
-            # Con resultados de herramientas el turno no se cachea: esos datos caducan.
-            overrides = _with_tool_results(overrides, research)
         result = await _generate(
             scrubbed,
             conversation_history,
@@ -349,52 +307,9 @@ async def generate_estimation(
         )
         if reviewed and _needs_review(result):
             result = await _review(result, scrubbed, conversation_history, overrides, model, provider)
-        result = _add_research(result, research)
         if reviewed:
             _store_final(result)
         return result
-
-
-RESEARCH_INPUT_CHARS = 8_000
-
-
-async def _research(scrubbed: str, history: list[ChatMessage] | None, overrides: ContextOverrides) -> ResearchOutcome:
-    """Fase de herramientas del tier (si la política ofrece alguna). Si falla, se estima sin ella."""
-    dynamic = overrides.dynamic or DynamicContext()
-    # La misma fuente para decidir y para investigar: transcripción y adjuntos ya tachados.
-    source = _routing_text(scrubbed, overrides)[:RESEARCH_INPUT_CHARS]
-    tools = offered_tools(
-        _tier_config(overrides),
-        transcript=source,
-        has_prior_turns=bool(history),
-        has_attachments=bool(dynamic.attachments),
-    )
-    if not tools:
-        return ResearchOutcome()
-    with traced_span("research") as span:
-        outcome = await run_research(tools=tools, transcript=source, memory=dynamic.memory)
-        _annotate(span, output={"offered": tools, "used": [item.tool for item in outcome.results]})
-    return outcome
-
-
-def _with_tool_results(overrides: ContextOverrides, research: ResearchOutcome) -> ContextOverrides:
-    tool_results = [item.as_context() for item in research.results]  # Ya pasaron su guardrail en research.py.
-    dynamic = replace(overrides.dynamic or DynamicContext(), tool_results=tool_results)
-    return replace(overrides, dynamic=dynamic, defer_cache=True)
-
-
-def _add_research(result: TurnResult, research: ResearchOutcome) -> TurnResult:
-    """La fase de herramientas suma su gasto y deja constancia de qué se usó."""
-    if not research.calls:
-        return result
-    usage = result.usage
-    for extra in research.usage:
-        usage = _sum_usage(usage, extra)
-    cost = result.cost_usd if research.cost_usd is None else (result.cost_usd or 0) + research.cost_usd
-    tools = [
-        {"tool": item.tool, "ok": item.ok, "ms": round(item.ms, 1), "error": item.error} for item in research.results
-    ]
-    return replace(result, usage=usage, cost_usd=cost, latency_ms=result.latency_ms + research.latency_ms, tools=tools)
 
 
 def _review_enabled(overrides: ContextOverrides) -> bool:
@@ -547,7 +462,7 @@ def _store_final(result: TurnResult) -> None:
     revisión incompleta no se sirve desde caché, porque sus avisos no viajan con ella.
     """
     estimable = result.estimation is not None and getattr(result.estimation, "is_estimable", False)
-    if result.cache_hit or not estimable or result.cache_key is None or result.tools:
+    if result.cache_hit or not estimable or result.cache_key is None:
         return
     review = result.review
     if review is not None and (
@@ -559,7 +474,6 @@ def _store_final(result: TurnResult) -> None:
 
 @dataclass
 class _Prepared:
-    block: ContextBlock
     history: list[ChatMessage]
     dropped: int
     messages: list[dict]
@@ -580,7 +494,7 @@ class _Prepared:
     scrubbed_text: str = ""
     # Hubo turnos antes, aunque el recorte los haya dejado fuera del prompt.
     has_prior_turns: bool = False
-    # Hay contexto dinámico (memoria, adjuntos, herramientas): la caché semántica no aplica.
+    # Hay contexto dinámico (memoria, adjuntos, crítico): la caché semántica no aplica.
     has_dynamic_context: bool = False
     tier: str | None = None
     memory: dict | None = None  # Memoria de la sesión, para las propiedades online.
@@ -595,18 +509,14 @@ def _routing_text(scrubbed: str, overrides: ContextOverrides) -> str:
 
 
 def _guard_dynamic(overrides: ContextOverrides) -> ContextOverrides:
-    """Adjuntos y resultados de herramientas pasan su guardrail (PII tachada, inyección registrada)."""
+    """Los adjuntos pasan su guardrail (PII tachada, inyección registrada)."""
     dynamic = overrides.dynamic
-    if dynamic is None or not (dynamic.attachments or dynamic.tool_results):
+    if dynamic is None or not dynamic.attachments:
         return overrides
     attachments = [
         {**item, "text": guard_dynamic_text(item.get("text", ""), source="attachment")} for item in dynamic.attachments
     ]
-    tool_results = [
-        {**item, "content": guard_dynamic_text(item.get("content", ""), source=f"tool:{item.get('tool')}")}
-        for item in dynamic.tool_results
-    ]
-    guarded = replace(dynamic, attachments=attachments, tool_results=tool_results)
+    guarded = replace(dynamic, attachments=attachments)
     return replace(overrides, dynamic=guarded)
 
 
@@ -640,7 +550,6 @@ def _dynamic_payload(dynamic: DynamicContext | None, legacy_metadata: str = "") 
     payload = {
         "memory": dynamic.memory,
         "attachments": dynamic.attachments,
-        "tool_results": dynamic.tool_results,
         "critic_feedback": dynamic.critic_feedback,
         "legacy_metadata": legacy_metadata or None,
     }
@@ -702,18 +611,7 @@ def _prepare(
     # El caller ya filtró la entrada actual; se vuelve a aplicar por si llega cruda.
     transcription = guard_input(transcription)
     history_source = _scrub_history(list(conversation_history or []))
-    # Observabilidad: el span anota el paso. _context_for es el trabajo del estimador.
-    with traced_span("build-context") as context_span:
-        block = _context_for(transcription, overrides)
-        _annotate(
-            context_span,
-            output={
-                "examples": block.included_ids,
-                "excluded": [item.id for item in block.excluded],
-                "detail_level": block.detail_level,
-                "format": block.format,
-            },
-        )
+    block = get_context_block()
 
     history, dropped = _history_that_fits(transcription, block, history_source, overrides, model)
     prompt_label = overrides.prompt_version or settings.LLM_PROMPT_VERSION or DEFAULT_PROMPT_VERSION
@@ -736,7 +634,6 @@ def _prepare(
                     system_template=_system_template(overrides),
                 ),
                 provider,
-                block,
                 overrides.prompt_cache,
             )
         except UnknownPromptVersionError as exc:
@@ -750,10 +647,7 @@ def _prepare(
         tier_config = _tier_config(overrides)
         # Con tier, la versión dice también qué plantilla de perfil se usó (v4-pm-<hash>).
         version_label = f"{prompt_label}-{tier_config.tier.value}" if tier_config else prompt_label
-        version = prompt_version(
-            system_text_of(messages) if block.examples_are_static else cacheable_text(messages, block),
-            version_label,
-        )
+        version = prompt_version(system_text_of(messages), version_label)
         _annotate(prompt_span, output={"prompt_version": version, "messages": len(messages)})
 
     # Sesión 3 · caché: la clave incluye el historial y las opciones del formulario.
@@ -770,7 +664,6 @@ def _prepare(
     )
     cached = lookup(key)
     return _Prepared(
-        block=block,
         history=history,
         dropped=dropped,
         messages=messages,
@@ -785,7 +678,7 @@ def _prepare(
         memory=overrides.dynamic.memory if overrides.dynamic else None,
         attachments=list(overrides.dynamic.attachments) if overrides.dynamic else [],
         defer_cache=overrides.defer_cache,
-        metadata={"prompt_version": version, "examples": ",".join(block.included_ids)},
+        metadata={"prompt_version": version},
         key=key,
         cached=cached,
         form_detail_level=form_detail,
@@ -877,8 +770,6 @@ class EstimationStream:
         tags = [
             "estimation",
             "conversation" if self.session_id else "single-turn",
-            f"format:{overrides.format or settings.CONTEXT_FORMAT}",
-            f"detail:{overrides.detail_level or settings.CONTEXT_DETAIL_LEVEL}",
             f"cache:{overrides.prompt_cache or settings.LLM_PROMPT_CACHE}",
         ]
         with estimation_trace(
@@ -979,7 +870,6 @@ async def _assemble(first: llm_client.LLMResult, prepared: _Prepared, *, transcr
     response_format = prepared.response_format
     metadata = prepared.metadata
     version = prepared.version
-    block = prepared.block
     budget = prepared.budget
     cached = prepared.cached
     key = prepared.key
@@ -1079,12 +969,6 @@ async def _assemble(first: llm_client.LLMResult, prepared: _Prepared, *, transcr
         warnings=warnings,
         history_content=history_content,
         prompt_version=version,
-        context=ContextMeta(
-            format=block.format,
-            detail_level=block.detail_level,
-            examples=block.included_ids,
-            prompt_version=version,
-        ),
         token_budget=budget,
         usage=usage,
         cost_usd=cost,
@@ -1133,8 +1017,6 @@ async def _assemble(first: llm_client.LLMResult, prepared: _Prepared, *, transcr
         },
     )
     _log(result, settings.LOG_PROMPTS, transcription, messages)  # Log local, no es una traza.
-    tags = [f"prompt:{version}", f"format:{block.format}", f"detail:{block.detail_level}"]
-    del tags
     return result
 
 
@@ -1213,7 +1095,6 @@ def _budget(
     dynamic = dynamic or DynamicContext()
     extra = {
         "attachments": "\n".join(item.get("text", "") for item in dynamic.attachments),
-        "tool_results": "\n".join(item.get("content", "") for item in dynamic.tool_results),
         "critic_feedback": "\n".join(item.get("description", "") for item in dynamic.critic_feedback),
     }
     # Lo que envuelve el turno (recordatorio, etiquetas) para que el total sea el mensaje real.
@@ -1230,7 +1111,7 @@ def _budget(
         safety_margin=settings.CONTEXT_SAFETY_MARGIN_TOKENS,
         window=settings.MODEL_CONTEXT_WINDOW,
         model=model,
-        cacheable=cacheable_text(messages, block),
+        cacheable=cacheable_text(messages),
     )
 
 
@@ -1241,9 +1122,6 @@ def _log(result: TurnResult, log_prompts: bool, transcription: str, messages: li
         "provider": result.provider,
         "prompt_version": result.prompt_version,
         "kind": result.kind,
-        "format": result.context.format,
-        "detail_level": result.context.detail_level,
-        "examples": result.context.examples,
         "input_tokens": result.usage.input_tokens,
         "output_tokens": result.usage.output_tokens,
         "cached_tokens": result.usage.cached_tokens,
@@ -1259,32 +1137,6 @@ def _log(result: TurnResult, log_prompts: bool, transcription: str, messages: li
         fields["transcription"] = transcription
         fields["messages"] = messages
     log_event("estimation", **fields)
-
-
-def get_context_info(include_text: bool = False) -> ContextInfo:
-    settings = get_settings()
-    block = get_context_block("")
-    provider = derive_provider(settings.LLM_MODEL)
-    sample = "Transcripción de ejemplo para medir el prefijo del prompt, sin llamarlo."
-    messages = apply_cache_strategy(build_messages(sample, block), provider, block)
-    budget = _budget(messages, block, "", [], settings.LLM_MODEL)
-    prefix_tokens = budget.cacheable_tokens
-    strategy = "off"
-    if settings.LLM_PROMPT_CACHE == "auto":
-        strategy = "explicit" if provider == "anthropic" else "implicit"
-    return ContextInfo(
-        examples_included=block.included_ids,
-        examples_excluded=block.excluded,
-        detail_level=block.detail_level,
-        format=block.format,
-        notes=block.notes,
-        token_budget=budget,
-        prompt_cache_mode=settings.LLM_PROMPT_CACHE,
-        prompt_cache_strategy=strategy,
-        prefix_approx_tokens=prefix_tokens,
-        likely_cacheable=prefix_tokens >= CACHE_MIN_TOKENS,
-        text=block.text if include_text else None,
-    )
 
 
 def preview_prompt(

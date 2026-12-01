@@ -7,7 +7,7 @@ alwaysApply: true
 
 El material de enseñanza del Master está clonado en:
 
-`/Users/horaciosuarez/DEVS/AI-Eng/lidr-ai-engineering`
+`../lidr-ai-engineering` (clon local, junto a este repositorio)
 
 (remoto: `LIDR-academy-temp/ai-engineering`). Guía local: `lidr-ai-engineering/CONSULTA.md`.
 

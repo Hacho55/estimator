@@ -8,7 +8,7 @@ from io import BytesIO
 import pytest
 
 from app.config import get_settings
-from app.context.preprocessing import get_context_block
+from app.context.cag import get_context_block
 from app.schemas.conversation import ChatMessage
 from app.services.llm_client import LLMResult
 from app.services.llm_service import ContextOverrides, _history_that_fits
@@ -188,7 +188,7 @@ def test_session_window_drops_pairs_instead_of_keeping_anchors(monkeypatch) -> N
     ]
     kept, dropped = _history_that_fits(
         TRANSCRIPT,
-        get_context_block(TRANSCRIPT),
+        get_context_block(),
         history,
         ContextOverrides(session_window=True, prompt_version="v1"),
         "openrouter/openai/gpt-4o-mini",
@@ -263,7 +263,7 @@ def test_budget_counts_project_metadata(monkeypatch) -> None:
     from app.services.llm_service import _budget
     from app.services.prompt_builder import DynamicContext, build_messages
 
-    block = get_context_block(TRANSCRIPT)
+    block = get_context_block()
 
     def total(memory: dict | None) -> int:
         messages = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=DynamicContext(memory=memory))
@@ -418,7 +418,7 @@ def test_budget_counts_rendered_dynamic_context() -> None:
     from app.services.llm_service import _budget
     from app.services.prompt_builder import DynamicContext, build_messages
 
-    block = get_context_block(TRANSCRIPT)
+    block = get_context_block()
     attachment = {"name": "spec.pdf", "text": "requisito " * 300, "truncated": False}
     plain = build_messages(TRANSCRIPT, block, prompt_label="v4")
     rich = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=DynamicContext(attachments=[attachment]))
@@ -514,7 +514,7 @@ def test_budget_has_a_block_per_dynamic_source() -> None:
     from app.services.llm_service import _budget
     from app.services.prompt_builder import DynamicContext, build_messages
 
-    block = get_context_block(TRANSCRIPT)
+    block = get_context_block()
     dynamic = DynamicContext(attachments=[{"name": "a.pdf", "text": "requisito " * 50, "truncated": False}])
     messages = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=dynamic)
     budget = _budget(messages, block, TRANSCRIPT, [], "openrouter/openai/gpt-4o-mini", dynamic)

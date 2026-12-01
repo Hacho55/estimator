@@ -14,9 +14,13 @@ class _Strict(BaseModel):
 
 
 class IngestRequest(_Strict):
-    source_path: str = Field(max_length=512, pattern=r"^historical_budgets:[A-Za-z0-9._:-]+$")  # Id del documento en el corpus: nada de rutas ni NUL.
-    document_type: Literal["historical_budget"]
-    content: Document
+    source_path: str = Field(
+        max_length=512,
+        pattern=r"^historical_budgets:[A-Za-z0-9._:-]+$",  # Id del documento en el corpus: nada de rutas ni NUL.
+        description="Id del documento en el corpus limpio: el campo `id` de su línea en el JSONL (`historical_budgets:…`).",
+    )
+    document_type: Literal["historical_budget"] = Field(description="Siempre `historical_budget`.")
+    content: Document = Field(description="El documento entero, tal como está en el JSONL del corpus limpio.")
 
 
 class IngestResponse(_Strict):
@@ -40,8 +44,8 @@ class ServiceTokenErrorResponse(BaseModel):
 
 
 class SearchRequest(_Strict):
-    query: str = Field(max_length=2000)
-    k: int = Field(default=5, strict=True, ge=1, le=50)
+    query: str = Field(max_length=2000, description="Qué buscas, en lenguaje natural.")
+    k: int = Field(default=5, strict=True, ge=1, le=50, description="Cuántos resultados devolver, de 1 a 50.")
 
     @field_validator("query")
     @classmethod

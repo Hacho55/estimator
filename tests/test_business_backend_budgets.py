@@ -50,11 +50,6 @@ def backend(monkeypatch, tmp_path):
     get_business_settings.cache_clear()
 
 
-def _project_ids(path: str) -> set[str]:
-    with db.connect(path) as conn:
-        return {row["id"] for row in conn.execute("SELECT id FROM projects")}
-
-
 def test_loading_is_idempotent_and_keeps_raw_defects(db_path) -> None:
     first = db.load_budget_documents(db_path, FIXTURES)
     second = db.load_budget_documents(db_path, FIXTURES)
@@ -108,44 +103,13 @@ def test_import_rejects_paths_outside_the_corpus(monkeypatch, tmp_path) -> None:
         inside = corpus / "historical_budgets"
         shutil.copytree(FIXTURES, inside)
         done = client.post("/api/internal/budgets/import", json={"path": str(inside)}, headers=AUTH)
-        assert done.status_code == 200 and done.json()["loaded"] == 6 and done.json()["synced"] == 2
+        assert done.status_code == 200 and done.json() == {"loaded": 6, "skipped": 0, "conflicts": 0}
         assert client.post("/api/internal/budgets/import", json={"path": str(inside)}).status_code == 401
     get_business_settings.cache_clear()
 
 
-def test_sync_prefers_actual_and_skips_cancelled_in_progress_and_unreadable(db_path) -> None:
-    db.load_budget_documents(db_path, FIXTURES)
-    result = db.sync_projects_from_budgets(db_path)
-    assert result == {"synced": 2, "skipped": 1}  # 0005 es ilegible: se salta y se cuenta.
-    ids = _project_ids(db_path)
-    assert {"BUDGET-2024-0001", "BUDGET-2024-0002"} <= ids
-    assert not ids & {"BUDGET-2024-0003", "BUDGET-2024-0004", "BUDGET-2024-0005"}
-    projects = {p["id"]: p for p in db.completed_projects(db_path)}
-    actual = projects["BUDGET-2024-0001"]
-    assert (actual["actual_hours"], actual["estimated_hours"], actual["duration_weeks"]) == (150, 100, 9)
-    assert actual["materialized_risks"] == ["Migración lenta"]
-    signed_only = projects["BUDGET-2024-0002"]
-    assert signed_only["actual_hours"] == signed_only["estimated_hours"] == 100  # "7,5" días + 40 h.
-    assert signed_only["team_size"] == 2 and signed_only["duration_weeks"] == 8
-
-
-def test_sync_keeps_the_demo_projects_and_does_not_duplicate(db_path) -> None:
-    demo = _project_ids(db_path)
-    db.load_budget_documents(db_path, FIXTURES)
-    db.sync_projects_from_budgets(db_path)
-    db.sync_projects_from_budgets(db_path)
-    ids = _project_ids(db_path)
-    assert demo <= ids and len(ids) == len(demo) + 2
-
-
-def test_startup_loads_and_syncs_when_the_dir_is_set(backend) -> None:
-    projects = backend.post(
-        "/api/internal/similar_projects",
-        json={"technologies": ["React", "Node.js"], "scope_summary": "Plataforma de inventario con alertas"},
-        headers=AUTH,
-    ).json()["projects"]
-    assert any(p["project_id"] == "BUDGET-2024-0001" for p in projects)
-    assert all("client_name" not in p and "margin_pct" not in p for p in projects)
+def test_startup_loads_the_budgets_when_the_dir_is_set(backend) -> None:
+    assert backend.get("/api/internal/budgets", headers=AUTH).json()["total"] == 6
 
 
 def _client_transport(status: int, body: dict | None = None, seen: list | None = None) -> httpx.MockTransport:

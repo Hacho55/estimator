@@ -25,11 +25,43 @@ async def lifespan(_app: FastAPI):
     flush_langfuse()  # Observabilidad: manda las trazas pendientes al cerrar.
 
 
+API_DESCRIPTION = """
+Recibe la transcripción de una reunión y devuelve una estimación de software: tareas, horas, coste, equipo,
+plazo, supuestos y riesgos. Las tarifas y cinco ejemplos fijos van en cada llamada al modelo, y los totales
+los calcula el código, no el modelo.
+
+**Por dónde empezar**
+
+1. `POST /estimate/preview`: mira el prompt que recibiría el modelo, sin pagar.
+2. `POST /estimate`: estima una reunión en un solo turno.
+3. `POST /sessions` y `POST /sessions/{session_id}/estimate`: ajusta la estimación conversando; la sesión
+   recuerda los hechos del proyecto.
+4. `POST /search`: busca proyectos pasados parecidos en el histórico indexado.
+
+**Coste.** Las rutas marcadas *(pago)* llaman al modelo; el resto es gratis.
+
+**Autenticación.** Con `AUTH_MODE=off` no hace falta nada. Con `AUTH_MODE=jwt`, las sesiones y la búsqueda
+piden `Authorization: Bearer <JWT>` emitido por el backend de negocio, que también decide el perfil
+(`developer`, `pm` o `executive`). La ingesta y la indexación piden el token de servicio
+(`Authorization: Bearer <INGESTION_SERVICE_TOKEN>`).
+
+**Errores.** Salvo donde se indique, con la forma `{"error": "<código>", "detail": "<explicación>"}`.
+"""
+
+OPENAPI_TAGS = [
+    {"name": "estimations", "description": "Estimar una reunión en un solo turno y ver el prompt sin pagar."},
+    {"name": "sessions", "description": "Conversar sobre un proyecto: varios turnos con memoria de hechos, perfil y revisión."},
+    {"name": "ingestion", "description": "Limpiar y seudonimizar el histórico en segundo plano. Piden el token de servicio."},
+    {"name": "vector-search", "description": "Indexar el corpus limpio en Postgres (pgvector) y buscar proyectos parecidos."},
+    {"name": "system", "description": "Estado del servicio."},
+]
+
 app = FastAPI(
     title="Estimador CAG",
-    description="Sistema de estimación de software con arquitectura CAG",
+    description=API_DESCRIPTION,
     version=VERSION,
     lifespan=lifespan,
+    openapi_tags=OPENAPI_TAGS,
 )
 setup_observability(app)  # Observabilidad: logs JSON y cabecera x-request-id.
 # Sesión 5 · adjuntos: corta el multipart mientras llega, antes del spool a disco.
@@ -72,7 +104,16 @@ async def handle_validation_error(_request, exc: RequestValidationError) -> JSON
     return JSONResponse(status_code=422, content=body.model_dump())
 
 
-@app.get("/health", operation_id="health")
+@app.get(
+    "/health",
+    operation_id="health",
+    tags=["system"],
+    summary="Estado del servicio (gratis)",
+    description=(
+        "`status` vale `healthy`, o `degraded` si el detector de nombres (Presidio) no cargó y solo actúan los patrones. "
+        "También devuelve el modelo configurado (`model`) y el motor de datos personales (`pii.engine`)."
+    ),
+)
 async def health() -> dict:
     pii = pii_engine_status()
     status = "degraded" if pii["status"] == "degraded" else "healthy"

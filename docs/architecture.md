@@ -14,7 +14,6 @@ sequenceDiagram
     participant R as routers/sessions.py
     participant S as state/sessions.py + memory.py
     participant L as services/llm_service.py
-    participant T as tools/ + research.py
     participant C as critic.py + boss.py
     participant M as llm_client.py (LiteLLM)
 
@@ -26,24 +25,18 @@ sequenceDiagram
     R->>R: attachments/ extrae texto (hilo aparte, cupo compartido)
     R->>L: generate(turno, historial, memoria, adjuntos, tier)
     L->>L: guardrails: PII e inyección; adjuntos como dato
-    opt el tier declara herramientas y el turno da motivos
-        L->>T: research.py: bucle de tool calls (≤ 3 vueltas, ≤ 4 invocaciones)
-        T->>M: complete_with_tools
-        T->>B: POST /api/internal/similar_projects (token de servicio)
-        T-->>L: tool_results tachados (dato)
-    end
-    L->>M: actor: system del tier + memoria al final · user con adjuntos y tool_results
+    L->>M: actor: system del tier + memoria al final · user con adjuntos
     L->>L: tier_views: motor común (tarifas, costes, totales) y vista del tier
     opt tier con review = acb (pm, executive)
         L->>C: propiedades deterministas + auditor LLM (critic/v1)
         C->>M: critic
         C-->>L: Boss: accept / iterate con critic_feedback (≤ 2 actores) / synthesize
     end
-    L-->>R: vista, avisos, revisión, herramientas, uso y coste
+    L-->>R: vista, avisos, revisión, uso y coste
     R->>M: extractor de memoria (delta, metadata/v2)
     R->>S: apply_update (fusión en código) + memory_log
     R->>S: historial += (turno con referencia a adjuntos, borrador corregido y tachado)
-    R-->>F: respuesta (tier, vista, memoria, cambios, revisión, herramientas, uso, latencia)
+    R-->>F: respuesta (tier, vista, memoria, cambios, revisión, uso, latencia)
 ```
 
 ## Dónde vive cada responsabilidad
@@ -52,16 +45,16 @@ sequenceDiagram
 |---|---|---|---|
 | HTTP | `app/routers/sessions.py` | Forma de la petición y la respuesta, orden del turno, adjuntos y memoria | Prompt ni llamadas al modelo |
 | Identidad | `app/security/caller.py` | Quién llama y con qué tier | Leer el tier del cuerpo |
-| Perfil | `app/tiers.py` | Plantilla, schemas, herramientas y revisión por tier | Lógica de negocio |
+| Perfil | `app/tiers.py` | Plantilla, schemas y revisión por tier | Lógica de negocio |
 | Estado | `app/state/sessions.py`, `app/state/memory.py` | Historial, memoria, fusión, olvido, propiedad de la sesión | Llamar al modelo |
-| Orquestación | `app/services/llm_service.py`, `review_loop.py`, `research.py` | Pasos del turno, cachés, presupuesto, topes | HTTP |
+| Orquestación | `app/services/llm_service.py`, `review_loop.py` | Pasos del turno, cachés, presupuesto, topes | HTTP |
 | Prompt | `app/prompts/estimation/v4/`, `app/services/prompt_builder.py` | Texto por tier, segmentos de caché, memoria al final | Datos de negocio |
-| Herramientas | `app/tools/`, `app/services/tool_policy.py` | Qué se ofrece y cómo se ejecuta | Acceder a la BBDD del negocio |
+| Contexto CAG | `app/context/cag.py`, `app/prompts/estimation/examples.md` | Tarifas y ejemplos fijos, el mismo texto en cada llamada (ADR 0012) | Elegir ejemplos por petición |
 | Revisión | `app/services/critic.py`, `app/services/boss.py` | Issues estructurados; aceptar, iterar o sintetizar | Reescribir la estimación |
 | Validación | `app/services/postprocessor.py`, `app/services/tier_views.py` | Aritmética, tarifas, rangos y vista por tier | Juicio del modelo |
 | Guardrails | `app/services/guardrails.py` (detección en `app/privacy/`) | PII e inyección en entrada, contexto dinámico y salida | Rechazar datos externos por una frase |
-| Modelo | `app/services/llm_client.py` | Única salida hacia LiteLLM (también *function calling*) | Decidir nada del producto |
-| Negocio | `business_backend/` | Usuarios, tier, proyectos históricos y qué es «similar» | Nada del prompt |
+| Modelo | `app/services/llm_client.py` | Única salida hacia LiteLLM | Decidir nada del producto |
+| Negocio | `business_backend/` | Usuarios, tier y presupuestos históricos (exportación para la ingesta) | Nada del prompt |
 
 ## Capas
 
@@ -72,7 +65,7 @@ y el porqué, en [ADR 0008](decisions/0008-capas.md).
 |---|---|---|
 | Base | `config`, `errors`, `domain`, `privacy`, `observability` | Nada de lo demás |
 | Contratos y referencia | `schemas`, `tokens`, `tiers`, `prompts`, `context` | Piezas, conductor, HTTP |
-| Piezas | `attachments`, `security`, `persistence`, `tools`, `state`, `evaluation`, `rag` (sesión 7) | Unas a otras, conductor, HTTP |
+| Piezas | `attachments`, `security`, `persistence`, `state`, `evaluation`, `rag` (sesión 7) | Unas a otras, conductor, HTTP |
 | Conductor | `services` | `routers`, `ingestion` |
 | Offline | `ingestion` | `services`, `state`, `routers` |
 | Transporte | `routers`, `main` | Lógica de negocio (esto no lo mira el test) |
@@ -84,8 +77,7 @@ comparten una regla pura, baja a `domain`. Si no encaja, se decide en la tabla a
 
 Una traza por turno, con nombres estables para filtrar en Langfuse:
 
-`extract-attachment` (uno por archivo) · `build-context` · `build-prompt` · `research`
-(`research-N` por vuelta, `tool:<nombre>` por invocación) · `generate-estimate` (`actor-N` en
+`extract-attachment` (uno por archivo) · `build-prompt` · `generate-estimate` (`actor-N` en
 la revisión, `repair-estimate` si hubo que reparar el JSON) · `postprocess` · `critic-N` ·
 `boss-N` · `extract-metadata`.
 
@@ -93,8 +85,8 @@ la revisión, `repair-estimate` si hubo que reparar el JSON) · `postprocess` ·
 
 | Tier | Llamadas típicas | Máximas | Medido (landing, 2026-11-16) |
 |---|---|---|---|
-| developer | 2 | 6 | 105 s, 0,054 USD |
-| pm / executive | 3 | 10 | 107 s, 0,069 USD (pm) |
+| developer | 2 | 3 | 105 s, 0,054 USD |
+| pm / executive | 3 | 7 | 107 s, 0,069 USD (pm) |
 
 Los objetivos del plan eran < 12 s (developer) y < 25 s (pm). La primera medición los supera
 con creces porque el actor genera unos 5.000 tokens de salida: es lo primero que hay que

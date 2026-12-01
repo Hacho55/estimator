@@ -49,7 +49,7 @@ DYNAMIC_INJECTION = Guardrail(
     name="dynamic_context_injection",
     policy="log",
     description=(
-        "Patrones de inyección en adjuntos o resultados de herramientas. Solo se registra: "
+        "Patrones de inyección en adjuntos. Solo se registra: "
         "ese texto va delimitado y declarado como dato, y rechazar un PDF del cliente por "
         "una frase no ayuda al usuario."
     ),
@@ -117,7 +117,7 @@ def guard_input(text: str) -> str:
 
 
 def guard_dynamic_text(text: str, *, source: str) -> str:
-    """Adjuntos y resultados de herramientas: se registra la inyección y se tacha la PII.
+    """Adjuntos: se registra la inyección y se tacha la PII.
 
     No lanza: el contenido externo es dato (regla 1 de la fase 1), no programa.
     """

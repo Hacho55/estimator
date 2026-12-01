@@ -9,7 +9,7 @@ import jwt
 import pytest
 
 from app.config import Settings, get_settings
-from app.context.preprocessing import get_context_block
+from app.context.cag import get_context_block
 from app.schemas.estimation import DetailLevel
 from app.schemas.tiers import DeveloperDraft, ExecutiveDraft, PmDraft, Tier
 from app.security.caller import JWT_AUDIENCE
@@ -152,7 +152,7 @@ def test_tier_change_is_audited(client, jwt_mode, tier_llm) -> None:
 
 
 def _tier_system(tier: Tier) -> str:
-    block = get_context_block(TRANSCRIPT)
+    block = get_context_block()
     messages = build_messages(TRANSCRIPT, block, prompt_label="v4", system_template=TIER_CONFIG[tier].template)
     return system_text_of(messages)
 

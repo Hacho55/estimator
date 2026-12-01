@@ -1,6 +1,6 @@
 # Catálogo de fuentes (sesión 6). Es código: lo valida DataCatalog (app/schemas/ingestion.py).
 # Los dueños son roles, nunca personas. Las localizaciones son relativas a INGESTION_DATA_ROOT
-# salvo las del repo (evals/, data/transcripciones) y las de tipo http, python_module y runtime.
+# salvo las del repo (evals/, data/transcripciones, app/prompts) y las de tipo http y runtime.
 version: "1.0.0"
 last_audited: 2026-11-28
 
@@ -149,44 +149,24 @@ sources:
       transformations: []
 
   - name: historical_estimates_cag
-    description: Estimaciones históricas que viajan en cada llamada del CAG.
-    kind: python_module
-    location: app.context.examples
-    format: python
+    description: Ejemplos de estimación que viajan como texto fijo en cada llamada del CAG.
+    kind: filesystem
+    location: app/prompts/estimation/examples.md
+    format: md
     owner_technical: plataforma-ia
     owner_business: comercial
     layer: cag
     decision: include
     authority: proposal
     coverage: [logistica, retail, industria]
-    volume: {records: 6}
-    refresh: {declared: "ninguna", observed_note: "un único commit; semillas de demostración, nunca refrescadas"}
-    quality: {completeness: 4, consistency: 2, actuality: 3, reliability: 2}
+    volume: {records: 5}
+    refresh: {declared: "ninguna", observed_note: "texto congelado; cambiarlo cambia la huella del prompt de todas las versiones"}
+    quality: {completeness: 4, consistency: 4, actuality: 3, reliability: 2}
     sensitivity: {contains_pii: false, access_level: internal}
     lineage:
-      upstream: "escritas a mano"
-      transformations: [anonimización y cálculo de totales en app/context/preprocessing.py]
-    notes: Semilla estable del CAG. Es el núcleo estático del híbrido, no el histórico completo.
-
-  - name: completed_projects_backend
-    description: Proyectos cerrados que el backend de negocio expone como proyectos similares.
-    kind: http
-    location: "http://localhost:8100/api/internal/similar_projects"
-    format: json
-    owner_technical: plataforma-ia
-    owner_business: delivery
-    layer: rag
-    decision: review
-    decision_reason: Deriva de historical_budgets y no debe indexarse dos veces.
-    authority: actual
-    coverage: [logistica, retail, industria]
-    volume: {records: 9, note: "8 completed y 1 cancelled"}
-    refresh: {declared: "bajo demanda"}
-    quality: {completeness: 4, consistency: 4, actuality: 4, reliability: 4}
-    sensitivity: {contains_pii: false, access_level: internal}
-    lineage:
-      upstream: "historical_budgets (versiones signed y actual)"
-      transformations: [carga en la SQLite del backend]
+      upstream: "escritos a mano; texto ya anonimizado y con los totales calculados (ADR 0012)"
+      transformations: [ninguna; entra al prompt tal cual]
+    notes: Semilla estable del CAG. Es el núcleo estático del híbrido, no el histórico completo. Clientes y títulos, para la regla de duplicados de la ingesta, en data/catalog/prompt_examples.yaml.
 
   - name: golden_dataset
     description: Casos de evaluación con el modelo real.
@@ -247,20 +227,3 @@ sources:
       transformations: [extracción de texto, truncado]
     notes: No valorada, fuente en tiempo de ejecución.
 
-  - name: web_search
-    description: Búsqueda web por herramienta.
-    kind: runtime
-    location: "Tavily, por herramienta"
-    format: mixed
-    owner_technical: plataforma-ia
-    owner_business: comercial
-    layer: runtime
-    decision: exclude
-    decision_reason: Es una herramienta, no corpus; sigue disponible como function calling.
-    authority: n/a
-    coverage: []
-    refresh: {declared: "en cada llamada"}
-    quality: {completeness: 3, consistency: 3, actuality: 5, reliability: 2}
-    sensitivity: {contains_pii: false, access_level: public}
-    lineage:
-      upstream: "API externa"

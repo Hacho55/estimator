@@ -5,9 +5,6 @@
 - ``PATCH /api/me/tier``: el usuario cambia su perfil (un developer puede pedir la
   vista ejecutiva); devuelve un token nuevo. El tier cambia aquí, no en el cuerpo de
   la petición al estimador.
-- ``POST /api/internal/similar_projects``: proyectos cerrados parecidos y sus métricas
-  reales. Solo con el token de servicio del estimador.
-
 - ``GET /api/internal/budgets``: exportación de los presupuestos históricos crudos para la
   ingesta. Interno, de servicio a servicio, con el token de servicio: devuelve el contenido
   sin limpiar (incluidos cliente y margen) y nunca debe exponerse a usuarios ni al front.
@@ -27,7 +24,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from business_backend import db, rules
+from business_backend import db
 from business_backend.auth import issue_user_token, require_internal_token, user_from_token
 from business_backend.config import get_business_settings
 
@@ -41,7 +38,6 @@ async def lifespan(_app: FastAPI):
     budgets_dir = settings.BUSINESS_BUDGETS_DIR
     if budgets_dir and Path(budgets_dir).exists():
         db.load_budget_documents(settings.BUSINESS_DB_PATH, budgets_dir)
-        db.sync_projects_from_budgets(settings.BUSINESS_DB_PATH)
     yield
 
 
@@ -72,12 +68,6 @@ class TokenResponse(BaseModel):
 
 class TierChange(BaseModel):
     tier: Tier
-
-
-class SimilarProjectsRequest(BaseModel):
-    technologies: list[str] = Field(default_factory=list, max_length=30)
-    scope_summary: str = Field(min_length=3, max_length=2000)
-    team_size: int | None = Field(default=None, ge=1, le=50)
 
 
 class ImportRequest(BaseModel):
@@ -114,17 +104,6 @@ def change_tier(change: TierChange, user_id: str = Depends(user_from_token)) -> 
     return _token_for(row)
 
 
-@app.post("/api/internal/similar_projects", dependencies=[Depends(require_internal_token)])
-def similar_projects(request: SimilarProjectsRequest) -> dict:
-    projects = rules.find_similar(
-        db.completed_projects(_path()),
-        technologies=request.technologies,
-        scope_summary=request.scope_summary,
-        team_size=request.team_size,
-    )
-    return {"projects": projects}
-
-
 @app.get("/api/internal/budgets", dependencies=[Depends(require_internal_token)])
 def export_budgets(
     since: str | None = Query(default=None, description="ISO 8601 con zona horaria; solo lo cargado desde entonces. 400 si no es válida."),
@@ -151,12 +130,11 @@ def export_budgets(
 
 @app.post("/api/internal/budgets/import", dependencies=[Depends(require_internal_token)])
 def import_budgets(request: ImportRequest) -> dict:
-    """Solo desarrollo: carga JSON desde ``data/corpus`` y rederiva los proyectos."""
+    """Solo desarrollo: carga JSON desde ``data/corpus``."""
     settings = get_business_settings()
     if not settings.BUSINESS_ALLOW_IMPORT:
         raise HTTPException(status_code=403, detail="La importación está desactivada.")
     target = Path(request.path).resolve()
     if not target.is_relative_to(Path(settings.BUSINESS_CORPUS_ROOT).resolve()) or not target.exists():
         raise HTTPException(status_code=400, detail="La ruta debe existir dentro de data/corpus.")
-    loaded = db.load_budget_documents(settings.BUSINESS_DB_PATH, target, allowed_root=Path(settings.BUSINESS_CORPUS_ROOT))
-    return {**loaded, **db.sync_projects_from_budgets(settings.BUSINESS_DB_PATH)}
+    return db.load_budget_documents(settings.BUSINESS_DB_PATH, target, allowed_root=Path(settings.BUSINESS_CORPUS_ROOT))

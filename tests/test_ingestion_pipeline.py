@@ -23,6 +23,7 @@ from app.ingestion.references import CorpusReferences
 from app.persistence.repositories import InMemoryJobsRepository, InMemoryMappingStore
 from app.schemas.ingestion import Document
 from tests.ingestion_helpers import (
+    backend_budgets_source,
     build_small_corpus,
     fake_analyzer,
     known_person_names,
@@ -344,7 +345,7 @@ def test_http_loader_pages_through_the_export_with_the_service_token() -> None:
         return httpx.Response(200, json={"documents": docs, "total": 2, "limit": 100, "offset": offset, "next_offset": nxt})
 
     loader = HttpBudgetLoader(base_url="http://backend.test", token="secreto", transport=httpx.MockTransport(handler))
-    blobs = list(loader.load(real_catalog().find("completed_projects_backend")))
+    blobs = list(loader.load(backend_budgets_source()))
     assert [b.path for b in blobs] == ["B-1-v1.json", "B-2-v2.json"]
     assert json.loads(blobs[1].data) == {"b": 2}
     assert all(r.headers["authorization"] == "Bearer secreto" and r.url.path == "/api/internal/budgets" for r in seen)
@@ -356,7 +357,7 @@ def test_http_loader_reports_an_unreachable_backend() -> None:
 
     loader = HttpBudgetLoader(base_url="http://backend.test", token="mal", transport=httpx.MockTransport(handler))
     with pytest.raises(LoaderError) as exc:
-        list(loader.load(real_catalog().find("completed_projects_backend")))
+        list(loader.load(backend_budgets_source()))
     assert exc.value.code == "backend_unavailable"
 
 

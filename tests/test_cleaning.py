@@ -11,15 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from app.context.examples import ESTIMATION_EXAMPLES
-from app.context.preprocessing import canonical_role as cag_canonical_role
-from app.context.preprocessing import prepare
 from app.domain import normalize
 from app.domain.rates import RATE_CARD
 from app.ingestion.cleaning import policy
 from app.ingestion.cleaning.clean import clean_budget
 from app.ingestion.cleaning.validate import clean_and_validate, write_quarantine
-from app.schemas.context import HistoricalEstimate
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "budgets"
@@ -153,46 +149,6 @@ def test_client_key_ignores_case_accents_and_legal_form():
 
 def test_tech_key():
     assert normalize.tech_key("Node.js") == normalize.tech_key("nodejs") == "nodejs"
-
-
-# --------------------------------------------------------------------------- el CAG no cambia
-
-
-def _legacy_parse(value):
-    if isinstance(value, (int, float)):
-        return float(value)
-    text = value.strip().replace(" ", "")
-    if "," in text and "." in text:
-        text = text.replace(".", "").replace(",", ".")
-    elif "," in text:
-        text = text.replace(",", ".")
-    return float(text)
-
-
-def _legacy_role(role: str) -> str:
-    key = role.strip().lower()
-    return normalize.ROLE_ALIASES.get(key, key.replace(" ", "_"))
-
-
-def test_cag_role_wrapper_keeps_the_fallback_string():
-    for role in ["Back-End", "diseñador ux", "data scientist", "  Full Stack ", "x y"]:
-        assert cag_canonical_role(role) == _legacy_role(role)
-    assert cag_canonical_role("data scientist") == "data_scientist"
-
-
-def test_cag_preprocessing_output_is_identical_for_the_examples():
-    for raw in ESTIMATION_EXAMPLES:
-        prepared = prepare(HistoricalEstimate.model_validate(raw))
-        for task, source in zip(prepared.tasks, raw["tasks"], strict=True):
-            hours = _legacy_parse(source["quantity"])
-            if source.get("unit") == "days":
-                hours *= 8
-            role = _legacy_role(source["role"])
-            rate = RATE_CARD.get(role, {}).get("rate_eur_hour")
-            assert task.hours == round(hours, 2)
-            assert task.role == role
-            assert task.cost_eur == (round(round(hours, 2) * rate, 2) if rate is not None else None)
-        assert [m["role"] for m in prepared.team] == [_legacy_role(m["role"]) for m in raw["team"]]
 
 
 # --------------------------------------------------------------------------- clean_budget

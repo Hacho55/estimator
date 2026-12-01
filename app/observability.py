@@ -254,7 +254,7 @@ def langfuse_client():
 
 @contextmanager
 def traced_span(name: str, *, as_type: str = "span"):
-    """Un paso dentro de la traza raíz (build-context, build-prompt, postprocess)."""
+    """Un paso dentro de la traza raíz (build-prompt, postprocess)."""
     settings = get_settings()
     if not settings.langfuse_enabled:
         yield None

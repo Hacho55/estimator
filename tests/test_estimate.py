@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.config import get_settings
-from app.context.preprocessing import get_context_block
+from app.context.cag import get_context_block
 from app.schemas.estimation import (
     DetailLevel,
     DraftTask,
@@ -36,7 +36,7 @@ def test_estimate_returns_markdown_and_metadata(client, fake_llm):
     assert body["gateway"] == "litellm"
     assert body["estimation_structured"]["total_hours"] == 100
     assert body["prompt_version"].startswith("v1-")
-    assert "inv-2024" in body["context"]["examples"]
+    assert "context" not in body
     assert body["token_budget"]["fits"] is True
     assert body["usage"]["input_tokens"] == 1200
     assert response.headers["x-request-id"]
@@ -95,18 +95,6 @@ def test_preview_is_development_only(client, monkeypatch):
         "/estimate/preview", params={"prompt_version": "v999"}, json={"description": TRANSCRIPTION}
     )
     assert unknown_version.status_code == 404
-
-
-def test_context_endpoint_lists_examples_and_cache(client):
-    response = client.get("/context")
-    assert response.status_code == 200
-    body = response.json()
-    assert "web-2017" not in body["examples_included"]
-    assert any(item["id"] == "web-2017" for item in body["examples_excluded"])
-    assert body["prompt_cache_strategy"] == "implicit"
-    assert body["text"] is None
-    with_text = client.get("/context", params={"include_text": True})
-    assert "ESTIMACIÓN DE REFERENCIA" in with_text.json()["text"]
 
 
 def test_llm_failure_is_a_service_error(client, monkeypatch):
@@ -191,7 +179,7 @@ def test_unknown_prompt_version_on_stream_is_422(client):
 
 
 def test_prompt_versions_have_distinct_hashes_and_cache_keys():
-    block = get_context_block(DESCRIPTION)
+    block = get_context_block()
     settings = get_settings()
     messages_v1 = build_messages(
         DESCRIPTION,

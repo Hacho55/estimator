@@ -1,13 +1,6 @@
 """Contratos Pydantic. Los modelos ORM, cuando lleguen, vivirán en app/models/."""
 
-from app.schemas.context import (
-    ContextBlock,
-    ContextInfo,
-    Exclusion,
-    HistoricalEstimate,
-    RateCardEntry,
-    TokenBudget,
-)
+from app.schemas.context import ContextBlock, RateCardEntry, TokenBudget
 from app.schemas.conversation import ChatMessage
 from app.schemas.estimation import (
     ErrorResponse,
@@ -23,13 +16,10 @@ from app.schemas.estimation import (
 __all__ = [
     "ChatMessage",
     "ContextBlock",
-    "ContextInfo",
     "ErrorResponse",
     "Estimation",
     "EstimationDraft",
     "EstimationResponse",
-    "Exclusion",
-    "HistoricalEstimate",
     "PromptPreview",
     "RateCardEntry",
     "TokenBudget",

@@ -100,8 +100,12 @@ class MemoryChange(BaseModel):
 class SessionCreateRequest(BaseModel):
     """Cuerpo opcional de ``POST /sessions``: reset (archiva la anterior) y herencia de memoria."""
 
-    previous_session_id: str | None = None
-    inherit_memory: bool = False
+    previous_session_id: str | None = Field(
+        default=None, description="Sesión anterior que se archiva al crear esta (opcional)."
+    )
+    inherit_memory: bool = Field(
+        default=False, description="Con `true`, la nueva sesión empieza con los hechos de la anterior, sin su conversación."
+    )
 
 
 class SessionCreated(BaseModel):
@@ -115,13 +119,6 @@ class AttachmentInfo(BaseModel):
     chars: int
     truncated: bool
     ms: float
-
-
-class ToolUse(BaseModel):
-    tool: str
-    ok: bool
-    ms: float
-    error: str | None = None
 
 
 class SessionState(BaseModel):
@@ -174,9 +171,8 @@ class TurnObservation(BaseModel):
     attachments_truncated: bool = False
     dropped_turns: int = Field(default=0, ge=0)
     cached_tokens: int = Field(default=0, ge=0)
-    estimate_ms: float = Field(default=0, ge=0)  # Investigación + actor (con sus vueltas) + revisión.
+    estimate_ms: float = Field(default=0, ge=0)  # Actor (con sus vueltas) + revisión.
     extractor_ms: float = Field(default=0, ge=0)
-    tools_used: list[str] = Field(default_factory=list)
     review_decision: str | None = None
     actor_calls: int = Field(default=1, ge=0)  # 0 si la respuesta salió de la caché.
     # Tamaño del prompt del actor (estimación del presupuesto, antes de llamar): el eje de
@@ -197,7 +193,6 @@ class SessionEstimateResponse(BaseModel):
     warnings: list[ValidationIssue]
     attachments: list[AttachmentInfo] = Field(default_factory=list)
     review: ReviewTrace | None = None  # Actor-Critic-Boss: decisión, vueltas e issues abiertos.
-    tools: list[ToolUse] = Field(default_factory=list)  # Herramientas de la fase de investigación.
     model: str
     provider: str
     gateway: str = "litellm"

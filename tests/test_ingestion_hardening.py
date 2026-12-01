@@ -61,7 +61,7 @@ from app.ingestion.orchestrator import IngestionError, run_ingestion  # noqa: E4
 from app.ingestion.parsers import default_registry  # noqa: E402
 from app.ingestion.references import CorpusReferences  # noqa: E402
 from app.persistence.repositories import InMemoryJobsRepository  # noqa: E402
-from tests.ingestion_helpers import real_catalog  # noqa: E402
+from tests.ingestion_helpers import backend_budgets_source, real_catalog  # noqa: E402
 
 
 class ListLoader:
@@ -324,7 +324,7 @@ def test_http_loader_requires_forward_progress(next_offset) -> None:
 
     loader = _http_loader({0: _page([{"budget_id": "B", "version": 1, "document": {"a": 1}}], next_offset)})
     with pytest.raises(LoaderError) as exc:
-        list(loader.load(real_catalog().find("completed_projects_backend")))
+        list(loader.load(backend_budgets_source()))
     assert exc.value.code == "pagination_stalled"
 
 
@@ -334,5 +334,5 @@ def test_http_loader_rejects_a_malformed_item(item) -> None:
 
     loader = _http_loader({0: _page([item], None)})
     with pytest.raises(LoaderError) as exc:
-        list(loader.load(real_catalog().find("completed_projects_backend")))
+        list(loader.load(backend_budgets_source()))
     assert exc.value.code == "backend_bad_shape"

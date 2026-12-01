@@ -21,7 +21,7 @@ Layer = Literal["cag", "rag", "eval", "runtime", "none"]
 Decision = Literal["include", "review", "exclude"]
 Authority = Literal["draft", "proposal", "signed", "actual"]
 AccessLevel = Literal["public", "internal", "confidential"]
-SourceKind = Literal["filesystem", "http", "python_module", "runtime"]
+SourceKind = Literal["filesystem", "http", "runtime"]
 SourceFormat = Literal["json", "txt", "md", "docx", "pdf", "xlsx", "csv", "xml", "yaml", "python", "mixed"]
 PdfClass = Literal["digital", "digital_with_tables", "scanned"]
 JobStatus = Literal["pending", "running", "completed", "failed"]
@@ -241,7 +241,9 @@ class Document(_Strict):
 
 
 class IngestionRunRequest(_Strict):
-    source_name: str = Field(min_length=1, max_length=128)
+    source_name: str = Field(
+        min_length=1, max_length=128, description="Nombre de la fuente en `data/catalog/catalog.yaml`, p. ej. `historical_budgets`."
+    )
 
 
 class IngestionJob(_Strict):

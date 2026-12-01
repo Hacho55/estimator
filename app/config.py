@@ -71,7 +71,7 @@ class Settings(DatabaseSettings):
     LOG_PROMPTS: bool = False
 
     LITELLM_API_KEY: SecretStr
-    LITELLM_BASE_URL: str = "https://litellm.doi.azure.datadope.co"
+    LITELLM_BASE_URL: str  # URL de tu proxy LiteLLM, en .env: sin valor por defecto para no publicar ninguna.
     LLM_MODEL: str = "openrouter/openai/gpt-4o-mini"
     # Sesión 3 · fallback: vacío no reserva otro modelo. Un ejemplo es
     # openrouter/anthropic/claude-haiku-4.5, distinto del principal.
@@ -111,12 +111,6 @@ class Settings(DatabaseSettings):
     EMBEDDING_MODEL: str = "openrouter/openai/text-embedding-3-small"
     EMBEDDING_DIMS: int = Field(1536, gt=0)
 
-    CONTEXT_FORMAT: Literal["markdown", "plain", "json"] = "markdown"
-    CONTEXT_DETAIL_LEVEL: Literal["summary", "standard", "full"] = "standard"
-    CONTEXT_MAX_EXAMPLES: int = Field(7, gt=0)
-    CONTEXT_MAX_AGE_YEARS: int = Field(4, ge=0)
-    CONTEXT_MAX_TOKENS: int = Field(6000, gt=0)
-
     MODEL_CONTEXT_WINDOW: int = Field(128_000, gt=0)
     CONTEXT_SAFETY_MARGIN_TOKENS: int = Field(5_000, ge=0)
     TRANSCRIPTION_MAX_CHARS: int = Field(40_000, gt=50)
@@ -128,17 +122,9 @@ class Settings(DatabaseSettings):
     METADATA_MODEL: str = ""
     # Troceado con LLM (sesión 7, F5): una llamada por unidad. Barato a propósito: nunca cae en LLM_MODEL por omisión.
     CHUNKING_MODEL: str = Field("openrouter/openai/gpt-4o-mini", min_length=1)
-    # Herramientas (fase 1). Se ofrecen por tier (app/tiers.py); esto las apaga o las configura.
-    TOOLS_WEB_SEARCH: bool = True
-    TOOLS_SIMILAR_PROJECTS: bool = True
-    TAVILY_API_KEY: SecretStr = SecretStr("")
+    # Backend de negocio: la ingesta lee de él los presupuestos (GET /api/internal/budgets).
     BUSINESS_BACKEND_URL: str = ""
     BUSINESS_BACKEND_TOKEN: SecretStr = SecretStr("")  # = BUSINESS_INTERNAL_TOKEN del backend.
-    RESEARCH_MODEL: str = ""  # Vacío = LLM_MODEL.
-    TOOLS_MAX_ITERATIONS: int = Field(3, ge=1, le=5)  # Vueltas del bucle de herramientas.
-    TOOLS_MAX_CALLS: int = Field(4, ge=1, le=10)  # Invocaciones totales por turno.
-    TOOL_RESULT_MAX_CHARS: int = Field(3000, gt=0)
-    TOOL_TIMEOUT_SECONDS: float = Field(8, gt=0)
     # Revisión Actor-Critic-Boss (fase 5). Se activa por tier en app/tiers.py; esto la apaga entera.
     ACB_ENABLED: bool = True
     CRITIC_MODEL: str = ""  # Vacío = LLM_MODEL. Mejor otra familia que el actor.

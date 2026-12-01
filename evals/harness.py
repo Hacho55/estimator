@@ -1,6 +1,6 @@
 """Ejecuta un caso del golden dataset contra el sistema real, como lo haría un cliente.
 
-Pasa por la API (``/sessions``) con un JWT del tier: memoria, herramientas, revisión,
+Pasa por la API (``/sessions``) con un JWT del tier: memoria, revisión,
 guardrails y vista, todo como en producción. Lo único que no es real es el transporte
 HTTP (TestClient, en proceso).
 """
