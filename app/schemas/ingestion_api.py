@@ -1,4 +1,4 @@
-"""Errores de la API de ingesta (``/api/v2/ingestion``)."""
+"""Errores de la API de ingesta (``/ingestion``)."""
 
 from __future__ import annotations
 

@@ -111,7 +111,7 @@ async def test_error_after_text_does_not_switch_model(monkeypatch):
 
 
 async def test_cache_hit_yields_the_stored_text_once(client, fake_llm, monkeypatch):
-    seeded = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    seeded = client.post("/estimate", json={"description": TRANSCRIPTION})
     assert seeded.status_code == 200
 
     async def create(**payload):

@@ -9,8 +9,7 @@ from app.errors import InputRejectedError
 from app.privacy.detector import redact_pii
 from app.schemas.estimation import Estimation
 from app.services.guardrails import guard_input, guard_output
-from app.state.conversations import reset_store
-from tests.llm_fakes import estimation_turn
+from tests.llm_fakes import estimation_turn, tier_turn
 from tests.test_estimate import TRANSCRIPTION
 
 
@@ -25,7 +24,7 @@ def test_injection_blocked_in_enforce(client, fake_llm, monkeypatch):
         "detail_level": "medium",
         "output_format": "phases_table",
     }
-    response = client.post("/api/v2/estimate", json=payload)
+    response = client.post("/estimate", json=payload)
     assert response.status_code == 422
     assert response.json()["error"] == "input_rejected"
     assert fake_llm["calls"] == []
@@ -39,7 +38,7 @@ def test_injection_logged_but_allowed_in_log_mode(client, fake_llm, monkeypatch)
         "detail_level": "medium",
         "output_format": "phases_table",
     }
-    response = client.post("/api/v2/estimate", json=payload)
+    response = client.post("/estimate", json=payload)
     assert response.status_code == 200
     assert fake_llm["calls"]
 
@@ -47,7 +46,7 @@ def test_injection_logged_but_allowed_in_log_mode(client, fake_llm, monkeypatch)
 def test_email_is_redacted_before_model(client, fake_llm):
     text = TRANSCRIPTION + " Contacto: ana.garcia@example.com para el kickoff."
     response = client.post(
-        "/api/v2/estimate",
+        "/estimate",
         json={
             "description": text,
             "project_type": "web_saas",
@@ -229,88 +228,127 @@ def test_presidio_keeps_the_stack_and_the_regex_net(monkeypatch):
 
 
 @pytest.mark.presidio
+@pytest.mark.parametrize("verb", ["Dímelo", "Confírmame", "Coméntamelo"])
+def test_presidio_keeps_an_imperative_that_closes_the_answer(monkeypatch, verb):
+    """Smoke del 2026-12-01: «… a tiempo parcial. <PERSONA> y reajusto el equipo.»"""
+    _fresh_presidio(monkeypatch)
+    text = f"Habría que sumar un ux_ui a tiempo parcial. {verb} y reajusto el equipo con Ángela Ruiz."
+    redacted, entities, used = redact_pii(text, keep_imperatives=True)
+    assert used == "presidio"
+    assert f"{verb} y reajusto" in redacted
+    assert "Ángela" not in redacted and "PERSON" in entities
+    # En la entrada (sin keep_imperatives) se tacha como antes: nada se libra por parecerse a un verbo.
+    assert f"{verb} y reajusto" not in redact_pii(text)[0]
+
+
+def test_imperative_list_does_not_match_names():
+    from app.privacy.detector import _is_imperative_with_clitic
+
+    for verb in ("Dímelo", "Dime", "Dígame", "Confírmamelo", "Indícame", "Avísanos", "Cuéntamelo", "Pásale"):
+        assert _is_imperative_with_clitic(verb), verb
+    for name in ("Ángela", "Rómulo", "Dimas", "Dina", "Pascual", "Di", "Confirma", "María López"):
+        assert not _is_imperative_with_clitic(name), name
+
+
+@pytest.mark.presidio
 def test_presidio_never_breaks_an_identifier_the_regex_would_catch(monkeypatch):
     _fresh_presidio(monkeypatch)
     redacted, _entities, _used = redact_pii("Escribe a maria.lopez@clinica-vela.test o al ES9121000418450200051332.")
     assert "maria" not in redacted.lower() and "<EMAIL>" in redacted and "<IBAN>" in redacted
 
 
-def test_v1_estimate_still_works_with_guardrails(client, fake_llm):
-    reset_store()
+def test_estimate_without_form_works_with_guardrails(client, fake_llm):
     fake_llm["scripts"][:] = [{"content": estimation_turn(), "finish_reason": "stop"}]
-    response = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    response = client.post("/estimate", json={"description": TRANSCRIPTION})
     assert response.status_code == 200
 
 
-def test_conversation_stores_scrubbed_user_text(client, fake_llm):
-    reset_store()
-    fake_llm["scripts"][:] = [
-        {"content": estimation_turn(), "finish_reason": "stop"},
-        {"content": estimation_turn("answer", message="Respuesta sin datos."), "finish_reason": "stop"},
-    ]
-    description = TRANSCRIPTION + " Contacto: ana.garcia@example.com"
-    created = client.post(
-        "/api/v2/conversations",
-        json={
-            "description": description,
-            "project_type": "web_saas",
-            "detail_level": "medium",
-            "output_format": "phases_table",
-        },
+def _session_llm(monkeypatch, scripts: list[str]):
+    """Modelo simulado de sesión: el extractor de metadatos no aporta nada; lo demás sigue el guion."""
+    calls: list[dict] = []
+
+    async def complete(messages, response_format, *, name, metadata=None, model=None, estimated_input_tokens=None):
+        from app.services.llm_client import LLMResult
+
+        content = "{}"
+        if name == "generate-estimate":
+            calls.append({"name": name, "messages": messages})
+            content = scripts[min(len(calls) - 1, len(scripts) - 1)]
+        return LLMResult(
+            content=content,
+            model="openrouter/openai/gpt-4o-mini",
+            finish_reason="stop",
+            input_tokens=20,
+            output_tokens=10,
+            total_tokens=30,
+            cached_tokens=0,
+            cache_creation_tokens=None,
+            cost_usd=0.0,
+            latency_ms=5,
+        )
+
+    monkeypatch.setattr("app.services.llm_client.complete", complete)
+    return calls
+
+
+def _blob(messages: list[dict]) -> str:
+    parts = []
+    for message in messages:
+        content = message["content"]
+        parts.append(content if isinstance(content, str) else " ".join(b.get("text", "") for b in content))
+    return "\n".join(parts)
+
+
+def test_session_stores_scrubbed_user_text(client, monkeypatch):
+    calls = _session_llm(
+        monkeypatch,
+        [tier_turn("developer"), tier_turn("developer", "answer", message="Respuesta sin datos.")],
     )
-    assert created.status_code == 200, created.text
-    conversation_id = created.json()["conversation_id"]
+    session_id = client.post("/sessions").json()["session_id"]
+    first = client.post(
+        f"/sessions/{session_id}/estimate",
+        data={"transcript": TRANSCRIPTION + " Contacto: ana.garcia@example.com", "project_type": "web_saas"},
+    )
+    assert first.status_code == 200, first.text
     follow = client.post(
-        f"/api/v2/conversations/{conversation_id}/messages",
-        json={"message": "¿Cuánto dura? Escribe a jefe@cliente.com"},
+        f"/sessions/{session_id}/estimate",
+        data={"transcript": "¿Cuánto dura? Escribe a jefe@cliente.com"},
     )
     assert follow.status_code == 200, follow.text
-    detail = client.get(f"/api/v2/conversations/{conversation_id}")
-    assert detail.status_code == 200
-    users = [m for m in detail.json()["messages"] if m["role"] == "user"]
-    assert all("ana.garcia@example.com" not in m["content"] for m in users)
-    assert all("jefe@cliente.com" not in m["content"] for m in users)
-    assert any("<EMAIL>" in m["content"] for m in users)
+    messages = calls[1]["messages"]
+    stored_first_turn = next(
+        m for m in messages[1:-1] if m["role"] == "user" and "HubSpot" in _blob([m])
+    )  # El primer turno, tal como quedó en el historial: no vale el mensaje actual.
+    assert "ana.garcia@example.com" not in _blob([stored_first_turn])
+    assert "<EMAIL>" in _blob([stored_first_turn])
+    current = _blob(messages[-1:])
+    assert "jefe@cliente.com" not in current and "<EMAIL>" in current
 
 
-def test_answer_message_is_redacted(client, fake_llm):
-    reset_store()
-    fake_llm["scripts"][:] = [
-        {"content": estimation_turn(), "finish_reason": "stop"},
-        {
-            "content": estimation_turn(
-                "answer",
-                message="Contacta a ana.garcia@example.com para el kickoff.",
-            ),
-            "finish_reason": "stop",
-        },
-    ]
-    created = client.post(
-        "/api/v2/conversations",
-        json={
-            "description": TRANSCRIPTION,
-            "project_type": "web_saas",
-            "detail_level": "medium",
-            "output_format": "phases_table",
-        },
+def test_answer_message_is_redacted(client, monkeypatch):
+    _session_llm(
+        monkeypatch,
+        [
+            tier_turn("developer"),
+            tier_turn("developer", "answer", message="Contacta a ana.garcia@example.com para el kickoff."),
+        ],
     )
-    conversation_id = created.json()["conversation_id"]
-    follow = client.post(
-        f"/api/v2/conversations/{conversation_id}/messages",
-        json={"message": "¿A quién escribo?"},
-    )
+    session_id = client.post("/sessions").json()["session_id"]
+    first = client.post(f"/sessions/{session_id}/estimate", data={"transcript": TRANSCRIPTION, "project_type": "web_saas"})
+    assert first.status_code == 200, first.text
+    follow = client.post(f"/sessions/{session_id}/estimate", data={"transcript": "¿A quién escribo?"})
     assert follow.status_code == 200, follow.text
     assert "ana.garcia@example.com" not in follow.json()["message"]
     assert "<EMAIL>" in follow.json()["message"]
 
 
 def test_validation_error_uses_error_response(client):
-    response = client.post("/api/v1/estimate", json={"transcription": "corta"})
+    response = client.post("/estimate", json={"description": "corta"})
     assert response.status_code == 422
     body = response.json()
     assert body["error"] == "validation_error"
     assert "detail" in body
-    assert "transcription" in body["detail"].lower() or "string" in body["detail"].lower()
+    assert "description" in body["detail"].lower() or "string" in body["detail"].lower()
 
 
 def test_langfuse_mask_redacts_nested_pii(monkeypatch):

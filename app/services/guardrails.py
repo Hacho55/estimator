@@ -147,7 +147,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
         warnings.append(
             _issue(
                 "out_of_scope",
-                redact_pii(estimation.not_estimable_reason)[0]
+                redact_pii(estimation.not_estimable_reason, keep_imperatives=True)[0]
                 if estimation.not_estimable_reason
                 else "La petición quedó fuera de alcance.",
             )
@@ -165,7 +165,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
     for field, value in text_fields:
         if not value:
             continue
-        redacted, entities, _engine = redact_pii(value)
+        redacted, entities, _engine = redact_pii(value, keep_imperatives=True)
         if redacted != value:
             data[field] = redacted
             changed = True
@@ -175,7 +175,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
             value = str(task.get(key) or "")
             if not value:
                 continue
-            redacted, entities, _engine = redact_pii(value)
+            redacted, entities, _engine = redact_pii(value, keep_imperatives=True)
             if redacted != value:
                 task[key] = redacted
                 changed = True
@@ -184,7 +184,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
         value = str(member.get("role") or "")
         if not value:
             continue
-        redacted, entities, _engine = redact_pii(value)
+        redacted, entities, _engine = redact_pii(value, keep_imperatives=True)
         if redacted != value:
             member["role"] = redacted
             changed = True
@@ -193,7 +193,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
         value = str(phase.get("phase") or "")
         if not value:
             continue
-        redacted, entities, _engine = redact_pii(value)
+        redacted, entities, _engine = redact_pii(value, keep_imperatives=True)
         if redacted != value:
             phase["phase"] = redacted
             changed = True
@@ -202,7 +202,7 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
         items = data.get(key) or []
         new_items = []
         for item in items:
-            redacted, entities, _engine = redact_pii(str(item))
+            redacted, entities, _engine = redact_pii(str(item), keep_imperatives=True)
             new_items.append(redacted)
             if redacted != item:
                 changed = True
@@ -211,14 +211,14 @@ def guard_output(estimation: Estimation) -> tuple[Estimation, list[ValidationIss
     for entry in data.get("phase_assumptions") or []:
         phase_name = str(entry.get("phase") or "")
         if phase_name:
-            redacted_phase, entities, _engine = redact_pii(phase_name)
+            redacted_phase, entities, _engine = redact_pii(phase_name, keep_imperatives=True)
             if redacted_phase != phase_name:
                 entry["phase"] = redacted_phase
                 changed = True
                 entities_seen.extend(entities)
         notes = []
         for item in entry.get("assumptions") or []:
-            redacted, entities, _engine = redact_pii(str(item))
+            redacted, entities, _engine = redact_pii(str(item), keep_imperatives=True)
             notes.append(redacted)
             if redacted != item:
                 changed = True

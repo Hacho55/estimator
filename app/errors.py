@@ -90,17 +90,6 @@ class AttachmentTooLargeError(ServiceError):
     code = "attachment_too_large"
 
 
-class ConversationNotFoundError(ServiceError):
-    status_code = 404
-    code = "conversation_not_found"
-
-    def __init__(self, conversation_id: str) -> None:
-        super().__init__(
-            f"No existe la conversación {conversation_id} o ya expiró. "
-            "Crea una nueva con POST /api/v1/conversations."
-        )
-
-
 class PromptVersionError(ServiceError):
     status_code = 422
     code = "unknown_prompt_version"
@@ -121,7 +110,7 @@ class NotInCorpusError(ServiceError):
     def __init__(self) -> None:
         super().__init__(
             "El documento no está en el corpus limpio o no coincide con él. "
-            "Solo se indexa lo que pasó la ingesta de la sesión 6 (POST /api/v2/ingestion/runs)."
+            "Solo se indexa lo que pasó la ingesta de la sesión 6 (POST /ingestion/runs)."
         )
 
 

@@ -1,6 +1,6 @@
 # Ingesta: pipeline offline y API
 
-`POST /api/v2/ingestion/runs` (202) y `GET /api/v2/ingestion/jobs/{id}`; CLI `python -m app.ingestion.run <fuente> [--in-memory]`.
+`POST /ingestion/runs` (202) y `GET /ingestion/jobs/{id}`; CLI `python -m app.ingestion.run <fuente> [--in-memory]`.
 Cargar, parsear, limpiar (presupuestos), normalizar, seudonimizar y escribir `data/ingestion/documents/<fuente>.jsonl`
 (ADR 0006 y 0007). Los tests usan el corpus `--small`, repositorios en memoria y un analizador simulado.
 

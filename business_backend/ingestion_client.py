@@ -51,13 +51,13 @@ def _request(method: str, path: str, *, not_found: type[IngestionServiceError], 
 
 
 def trigger_ingestion(source_name: str, *, transport: httpx.BaseTransport | None = None) -> dict:
-    """``POST /api/v2/ingestion/runs``: devuelve el job creado."""
-    return _request("POST", "/api/v2/ingestion/runs", not_found=UnknownSource, transport=transport, json={"source_name": source_name})
+    """``POST /ingestion/runs``: devuelve el job creado."""
+    return _request("POST", "/ingestion/runs", not_found=UnknownSource, transport=transport, json={"source_name": source_name})
 
 
 def job_status(job_id: str, *, transport: httpx.BaseTransport | None = None) -> dict:
-    """``GET /api/v2/ingestion/jobs/{id}``: estado del job."""
-    return _request("GET", f"/api/v2/ingestion/jobs/{job_id}", not_found=JobNotFound, transport=transport)
+    """``GET /ingestion/jobs/{id}``: estado del job."""
+    return _request("GET", f"/ingestion/jobs/{job_id}", not_found=JobNotFound, transport=transport)
 
 
 def main(argv: list[str] | None = None) -> int:

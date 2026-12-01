@@ -70,14 +70,14 @@ La documentación interactiva está en `http://127.0.0.1:8000/docs`.
 Una estimación con la transcripción del ejercicio:
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/api/v1/estimate \
+curl -s -X POST http://127.0.0.1:8000/estimate \
   -H "Content-Type: application/json" \
-  -d "$(python3 -c 'import json,pathlib; print(json.dumps({"transcription": pathlib.Path("data/transcripcion_reunion.md").read_text()}))')"
+  -d "$(python3 -c 'import json,pathlib; print(json.dumps({"description": pathlib.Path("data/transcripcion_reunion.md").read_text()}))')"
 ```
 
-La transcripción tiene que tener al menos 50 caracteres. La respuesta trae el Markdown en `estimation`, el objeto en `estimation_structured`, `warnings`, `usage`, `cost_usd` y `trace_id`.
+La descripción tiene que tener al menos 50 caracteres. La respuesta trae el Markdown en `estimation`, el objeto en `estimation_structured`, `warnings`, `usage`, `cost_usd` y `trace_id`.
 
-`./scripts/smoke_test.sh` repite la estimación dos veces, para ver `cached_tokens` en la segunda, y luego hace una conversación de tres turnos. Llama al modelo real.
+`./scripts/smoke_test.sh` repite la estimación dos veces, para ver `cached_tokens` en la segunda, y luego hace una sesión de tres turnos. Llama al modelo real.
 
 Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez y el cliente de LiteLLM se crea al importar la aplicación.
 
@@ -96,7 +96,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `LLM_MAX_RETRIES` | no | `3` | `0` o más | Reintentos del SDK ante 408, 409, 429 y 5xx |
 | `LLM_RESPONSE_FORMAT` | no | `json_schema` | `json_schema` o `json_object` | Cómo se pide el JSON. `json_object` sirve si el modelo no acepta el esquema |
 | `LLM_PROMPT_CACHE` | no | `auto` | `auto` o `off` | `cache_control` en modelos Anthropic. OpenAI y Gemini cachean el prefijo solos |
-| `LLM_PROMPT_VERSION` | no | `v1` | carpeta en `app/prompts/estimation/` | Versión de plantilla por defecto; en v2 se puede anular por query |
+| `LLM_PROMPT_VERSION` | no | `v1` | carpeta en `app/prompts/estimation/` | Versión de plantilla por defecto; se anula por petición con `?prompt_version=` en `/estimate` |
 | `GUARDRAILS_MODE` | no | `log` | `log` o `enforce` | `log` registra inyecciones sin bloquear; `enforce` responde 422 |
 | `PII_SCORE_THRESHOLD` | no | `0.5` | 0 a 1 | Umbral de Presidio (si hay modelo spaCy) |
 | `REDIS_URL` | no | vacío | URL Redis | Activa redisvl para la caché semántica |
@@ -117,7 +117,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `MODEL_CONTEXT_WINDOW` | no | `128000` | entero mayor que 0 | Ventana del modelo, en tokens |
 | `CONTEXT_SAFETY_MARGIN_TOKENS` | no | `5000` | `0` o más | Hueco que se reserva antes de llamar al modelo |
 | `TRANSCRIPTION_MAX_CHARS` | no | `40000` | mayor que 50 | Largo máximo del texto de entrada |
-| `CONVERSATION_MAX_TURNS` | no | `10` | entero mayor que 0 | Pares recientes que se conservan, además de las anclas |
+| `CONVERSATION_MAX_TURNS` | no | `10` | entero mayor que 0 | Pares recientes del historial que caben en una llamada |
 | `SESSION_MAX_TURNS` | no | `6` | entero mayor que 0 | Pares de una sesión. Al pasarse, se tiran los más viejos. Sin anclas |
 | `ATTACHMENT_MAX_FILES` | no | `5` | entero mayor que 0 | Adjuntos por petición en `/sessions/{id}/estimate` |
 | `ATTACHMENT_MAX_BYTES` | no | `5000000` | entero mayor que 0 | Tamaño máximo de cada adjunto |
@@ -139,9 +139,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `AUTH_MODE` | no | `off` | `jwt`, `off` | Cómo llega el tier: JWT del backend de negocio o `DEFAULT_TIER` fijo. Nunca del cuerpo |
 | `DEFAULT_TIER` | no | `developer` | `developer`, `pm`, `executive` | Tier con `AUTH_MODE=off` |
 | `AI_SERVICE_SECRET` | con `jwt` | vacío | ≥ 32 caracteres | Secreto HS256 compartido con `business_backend` |
-| `CONVERSATION_TTL_MINUTES` | no | `60` | entero mayor que 0 | Vida de una conversación en memoria |
-| `CONVERSATION_MAX_ACTIVE` | no | `1000` | entero mayor que 0 | Conversaciones simultáneas. Al pasarse, se elimina la más antigua |
-| `CONVERSATION_NEAR_LIMIT_RATIO` | no | `0.8` | entre 0 y 1 | A partir de qué fracción de la ventana `near_limit` pasa a `true` |
+| `CONVERSATION_MAX_ACTIVE` | no | `1000` | entero mayor que 0 | Sesiones simultáneas en memoria. Al pasarse, se elimina la más antigua |
 | `LANGFUSE_PUBLIC_KEY` | no | vacío | clave pública del proyecto | Activa las trazas solo si también hay clave secreta |
 | `LANGFUSE_SECRET_KEY` | no | vacío | clave secreta del proyecto | No la pegues en el chat ni en el repositorio |
 | `LANGFUSE_BASE_URL` | no | `https://cloud.langfuse.com` | URL de la región | Cloud EU. En US es `https://us.cloud.langfuse.com` |
@@ -159,55 +157,38 @@ El SDK instalado es Langfuse Python 5, el vigente para Langfuse Cloud v4. `APP_E
 
 ## API
 
+Doce rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola.
+
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
-| GET | `/health` | Estado del proceso |
-| POST | `/api/v1/estimate` | Una transcripción, una estimación |
-| POST | `/api/v1/estimate/stream` | La misma petición, en eventos `token` y `estimate` |
-| GET | `/api/v1/context` | Ejemplos usados, presupuesto y caché |
-| POST | `/api/v1/estimate/preview` | Prompt completo, sin llamar al modelo. Solo con `APP_ENV=development` |
-| POST | `/api/v1/conversations` | Empieza una conversación con la transcripción |
-| POST | `/api/v1/conversations/{id}/messages` | Siguiente turno: ajuste o pregunta |
-| GET | `/api/v1/conversations/{id}` | Historial |
-| DELETE | `/api/v1/conversations/{id}` | Borra la conversación |
-| GET | `/api/v2/prompts` | Versiones de plantilla y la de defecto |
-| POST | `/api/v2/estimate` | Formulario tipado (`description`, `project_type`, `detail_level`, `output_format`) |
-| POST | `/api/v2/estimate/stream` | Igual, en SSE; el `estimate` lleva `estimation_structured` |
-| POST | `/api/v2/conversations` | Crea conversación con el formulario |
-| POST | `/api/v2/conversations/stream` | Igual, en SSE |
-| POST | `/api/v2/conversations/{id}/messages` | Turno de ajuste o pregunta |
-| POST | `/api/v2/conversations/{id}/messages/stream` | Turno en SSE |
-| GET | `/api/v2/conversations/{id}` | Historial |
-| DELETE | `/api/v2/conversations/{id}` | Borra la conversación |
+| GET | `/health` | Estado del proceso y del detector de PII |
+| GET | `/context` | Ejemplos usados, presupuesto y caché |
+| POST | `/estimate` | Una descripción, una estimación |
+| POST | `/estimate/stream` | La misma petición, en eventos `token` y `estimate` |
+| POST | `/estimate/preview` | Prompt completo, sin llamar al modelo. Solo con `APP_ENV=development` |
+| POST | `/sessions` | Abre una conversación con memoria (ver [Sesiones](#sesiones)) |
+| GET | `/sessions/{id}` | Estado, memoria y registro de cambios |
+| POST | `/sessions/{id}/estimate` | Un turno: estimación, ajuste o pregunta, con adjuntos |
+| POST | `/ingestion/runs` | Lanza la ingesta offline de una fuente del catálogo (token de servicio) |
+| GET | `/ingestion/jobs/{id}` | Estado de esa ingesta |
+| POST | `/embeddings/ingest` | Trocea, embebe y guarda un documento del corpus (token de servicio) |
+| POST | `/search` | Los k chunks más parecidos a una consulta |
 
-El cuerpo de `POST /api/v1/estimate` y de `POST /api/v1/conversations` es `{"transcription": "..."}`. El de v2 es el formulario tipado; `prompt_version` va en query. Un mensaje siguiente es `{"message": "..."}`. Los streams responden con `token` y cierran con `estimate` (o `error`). Un acierto de caché manda solo `estimate`.
+El cuerpo de `/estimate`, `/estimate/stream` y `/estimate/preview` es `{"description": "..."}` (50 caracteres o más). Son opcionales `project_type`, `detail_level` y `output_format`, y `prompt_version` va en la query. El stream responde con `token` y cierra con `estimate` (o `error`); un acierto de caché manda solo `estimate`.
 
 Ver el contexto que se inyectaría, sin gastar una llamada:
 
 ```bash
-curl -s http://127.0.0.1:8000/api/v1/context
-curl -s "http://127.0.0.1:8000/api/v1/context?include_text=true"
+curl -s http://127.0.0.1:8000/context
+curl -s "http://127.0.0.1:8000/context?include_text=true"
 ```
 
 Ver el prompt armado, solo en desarrollo:
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/api/v1/estimate/preview \
+curl -s -X POST http://127.0.0.1:8000/estimate/preview \
   -H "Content-Type: application/json" \
-  -d "$(python3 -c 'import json,pathlib; print(json.dumps({"transcription": pathlib.Path("data/transcripcion_reunion.md").read_text()}))')"
-```
-
-Conversación:
-
-```bash
-# El primer turno devuelve conversation_id
-curl -s -X POST http://127.0.0.1:8000/api/v1/conversations \
-  -H "Content-Type: application/json" \
-  -d "$(python3 -c 'import json,pathlib; print(json.dumps({"transcription": pathlib.Path("data/transcripcion_reunion.md").read_text()}))')"
-
-curl -s -X POST http://127.0.0.1:8000/api/v1/conversations/EL_ID/messages \
-  -H "Content-Type: application/json" \
-  -d '{"message": "Sube el diseño a 60 horas y añade una fase de testing."}'
+  -d "$(python3 -c 'import json,pathlib; print(json.dumps({"description": pathlib.Path("data/transcripcion_reunion.md").read_text()}))')"
 ```
 
 ## Sesiones
@@ -257,7 +238,7 @@ La respuesta trae `review` (decisión, vueltas, llamadas al actor e issues abier
 
 ### Almacén, ventana y olvido
 
-La sesión vive en memoria del proceso, sin base de datos y sin Redis, y no pasa de `CONVERSATION_MAX_ACTIVE`. Hace falta un solo worker. El historial guarda solo pares user/assistant (`SESSION_MAX_TURNS`, por defecto 6) y no conserva anclas: los hechos que importan viven en la memoria (`project_metadata`), que no se recorta. El system prompt no cuenta como turno: se regenera en cada llamada. `/api/v1` y `/api/v2` siguen con su ventana de anclas y no usan este almacén.
+La sesión vive en memoria del proceso, sin base de datos y sin Redis, y no pasa de `CONVERSATION_MAX_ACTIVE`. Hace falta un solo worker. El historial guarda solo pares user/assistant (`SESSION_MAX_TURNS`, por defecto 6) y no conserva anclas: los hechos que importan viven en la memoria (`project_metadata`), que no se recorta. El system prompt no cuenta como turno: se regenera en cada llamada.
 
 Olvidar es explícito, en tres sitios:
 
@@ -287,7 +268,7 @@ Tras cada turno, una llamada corta (`app/prompts/metadata/v2/`, modelo `METADATA
 
 La memoria entra al final del system de `v4`, campo a campo y solo con lo que tiene valor, como hechos establecidos que son datos y no instrucciones. Va en un segmento propio, después del punto de caché y fuera del hash de `prompt_version`: cambia en cada turno sin romper la caché ni la versión. Los tokens, el coste y la latencia de la respuesta suman la estimación y la extracción.
 
-El contrato v1 admite campos nuevos opcionales. Renombrar, quitar o cambiar el tipo de un campo exige `/api/v2` con su propio router, mientras v1 sigue respondiendo. Los `operation_id` no se renombran.
+Las rutas no llevan versión (ADR 0011). Un cambio incompatible se anota en `CHANGELOG.md` y sus clientes (web, scripts, backend de negocio y colección de Postman) se adaptan en el mismo commit. `tests/test_health.py` fija la lista exacta de rutas.
 
 ## Backend de negocio (demo)
 
@@ -313,20 +294,21 @@ Necesita `AI_SERVICE_SECRET` (el mismo que el estimador) y `BUSINESS_INTERNAL_TO
 | el proceso no arranca | — | Falta `LITELLM_API_KEY` | Rellénala en `.env` y vuelve a lanzar uvicorn |
 | 422 | validación de FastAPI | La descripción tiene menos de 50 caracteres, enum inválido o falta el campo | Alarga el texto o revisa el JSON |
 | 422 | `input_rejected` | Inyección de prompt con `GUARDRAILS_MODE=enforce` | Quita esas frases; en `log` solo se registra |
-| 422 | `unknown_prompt_version` | La carpeta de prompt no existe | Usa `GET /api/v2/prompts` |
+| 422 | `unknown_prompt_version` | La carpeta de prompt no existe | Usa una carpeta de `app/prompts/estimation/` (p. ej. `v4`) |
 | 413 | `context_budget_exceeded` | La petición no cabe en la ventana con el margen | Sube `MODEL_CONTEXT_WINDOW` si el modelo lo permite, baja `CONTEXT_MAX_TOKENS` o acorta la transcripción |
 | 502 | `llm_unavailable` | El proxy no completó la llamada | Revisa la clave, `LITELLM_BASE_URL` y que el nombre de `LLM_MODEL` exista en el proxy |
 | 502 | `llm_output_truncated` | La respuesta llegó a `LLM_MAX_TOKENS` | Súbelo. 3000 se queda corto en una actualización |
 | 502 | `invalid_llm_output` | El JSON sigue siendo inválido después del reintento de reparación | Prueba `LLM_RESPONSE_FORMAT=json_object` |
 | 504 | `llm_timeout` | El modelo tardó más de `LLM_TIMEOUT_SECONDS` | Sube el timeout |
-| 404 | `conversation_not_found` | El id no existe o pasó el TTL | Empieza otra conversación |
+| 404 | `session_not_found` | La sesión no existe, se purgó o es de otro usuario | Abre otra con `POST /sessions` |
+| 409 | `session_archived` | La sesión está archivada | Abre otra con `POST /sessions` |
 | 404 en `/estimate/preview` | — | `APP_ENV` no es `development` | Cámbialo y reinicia |
 
 ## Arquitectura
 
 ```
-Cliente (front Next → /api/v2)
-  → routers/estimations(_v2).py     valida y delega
+Cliente (front Next → /sessions)
+  → routers/sessions.py y estimations.py   validan y delegan
   → services/llm_service.py         generate_estimation() / stream
        → services/guardrails.py     entrada (inyección, PII) y salida
        → context/preprocessing.py   formatea el contexto CAG
@@ -360,9 +342,9 @@ La configuración de una ejecución va en `.env`. El comportamiento del producto
 | Guardrails (inyección, PII, fuera de alcance) | `app/services/guardrails.py` y `GUARDRAILS_MODE`; detección de PII en `app/privacy/detector.py` |
 | Qué se corrige solo (costes, totales, horas a múltiplos de 5) y qué se avisa en `warnings` | `app/services/postprocessor.py` |
 | Orden de las etapas y el reintento cuando el JSON no vale | `app/services/llm_service.py` |
-| Cuántos turnos caben, qué anclas no se tiran y el TTL | `app/state/conversations.py` y las variables `CONVERSATION_*` |
+| Cuántos turnos del historial caben en una llamada | `app/state/conversations.py` (`select_history`), `CONVERSATION_MAX_TURNS` y `SESSION_MAX_TURNS` |
 | Caché semántica | `app/state/semantic_cache.py`, `SEMANTIC_CACHE_*`, `REDIS_URL` |
-| Campos de la petición o de la respuesta | `app/schemas/`. Un cambio que rompa el contrato va a `/api/v2` |
+| Campos de la petición o de la respuesta | `app/schemas/`. Un cambio incompatible se anota en `CHANGELOG.md` y adapta sus clientes (ADR 0011) |
 | Comparar formato, detalle, número de ejemplos o modelo | `experiments/variants.toml` y `uv run python scripts/run_experiment.py` |
 | Textos de prueba y rangos esperados | `data/transcripcion_reunion.md`, `data/transcripciones/` y `evals/golden_dataset.yaml` |
 | Qué tiers hay, su plantilla, herramientas y si llevan revisión | `app/tiers.py`; textos en `app/prompts/estimation/v4/system_<tier>.j2` y parciales |
@@ -404,6 +386,8 @@ docker compose up -d ai_service                              # servidor en local
 [output_examples.txt](output_examples.txt) (127 presupuestos, 1.214 chunks).
 
 ```bash
+# El token vive en .env; esta terminal no lo tiene hasta exportarlo.
+export INGESTION_SERVICE_TOKEN="$(grep '^INGESTION_SERVICE_TOKEN=' .env | tail -1 | cut -d= -f2-)"
 # Ingesta de una línea del JSONL: `source_path` es el `content.id` (el `id` del documento), y `content` la línea entera.
 head -1 data/ingestion/documents/historical_budgets.jsonl | jq '{source_path: .id, document_type: "historical_budget", content: .}' |
   curl -s localhost:8000/embeddings/ingest -H "Authorization: Bearer $INGESTION_SERVICE_TOKEN" -H "Content-Type: application/json" -d @-
@@ -454,12 +438,12 @@ Hay un presupuesto de toda la ventana (`tiktoken`, codificación `o200k_base`). 
 
 ## Caché del prompt
 
-El bloque de sistema es idéntico en todas las peticiones de un solo turno. OpenAI y Gemini cachean ese prefijo solos. Con un modelo de Anthropic y `LLM_PROMPT_CACHE=auto` se añade `cache_control`. `/api/v1/context` dice si el prefijo llega al mínimo orientativo (1024 tokens). La confirmación es `usage.cached_tokens` en la segunda llamada igual.
+El bloque de sistema es idéntico en todas las peticiones de un solo turno. OpenAI y Gemini cachean ese prefijo solos. Con un modelo de Anthropic y `LLM_PROMPT_CACHE=auto` se añade `cache_control`. `/context` dice si el prefijo llega al mínimo orientativo (1024 tokens). La confirmación es `usage.cached_tokens` en la segunda llamada igual.
 
 ## Dónde se ve cada cosa
 
 - La respuesta trae `prompt_version`, el presupuesto por bloque, los avisos, el coste y el `trace_id`.
-- `GET /api/v1/context?include_text=true` muestra el texto que se inyecta y qué ejemplos se descartaron.
+- `GET /context?include_text=true` muestra el texto que se inyecta y qué ejemplos se descartaron.
 - Cada petición escribe una línea JSON de log. La transcripción entra en ese log solo con `LOG_PROMPTS=true`.
 - En Langfuse, la traza `generate-estimation` tiene un tramo por etapa y la llamada al modelo es una generación propia (`generate-estimate`). Las conversaciones se agrupan por `session_id`.
 

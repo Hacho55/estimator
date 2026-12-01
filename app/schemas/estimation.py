@@ -45,17 +45,8 @@ class PromptRenderRequest(BaseModel):
     critic_feedback: list[dict] = Field(default_factory=list)
 
 
-class EstimationRequest(BaseModel):
-    transcription: str = Field(
-        ...,
-        min_length=50,
-        max_length=_settings.TRANSCRIPTION_MAX_CHARS,
-        description="Transcripción de la reunión con el cliente",
-    )
-
-
 class FormEstimationRequest(BaseModel):
-    """Contrato del formulario tipado (API v2)."""
+    """Cuerpo de las rutas de estimación: descripción obligatoria y formulario opcional."""
 
     description: str = Field(
         ...,
@@ -63,14 +54,9 @@ class FormEstimationRequest(BaseModel):
         max_length=_settings.TRANSCRIPTION_MAX_CHARS,
         description="Descripción o transcripción del proyecto a estimar",
     )
-    project_type: ProjectType
-    detail_level: DetailLevel
-    output_format: OutputFormat
-
-
-class PromptVersionsResponse(BaseModel):
-    versions: list[str]
-    default: str
+    project_type: ProjectType | None = None
+    detail_level: DetailLevel | None = None
+    output_format: OutputFormat | None = None
 
 
 class DraftTask(BaseModel):

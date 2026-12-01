@@ -16,5 +16,6 @@ agrupadas aquí por tema.
 | [0008](0008-capas.md) | Capas con contrato comprobado | Sesión 7, D-7.11 |
 | [0009](0009-troceado-y-embeddings.md) | Troceado, modelo de embeddings y contrato del índice | Sesión 7 |
 | [0010](0010-almacen-vectorial.md) | Almacén vectorial en Postgres y búsqueda por coseno | Sesión 8, D-8.1–D-8.12 |
+| [0011](0011-api-sin-versiones.md) | Una API sin versiones y sin rutas duplicadas | Sesión 8, limpieza D-L.1–D-L.5 |
 
 Las herramientas (D1, D4, D5) están en 0001 (contexto dinámico) y en 0003 (backend de negocio).

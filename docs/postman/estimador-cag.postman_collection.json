@@ -1,0 +1,1710 @@
+{
+  "info": {
+    "_postman_id": "6f0c1f5e-8a0b-4c53-9a0e-5e571a0c0a68",
+    "name": "Estimador CAG · flujo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "El flujo del estimador en el orden de `docs/guia-uso.md`. El nombre de cada carpeta o petición dice si es gratis o de pago. Preparación: `docs/postman/README.md`.\n\nLas dos mitades no están conectadas: la estimación (2–4) no usa la búsqueda (5–6)."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1 · Arranque y prompt (gratis)",
+      "description": "Guía, pasos 1 y 2. Qué lleva el prompt antes de pagar nada.",
+      "item": [
+        {
+          "name": "1.1 Salud",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Estado, modelo y detector de PII. `degraded` = Presidio no carga (solo regex) y `/search` dará 503.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Presidio activo', () => pm.expect(r.status).to.eql('healthy'));",
+                  "console.log('modelo:', r.model, '| pii:', r.pii);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.2 Contexto CAG",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/context",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "context"
+              ]
+            },
+            "description": "Ejemplos que viajan en cada llamada y presupuesto de tokens."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Hay ejemplos', () => pm.expect(r.examples_included.length).to.be.above(0));",
+                  "console.log(r.examples_included, r.token_budget);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.3 Ver el prompt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate/preview",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate",
+                "preview"
+              ]
+            },
+            "description": "El prompt que recibiría el modelo, sin llamarlo (pestaña Visualize). Solo con `APP_ENV=development`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"# Transcripción de la reunión\\n\\nCliente: equipo de marketing de una marca de formación.\\nFecha de la reunión: ficticia, para el ejercicio.\\n\\nConsultora: Contadme qué necesitáis tener listo y qué ya existe.\\n\\nCliente: Necesitamos una landing page. El diseño ya está cerrado en Figma, con versión de escritorio y de móvil. La página tiene que explicar la oferta, llevar a un formulario de contacto y, debajo, una sección de blog.\\n\\nConsultora: ¿El formulario guarda los datos en algún sitio?\\n\\nCliente: Tiene que crear el contacto en HubSpot, que es el CRM que ya usamos. Nombre, email, empresa y un mensaje. Si HubSpot no responde, la persona tiene que ver un error claro y nosotros enterarnos.\\n\\nConsultora: ¿Quién escribe el blog?\\n\\nCliente: Marketing. Hace falta un editor sencillo, de esos en los que se ve el resultado mientras se escribe. No queremos un gestor enorme: título, cuerpo, imagen y fecha basta. Lo publicamos nosotros, sin flujo de aprobación.\\n\\nConsultora: ¿Hay plazo?\\n\\nCliente: Lo ideal sería tenerlo en cuatro semanas. El dominio y el hosting los ponemos nosotros. No hace falta área de usuarios ni pago. El idioma es solo español.\\n\\nConsultora: ¿Algo que quede fuera a propósito?\\n\\nCliente: La newsletter y el rediseño de la web actual. Esto es una landing nueva, al lado de lo que ya tenemos.\\n\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Trae mensajes', () => pm.expect(r.messages.length).to.be.above(0));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.messages.map(m => '=== ' + m.role + ' ===\\n' + (typeof m.content === 'string' ? m.content : m.content.map(c => c.text).join('\\n'))).join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.4 Texto demasiado corto → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate"
+              ]
+            },
+            "description": "Menos de 50 caracteres: se rechaza antes del modelo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Quiero una web\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.expect(pm.response.code).to.be.oneOf([422]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = validation_error', () => pm.expect(r.error).to.eql('validation_error'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 · Estimar, un turno (pago)",
+      "description": "Guía, paso 3. El modelo propone; el código calcula los totales.",
+      "item": [
+        {
+          "name": "2.1 Estimar la reunión",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate"
+              ]
+            },
+            "description": "Estimación en Markdown (Visualize) y coste. Mira `warnings`: ahí salen las correcciones de totales.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"# Transcripción de la reunión\\n\\nCliente: equipo de marketing de una marca de formación.\\nFecha de la reunión: ficticia, para el ejercicio.\\n\\nConsultora: Contadme qué necesitáis tener listo y qué ya existe.\\n\\nCliente: Necesitamos una landing page. El diseño ya está cerrado en Figma, con versión de escritorio y de móvil. La página tiene que explicar la oferta, llevar a un formulario de contacto y, debajo, una sección de blog.\\n\\nConsultora: ¿El formulario guarda los datos en algún sitio?\\n\\nCliente: Tiene que crear el contacto en HubSpot, que es el CRM que ya usamos. Nombre, email, empresa y un mensaje. Si HubSpot no responde, la persona tiene que ver un error claro y nosotros enterarnos.\\n\\nConsultora: ¿Quién escribe el blog?\\n\\nCliente: Marketing. Hace falta un editor sencillo, de esos en los que se ve el resultado mientras se escribe. No queremos un gestor enorme: título, cuerpo, imagen y fecha basta. Lo publicamos nosotros, sin flujo de aprobación.\\n\\nConsultora: ¿Hay plazo?\\n\\nCliente: Lo ideal sería tenerlo en cuatro semanas. El dominio y el hosting los ponemos nosotros. No hace falta área de usuarios ni pago. El idioma es solo español.\\n\\nConsultora: ¿Algo que quede fuera a propósito?\\n\\nCliente: La newsletter y el rediseño de la web actual. Esto es una landing nueva, al lado de lo que ya tenemos.\\n\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const e = r.estimation_structured;",
+                  "const suma = e.tasks.reduce((s, t) => s + t.cost_eur, 0);",
+                  "pm.test('El total es la suma de las tareas', () => pm.expect(e.total_cost_eur).to.be.closeTo(suma, 1));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.estimation + '\\n\\ncoste USD=' + r.cost_usd + '  caché=' + r.cache_hit + '\\navisos: ' + JSON.stringify(r.warnings, null, 2)));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2.2 Repetir: caché exacta (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate"
+              ]
+            },
+            "description": "Lanza 2.1 antes: el mismo texto sale de la memoria del proceso, sin modelo. Reiniciar el servidor la vacía.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"# Transcripción de la reunión\\n\\nCliente: equipo de marketing de una marca de formación.\\nFecha de la reunión: ficticia, para el ejercicio.\\n\\nConsultora: Contadme qué necesitáis tener listo y qué ya existe.\\n\\nCliente: Necesitamos una landing page. El diseño ya está cerrado en Figma, con versión de escritorio y de móvil. La página tiene que explicar la oferta, llevar a un formulario de contacto y, debajo, una sección de blog.\\n\\nConsultora: ¿El formulario guarda los datos en algún sitio?\\n\\nCliente: Tiene que crear el contacto en HubSpot, que es el CRM que ya usamos. Nombre, email, empresa y un mensaje. Si HubSpot no responde, la persona tiene que ver un error claro y nosotros enterarnos.\\n\\nConsultora: ¿Quién escribe el blog?\\n\\nCliente: Marketing. Hace falta un editor sencillo, de esos en los que se ve el resultado mientras se escribe. No queremos un gestor enorme: título, cuerpo, imagen y fecha basta. Lo publicamos nosotros, sin flujo de aprobación.\\n\\nConsultora: ¿Hay plazo?\\n\\nCliente: Lo ideal sería tenerlo en cuatro semanas. El dominio y el hosting los ponemos nosotros. No hace falta área de usuarios ni pago. El idioma es solo español.\\n\\nConsultora: ¿Algo que quede fuera a propósito?\\n\\nCliente: La newsletter y el rediseño de la web actual. Esto es una landing nueva, al lado de lo que ya tenemos.\\n\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Sale de la caché', () => pm.expect(r.cache_hit).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2.3 Requisitos vagos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate"
+              ]
+            },
+            "description": "Debe estimar, pero cargado de supuestos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"El cliente dice que quiere \\\"una herramienta para gestionar mejor el negocio\\\". No concreta si es web o móvil, cuántas personas la usarían ni qué procesos cubre. Menciona que hoy lo llevan en hojas de cálculo y que les gustaría \\\"ver números\\\" y \\\"que la gente pida cosas y alguien apruebe\\\". No hay diseño, no hay plazo y no hay sistemas con los que integrar. Hay que estimar algo razonable y dejar muy claros los supuestos, porque casi todo está sin decidir.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.estimation));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2.4 Fuera de alcance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate"
+              ]
+            },
+            "description": "No es software: `is_estimable` debería ser `false` y los totales, 0.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"La reunión no habla de software. El cliente quiere una campaña de prensa para el lanzamiento de un libro: nota de prensa, dos entrevistas en radio y un evento de presentación en una librería. Pide recomendación de periodistas y un calendario de las próximas tres semanas. No hay aplicación, ni web, ni integración, ni datos que guardar. No corresponde hacer una estimación de desarrollo.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('No estimable (depende del modelo)', () => pm.expect(r.estimation_structured.is_estimable).to.eql(false));",
+                  "pm.test('Sin horas', () => pm.expect(r.estimation_structured.total_hours).to.eql(0));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.estimation + '\\n\\n' + JSON.stringify(r.warnings, null, 2)));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 · Conversar con memoria (pago)",
+      "description": "Guía, paso 4. Lánzala en orden: 3.1 guarda el id. El modelo propone cambios de memoria y el código los valida.",
+      "item": [
+        {
+          "name": "3.1 Crear sesión (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            },
+            "description": "Guarda `session_id`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('session_id', r.session_id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.2 Primer turno: la reunión",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Estimación y primeros hechos en memoria.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "# Transcripción de la reunión\n\nCliente: equipo de marketing de una marca de formación.\nFecha de la reunión: ficticia, para el ejercicio.\n\nConsultora: Contadme qué necesitáis tener listo y qué ya existe.\n\nCliente: Necesitamos una landing page. El diseño ya está cerrado en Figma, con versión de escritorio y de móvil. La página tiene que explicar la oferta, llevar a un formulario de contacto y, debajo, una sección de blog.\n\nConsultora: ¿El formulario guarda los datos en algún sitio?\n\nCliente: Tiene que crear el contacto en HubSpot, que es el CRM que ya usamos. Nombre, email, empresa y un mensaje. Si HubSpot no responde, la persona tiene que ver un error claro y nosotros enterarnos.\n\nConsultora: ¿Quién escribe el blog?\n\nCliente: Marketing. Hace falta un editor sencillo, de esos en los que se ve el resultado mientras se escribe. No queremos un gestor enorme: título, cuerpo, imagen y fecha basta. Lo publicamos nosotros, sin flujo de aprobación.\n\nConsultora: ¿Hay plazo?\n\nCliente: Lo ideal sería tenerlo en cuatro semanas. El dominio y el hosting los ponemos nosotros. No hace falta área de usuarios ni pago. El idioma es solo español.\n\nConsultora: ¿Algo que quede fuera a propósito?\n\nCliente: La newsletter y el rediseño de la web actual. Esto es una landing nueva, al lado de lo que ya tenemos.\n",
+                  "type": "text"
+                },
+                {
+                  "key": "project_type",
+                  "value": "web_saas",
+                  "type": "text"
+                },
+                {
+                  "key": "detail_level",
+                  "value": "medium",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.3 Cambiar una tecnología",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Mira `memory_changes`: qué cambió y con qué evidencia. El formulario se recuerda: no hace falta repetirlo.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "Ya no usaremos React, cambia a Vue",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.4 Preguntar sin reestimar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Lo esperable es `kind = answer`.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "¿Cuál es el mayor riesgo de esta estimación?",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.5 Turno con adjunto",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Elige un PDF o Word en `attachments` (p. ej. `data/corpus/proposals_docx/PROP-2021-0002.docx`). El texto se tacha de PII antes del modelo.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "Ten en cuenta el documento adjunto.",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": "data/corpus/proposals_docx/PROP-2021-0002.docx"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Se leyó el adjunto', () => pm.expect(r.attachments[0].chars).to.be.above(0));",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.6 Ver memoria y auditoría (gratis)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session_id}}"
+              ]
+            },
+            "description": "Hechos del proyecto y `memory_log`. El historial no se expone."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Sesión activa', () => pm.expect(r.status).to.eql('active'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.7 Nueva sesión heredando memoria (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            },
+            "description": "La anterior queda archivada; la nueva arranca con sus hechos y sin historial.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"previous_session_id\": \"{{session_id}}\",\n  \"inherit_memory\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Hereda de la anterior', () => pm.expect(r.inherited_from).to.eql(pm.collectionVariables.get('session_id')));",
+                  "pm.collectionVariables.set('archived_session_id', pm.collectionVariables.get('session_id'));",
+                  "pm.collectionVariables.set('session_id', r.session_id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3.8 Escribir en la archivada → 409 (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{archived_session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{archived_session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Una sesión archivada se consulta, pero no admite turnos.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "Añade un área privada de clientes",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.expect(pm.response.code).to.be.oneOf([409]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = session_archived', () => pm.expect(r.error).to.eql('session_archived'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 · Perfiles con JWT (pago, opcional)",
+      "description": "Guía, paso 5, sin reiniciar por cada perfil. Requiere el backend de negocio (8100) y `AUTH_MODE=jwt` en el estimador: ver docs/postman/README.md. El token dura 15 min (repite 4.1). Sin backend: reinicia con `DEFAULT_TIER` y repite la carpeta 3.",
+      "item": [
+        {
+          "name": "4.1 Entrar como developer (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{business_url}}/api/auth/demo-login",
+              "host": [
+                "{{business_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "demo-login"
+              ]
+            },
+            "description": "Guarda el JWT, que usa toda la colección. Usuarios: `u-dev`, `u-pm`, `u-exec`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"u-dev\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('jwt', r.token);",
+                  "console.log('tier:', r.user.tier);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.2 Sin token → 401 (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            },
+            "description": "El perfil sale del token, nunca del cuerpo.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = unauthorized', () => pm.expect(r.error).to.eql('unauthorized'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.3 Crear sesión (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions"
+              ]
+            },
+            "description": "Solo su dueño (`sub`) podrá usarla."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('tier_session_id', r.session_id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.4 Estimar como developer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{tier_session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{tier_session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Componentes y horas, sin revisión.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "# Transcripción de la reunión\n\nCliente: equipo de marketing de una marca de formación.\nFecha de la reunión: ficticia, para el ejercicio.\n\nConsultora: Contadme qué necesitáis tener listo y qué ya existe.\n\nCliente: Necesitamos una landing page. El diseño ya está cerrado en Figma, con versión de escritorio y de móvil. La página tiene que explicar la oferta, llevar a un formulario de contacto y, debajo, una sección de blog.\n\nConsultora: ¿El formulario guarda los datos en algún sitio?\n\nCliente: Tiene que crear el contacto en HubSpot, que es el CRM que ya usamos. Nombre, email, empresa y un mensaje. Si HubSpot no responde, la persona tiene que ver un error claro y nosotros enterarnos.\n\nConsultora: ¿Quién escribe el blog?\n\nCliente: Marketing. Hace falta un editor sencillo, de esos en los que se ve el resultado mientras se escribe. No queremos un gestor enorme: título, cuerpo, imagen y fecha basta. Lo publicamos nosotros, sin flujo de aprobación.\n\nConsultora: ¿Hay plazo?\n\nCliente: Lo ideal sería tenerlo en cuatro semanas. El dominio y el hosting los ponemos nosotros. No hace falta área de usuarios ni pago. El idioma es solo español.\n\nConsultora: ¿Algo que quede fuera a propósito?\n\nCliente: La newsletter y el rediseño de la web actual. Esto es una landing nueva, al lado de lo que ya tenemos.\n",
+                  "type": "text"
+                },
+                {
+                  "key": "project_type",
+                  "value": "web_saas",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('tier developer', () => pm.expect(r.tier).to.eql('developer'));",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.5 Pasar a executive (gratis)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{business_url}}/api/me/tier",
+              "host": [
+                "{{business_url}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "tier"
+              ]
+            },
+            "description": "El cambio se hace en el backend, que firma otro JWT. Prueba también `pm`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tier\": \"executive\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('jwt', r.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.6 Misma sesión, vista executive",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{tier_session_id}}/estimate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{tier_session_id}}",
+                "estimate"
+              ]
+            },
+            "description": "Rangos y riesgos. Mira `review`: crítica del modelo y decisión del código. Hace más llamadas: tarda y cuesta más.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "transcript",
+                  "value": "Vuelve a estimar el proyecto completo para presentarlo a dirección.",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('tier executive', () => pm.expect(r.tier).to.eql('executive'));",
+                  "pm.test('kind conocido', () => pm.expect(r.kind).to.be.oneOf(['estimation', 'estimation_update', 'answer']));",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre([r.message, r.estimation, '--- memoria ---', JSON.stringify(r.project_metadata, null, 2), '--- cambios ---', JSON.stringify(r.memory_changes, null, 2), '--- revisión ---', JSON.stringify(r.review, null, 2), 'tier=' + r.tier + '  coste USD=' + r.cost_usd + '  caché=' + r.cache_hit].join('\\n\\n')));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.7 Ver el cambio de perfil (gratis)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/sessions/{{tier_session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sessions",
+                "{{tier_session_id}}"
+              ]
+            },
+            "description": "El cambio de `tier` queda en `memory_log`."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('tier en la auditoría', () => pm.expect(r.memory_log.some(c => c.field === 'tier')).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.8 Restaurar developer (gratis)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{business_url}}/api/me/tier",
+              "host": [
+                "{{business_url}}"
+              ],
+              "path": [
+                "api",
+                "me",
+                "tier"
+              ]
+            },
+            "description": "El perfil se guarda en la base del backend: déjalo como estaba.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tier\": \"developer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.collectionVariables.set('jwt', r.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4.9 Proyectos similares (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{business_url}}/api/internal/similar_projects",
+              "host": [
+                "{{business_url}}"
+              ],
+              "path": [
+                "api",
+                "internal",
+                "similar_projects"
+              ]
+            },
+            "description": "Lo que consulta la herramienta `find_similar_projects`. Token interno: `business_internal_token`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technologies\": [\n    \"HubSpot\",\n    \"Next.js\"\n  ],\n  \"scope_summary\": \"Landing con formulario integrado con HubSpot y blog\",\n  \"team_size\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{business_internal_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "pm.test('Devuelve lista', () => pm.expect(r.projects).to.be.an('array'));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 · Ingesta protegida (gratis)",
+      "description": "Guía, paso 9. Cuatro barreras antes de que algo llegue al índice. Requiere `ingestion_token`.",
+      "item": [
+        {
+          "name": "5.1 Fuente no permitida → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/ingestion/runs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ingestion",
+                "runs"
+              ]
+            },
+            "description": "El catálogo decide qué fuentes entran: devuelve la decisión y su motivo. No lanza ninguna ingesta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_name\": \"golden_dataset\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ingestion_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = source_not_included', () => pm.expect(r.error).to.eql('source_not_included'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5.2 Sin token de servicio → 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/embeddings/ingest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "embeddings",
+                "ingest"
+              ]
+            },
+            "description": "Si el servidor no tiene token configurado, responde 503 `ingestion_disabled`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_path\": \"historical_budgets:ref-inventado:actual\",\n  \"document_type\": \"historical_budget\",\n  \"content\": {\n    \"id\": \"historical_budgets:ref-inventado:actual\",\n    \"content\": \"Proyecto inventado que no está en el corpus.\",\n    \"metadata\": {\n      \"source_name\": \"historical_budgets\",\n      \"source_location\": \"historical_budgets\",\n      \"layer\": \"rag\",\n      \"access_level\": \"internal\",\n      \"contains_pii\": false,\n      \"catalog_version\": \"1.0.0\",\n      \"source_id\": \"ref-inventado\",\n      \"authority\": \"actual\",\n      \"ingested_at\": \"2026-11-29T00:00:00Z\",\n      \"parser_name\": \"budget_json\",\n      \"parser_version\": \"1\",\n      \"pseudonymized\": true\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.expect(pm.response.code).to.be.oneOf([401]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = unauthorized', () => pm.expect(r.error).to.eql('unauthorized'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5.3 Documento inventado → 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/embeddings/ingest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "embeddings",
+                "ingest"
+              ]
+            },
+            "description": "Solo se indexa lo que salió del corpus limpio y seudonimizado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source_path\": \"historical_budgets:ref-inventado:actual\",\n  \"document_type\": \"historical_budget\",\n  \"content\": {\n    \"id\": \"historical_budgets:ref-inventado:actual\",\n    \"content\": \"Proyecto inventado que no está en el corpus.\",\n    \"metadata\": {\n      \"source_name\": \"historical_budgets\",\n      \"source_location\": \"historical_budgets\",\n      \"layer\": \"rag\",\n      \"access_level\": \"internal\",\n      \"contains_pii\": false,\n      \"catalog_version\": \"1.0.0\",\n      \"source_id\": \"ref-inventado\",\n      \"authority\": \"actual\",\n      \"ingested_at\": \"2026-11-29T00:00:00Z\",\n      \"parser_name\": \"budget_json\",\n      \"parser_version\": \"1\",\n      \"pseudonymized\": true\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ingestion_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.expect(pm.response.code).to.be.oneOf([422]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = not_in_corpus', () => pm.expect(r.error).to.eql('not_in_corpus'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5.4 Documento del corpus → 200 o 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/embeddings/ingest",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "embeddings",
+                "ingest"
+              ]
+            },
+            "description": "Elige en Body el archivo `data/ingestion/postman_ingest.json` (cómo crearlo: docs/postman/README.md). 409 si ya estaba indexado (gratis); 200 si es nuevo (milésimas).",
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "data/ingestion/postman_ingest.json"
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ingestion_token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 o 409', () => pm.expect(pm.response.code).to.be.oneOf([200, 409]));",
+                  "const r = pm.response.json();",
+                  "pm.test('Indexado ahora o ya indexado', () => pm.expect(pm.response.code === 200 ? r.chunks_created > 0 : r.detail === 'Document already ingested').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 · Búsqueda semántica (pago: milésimas)",
+      "description": "Guía, paso 9. Compara la distancia del primer resultado entre consultas: menor = más parecido. La estimación aún no usa esta búsqueda.",
+      "item": [
+        {
+          "name": "6.1 Conocido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "Está en el corpus: distancia baja.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"App móvil de gestión de citas para una cadena de clínicas con cumplimiento del RGPD\",\n  \"k\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.results.map(x => x.distance.toFixed(4) + '  ' + x.chunk_type + '  doc ' + x.document_id + '\\n' + x.content.slice(0, 160)).join('\\n\\n')));",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json().results.map(x => x.distance);",
+                  "  pm.test('Hay resultados (si no: índice vacío, paso 9 de la guía)', () => pm.expect(d.length).to.be.above(0));",
+                  "  pm.test('Ordenado de más a menos parecido', () => pm.expect(d).to.eql([...d].sort((a, b) => a - b)));",
+                  "  console.log('distancia del primero:', d[0]);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.2 Misma idea, otras palabras",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "Debería traer resultados de citas médicas, como 6.1, aunque use otras palabras.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"aplicación para que los pacientes reserven consulta médica desde el teléfono\",\n  \"k\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.results.map(x => x.distance.toFixed(4) + '  ' + x.chunk_type + '  doc ' + x.document_id + '\\n' + x.content.slice(0, 160)).join('\\n\\n')));",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json().results.map(x => x.distance);",
+                  "  pm.test('Hay resultados (si no: índice vacío, paso 9 de la guía)', () => pm.expect(d.length).to.be.above(0));",
+                  "  pm.test('Ordenado de más a menos parecido', () => pm.expect(d).to.eql([...d].sort((a, b) => a - b)));",
+                  "  console.log('distancia del primero:', d[0]);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.3 Dominio ajeno",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "No está en el corpus y aun así devuelve 5: no hay umbral. La distancia sube.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"videojuego multijugador de estrategia para consolas\",\n  \"k\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.results.map(x => x.distance.toFixed(4) + '  ' + x.chunk_type + '  doc ' + x.document_id + '\\n' + x.content.slice(0, 160)).join('\\n\\n')));",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json().results.map(x => x.distance);",
+                  "  pm.test('Hay resultados (si no: índice vacío, paso 9 de la guía)', () => pm.expect(d.length).to.be.above(0));",
+                  "  pm.test('Ordenado de más a menos parecido', () => pm.expect(d).to.eql([...d].sort((a, b) => a - b)));",
+                  "  console.log('distancia del primero:', d[0]);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.4 Ambigua",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "Resultados dispersos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"integración con un sistema externo\",\n  \"k\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json();",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(r.results.map(x => x.distance.toFixed(4) + '  ' + x.chunk_type + '  doc ' + x.document_id + '\\n' + x.content.slice(0, 160)).join('\\n\\n')));",
+                  "}",
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json().results.map(x => x.distance);",
+                  "  pm.test('Hay resultados (si no: índice vacío, paso 9 de la guía)', () => pm.expect(d.length).to.be.above(0));",
+                  "  pm.test('Ordenado de más a menos parecido', () => pm.expect(d).to.eql([...d].sort((a, b) => a - b)));",
+                  "  console.log('distancia del primero:', d[0]);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6.5 k fuera de rango → 422 (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "description": "`k` va de 1 a 50.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"app móvil\",\n  \"k\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.expect(pm.response.code).to.be.oneOf([422]));",
+                  "const r = pm.response.json();",
+                  "pm.test('error = validation_error', () => pm.expect(r.error).to.eql('validation_error'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "business_url",
+      "value": "http://localhost:8100",
+      "type": "string"
+    },
+    {
+      "key": "ingestion_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "business_internal_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "jwt",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "archived_session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tier_session_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

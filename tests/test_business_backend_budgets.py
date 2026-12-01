@@ -163,9 +163,9 @@ def test_client_triggers_a_run_and_reads_the_job(monkeypatch, tmp_path) -> None:
     job = ingestion_client.trigger_ingestion("historical_budgets", transport=_client_transport(202, {"job_id": "j1"}, seen))
     assert job == {"job_id": "j1"}
     assert seen[0].headers["authorization"] == f"Bearer {INGESTION_TOKEN}"  # Token de servicio de la API de ingesta.
-    assert str(seen[0].url) == "http://estimador.test/api/v2/ingestion/runs" and seen[0].method == "POST"
+    assert str(seen[0].url) == "http://estimador.test/ingestion/runs" and seen[0].method == "POST"
     status = ingestion_client.job_status("j1", transport=_client_transport(200, {"status": "done"}, seen))
-    assert status == {"status": "done"} and seen[1].url.path == "/api/v2/ingestion/jobs/j1"
+    assert status == {"status": "done"} and seen[1].url.path == "/ingestion/jobs/j1"
     get_business_settings.cache_clear()
 
 

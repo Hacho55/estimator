@@ -17,7 +17,6 @@ REQUIRED = [
     "app/schemas/conversation.py",
     "app/routers/__init__.py",
     "app/routers/estimations.py",
-    "app/routers/estimations_v2.py",
     "app/services/__init__.py",
     "app/services/llm_service.py",
     "app/services/prompt_builder.py",

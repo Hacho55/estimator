@@ -95,7 +95,7 @@ class Settings(DatabaseSettings):
     INGESTION_DATA_ROOT: str = "data/corpus"
     INGESTION_QUARANTINE_DIR: str = "data/ingestion/quarantine"
     INGESTION_DOCUMENTS_DIR: str = "data/ingestion/documents"
-    # Token de servicio de la API de ingesta (/api/v2/ingestion). Sin él (o con menos de 32 caracteres) responde 503.
+    # Token de servicio de la API de ingesta (/ingestion). Sin él (o con menos de 32 caracteres) responde 503.
     INGESTION_SERVICE_TOKEN: SecretStr = SecretStr("")
     # Sal del HMAC de la tabla de correspondencias y de los ids opacos. Es un secreto.
     # El valor por defecto es público: solo vale para demos y tests en memoria (ver ``require_private_salt``).
@@ -158,9 +158,7 @@ class Settings(DatabaseSettings):
     SESSION_ARCHIVE_RETENTION_HOURS: float = Field(72, gt=0)
     # Tamaño descomprimido máximo de un DOCX (es un zip).
     ATTACHMENT_MAX_EXPANDED_BYTES: int = Field(50_000_000, gt=0)
-    CONVERSATION_TTL_MINUTES: int = Field(60, gt=0)
     CONVERSATION_MAX_ACTIVE: int = Field(1000, gt=0)
-    CONVERSATION_NEAR_LIMIT_RATIO: float = Field(0.8, gt=0, le=1)
 
     # Observabilidad. Vacías: el estimador arranca y no envía trazas.
     LANGFUSE_PUBLIC_KEY: str = ""

@@ -6,8 +6,8 @@ from tests.test_estimate import TRANSCRIPTION
 
 
 def test_same_request_is_a_hit(client, fake_llm):
-    first = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
-    second = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    first = client.post("/estimate", json={"description": TRANSCRIPTION})
+    second = client.post("/estimate", json={"description": TRANSCRIPTION})
     assert first.status_code == 200, first.text
     assert second.status_code == 200, second.text
     assert first.json()["cache_hit"] is False
@@ -20,9 +20,9 @@ def test_same_request_is_a_hit(client, fake_llm):
 
 
 def test_another_transcription_misses(client, fake_llm):
-    client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    client.post("/estimate", json={"description": TRANSCRIPTION})
     other = TRANSCRIPTION + " Además quieren un aviso cuando el formulario falle."
-    response = client.post("/api/v1/estimate", json={"transcription": other})
+    response = client.post("/estimate", json={"description": other})
     assert response.status_code == 200, response.text
     assert response.json()["cache_hit"] is False
     assert len(fake_llm["calls"]) == 2

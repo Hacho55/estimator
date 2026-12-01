@@ -1,6 +1,6 @@
 # 0006 · Sistema híbrido: CAG para lo estable, RAG para el histórico
 
-**Estado:** aceptada (sesión 6). Números en [`docs/CAG_LIMITS.md`](../CAG_LIMITS.md).
+**Estado:** aceptada (sesión 6). Números en [`docs/CAG_LIMITS.md`](../CAG_LIMITS.md). La ruta de ingesta pasó a `/ingestion/runs`: ver [ADR 0011](0011-api-sin-versiones.md).
 
 ## Contexto
 

@@ -611,7 +611,7 @@ def _guard_dynamic(overrides: ContextOverrides) -> ContextOverrides:
 
 
 def _redact_text(text: str) -> str:
-    return redact_pii(text)[0]
+    return redact_pii(text, keep_imperatives=True)[0]
 
 
 def _tier_config(overrides: ContextOverrides) -> TierConfig | None:
@@ -917,7 +917,7 @@ class EstimationStream:
                     preview = preview_markdown(raw)
                     if preview and preview != shown:
                         # Mismos filtros de PII que la salida final, antes de pintar el borrador.
-                        preview_safe, _entities, _engine = redact_pii(preview)
+                        preview_safe, _entities, _engine = redact_pii(preview, keep_imperatives=True)
                         yield preview_safe
                         shown = preview
                 if tokens.result is None:
@@ -1024,7 +1024,7 @@ async def _assemble(first: llm_client.LLMResult, prepared: _Prepared, *, transcr
         answered = second
 
     if turn.message:
-        scrubbed_message, _entities, _engine = redact_pii(turn.message)
+        scrubbed_message, _entities, _engine = redact_pii(turn.message, keep_imperatives=True)
         if scrubbed_message != turn.message:
             turn = turn.model_copy(update={"message": scrubbed_message})
 

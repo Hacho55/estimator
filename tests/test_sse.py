@@ -30,11 +30,12 @@ def test_stream_sends_tokens_and_then_the_estimate(client, monkeypatch):
     result.finish_reason = "stop"
     result.provider = "openai"
     result.prompt_version = "v1-test"
+    result.estimation = {"total_hours": 100}
     monkeypatch.setattr(
         "app.routers.estimations.stream_estimation",
-        lambda transcription, history=None: FakeStream(["hola ", "mundo"], result, from_cache=False),
+        lambda transcription, **kwargs: FakeStream(["hola ", "mundo"], result, from_cache=False),
     )
-    with client.stream("POST", "/api/v1/estimate/stream", json={"transcription": TRANSCRIPTION}) as response:
+    with client.stream("POST", "/estimate/stream", json={"description": TRANSCRIPTION}) as response:
         assert response.status_code == 200
         body = "".join(response.iter_text())
     events = _events(body)
@@ -46,6 +47,7 @@ def test_stream_sends_tokens_and_then_the_estimate(client, monkeypatch):
     assert estimate["cache_hit"] is False
     assert estimate["finish_reason"] == "stop"
     assert estimate["input_tokens"] == 8
+    assert estimate["estimation_structured"] == {"total_hours": 100}
 
 
 def test_cache_hit_sends_only_the_estimate(client, monkeypatch):
@@ -55,9 +57,9 @@ def test_cache_hit_sends_only_the_estimate(client, monkeypatch):
     result.prompt_version = "v1-test"
     monkeypatch.setattr(
         "app.routers.estimations.stream_estimation",
-        lambda transcription, history=None: FakeStream(["{json}"], result, from_cache=True),
+        lambda transcription, **kwargs: FakeStream(["{json}"], result, from_cache=True),
     )
-    with client.stream("POST", "/api/v1/estimate/stream", json={"transcription": TRANSCRIPTION}) as response:
+    with client.stream("POST", "/estimate/stream", json={"description": TRANSCRIPTION}) as response:
         body = "".join(response.iter_text())
     events = _events(body)
     assert [name for name, _data in events] == ["estimate"]
@@ -78,11 +80,12 @@ def test_truncated_stream_sends_an_error_event(client, monkeypatch):
 
     monkeypatch.setattr(
         "app.routers.estimations.stream_estimation",
-        lambda transcription, history=None: _Broken(),
+        lambda transcription, **kwargs: _Broken(),
     )
-    with client.stream("POST", "/api/v1/estimate/stream", json={"transcription": TRANSCRIPTION}) as response:
+    with client.stream("POST", "/estimate/stream", json={"description": TRANSCRIPTION}) as response:
         body = "".join(response.iter_text())
     events = _events(body)
     assert events[0][0] == "token"
     assert events[-1][0] == "error"
     assert json.loads(events[-1][1])["error"] == "llm_output_truncated"
+

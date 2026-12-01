@@ -14,7 +14,7 @@ sin limpiar y los sirve a la ingesta; su tabla `projects` se deriva de las versi
 | se derivan proyectos | gana `actual` sobre `signed`; cancelados, en curso e ilegibles no entran | `tests/test_business_backend_budgets.py::test_sync_prefers_actual_and_skips_cancelled_in_progress_and_unreadable` |
 | se derivan proyectos | los de demostración se conservan y no se duplican al repetir | `tests/test_business_backend_budgets.py::test_sync_keeps_the_demo_projects_and_does_not_duplicate` |
 | `BUSINESS_BUDGETS_DIR` existe al arrancar | se cargan los documentos y se derivan los proyectos | `tests/test_business_backend_budgets.py::test_startup_loads_and_syncs_when_the_dir_is_set` |
-| el cliente dispara una ingesta o consulta un job | llama a `/api/v2/ingestion/runs` y `/jobs/{id}` del estimador | `tests/test_business_backend_budgets.py::test_client_triggers_a_run_and_reads_the_job` |
+| el cliente dispara una ingesta o consulta un job | llama a `/ingestion/runs` y `/ingestion/jobs/{id}` del estimador | `tests/test_business_backend_budgets.py::test_client_triggers_a_run_and_reads_the_job` |
 | el estimador responde 404, 400 u otro error | `UnknownSource`/`JobNotFound`, `NotIncluded`, `IngestionServiceError` | `tests/test_business_backend_budgets.py::test_client_maps_errors` |
 | el estimador importa algo | nunca importa `business_backend` | `tests/test_business_backend.py::test_the_estimator_never_imports_the_business_backend` |
 | se carga la misma `(budget_id, version)` con otra autoridad | se rechaza y se cuenta en `conflicts`; la clave es `(budget_id, version)` porque la versión es global por presupuesto | `tests/test_business_backend_hardening.py::test_same_budget_version_with_another_authority_is_rejected` |

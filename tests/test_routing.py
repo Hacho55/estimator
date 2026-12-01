@@ -39,7 +39,7 @@ def test_complexity_without_a_cheap_model_stays_put(monkeypatch):
 
 def test_estimate_uses_the_routed_model(client, fake_llm, monkeypatch):
     _routing(monkeypatch, "complexity")
-    response = client.post("/api/v1/estimate", json={"transcription": SHORT})
+    response = client.post("/estimate", json={"description": SHORT})
     assert response.status_code == 200, response.text
     assert fake_llm["calls"][0]["model"] == RESERVE
     assert response.json()["model"] == RESERVE

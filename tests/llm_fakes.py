@@ -9,6 +9,7 @@ class FakeResult:
         self.cache_hit = cache_hit
         self.estimation_markdown = markdown
         self.message = message
+        self.estimation = None
         self.model = "openrouter/openai/gpt-4o-mini"
         self.latency_ms = 0 if cache_hit else 12
         self.usage = SimpleNamespace(input_tokens=0 if cache_hit else 8, output_tokens=0 if cache_hit else 3)

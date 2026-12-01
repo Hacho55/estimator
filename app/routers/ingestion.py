@@ -1,6 +1,6 @@
 """API v2 de ingesta: dispara una ingesta offline y consulta su estado.
 
-``POST /api/v2/ingestion/runs`` devuelve 202 con el job y trabaja en segundo plano con su propia
+``POST /ingestion/runs`` devuelve 202 con el job y trabaja en segundo plano con su propia
 sesión de BBDD. La consulta online (``/sessions``) no espera ni ejecuta esto (ADR 0006).
 """
 
@@ -49,7 +49,7 @@ def require_service_token(authorization: str | None = Header(default=None)) -> N
         raise IngestionAuthError(401, "unauthorized")
 
 
-router = APIRouter(prefix="/api/v2/ingestion", tags=["ingestion"], dependencies=[Depends(require_service_token)])
+router = APIRouter(prefix="/ingestion", tags=["ingestion"], dependencies=[Depends(require_service_token)])
 
 JobRunner = Callable[[uuid.UUID, str], None]
 

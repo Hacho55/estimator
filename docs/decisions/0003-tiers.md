@@ -1,6 +1,6 @@
 # 0003 · Perfiles con estructura propia; el tier llega firmado
 
-**Estado:** aceptada (sesión 5, fase 3).
+**Estado:** aceptada (sesión 5, fase 3). Las rutas `/api/v1` y `/api/v2` que cita se retiraron después: ver [ADR 0011](0011-api-sin-versiones.md).
 
 ## Contexto
 

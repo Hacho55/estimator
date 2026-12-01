@@ -69,6 +69,24 @@ def _is_tech_term(span: str) -> bool:
     return bool(tokens) and all(token in TECH_ALLOW_LIST or f"{token}.js" in TECH_ALLOW_LIST for token in tokens)
 
 
+# spaCy también toma por persona un imperativo con pronombre pegado al empezar frase («Dímelo»,
+# «Confírmame», «Coméntamelo»): el modelo cierra así sus respuestas y salía «<PERSONA> y reajusto».
+# Lista cerrada de verbos, no una regla por terminación: «Ángela» o «Rómulo» también acaban en -la/-lo.
+# Solo se aplica al texto que escribe el modelo (``keep_imperatives``): en lo que entra, una forma
+# rara que coincida (un nombre como «Dila») se tacha igual.
+_IMPERATIVE_WITH_CLITIC = re.compile(
+    r"(?:d[ií]|d[ií]g[ae]|conf[ií]rm[ae]|ind[ií]c[ae]|com[eé]nt[ae]|av[ií]s[ae]|cu[eé]nt[ae]|acl[aá]r[ae]"
+    r"|expl[ií]c[ae]|p[aá]s[ae]|env[ií][ae]|m[aá]nd[ae]|comp[aá]rt[ae]|det[aá]ll[ae]|especif[ií]c[ae]"
+    r"|prec[ií]s[ae]|concr[eé]t[ae]|escr[ií]b[ae]|resp[oó]nd[ae])"
+    r"(?:(?:me|te|se|nos)(?:lo|la|los|las|le|les)?|lo|la|los|las|le|les)",
+    re.IGNORECASE,
+)
+
+
+def _is_imperative_with_clitic(span: str) -> bool:
+    return _IMPERATIVE_WITH_CLITIC.fullmatch(span.strip()) is not None
+
+
 CANARY_TEXT = "María López pedirá la demo la semana que viene."
 _PII_STATUS: dict = {"engine": "pending", "status": "pending", "reason": ""}
 
@@ -176,7 +194,7 @@ def warm_up_pii() -> None:
     _presidio_engine()
 
 
-def _presidio_redact(text: str, engine) -> tuple[str, list[str]]:
+def _presidio_redact(text: str, engine, *, keep_imperatives: bool = False) -> tuple[str, list[str]]:
     """Regex primero, sobre el texto original; después Presidio sobre lo que queda.
 
     Así un acierto parcial de Presidio no rompe un email o un IBAN antes de que lo vea la
@@ -192,7 +210,13 @@ def _presidio_redact(text: str, engine) -> tuple[str, list[str]]:
     )
     results = [
         item for item in results
-        if not (item.entity_type == "PERSON" and _is_tech_term(text[item.start : item.end]))
+        if not (
+            item.entity_type == "PERSON"
+            and (
+                _is_tech_term(text[item.start : item.end])
+                or (keep_imperatives and _is_imperative_with_clitic(text[item.start : item.end]))
+            )
+        )
     ]
     if results:
         # Copia: el anonimizador añade una clave DEFAULT al diccionario que recibe.
@@ -200,12 +224,15 @@ def _presidio_redact(text: str, engine) -> tuple[str, list[str]]:
     return text, sorted({item.entity_type for item in results} | set(regex_entities))
 
 
-def redact_pii(text: str) -> tuple[str, list[str], str]:
-    """Devuelve texto tachado, entidades vistas y motor usado (presidio|regex)."""
+def redact_pii(text: str, *, keep_imperatives: bool = False) -> tuple[str, list[str], str]:
+    """Devuelve texto tachado, entidades vistas y motor usado (presidio|regex).
+
+    ``keep_imperatives`` solo para la salida del modelo: no tacha «Dímelo» o «Confírmame».
+    """
     engine = _presidio_engine()
     if engine is not None:
         try:
-            redacted, entities = _presidio_redact(text, engine)
+            redacted, entities = _presidio_redact(text, engine, keep_imperatives=keep_imperatives)
             if _PII_STATUS.get("reason") == "analyze_failed":
                 _set_status("presidio", "ok")  # Un fallo puntual no deja /health degradado para siempre.
             return redacted, entities, "presidio"

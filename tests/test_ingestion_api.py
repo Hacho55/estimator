@@ -55,9 +55,9 @@ def api(corpus, tmp_path, monkeypatch):
 def test_missing_or_wrong_token_is_401(api) -> None:
     client, _ = api
     for headers in ({"Authorization": ""}, {"Authorization": "Bearer " + "x" * 40}, {"Authorization": "Basic " + TOKEN}):
-        response = client.post("/api/v2/ingestion/runs", json={"source_name": "historical_budgets"}, headers=headers)
+        response = client.post("/ingestion/runs", json={"source_name": "historical_budgets"}, headers=headers)
         assert response.status_code == 401 and response.json() == {"error": "unauthorized"}
-    assert client.get("/api/v2/ingestion/jobs/x", headers={"Authorization": ""}).status_code == 401
+    assert client.get("/ingestion/jobs/x", headers={"Authorization": ""}).status_code == 401
 
 
 def test_unset_or_short_token_disables_the_api(api, monkeypatch) -> None:
@@ -67,17 +67,17 @@ def test_unset_or_short_token_disables_the_api(api, monkeypatch) -> None:
     for value in ("", "corto"):
         monkeypatch.setenv("INGESTION_SERVICE_TOKEN", value)
         get_settings.cache_clear()
-        response = client.post("/api/v2/ingestion/runs", json={"source_name": "historical_budgets"})
+        response = client.post("/ingestion/runs", json={"source_name": "historical_budgets"})
         assert response.status_code == 503 and response.json() == {"error": "ingestion_disabled"}
 
 
 def test_post_returns_202_and_the_job_completes(api) -> None:
     client, _ = api
-    response = client.post("/api/v2/ingestion/runs", json={"source_name": "historical_budgets"})
+    response = client.post("/ingestion/runs", json={"source_name": "historical_budgets"})
     assert response.status_code == 202
     job = response.json()
     assert job["source_name"] == "historical_budgets" and job["status"] == "pending"
-    done = client.get(f"/api/v2/ingestion/jobs/{job['job_id']}").json()  # Las tareas de fondo ya corrieron.
+    done = client.get(f"/ingestion/jobs/{job['job_id']}").json()  # Las tareas de fondo ya corrieron.
     assert done["status"] == "completed" and done["documents_count"] > 0 and done["finished_at"]
     assert done["quarantined_count"] >= 1 and done["error_code"] is None
 
@@ -88,21 +88,21 @@ def test_a_failing_run_leaves_a_failed_job(api, monkeypatch, tmp_path) -> None:
         raise LoaderError("location_missing", "x")
 
     monkeypatch.setattr(FilesystemLoader, "load", boom)
-    job = client.post("/api/v2/ingestion/runs", json={"source_name": "meeting_transcripts"}).json()
-    after = client.get(f"/api/v2/ingestion/jobs/{job['job_id']}").json()
+    job = client.post("/ingestion/runs", json={"source_name": "meeting_transcripts"}).json()
+    after = client.get(f"/ingestion/jobs/{job['job_id']}").json()
     assert after["status"] == "failed" and after["error_code"] == "location_missing"
 
 
 def test_unknown_source_is_404(api) -> None:
     client, _ = api
-    response = client.post("/api/v2/ingestion/runs", json={"source_name": "no_existe"})
+    response = client.post("/ingestion/runs", json={"source_name": "no_existe"})
     assert response.status_code == 404 and response.json()["error"] == "unknown_source"
 
 
 def test_review_and_exclude_sources_are_400_with_the_reason(api) -> None:
     client, _ = api
     for name, decision in (("signed_contracts_pdf", "review"), ("golden_dataset", "exclude")):
-        response = client.post("/api/v2/ingestion/runs", json={"source_name": name})
+        response = client.post("/ingestion/runs", json={"source_name": name})
         body = response.json()
         assert response.status_code == 400 and body["error"] == "source_not_included"
         assert body["decision"] == decision and body["decision_reason"]
@@ -110,13 +110,13 @@ def test_review_and_exclude_sources_are_400_with_the_reason(api) -> None:
 
 def test_unknown_job_is_404(api) -> None:
     client, _ = api
-    assert client.get("/api/v2/ingestion/jobs/00000000-0000-0000-0000-000000000000").status_code == 404
-    assert client.get("/api/v2/ingestion/jobs/no-es-un-uuid").json()["error"] == "job_not_found"
+    assert client.get("/ingestion/jobs/00000000-0000-0000-0000-000000000000").status_code == 404
+    assert client.get("/ingestion/jobs/no-es-un-uuid").json()["error"] == "job_not_found"
 
 
 def test_empty_source_name_is_422(api) -> None:
     client, _ = api
-    assert client.post("/api/v2/ingestion/runs", json={"source_name": ""}).status_code == 422
+    assert client.post("/ingestion/runs", json={"source_name": ""}).status_code == 422
 
 
 def test_operation_ids_are_the_agreed_ones() -> None:
@@ -181,8 +181,8 @@ def test_api_flow_with_sql_repositories(corpus, tmp_path, monkeypatch) -> None:
     get_settings.cache_clear()
     try:
         with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as client:
-            job = client.post("/api/v2/ingestion/runs", json={"source_name": "meeting_transcripts"}).json()
-            done = client.get(f"/api/v2/ingestion/jobs/{job['job_id']}").json()
+            job = client.post("/ingestion/runs", json={"source_name": "meeting_transcripts"}).json()
+            done = client.get(f"/ingestion/jobs/{job['job_id']}").json()
         assert done["status"] == "completed" and done["documents_count"] > 0
     finally:
         app.dependency_overrides.clear()

@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Ciclo: ejecutar, evaluar, identificar, modificar, repetir.
 
-1. Mira el prompt sin gastar, con el servidor en `development`: `POST /api/v2/estimate/preview` (o v1 con `transcription`).
+1. Mira el prompt sin gastar, con el servidor en `development`: `POST /estimate/preview?prompt_version=<versión>` con `{"description": ...}`.
 2. Una versión nueva es una carpeta nueva en `app/prompts/estimation/<versión>/` (copia de la anterior). No edites una carpeta ya publicada. Cambia solo los `.j2` de esa carpeta.
 3. Diagnóstico:
    - Redacción o condicionales de formato/detalle: los `.j2` de la versión.

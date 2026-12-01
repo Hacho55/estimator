@@ -86,7 +86,7 @@ async def test_auth_failure_does_not_promise_a_fallback(monkeypatch):
 
 async def test_cache_hit_is_logged_without_a_second_model_call(client, fake_llm, monkeypatch):
     _info_logs(monkeypatch)
-    seeded = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    seeded = client.post("/estimate", json={"description": TRANSCRIPTION})
     assert seeded.status_code == 200
     with capture_logs() as logs:
         stream = stream_estimation(TRANSCRIPTION)

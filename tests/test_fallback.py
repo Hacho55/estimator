@@ -171,7 +171,7 @@ async def test_estimate_publishes_the_model_that_answered(client, monkeypatch):
         return _Raw(step, content=estimation_turn())
 
     monkeypatch.setattr(llm_client.client.chat.completions.with_raw_response, "create", create)
-    response = client.post("/api/v1/estimate", json={"transcription": TRANSCRIPTION})
+    response = client.post("/estimate", json={"description": TRANSCRIPTION})
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["model"] == RESERVE

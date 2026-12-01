@@ -42,13 +42,13 @@ function plainContent(content: unknown): string {
 // Prompt base: la plantilla genérica v4 sin tier, sin historial, memoria ni adjuntos.
 async function loadContext(form: FormValues, signal?: AbortSignal): Promise<ContextView> {
   const base = apiBase();
-  const contextResponse = await fetch(`${base}/api/v1/context?include_text=true`, { signal });
+  const contextResponse = await fetch(`${base}/context?include_text=true`, { signal });
   if (!contextResponse.ok) throw new Error("No se pudo leer el contexto.");
   const context = (await contextResponse.json()) as { text?: string | null };
   let system = "";
   let previewUnavailable = false;
   if (form.description.trim().length >= 50) {
-    const previewResponse = await fetch(`${base}/api/v2/estimate/preview?prompt_version=v4`, {
+    const previewResponse = await fetch(`${base}/estimate/preview?prompt_version=v4`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),

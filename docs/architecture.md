@@ -113,7 +113,7 @@ dejando marca en `vector_forget_pending` hasta que borra la correspondencia.
 ## Pipeline offline de ingesta (sesión 6)
 
 Separado del turno online: no comparte petición ni latencia. Lo dispara el backend de negocio
-(`POST /api/v2/ingestion/runs`, 202) y corre en segundo plano: catálogo (doble puerta) → loader →
+(`POST /ingestion/runs`, 202) y corre en segundo plano: catálogo (doble puerta) → loader →
 parser → limpieza y validación (Pydantic por registro, Pandera por conjunto) → normalizer →
 seudonimización (Presidio + HMAC) → `Document` en JSONL, cuarentena e informe en el job (Postgres).
 pandas y Pandera solo se importan aquí. Mapa de piezas y dónde ajustar: [`session-6.md`](session-6.md).

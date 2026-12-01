@@ -156,11 +156,6 @@ export async function readSseStream(
   if (!settled) handlers.onError("La respuesta se cortó antes de la estimación.");
 }
 
-/** @deprecated Prefer readSseStream with /api/v2. Kept for callers that still hit v1. */
-export async function readEstimateStream(transcription: string, handlers: StreamHandlers): Promise<void> {
-  return readSseStream("/api/v1/estimate/stream", { transcription }, handlers);
-}
-
 function dispatch(item: { event: string; data: unknown }, handlers: StreamHandlers): void {
   if (item.event === "token" && typeof item.data === "string") handlers.onToken(item.data);
   else if (item.event === "estimate") handlers.onEstimate(item.data as EstimatePayload);
