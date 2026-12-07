@@ -188,8 +188,13 @@ def test_a_failed_experiment_makes_the_run_exit_non_zero(tmp_path, monkeypatch) 
 
 
 def test_a_known_profile_that_does_not_match_the_server_is_refused(tmp_path, capsys) -> None:
-    code = tune.main([*SMALL, "--server-profile", "defaults", "--output-dir", str(tmp_path / "runs"), "--cache-dir", str(tmp_path)])
-    assert code == 2 and "--server-profile defaults" in capsys.readouterr().err  # El compose corre con el perfil del directo.
+    # El servidor de los tests puede ser el del compose (perfil del directo) o el servicio de la CI (valores por defecto):
+    # se pide la etiqueta que NO coincide con lo que dice SHOW.
+    with db.source_engine(db.source_url()).connect() as conn:
+        shared_buffers = conn.execute(text("SHOW shared_buffers")).scalar_one()
+    wrong = "defaults" if shared_buffers != db.SERVER_PROFILES["defaults"]["shared_buffers"] else "directo"
+    code = tune.main([*SMALL, "--server-profile", wrong, "--output-dir", str(tmp_path / "runs"), "--cache-dir", str(tmp_path)])
+    assert code == 2 and f"--server-profile {wrong}" in capsys.readouterr().err
 
 
 def test_read_real_reads_documents_and_chunks_in_one_read_only_snapshot() -> None:
