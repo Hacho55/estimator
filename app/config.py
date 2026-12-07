@@ -38,6 +38,8 @@ def async_database_url(url: str) -> str:
 
 
 DEFAULT_DATABASE_URL = "postgresql+psycopg://estimador:estimador@localhost:5433/estimador"
+# Sesión 8 · candidatos que recorre el índice HNSW por consulta. Medido en docs/tuning-pgvector.md.
+DEFAULT_HNSW_EF_SEARCH = 120
 
 
 class DatabaseSettings(BaseSettings):
@@ -110,6 +112,8 @@ class Settings(DatabaseSettings):
     SEMANTIC_CACHE_THRESHOLD: float = Field(0.92, ge=0, le=1)
     EMBEDDING_MODEL: str = "openrouter/openai/text-embedding-3-small"
     EMBEDDING_DIMS: int = Field(1536, gt=0)
+    # Sesión 8 · hnsw.ef_search de la búsqueda (/search), fijado solo en su transacción. 1-1000 es el rango de pgvector.
+    HNSW_EF_SEARCH: int = Field(DEFAULT_HNSW_EF_SEARCH, ge=1, le=1000)
 
     MODEL_CONTEXT_WINDOW: int = Field(128_000, gt=0)
     CONTEXT_SAFETY_MARGIN_TOKENS: int = Field(5_000, ge=0)

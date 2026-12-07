@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import math
+import struct
 import uuid
 
 import pytest
@@ -13,7 +14,8 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.config import async_database_url, get_settings
 from app.errors import IndexIdentityMismatchError
 from app.persistence.models import VectorChunk, VectorDocument
-from app.persistence.vector_store import SqlVectorStore
+from app.persistence.vector_store import HNSW_INDEX, SqlVectorStore, _SqlSnapshot, ranking_statement
+from app.routers import vector_search as router
 from app.schemas.embedding import EmbeddingBatch
 from app.schemas.vector_search import SearchRequest
 from app.services.vector_index import index_fingerprint
@@ -76,7 +78,13 @@ def _searcher(factory, vector, **kw) -> VectorSearcher:
     return VectorSearcher(SqlVectorStore(factory), QueryEmbedder(vector, **kw), IDENTITY)
 
 
+def _half(vector):
+    """El vector redondeado a ``halfvec`` (IEEE 754 de 16 bits): la consulta ordena por ``embedding::halfvec(1536)``."""
+    return [struct.unpack("e", struct.pack("e", x))[0] for x in vector]
+
+
 def _cosine(a, b):
+    a, b = _half(a), _half(b)  # 0.2 en 16 bits es 0.19995…: sin redondear, la distancia se aleja ~1e-5 de la de Postgres.
     return 1 - sum(x * y for x, y in zip(a, b, strict=True)) / (math.hypot(*a) * math.hypot(*b))
 
 
@@ -132,3 +140,56 @@ async def test_the_ranking_runs_in_a_repeatable_read_snapshot(factory):
     async with SqlVectorStore(factory).snapshot() as snapshot:
         level = (await snapshot._session.execute(text("SHOW transaction_isolation"))).scalar_one()
     assert level == "repeatable read"
+
+
+async def test_ef_search_is_the_setting_inside_the_search_transaction_and_only_there(factory):
+    setting = get_settings().HNSW_EF_SEARCH
+    async with SqlVectorStore(factory, ef_search=setting).snapshot() as snapshot:
+        assert (await snapshot._session.execute(text("SHOW hnsw.ef_search"))).scalar_one() == str(setting)
+    async with SqlVectorStore(factory).snapshot() as snapshot:  # Sin pasarlo, el medido.
+        assert (await snapshot._session.execute(text("SHOW hnsw.ef_search"))).scalar_one() == "120"
+    async with SqlVectorStore(factory, ef_search=77).snapshot() as snapshot:
+        assert (await snapshot._session.execute(text("SHOW hnsw.ef_search"))).scalar_one() == "77"
+    async with factory() as session:  # Fuera de esa transacción, el valor por defecto de pgvector (40).
+        await session.execute(text("SELECT '[1]'::vector"))  # Carga pgvector en la conexión, por si es nueva.
+        assert (await session.execute(text("SHOW hnsw.ef_search"))).scalar_one() == "40"
+
+
+async def test_k_above_ef_search_still_returns_k_rows_through_the_index(factory, doc):
+    """HNSW no devuelve más filas que ``ef_search``: con k por encima, la búsqueda lo sube a k en su transacción."""
+    from sqlalchemy.dialects import postgresql
+
+    await _add(factory, doc, [("project", f"eje{i}", axis(i)) for i in range(8)])
+    async with factory() as session:  # Las filas que borraron otros tests siguen en el grafo y gastan candidatos: fuera.
+        connection = await session.connection(execution_options={"isolation_level": "AUTOCOMMIT"})
+        await connection.execute(text("VACUUM chunks"))
+    statement = ranking_statement(axis(0), 5)
+    sql = str(statement.compile(dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}))
+    async with SqlVectorStore(factory, ef_search=1).snapshot() as snapshot:
+        session = snapshot._session
+        await session.execute(text("SET LOCAL enable_seqscan = off"))  # Que el ranking pase por el índice HNSW.
+        plan = "\n".join(row[0] for row in await session.execute(text(f"EXPLAIN {sql}")))
+        assert f"Index Scan using {HNSW_INDEX}" in plan
+        assert len((await session.execute(statement)).all()) < 5  # Con ef_search = 1 el índice se queda corto.
+        results = await snapshot.nearest(axis(0), 5)
+        assert (await session.execute(text("SHOW hnsw.ef_search"))).scalar_one() == "5"
+    assert len(results) == 5 and results[0].content == "eje0"
+
+
+async def test_the_router_sets_the_configured_ef_search_inside_the_ranking_transaction(factory, doc, monkeypatch):
+    monkeypatch.setenv("HNSW_EF_SEARCH", "77")
+    get_settings.cache_clear()
+    monkeypatch.setattr(router, "get_async_session_factory", lambda: factory)
+    seen = []
+    original = _SqlSnapshot.nearest
+
+    async def spy(self, vector, k):
+        seen.append((await self._session.execute(text("SHOW hnsw.ef_search"))).scalar_one())
+        return await original(self, vector, k)
+
+    monkeypatch.setattr(_SqlSnapshot, "nearest", spy)
+    await _add(factory, doc, [("project", "uno", axis(0)), ("project", "dos", axis(1))])
+    searcher = router.get_vector_searcher()
+    searcher._embed_many = QueryEmbedder(axis(0))
+    response = await searcher.search(SearchRequest(query="x", k=2))
+    assert seen == ["77"] and [r.content for r in response.results] == ["uno", "dos"]

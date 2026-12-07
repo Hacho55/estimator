@@ -1,0 +1,7 @@
+config,recall@5_mean,recall@5_min,recall@10_mean,recall@10_min,p50_ms,p95_ms,p99_ms,mean_ms,samples,plan_node,plan_index,ef_search,recommendation
+ef_search=10,0.9533,0.0,0.9533,0.3,3.253,4.91,5.791,3.361,150,Index Scan,bench_e3_hnsw,10,bueno
+ef_search=20,1.0,1.0,0.9967,0.9,3.306,4.687,5.407,3.407,150,Index Scan,bench_e3_hnsw,20,★ recomendado
+ef_search=40,1.0,1.0,0.9967,0.9,3.201,5.037,6.032,3.405,150,Index Scan,bench_e3_hnsw,40,rendimiento decreciente (default pgvector)
+ef_search=80,1.0,1.0,1.0,1.0,3.227,4.854,6.634,3.334,150,Index Scan,bench_e3_hnsw,80,rendimiento decreciente
+ef_search=120,1.0,1.0,1.0,1.0,3.301,5.109,5.903,3.464,150,Index Scan,bench_e3_hnsw,120,rendimiento decreciente
+ef_search=200,1.0,1.0,1.0,1.0,3.504,5.37,6.543,3.653,150,Index Scan,bench_e3_hnsw,200,rendimiento decreciente

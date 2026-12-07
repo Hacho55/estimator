@@ -1,0 +1,3 @@
+config,plan_node,plan_index,shared_hit_blocks,shared_read_blocks,execution_ms
+EXPLAIN ANALYZE n.º 1,Index Scan,bench_e6_hnsw,446,0,0.379
+EXPLAIN ANALYZE n.º 2,Index Scan,bench_e6_hnsw,446,0,0.359

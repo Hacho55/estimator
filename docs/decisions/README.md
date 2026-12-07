@@ -18,5 +18,6 @@ agrupadas aquí por tema.
 | [0010](0010-almacen-vectorial.md) | Almacén vectorial en Postgres y búsqueda por coseno | Sesión 8, D-8.1–D-8.12 |
 | [0011](0011-api-sin-versiones.md) | Una API sin versiones y sin rutas duplicadas | Sesión 8, limpieza D-L.1–D-L.5 |
 | [0012](0012-simplificar-como-el-curso.md) | Ejemplos fijos, sin `/context` y sin herramientas | Sesión 8, auditoría contra el curso |
+| [0013](0013-indice-hnsw-halfvec.md) | Índice HNSW `halfvec` con la configuración medida | Sesión 8, fase 7 |
 
 Las herramientas (D1, D4, D5), descritas en 0001 y 0003, se retiraron en 0012.

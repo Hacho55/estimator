@@ -48,6 +48,7 @@ class ForgetReport:
     vector_documents_removed: int = 0  # De ``documents`` (almacén vectorial); con ``dry_run``, los que se borrarían.
     vector_chunks_removed: int = 0  # Sus ``chunks``, en cascada.
     vectors_removed: int = 0  # De la caché de embeddings: dato derivado de los originales afectados.
+    vector_tables_vacuumed: bool = False  # ¿Se pasó ``VACUUM (ANALYZE)`` a ``chunks`` y ``documents`` tras borrar filas?
     missing_sources: list[str] = field(default_factory=list)  # Fuentes afectadas sin instantánea en las rutas revisadas.
 
 
@@ -160,7 +161,8 @@ def forget_subject(
     ``documents``/``chunks`` los originales afectados (y confirmar); 2) cachés de vectores y reescritura de los
     documentos; 3) por sujeto, borrar las correspondencias y auditar en una sola transacción. Si el proceso cae
     entre 1 y 3, repetir el comando termina el trabajo: las correspondencias siguen ahí y el borrado es idempotente.
-    No se informa éxito antes de terminar todo.
+    No se informa éxito antes de terminar todo. Si se borraron filas vectoriales, al final y fuera de los bloqueos,
+    ``VACUUM (ANALYZE)`` de ``chunks`` y ``documents`` (``vector_tables_vacuumed``); si falla, queda en ``False`` y lo hará el autovacuum.
     """
     canonical = Path(get_settings().INGESTION_DOCUMENTS_DIR).resolve()
     if documents_dir is None:
@@ -175,10 +177,17 @@ def forget_subject(
     # Antes de leer correspondencias o documentos: así espera a las ingestas vectoriales en curso (solo un olvido real).
     exclusive = store.exclusive_corpus_lock() if store.persistent and not dry_run else nullcontext()
     with exclusive:
-        return _forget_documents(
+        report = _forget_documents(
             names, store=store, skip_documents=skip_documents, operator=operator,
             dry_run=dry_run, salt=salt, pseudonymizer=pseudonymizer, missing_ok=missing_ok, canonical=canonical, primary=primary, copies=copies,
         )
+    # Fuera de los bloqueos: las filas borradas quedan como tuplas muertas hasta el VACUUM, y no debe frenar a las ingestas.
+    if store.persistent and not dry_run and report.vector_documents_removed:
+        try:
+            report.vector_tables_vacuumed = store.vacuum_vector_tables()
+        except Exception as exc:  # noqa: BLE001 - el olvido ya terminó; el autovacuum de Postgres lo hará más tarde
+            log.warning("vector_vacuum_failed", error=type(exc).__name__)
+    return report
 
 
 def _forget_documents(

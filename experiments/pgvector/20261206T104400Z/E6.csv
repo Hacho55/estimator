@@ -1,0 +1,7 @@
+config,plan_node,plan_index,shared_hit_blocks,shared_read_blocks,execution_ms
+construcción 1 · EXPLAIN ANALYZE n.º 1,Index Scan,bench_e6_hnsw,239,356,1.424
+construcción 1 · EXPLAIN ANALYZE n.º 2,Index Scan,bench_e6_hnsw,595,0,0.359
+construcción 2 · EXPLAIN ANALYZE n.º 1,Index Scan,bench_e6_hnsw,226,351,1.458
+construcción 2 · EXPLAIN ANALYZE n.º 2,Index Scan,bench_e6_hnsw,577,0,0.34
+construcción 3 · EXPLAIN ANALYZE n.º 1,Index Scan,bench_e6_hnsw,264,368,1.55
+construcción 3 · EXPLAIN ANALYZE n.º 2,Index Scan,bench_e6_hnsw,632,0,0.6

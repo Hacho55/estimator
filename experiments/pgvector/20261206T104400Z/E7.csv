@@ -1,0 +1,5 @@
+config,operator,forced_index,plan_node,plan_index,node_types,idx_scan_before,idx_scan_after,idx_scan_delta
+<=> · planificador libre,<=>,False,Seq Scan,,Limit > Sort > Seq Scan,0,0,0
+<=> · enable_seqscan=off,<=>,True,Index Scan,bench_e7_hnsw,Limit > Index Scan,0,1,1
+<-> · planificador libre,<->,False,Seq Scan,,Limit > Sort > Seq Scan,1,1,0
+<-> · enable_seqscan=off,<->,True,Seq Scan,,Limit > Sort > Seq Scan,1,1,0

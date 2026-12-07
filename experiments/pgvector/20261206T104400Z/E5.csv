@@ -1,0 +1,5 @@
+config,maintenance_work_mem,max_parallel_maintenance_workers,build_s,index_bytes,index_mb,notices,error
+maintenance_work_mem=64MB · workers=0,64MB,0,103.779,255451136,243.62,hnsw graph no longer fits into maintenance_work_mem after 9761 tuples,
+maintenance_work_mem=64MB · workers=2,64MB,2,39.33,255451136,243.62,hnsw graph no longer fits into maintenance_work_mem after 9217 tuples,
+maintenance_work_mem=512MB · workers=0,512MB,0,37.509,255451136,243.62,,
+maintenance_work_mem=512MB · workers=2,512MB,2,,,,,"could not resize shared memory segment ""/PostgreSQL.2679430630"" to 533761472 bytes: No space left on device"

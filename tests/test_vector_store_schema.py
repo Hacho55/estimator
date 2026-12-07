@@ -126,3 +126,16 @@ def test_database_settings_load_without_the_model_key(monkeypatch):
     with monkeypatch.context() as patch:  # Se deshace antes del cierre de la fixture global, que carga Settings.
         patch.delenv("LITELLM_API_KEY")
         assert DatabaseSettings(_env_file=None).DATABASE_URL.startswith("postgresql")
+
+
+def test_hnsw_ef_search_defaults_to_the_measured_value_and_stays_in_pgvector_range():
+    assert Settings(_env_file=None).HNSW_EF_SEARCH == 120  # docs/tuning-pgvector.md
+    for wrong in (0, 1001):
+        with pytest.raises(ValidationError):
+            Settings(_env_file=None, HNSW_EF_SEARCH=wrong)
+
+
+def test_migration_0005_builds_the_measured_hnsw_index_concurrently_outside_a_transaction():
+    source = (ROOT / "alembic/versions/0005_chunks_hnsw_halfvec.py").read_text()
+    assert "autocommit_block()" in source and "CREATE INDEX CONCURRENTLY IF NOT EXISTS" in source
+    assert "halfvec_cosine_ops) WITH (m = 16, ef_construction = 200)" in source and "ANALYZE chunks" in source

@@ -1,0 +1,7 @@
+config,recall@5_mean,recall@5_worst,recall@5_min,recall@10_mean,recall@10_worst,recall@10_min,p50_ms,p95_ms,p99_ms,mean_ms,samples,builds,plan_node,plan_index,ef_search,recommendation
+ef_search=10,0.8156,0.7733,0.0,0.8033,0.7633,0.0,2.844,4.806,5.682,3.009,450,3,Index Scan,bench_e3_hnsw,10,rápido / baja calidad
+ef_search=20,0.8778,0.8467,0.0,0.8756,0.85,0.0,3.649,5.189,6.415,3.604,450,3,Index Scan,bench_e3_hnsw,20,rápido / baja calidad
+ef_search=40,0.9178,0.9,0.0,0.9078,0.89,0.0,3.827,5.489,6.484,3.785,450,3,Index Scan,bench_e3_hnsw,40,rápido / baja calidad (default pgvector)
+ef_search=80,0.9511,0.94,0.0,0.9456,0.9333,0.0,3.632,5.531,7.027,3.707,450,3,Index Scan,bench_e3_hnsw,80,★ recomendado
+ef_search=120,0.9511,0.94,0.0,0.9456,0.9333,0.0,4.191,6.3,7.983,4.287,450,3,Index Scan,bench_e3_hnsw,120,rendimiento decreciente
+ef_search=200,0.9511,0.94,0.0,0.9489,0.9367,0.0,4.54,6.65,9.29,4.73,450,3,Index Scan,bench_e3_hnsw,200,rendimiento decreciente

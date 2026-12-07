@@ -7,10 +7,12 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import Select, select, text
+from pgvector.sqlalchemy import HALFVEC
+from sqlalchemy import Select, cast, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.config import DEFAULT_HNSW_EF_SEARCH
 from app.persistence.models import VECTOR_DIMENSIONS, VectorChunk, VectorDocument
 from app.schemas.vector_search import SearchResult
 
@@ -23,10 +25,19 @@ INDEX_LOCK_KEY = 8_100_000_000_000_002
 
 _FINGERPRINTS_WITH_VECTOR = "SELECT DISTINCT metadata->'index' FROM chunks WHERE embedding IS NOT NULL"
 
+# Índice HNSW de la migración 0005 (``docs/tuning-pgvector.md``).
+HNSW_INDEX = "chunks_embedding_halfvec_idx"
+
 
 def ranking_statement(vector: Sequence[float], k: int) -> Select[Any]:
-    """Los k más cercanos por coseno (``<=>``). Único filtro: sin vector no hay distancia (los demás son del directo)."""
-    distance = VectorChunk.embedding.cosine_distance(list(vector))
+    """Los k más cercanos por coseno (``<=>``) sobre ``embedding::halfvec(1536)``, como en el directo.
+
+    El índice ``chunks_embedding_halfvec_idx`` es de expresión: solo se usa si la consulta repite el mismo cast, y la
+    distancia devuelta es la de ``halfvec`` (16 bits; difiere de la de ``vector`` en torno a 1e-4). Único filtro: sin vector
+    no hay distancia (los demás son del directo). Postgres decide si usa el índice; con el corpus pequeño prefiere el
+    sequential scan.
+    """
+    distance = cast(VectorChunk.embedding, HALFVEC(VECTOR_DIMENSIONS)).cosine_distance(list(vector))
     return (
         select(
             VectorChunk.id, VectorChunk.document_id, VectorChunk.chunk_type, VectorChunk.content, VectorChunk.metadata_,
@@ -38,16 +49,25 @@ def ranking_statement(vector: Sequence[float], k: int) -> Select[Any]:
     )
 
 
-class _SqlSnapshot:
-    """Lectura con una sola instantánea (``REPEATABLE READ``): la huella y el ranking ven lo mismo."""
+_SET_EF_SEARCH = "SELECT set_config('hnsw.ef_search', :value, true)"
 
-    def __init__(self, session: AsyncSession) -> None:
+
+class _SqlSnapshot:
+    """Lectura con una sola instantánea (``REPEATABLE READ``): la huella y el ranking ven lo mismo.
+
+    ``hnsw.ef_search`` se fija al abrirla, solo para esa transacción (``SqlVectorStore.snapshot``). HNSW no devuelve más filas
+    que ``ef_search``: si ``k`` lo supera, ``nearest`` lo sube a ``k`` en la misma transacción antes del ranking."""
+
+    def __init__(self, session: AsyncSession, ef_search: int = DEFAULT_HNSW_EF_SEARCH) -> None:
         self._session = session
+        self._ef_search = ef_search
 
     async def vector_fingerprints(self) -> list[dict[str, Any] | None]:
         return [row[0] for row in await self._session.execute(text(_FINGERPRINTS_WITH_VECTOR))]
 
     async def nearest(self, vector: Sequence[float], k: int) -> list[SearchResult]:
+        if k > self._ef_search:
+            await self._session.execute(text(_SET_EF_SEARCH), {"value": str(k)})
         rows = await self._session.execute(ranking_statement(vector, k))
         return [
             SearchResult(chunk_id=r[0], document_id=r[1], chunk_type=r[2], content=r[3], metadata=r[4], distance=float(r[5]))
@@ -115,10 +135,13 @@ async def _find_document_id(session: AsyncSession, source_path: str) -> int | No
 
 
 class SqlVectorStore:
+    """``ef_search``: candidatos que recorre el índice HNSW por consulta (``HNSW_EF_SEARCH``; ``docs/tuning-pgvector.md``)."""
+
     dimensions = VECTOR_DIMENSIONS
 
-    def __init__(self, session_factory: async_sessionmaker[AsyncSession]) -> None:
+    def __init__(self, session_factory: async_sessionmaker[AsyncSession], *, ef_search: int = DEFAULT_HNSW_EF_SEARCH) -> None:
         self._factory = session_factory
+        self._ef_search = ef_search
 
     @asynccontextmanager
     async def transaction(self) -> AsyncIterator[_SqlTransaction]:
@@ -130,7 +153,9 @@ class SqlVectorStore:
     async def snapshot(self) -> AsyncIterator[_SqlSnapshot]:
         async with self._factory() as session, session.begin():
             await session.execute(text("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"))
-            yield _SqlSnapshot(session)
+            # Como SET LOCAL, pero con parámetro: vale solo dentro de esta transacción, antes del ranking.
+            await session.execute(text(_SET_EF_SEARCH), {"value": str(self._ef_search)})
+            yield _SqlSnapshot(session, self._ef_search)
 
     async def vector_fingerprints(self) -> list[dict[str, Any] | None]:
         async with self._factory() as session:

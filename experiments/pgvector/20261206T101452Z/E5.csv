@@ -1,0 +1,5 @@
+config,maintenance_work_mem,max_parallel_maintenance_workers,build_s,index_bytes,index_mb,notices,error
+maintenance_work_mem=64MB · workers=0,64MB,0,0.459,9445376,9.01,,
+maintenance_work_mem=64MB · workers=2,64MB,2,0.456,9445376,9.01,,
+maintenance_work_mem=512MB · workers=0,512MB,0,0.455,9445376,9.01,,
+maintenance_work_mem=512MB · workers=2,512MB,2,0.467,9445376,9.01,,

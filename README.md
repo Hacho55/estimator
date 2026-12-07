@@ -40,16 +40,26 @@ fila y no hay integridad referencial. Con dos y `ON DELETE CASCADE`, borrar un p
 derecho al olvido.
 
 **Por qué `metadata` en JSONB.** Lo estable (tipo de documento y de chunk, fechas) va en columnas tipadas. Lo que el troceador
-enriquece (sector, fase, tecnologías, horas, huella del índice) cambia con cada estrategia: en JSONB, con índice GIN, se consulta
-por cualquier clave sin una migración por clave nueva.
+enriquece (sector, fase, tecnologías, horas, huella del índice) cambia con cada estrategia: en JSONB, con un índice GIN que sirve a
+los filtros de contención (`metadata @> '{"sector": "salud"}'`), sin una migración por clave nueva.
 
 **Por qué `cosine_distance` (`<=>`) y no L2 ni producto interno.** Los embeddings de OpenAI vienen normalizados, así que los
 tres ordenan igual (lo comprueba `tests/test_embeddings.py`). Coseno es la convención de RAG y es la clase de operadores que
-usará el índice HNSW (`vector_cosine_ops`): si operador e índice no coinciden, Postgres ignora el índice sin avisar.
+usa el índice HNSW (`halfvec_cosine_ops`): si operador e índice no coinciden, Postgres ignora el índice sin avisar.
 
-**Por qué todavía no hay índice vectorial.** El sequential scan es la línea base con la que se medirá HNSW. Con 1.214 chunks, el
-ranking tarda unos 15 ms en SQL (`EXPLAIN ANALYZE`, Seq Scan + top-N heapsort); casi todo `search_time_ms` (400–600 ms) es
-embeber la consulta.
+**Por qué un índice HNSW `halfvec`.** El ejercicio previo midió la línea base sin índice: con 1.214 chunks, el sequential scan
+tarda unos 15 ms y casi todo `search_time_ms` (400–600 ms) es embeber la consulta. Para la escala de un cliente real se midió aparte,
+con 30.000 y 100.000 chunks: en la consulta SQL, un HNSW (`vector`, `ef_search = 40`, plan forzado) fue 28–35 veces más rápido que
+recorrer la tabla, y con 100.000 Postgres ya lo elige por su cuenta. Se indexa `(embedding::halfvec(1536))` con `halfvec_cosine_ops`,
+`m = 16` y `ef_construction = 200`, y se busca con `hnsw.ef_search = 120`: ocupa la mitad que `vector` y da recall@5 de 1,0 frente a la
+búsqueda exacta. Números y decisión: [docs/tuning-pgvector.md](docs/tuning-pgvector.md) ([ADR 0013](docs/decisions/0013-indice-hnsw-halfvec.md)).
+Para ver si el índice se usa:
+
+```sql
+SELECT indexrelname AS index_name, idx_scan AS scans, last_idx_scan AS last_used,
+       pg_size_pretty(pg_relation_size(indexrelid)) AS size
+FROM pg_stat_user_indexes WHERE relname = 'chunks' ORDER BY idx_scan DESC;
+```
 
 ## Puesta en marcha
 

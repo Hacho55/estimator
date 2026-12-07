@@ -1,0 +1,3 @@
+config,recall@5_mean,recall@5_worst,recall@5_min,recall@10_mean,recall@10_worst,recall@10_min,p50_ms,p95_ms,p99_ms,mean_ms,samples,builds,plan_node,plan_index,natural_plan_node,build_s,index_bytes,index_mb,notices
+sin índice (seq scan),1.0,1.0,1.0,1.0,1.0,1.0,84.29,91.452,100.752,85.375,150,1,Seq Scan,,Seq Scan,,,,
+HNSW m=16 efc=128 · ef_search=40,0.9911,0.9867,0.6,0.9889,0.9867,0.7,2.954,4.539,5.186,2.988,450,3,Index Scan,bench_e1_hnsw,Seq Scan,39.485,255451136,243.62,hnsw graph no longer fits into maintenance_work_mem after 9217 tuples

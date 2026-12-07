@@ -40,8 +40,14 @@ def test_a_long_snippet_fails_but_the_ellipsis_is_allowed():
     assert pf.output(_output(snippet="x" * 120 + "…"))
 
 
+PROFILE = (
+    "postgres -c shared_buffers=512MB -c effective_cache_size=1536MB -c work_mem=64MB "
+    "-c maintenance_work_mem=512MB -c max_parallel_maintenance_workers=2"
+)
+
+
 def _services(**postgres):
-    base = {"image": "pgvector/pgvector:pg16", "healthcheck": {"test": ["CMD-SHELL", "pg_isready"]}}
+    base = {"image": "pgvector/pgvector:pg16", "healthcheck": {"test": ["CMD-SHELL", "pg_isready"]}, "shm_size": "1gb", "command": PROFILE}
     return {
         "estimator-postgres": {**base, **postgres},
         "ai_service": {
@@ -56,3 +62,13 @@ def test_compose_requires_a_non_empty_healthcheck():
     for broken in ({"healthcheck": {}}, {"healthcheck": {"test": []}}, {"healthcheck": None}):
         with pytest.raises(ValueError, match="healthcheck"):
             pf.compose(_services(**broken))
+
+
+def test_compose_requires_the_measured_postgres_profile():
+    assert "perfil del directo" in pf.compose()  # El docker-compose.yml del repositorio.
+    with pytest.raises(ValueError, match="shm_size"):
+        pf.compose(_services(shm_size=None))
+    with pytest.raises(ValueError, match="work_mem=64MB"):
+        pf.compose(_services(command=PROFILE.replace("work_mem=64MB", "work_mem=4MB")))
+    with pytest.raises(ValueError, match="shared_buffers=512MB"):
+        pf.compose(_services(command="postgres"))

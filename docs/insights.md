@@ -94,8 +94,8 @@ la sesión de la que sale («vídeo N»: la clase grabada; «medido»: comprobad
   escenario cuesta ~213 USD/mes con un mini y ~5.000 con Sonnet. Cuándo no: la calidad mínima exige el grande.
 - **Modelo fijo por función; nada de elegir modelo por petición** (vídeo 2). Por qué: el mismo prompt no se
   comporta igual entre familias. Los locales sirven para la fontanería, no para validar calidad.
-- **Un agregador unifica la llamada pero oculta parámetros que no aplican** (vídeo 1). Por qué: la
-  temperatura en Claude reciente no hace nada y no avisa. Cuándo no: un solo proveedor.
+- **Un agregador unifica la llamada pero puede ocultar parámetros que no aplican** (vídeo 1). Por qué: un
+  parámetro sin efecto no avisa (el profesor lo dijo de la temperatura en Claude, sin comprobarlo). Cuándo no: un solo proveedor.
 - **Guarda con cada consumo la versión de precio aplicada** (vídeo 1). Por qué: los precios bajan y el coste
   pasado recalculado miente. Cuándo no: sin informes de coste histórico.
 
@@ -364,6 +364,66 @@ la sesión de la que sale («vídeo N»: la clase grabada; «medido»: comprobad
 
 ## Almacén vectorial y búsqueda
 
+- **Una BBDD vectorial se justifica por persistencia, concurrencia, filtros y transacciones, no solo por velocidad** (8). Por qué:
+  un array en memoria hace KNN exacto en milisegundos, pero se pierde al reiniciar y diverge entre réplicas. Cuándo no: prototipo de un proceso con datos estáticos.
+- **Decide por escala: ≤ 10 K vectores, array; 10 K–50 M, BBDD vectorial; > 50 M, distribuida** (8). Por qué: por debajo es
+  over-engineering y por encima pgvector se queda corto. Cuándo no: si ya tienes Postgres y necesitas persistir, pgvector vale antes.
+- **KNN exacto da recall 1,0 a coste lineal; ANN cambia ~2 % de recall por latencias 100–1000× menores** (8). Por qué: en un RAG
+  de 5 chunks esa pérdida no se nota y la latencia sí. Cuándo no: deduplicación o búsquedas donde perder el vecino exacto cuesta.
+- **Si consultas y datos comparten vocabulario, full-text o trigram antes que vectores** (8). Por qué: ids, SKUs o nombres exactos
+  los resuelve `tsvector` mejor y más simple. Cuándo no: cuando cambian las palabras pero no el significado.
+- **El recall de un índice ANN se mide contra la búsqueda exacta** (8). Por qué: reindexar o tocar `ef_search` cambia los
+  resultados; sin verdad de fondo no sabes qué pierdes. Cuándo no: sin índice ANN, la búsqueda ya es exacta.
+- **Operador de la consulta y clase de operadores del índice, iguales y comprobados con `EXPLAIN`** (8). Por qué: `<=>` con
+  `vector_l2_ops` cae a seq scan sin avisar, ~600× más lento y midiendo otra distancia. Cuándo no: nunca.
+- **Elige la BBDD vectorial por modelo operativo, escala, funciones que usarás y coste total, en ese orden** (8). Por qué: hasta
+  10 M vectores todas dan p50 de 5–50 ms; el QPS de un benchmark no decide. Cuándo no: escala extrema, donde manda la escala.
+- **Si ya operas Postgres y cruzas vectores con datos relacionales, pgvector** (8). Por qué: joins, filtros e híbrida
+  (`tsvector`) en una consulta ACID, sin otro sistema que operar. Cuándo no: > 50 M, híbrida central, multimodal o multirregión.
+- **El coste de una BBDD vectorial es factura, operación y migración** (8). Por qué: un SaaS presupuestado con la calculadora
+  sale 2,5–4× más caro con filtros reales, y self-hosted suma DevOps. Cuándo no: prototipo sin tráfico.
+- **Accede a los vectores por una capa propia para poder migrar** (8). Por qué: lo habitual es empezar en pgvector y migrar al
+  cruzar un umbral; reindexar millones en producción no es de un fin de semana. Cuándo no: prototipo desechable.
+- **Hasta unos pocos miles de vectores, sin índice** (8). Por qué: el sequential scan da recall del 100 %, es determinista y es
+  la línea base para medir cualquier índice ANN. Cuándo no: decenas de miles de vectores o más.
+- **Si el corpus crece, HNSW y no IVFFlat** (8). Por qué: IVFFlat necesita training y sus celdas dejan de representar los datos
+  nuevos, así que el recall cae en silencio hasta reconstruir. Cuándo no: datos casi estáticos con memoria muy justa.
+- **HNSW: `m = 16` y `ef_construction = 128` al crear; `ef_search` se barre entre 10 y 200** (8). Por qué: los dos primeros
+  exigen reconstruir el índice; `ef_search` es el dial velocidad-recall de cada consulta. Cuándo no: sin medir, no toques `m`.
+- **Si el plan dice `Seq Scan`, revisa operador, filtros y vacuum** (8). Por qué: son las tres causas habituales de que Postgres
+  ignore el índice sin avisar. Cuándo no: nunca.
+- **DiskANN cuando el índice HNSW no cabe en `shared_buffers`** (8). Por qué: con I/O de disco en cada consulta la latencia cae;
+  DiskANN navega un grafo cuantizado en RAM y lee el vector del SSD. Cuándo no: por debajo de varios millones de vectores.
+- **Dos tablas uno a muchos con `ON DELETE CASCADE`, no una tabla de chunks con todo** (8). Por qué: si no, la metadata del
+  documento se repite en cada chunk y borrar exige lógica propia. Cuándo no: documentos que son un solo chunk.
+- **Metadata estable en columnas tipadas; la que enriquece el pipeline, en JSONB** (8). Por qué: B-tree rápido para lo que se
+  consulta siempre, y ninguna migración por cada campo nuevo. Cuándo no: un campo que se filtra en cada consulta va a su columna.
+- **Con embeddings normalizados, `<=>` y `<#>` ordenan igual: usa `<=>`** (8). Por qué: es la convención y sigue valiendo si el
+  modelo deja de normalizar. Cuándo no: si mides que el ahorro de `<#>` importa y el modelo garantiza norma 1.
+- **Un GIN sobre JSONB acelera `@>`, no `->>` con `=`** (8, doc Postgres). Por qué: el filtro con `->>` hace seq scan aunque exista
+  el GIN; escríbelo con `@>` o crea un índice de expresión. Cuándo no: tablas pequeñas, donde el seq scan no se nota.
+- **Cambiar de modelo de embeddings es una columna nueva, no tocar `vector(n)`** (8). Por qué: obliga a reembeber todo el corpus
+  y debe ser una decisión explícita. Cuándo no: prototipo sin datos que conservar.
+- **Filtros muy selectivos con HNSW: `hnsw.iterative_scan`; tras cargas grandes, `ANALYZE`** (8). Por qué: HNSW busca en el conjunto
+  completo y el planificador decide con estadísticas. Cuándo no: búsquedas sin filtros y tablas estables.
+- **Dimensiona para que el índice HNSW quepa en memoria: RAM ≥ 1,5 × (vectores + índice)** (8). Por qué: es el ~80 % del
+  rendimiento; un salto en SSD cuesta ~20× uno en RAM y ningún parámetro lo compensa. Cuándo no: índices de pocos GB.
+- **Fuera de desarrollo, los defaults de Postgres no valen** (8). Por qué: `shared_buffers` de 128 MB y `maintenance_work_mem` de
+  64 MB hunden consultas y construcción (esta, 10–50× más lenta en disco). Cuándo no: demo local con pocos miles de vectores.
+- **En producción, `CREATE INDEX CONCURRENTLY` y `REINDEX INDEX CONCURRENTLY`** (8). Por qué: sin `CONCURRENTLY` se bloquean las
+  escrituras toda la construcción. Cuándo no: desarrollo, donde nadie escribe mientras tanto.
+- **`halfvec` desde el día uno si vas a producción, con el mismo cast en índice y consulta** (8, doc pgvector). Por qué: mitad de
+  espacio y de construcción con recall > 99 %, y migrar después obliga a recopiar todo. Cuándo no: prototipo con setup mínimo.
+- **Vigila `idx_scan` y `pg_stat_statements`, con `VACUUM ANALYZE` semanal y `REINDEX CONCURRENTLY` mensual** (8). Por qué: un
+  índice sin usos delata el bug del operador, y el bloat y las estadísticas viejas lo degradan. Cuándo no: tablas sin escrituras.
+- **Migra fuera de pgvector solo si se cumple una de las tres señales medibles** (8). Por qué: índice > ~70 % de la RAM, p99 sobre
+  el SLO tras descartar tuning y bloat, o una funcionalidad central que falta. Cuándo no: nunca por moda.
+- **Para medir un índice, engorda el corpus con embeddings reales, no aleatorios** (8, directo). Por qué: con pocos vectores el seq
+  scan tarda menos de 1 ms, y los aleatorios no comparten la geometría del corpus. Cuándo no: el corpus real ya es grande.
+- **La verdad de fondo es el mismo SQL con `SET LOCAL enable_indexscan = off`** (8, directo). Por qué: exacta por definición y con
+  la misma consulta, así el recall solo mide el índice. Cuándo no: nunca.
+- **Elige `ef_search` con una regla escrita: el menor cuyo recall llega a `min(0.99, mejor - 0.005)`** (8, directo). Por qué: el
+  recall se satura y la latencia sigue subiendo; la regla evita elegir a ojo. Cuándo no: si hay SLO de latencia, que manda antes.
 - **El corpus limpio es la única puerta al índice** (8). Por qué: una ingesta que acepte cualquier JSON se salta la
   seudonimización; se compara con el registro canónico y se trocea esa copia. Cuándo no: datos públicos sin PII.
 - **El 409 del duplicado lo pone un `UNIQUE`, no la comprobación previa** (8). Por qué: con dos ingestas a la vez la

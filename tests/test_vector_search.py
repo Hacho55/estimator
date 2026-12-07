@@ -229,4 +229,26 @@ def test_the_ranking_query_only_excludes_null_vectors_and_orders_by_cosine_dista
     where = sql.split("WHERE")[1].split("ORDER BY")[0]
     assert where.strip() == "chunks.embedding IS NOT NULL"
     assert "<=>" in sql.split("ORDER BY")[1] and "LIMIT" in sql
+    # El mismo cast que el índice de expresión de la 0005: sin él, Postgres no usaría el índice.
+    order_by = sql.split("ORDER BY")[1]
+    assert order_by.strip().startswith("CAST(chunks.embedding AS HALFVEC(1536)) <=>")
+    assert "CAST(chunks.embedding AS HALFVEC(1536)) <=>" in sql.split("FROM")[0]  # La distancia devuelta es la misma.
     assert "hnsw" not in sql.lower() and "ivfflat" not in sql.lower()
+
+
+def test_the_router_passes_the_configured_ef_search_to_the_store(monkeypatch) -> None:
+    """``HNSW_EF_SEARCH`` llega del entorno al almacén que usa ``/search`` (no el valor por defecto)."""
+    created = []
+
+    class RecordingStore:
+        dimensions = 1536
+
+        def __init__(self, factory, **kwargs) -> None:
+            created.append((factory, kwargs))
+
+    monkeypatch.setenv("HNSW_EF_SEARCH", "77")
+    get_settings.cache_clear()
+    monkeypatch.setattr(router, "SqlVectorStore", RecordingStore)
+    monkeypatch.setattr(router, "get_async_session_factory", lambda: "fábrica")
+    searcher = router.get_vector_searcher()
+    assert created == [("fábrica", {"ef_search": 77})] and isinstance(searcher._store, RecordingStore)

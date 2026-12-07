@@ -27,6 +27,7 @@ class RecordingStore(InMemoryMappingStore):
         self.events: list[str] = []
         self.pending: set[tuple[str, int]] = set()
         self.vector_rows: dict[str, int] = {}  # source_id -> chunks (un documento por fuente)
+        self.vacuumed_after: list[list[str]] = []  # Los eventos ya ocurridos en cada VACUUM.
 
     @contextmanager
     def exclusive_corpus_lock(self) -> Iterator[None]:
@@ -50,6 +51,10 @@ class RecordingStore(InMemoryMappingStore):
             for s in hit:
                 del self.vector_rows[s]
         return counts
+
+    def vacuum_vector_tables(self) -> bool:
+        self.vacuumed_after.append(list(self.events))
+        return True
 
     def forget(self, ids, **kwargs):
         ids = list(ids)
@@ -162,3 +167,88 @@ def test_a_failing_cache_sweep_leaves_the_sql_deleted_and_the_mappings_to_retry(
     monkeypatch.setattr(VectorCache, "forget_sources", real)
     report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
     assert report.mappings_deleted == 1 and _jsonl_docs(folder) == 0
+
+
+def test_a_real_forget_vacuums_the_vector_tables_once_after_releasing_the_lock(world) -> None:
+    store, _, _ = world
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert report.vector_tables_vacuumed is True
+    assert len(store.vacuumed_after) == 1 and store.vacuumed_after[0][-1] == "unlock"  # Fuera del bloqueo, al final.
+    assert "mappings" in store.vacuumed_after[0]
+
+
+def test_no_vacuum_on_a_preview_or_when_no_vector_row_was_deleted(world) -> None:
+    store, _, _ = world
+    assert forget_subject([NAME], store=store, operator="dpo", salt=SALT, dry_run=True).vector_tables_vacuumed is False
+    store.vector_rows.clear()  # Como un reintento: las filas ya no están.
+    assert forget_subject([NAME], store=store, operator="dpo", salt=SALT).vector_tables_vacuumed is False
+    assert store.vacuumed_after == []
+
+
+def test_a_failed_vacuum_does_not_undo_a_finished_forget(world, monkeypatch) -> None:
+    store, folder, _ = world
+    monkeypatch.setattr(store, "vacuum_vector_tables", lambda: (_ for _ in ()).throw(RuntimeError("sin conexión")))
+    report = forget_subject([NAME], store=store, operator="dpo", salt=SALT)
+    assert report.vector_tables_vacuumed is False and report.mappings_deleted == 1 and _jsonl_docs(folder) == 0
+
+
+def test_the_in_memory_store_has_no_vector_tables_to_vacuum() -> None:
+    assert InMemoryMappingStore().vacuum_vector_tables() is False
+
+
+class _Diagnostic:
+    def __init__(self, message: str) -> None:
+        self.message_primary = message
+
+
+class _RawConnection:
+    """Conexión psycopg falsa: el VACUUM de ``notice_on`` emite un aviso, como Postgres cuando no se es dueño de la tabla."""
+
+    def __init__(self, notice_on: str | None) -> None:
+        self.handlers, self.notice_on = [], notice_on
+
+    def add_notice_handler(self, handler) -> None:
+        self.handlers.append(handler)
+
+    def remove_notice_handler(self, handler) -> None:
+        self.handlers.remove(handler)
+
+
+class _Connection:
+    def __init__(self, raw: _RawConnection) -> None:
+        self.connection = type("Pooled", (), {"driver_connection": raw})()
+        self.raw, self.statements = raw, []
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def execution_options(self, **_):
+        return self
+
+    def execute(self, statement):
+        self.statements.append(str(statement))
+        if self.raw.notice_on and self.raw.notice_on in str(statement):
+            for handler in list(self.raw.handlers):
+                handler(_Diagnostic(f'skipping "{self.raw.notice_on}" --- only table or database owner can vacuum it'))
+
+
+class _Session:
+    def __init__(self, conn: _Connection) -> None:
+        engine = type("Engine", (), {"connect": lambda _self: conn})()
+        self._bind = type("Bind", (), {"engine": engine})()
+
+    def get_bind(self):
+        return self._bind
+
+
+@pytest.mark.parametrize("notice_on, expected", [(None, True), ("documents", False), ("chunks", False)])
+def test_a_vacuum_skipped_by_postgres_is_not_reported_as_done(notice_on, expected) -> None:
+    from app.persistence.repositories import SqlMappingStore
+
+    raw = _RawConnection(notice_on)
+    conn = _Connection(raw)
+    assert SqlMappingStore(_Session(conn)).vacuum_vector_tables() is expected
+    assert conn.statements == ["VACUUM (ANALYZE) chunks", "VACUUM (ANALYZE) documents"] and raw.handlers == []

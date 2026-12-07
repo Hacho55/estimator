@@ -95,6 +95,10 @@ class MappingStore(Protocol):
     def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
         """Bloqueo exclusivo del corpus (el mismo que toma compartido la ingesta vectorial): espera a las ingestas en curso."""
         ...
+    def vacuum_vector_tables(self) -> bool:
+        """``VACUUM (ANALYZE)`` de ``chunks`` y ``documents`` tras borrar filas: Postgres las guarda como tuplas muertas
+        hasta el VACUUM. Fuera de toda transacción y de los bloqueos del olvido. Devuelve si se ejecutó."""
+        ...
 
 
 def _now() -> datetime:
@@ -202,6 +206,9 @@ class InMemoryMappingStore:
 
     def exclusive_corpus_lock(self) -> AbstractContextManager[None]:
         return nullcontext()
+
+    def vacuum_vector_tables(self) -> bool:
+        return False  # Sin tablas vectoriales.
 
     def forget(self, ids: Iterable[int], *, subject_hmac: str, documents_affected: list[Any], operator: str) -> int:
         with self._lock:
@@ -407,3 +414,27 @@ class SqlMappingStore:
             finally:
                 conn.close()
                 engine.dispose()
+
+    def vacuum_vector_tables(self) -> bool:
+        """``True`` solo si Postgres pasó el VACUUM a las dos tablas: sin ser su dueño, lo salta con un aviso
+        («skipping … only table or database owner can vacuum it») y no da error, así que se escuchan los avisos."""
+        # VACUUM no puede ir en una transacción: conexión en autocommit (vuelve al pool con su nivel de aislamiento original).
+        with self._s.get_bind().engine.connect() as conn:
+            conn.execution_options(isolation_level="AUTOCOMMIT")
+            raw = conn.connection.driver_connection
+            notices: list[str] = []
+
+            def collect(diagnostic: Any) -> None:
+                notices.append(diagnostic.message_primary or "")
+
+            raw.add_notice_handler(collect)
+            try:
+                conn.execute(text("VACUUM (ANALYZE) chunks"))
+                conn.execute(text("VACUUM (ANALYZE) documents"))
+            finally:
+                raw.remove_notice_handler(collect)
+        skipped = [notice for notice in notices if "skipping" in notice.lower()]
+        if skipped:
+            log.warning("vector_vacuum_skipped", notices=skipped)
+            return False
+        return True

@@ -52,7 +52,7 @@ def get_vector_indexer() -> VectorIndexer:
 def get_vector_searcher() -> VectorSearcher:
     settings = get_settings()
     return VectorSearcher(
-        SqlVectorStore(get_async_session_factory()),
+        SqlVectorStore(get_async_session_factory(), ef_search=settings.HNSW_EF_SEARCH),
         _embed_many,
         EmbeddingIdentity(model=settings.EMBEDDING_MODEL, dimensions=settings.EMBEDDING_DIMS),
     )

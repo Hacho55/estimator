@@ -1,0 +1,5 @@
+config,maintenance_work_mem,max_parallel_maintenance_workers,build_s,index_bytes,index_mb,notices,error
+maintenance_work_mem=64MB · workers=0,64MB,0,408.202,828891136,790.49,hnsw graph no longer fits into maintenance_work_mem after 9753 tuples,
+maintenance_work_mem=64MB · workers=2,64MB,2,158.718,828891136,790.49,hnsw graph no longer fits into maintenance_work_mem after 9215 tuples,
+maintenance_work_mem=512MB · workers=0,512MB,0,219.05,828891136,790.49,hnsw graph no longer fits into maintenance_work_mem after 78025 tuples,
+maintenance_work_mem=512MB · workers=2,512MB,2,88.649,828891136,790.49,hnsw graph no longer fits into maintenance_work_mem after 78037 tuples,

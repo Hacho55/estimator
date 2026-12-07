@@ -3,12 +3,16 @@
 import uuid
 
 import pytest
-from sqlalchemy import select, text
+from alembic.config import Config
+from sqlalchemy import create_engine, select, text
+from sqlalchemy.dialects import postgresql
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.config import async_database_url, get_settings
-from app.persistence.models import VectorChunk, VectorDocument
+from alembic import command
+from app.config import async_database_url, get_settings, sync_database_url
+from app.persistence.models import VECTOR_DIMENSIONS, VectorChunk, VectorDocument
+from app.persistence.vector_store import HNSW_INDEX, ranking_statement
 
 pytestmark = pytest.mark.postgres
 
@@ -86,7 +90,95 @@ async def test_extension_and_indexes_exist(factory):
     assert {"ix_documents_source_path", "ix_chunks_document_id", "ix_chunks_chunk_type", "ix_chunks_metadata_gin"} <= set(defs)
     assert defs["ix_documents_source_path"].startswith("create unique index")
     assert "using gin (metadata)" in defs["ix_chunks_metadata_gin"]
-    assert not any("hnsw" in d or "ivfflat" in d for d in defs.values())
+    # Un solo índice vectorial: el HNSW halfvec de la migración 0005.
+    assert [name for name, d in defs.items() if "hnsw" in d or "ivfflat" in d] == [HNSW_INDEX]
+
+
+INDEX_DEFINITION = text(
+    "SELECT o.opcname, c.reloptions, i.indisvalid FROM pg_index i JOIN pg_class c ON c.oid = i.indexrelid "
+    "JOIN pg_opclass o ON o.oid = i.indclass[0] WHERE c.relname = :name"
+)
+
+
+def _sync_engine():
+    url = sync_database_url(get_settings().DATABASE_URL)
+    assert url.rsplit("/", 1)[-1].endswith("_test")
+    return create_engine(url)
+
+
+def _index_definition():
+    engine = _sync_engine()
+    try:
+        with engine.connect() as conn:
+            return conn.execute(INDEX_DEFINITION, {"name": HNSW_INDEX}).first()
+    finally:
+        engine.dispose()
+
+
+def test_the_hnsw_index_is_halfvec_cosine_with_the_measured_parameters():
+    row = _index_definition()
+    assert row is not None
+    opclass, options, valid = row
+    assert opclass == "halfvec_cosine_ops" and sorted(options) == ["ef_construction=200", "m=16"] and valid
+
+
+def test_the_ranking_query_uses_the_index_when_the_sequential_scan_is_off():
+    statement = ranking_statement([0.01] * VECTOR_DIMENSIONS, 5).compile(dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True})
+    engine = _sync_engine()
+    try:
+        with engine.connect() as conn, conn.begin() as transaction:
+            conn.execute(text("SET LOCAL enable_seqscan = off"))
+            plan = "\n".join(row[0] for row in conn.execute(text(f"EXPLAIN {statement}")))
+            transaction.rollback()
+    finally:
+        engine.dispose()
+    assert f"Index Scan using {HNSW_INDEX}" in plan
+
+
+def test_migration_0005_goes_down_and_up_again():
+    config = Config("alembic.ini")
+    try:
+        command.downgrade(config, "0004")
+        assert _index_definition() is None
+    finally:
+        command.upgrade(config, "head")
+    assert _index_definition() is not None
+
+
+def test_migration_0005_rebuilds_an_index_left_invalid_by_an_interrupted_build():
+    """Un ``CONCURRENTLY`` interrumpido deja el índice inválido y Alembic en 0004: repetir ``upgrade`` lo rehace."""
+    config = Config("alembic.ini")
+    engine = _sync_engine()
+    try:
+        with engine.begin() as conn:  # El usuario del compose es superusuario: se simula la interrupción en el catálogo.
+            conn.execute(text("UPDATE pg_index SET indisvalid = false WHERE indexrelid = CAST(:n AS regclass)"), {"n": HNSW_INDEX})
+        assert _index_definition()[2] is False
+        command.stamp(config, "0004")
+        command.upgrade(config, "head")
+    finally:
+        engine.dispose()
+    opclass, options, valid = _index_definition()
+    assert valid is True and opclass == "halfvec_cosine_ops" and sorted(options) == ["ef_construction=200", "m=16"]
+
+
+def test_migration_0005_refuses_a_valid_index_with_another_definition():
+    config = Config("alembic.ini")
+    engine = _sync_engine()
+    try:
+        command.downgrade(config, "0004")
+        with engine.connect() as conn:
+            conn.execute(text(f"CREATE INDEX {HNSW_INDEX} ON chunks USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops) WITH (m = 8)"))
+            conn.commit()
+        with pytest.raises(RuntimeError, match="otra definición"):
+            command.upgrade(config, "head")
+    finally:
+        with engine.connect() as conn:
+            conn.execute(text(f"DROP INDEX IF EXISTS {HNSW_INDEX}"))
+            conn.commit()
+        engine.dispose()
+        command.upgrade(config, "head")
+    opclass, options, valid = _index_definition()
+    assert valid is True and sorted(options) == ["ef_construction=200", "m=16"]
 
 
 async def test_metadata_defaults_to_an_empty_object(factory, prefix):

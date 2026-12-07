@@ -28,6 +28,16 @@ services:
   # Persistencia de la ingesta (sesión 6): Postgres con pgvector.
   estimator-postgres:
     image: pgvector/pgvector:pg16
+    # Perfil de desarrollo del directo (sesión 8), medido en docs/tuning-pgvector.md: sin 1 GB de memoria compartida,
+    # la construcción en paralelo del índice HNSW falla («No space left on device»).
+    shm_size: 1gb
+    command: >
+      postgres
+      -c shared_buffers=512MB
+      -c effective_cache_size=1536MB
+      -c work_mem=64MB
+      -c maintenance_work_mem=512MB
+      -c max_parallel_maintenance_workers=2
     environment:
       POSTGRES_USER: estimador
       POSTGRES_PASSWORD: estimador

@@ -1,0 +1,3 @@
+config,recall@5_mean,recall@5_worst,recall@5_min,recall@10_mean,recall@10_worst,recall@10_min,p50_ms,p95_ms,p99_ms,mean_ms,samples,builds,plan_node,plan_index,natural_plan_node,build_s,index_bytes,index_mb,notices
+sin índice (seq scan),1.0,1.0,1.0,1.0,1.0,1.0,147.652,186.978,235.626,153.657,150,1,Seq Scan,,Seq Scan,,,,
+HNSW m=16 efc=128 · ef_search=40,0.9022,0.8933,0.0,0.9044,0.8933,0.0,2.785,4.508,6.357,3.006,450,3,Index Scan,bench_e1_hnsw,Index Scan,96.027,828891136,790.49,hnsw graph no longer fits into maintenance_work_mem after 78039 tuples | hnsw graph no longer fits into maintenance_work_mem after 78038 tuples | hnsw graph no longer fits into maintenance_work_mem after 78032 tuples

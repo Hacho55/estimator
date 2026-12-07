@@ -1,0 +1,3361 @@
+{
+  "run_id": "20261206T180050Z",
+  "embedder": "openai:openrouter/openai/text-embedding-3-small",
+  "warning": null,
+  "environment": {
+    "postgres_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector_version": "0.8.7",
+    "database": "estimador_bench",
+    "server_settings": {
+      "shared_buffers": "512MB",
+      "effective_cache_size": "1536MB",
+      "work_mem": "64MB",
+      "maintenance_work_mem": "512MB",
+      "max_parallel_maintenance_workers": "2"
+    },
+    "shared_buffers_bytes": 536870912,
+    "git_commit": "50f00cc16d3715d57a3781ebe5cfc03d4bf59dd3",
+    "git_dirty": true,
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "python": "3.12.5",
+    "cpu_count": 10
+  },
+  "corpus": {
+    "chunks": 101214,
+    "by_type": [
+      {
+        "document_type": "historical_budget",
+        "chunk_type": "budget_component",
+        "chunks": 1087
+      },
+      {
+        "document_type": "historical_budget",
+        "chunk_type": "project",
+        "chunks": 127
+      },
+      {
+        "document_type": "synthetic_test",
+        "chunk_type": "synthetic",
+        "chunks": 100000
+      }
+    ],
+    "chunks_table_bytes": 871874560,
+    "real": 1214,
+    "synthetic": 100000,
+    "held_out": 0
+  },
+  "real_fingerprint": {
+    "model": "openrouter/openai/text-embedding-3-small",
+    "dimensions": 1536,
+    "strategies": {
+      "project": "whole-v1",
+      "budget_component": "structural-v1"
+    }
+  },
+  "queries": {
+    "spec": "examples+synthetic:20",
+    "count": 30,
+    "labels": [
+      "Componente directo conocido (sanity check)",
+      "Reformulación semántica",
+      "Dominio distinto (no está en el corpus)",
+      "Consulta ambigua",
+      "Consulta muy específica",
+      "Enunciado · componente directo",
+      "Enunciado · reformulación semántica",
+      "Enunciado · dominio distinto",
+      "Enunciado · consulta ambigua",
+      "Enunciado · consulta muy específica",
+      "sintética #1",
+      "sintética #2",
+      "sintética #3",
+      "sintética #4",
+      "sintética #5",
+      "sintética #6",
+      "sintética #7",
+      "sintética #8",
+      "sintética #9",
+      "sintética #10",
+      "sintética #11",
+      "sintética #12",
+      "sintética #13",
+      "sintética #14",
+      "sintética #15",
+      "sintética #16",
+      "sintética #17",
+      "sintética #18",
+      "sintética #19",
+      "sintética #20"
+    ]
+  },
+  "seed": 42,
+  "args": {
+    "real": true,
+    "synthetic": 100000,
+    "embedder": "openai",
+    "allow_spend": false,
+    "max_spend_usd": 0.01,
+    "queries": "examples+synthetic:20",
+    "experiments": "E3",
+    "ef_search": "10,20,40,80,120,200,400",
+    "index_type": "halfvec",
+    "m": 32,
+    "ef_construction": 200,
+    "reuse_corpus": true,
+    "repeat": 3,
+    "seed": 42,
+    "warmup": 1,
+    "runs": 5,
+    "no_force_index": false,
+    "server_profile": "directo",
+    "bench_db": "estimador_bench",
+    "output_dir": "experiments/pgvector",
+    "cache_dir": "experiments/pgvector/.cache"
+  },
+  "measurement": {
+    "warmup": 1,
+    "runs": 5,
+    "k": 10,
+    "force_index": true,
+    "ef_search_values": [
+      10,
+      20,
+      40,
+      80,
+      120,
+      200,
+      400
+    ],
+    "repeat": 3,
+    "single_build": [
+      "E5",
+      "E7"
+    ],
+    "e3_index": {
+      "kind": "halfvec",
+      "m": 32,
+      "ef_construction": 200
+    },
+    "corpus_reused": true
+  },
+  "ground_truth": {
+    "depth": 20,
+    "setting": "SET LOCAL enable_indexscan = off",
+    "queries": 30,
+    "latency": {
+      "p50_ms": 145.024,
+      "p95_ms": 236.798,
+      "p99_ms": 324.735,
+      "mean_ms": 161.129,
+      "samples": 30
+    }
+  },
+  "embedding_spend": {
+    "estimate": {
+      "texts": 100030,
+      "missing_texts": 0,
+      "missing_tokens": 0,
+      "estimated_cost_usd": 0.0,
+      "price_usd_per_mtok": 0.02,
+      "max_spend_usd": 0.01
+    },
+    "actual": {
+      "api_calls": 0,
+      "api_texts": 0,
+      "api_tokens": 0,
+      "cached_texts": 30,
+      "known_cost_usd": 0.0,
+      "calls_without_cost": 0,
+      "spent_usd": 0.0,
+      "max_spend_usd": 0.01
+    }
+  },
+  "experiments": {
+    "E3": {
+      "question": "¿Qué ef_search? Barrido con la regla del directo: el menor cuyo recall@5 (de la peor construcción) llega a min(0.99, mejor − 0.005).",
+      "builds_per_config": 3,
+      "index": {
+        "index": "bench_e3_hnsw",
+        "kind": "halfvec",
+        "m": 32,
+        "ef_construction": 200,
+        "builds": [
+          {
+            "build_s": 76.989,
+            "index_bytes": 414449664
+          },
+          {
+            "build_s": 76.543,
+            "index_bytes": 414449664
+          },
+          {
+            "build_s": 77.093,
+            "index_bytes": 414449664
+          }
+        ],
+        "build_s": 76.875,
+        "index_bytes": 414449664,
+        "index_mb": 395.25
+      },
+      "families": {
+        "examples": 10,
+        "synthetic": 20
+      },
+      "rows": [
+        {
+          "config": "ef_search=10",
+          "recall@5_mean": 0.8756,
+          "recall@5_worst": 0.8667,
+          "recall@5_min": 0.0,
+          "recall@10_mean": 0.8678,
+          "recall@10_worst": 0.8567,
+          "recall@10_min": 0.0,
+          "p50_ms": 3.845,
+          "p95_ms": 5.476,
+          "p99_ms": 6.698,
+          "mean_ms": 3.968,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 0.8867,
+              "recall@10_mean": 0.8767,
+              "p50_ms": 3.816,
+              "p95_ms": 5.224
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 0.8667,
+              "recall@10_mean": 0.8567,
+              "p50_ms": 4.267,
+              "p95_ms": 6.128
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 0.8733,
+              "recall@10_mean": 0.87,
+              "p50_ms": 3.594,
+              "p95_ms": 5.103
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "recall@10": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                0.8,
+                0.2,
+                0.2
+              ],
+              "recall@10": [
+                0.8,
+                0.2,
+                0.2
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                0.8,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.7,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                0.0,
+                0.6,
+                0.6
+              ],
+              "recall@10": [
+                0.1,
+                0.7,
+                0.7
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                0.4,
+                0.6,
+                0.6
+              ],
+              "recall@10": [
+                0.6,
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                0.2,
+                0.6,
+                0.6
+              ],
+              "recall@10": [
+                0.1,
+                0.8,
+                0.8
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                0.6,
+                0.6,
+                0.4
+              ],
+              "recall@10": [
+                0.3,
+                0.3,
+                0.6
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                0.8,
+                0.8,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.8
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 10,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 0.66,
+              "worst": 0.64,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 0.9833,
+              "worst": 0.98,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 0.66,
+          "r5_examples_worst": 0.64,
+          "r5_synthetic_mean": 0.9833,
+          "r5_synthetic_worst": 0.98,
+          "recommendation": "rápido / baja calidad"
+        },
+        {
+          "config": "ef_search=20",
+          "recall@5_mean": 0.9022,
+          "recall@5_worst": 0.8933,
+          "recall@5_min": 0.0,
+          "recall@10_mean": 0.8944,
+          "recall@10_worst": 0.88,
+          "recall@10_min": 0.0,
+          "p50_ms": 3.7,
+          "p95_ms": 5.273,
+          "p99_ms": 6.649,
+          "mean_ms": 3.728,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 0.92,
+              "recall@10_mean": 0.91,
+              "p50_ms": 3.376,
+              "p95_ms": 4.91
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 0.8933,
+              "recall@10_mean": 0.88,
+              "p50_ms": 3.828,
+              "p95_ms": 5.093
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 0.8933,
+              "recall@10_mean": 0.8933,
+              "p50_ms": 3.96,
+              "p95_ms": 5.614
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "recall@10": [
+                1.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                0.2,
+                0.2
+              ],
+              "recall@10": [
+                1.0,
+                0.2,
+                0.2
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                0.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.1,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                0.4,
+                0.6,
+                0.6
+              ],
+              "recall@10": [
+                0.6,
+                0.7,
+                0.7
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                0.8,
+                0.8
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                0.6,
+                0.6,
+                0.4
+              ],
+              "recall@10": [
+                0.3,
+                0.3,
+                0.6
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                0.8,
+                0.8,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                0.8,
+                0.8,
+                0.8
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 20,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 0.74,
+              "worst": 0.7,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 0.9833,
+              "worst": 0.98,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 0.74,
+          "r5_examples_worst": 0.7,
+          "r5_synthetic_mean": 0.9833,
+          "r5_synthetic_worst": 0.98,
+          "recommendation": "rápido / baja calidad"
+        },
+        {
+          "config": "ef_search=40",
+          "recall@5_mean": 0.9733,
+          "recall@5_worst": 0.9533,
+          "recall@5_min": 0.2,
+          "recall@10_mean": 0.9656,
+          "recall@10_worst": 0.95,
+          "recall@10_min": 0.2,
+          "p50_ms": 4.09,
+          "p95_ms": 5.62,
+          "p99_ms": 6.527,
+          "mean_ms": 4.012,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 0.9933,
+              "recall@10_mean": 0.9867,
+              "p50_ms": 4.202,
+              "p95_ms": 5.534
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 0.9733,
+              "recall@10_mean": 0.96,
+              "p50_ms": 4.272,
+              "p95_ms": 5.722
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 0.9533,
+              "recall@10_mean": 0.95,
+              "p50_ms": 3.394,
+              "p95_ms": 5.182
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                0.2,
+                0.2
+              ],
+              "recall@10": [
+                1.0,
+                0.2,
+                0.2
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                0.8,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                0.4
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                0.7
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 40,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 0.92,
+              "worst": 0.86,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 0.92,
+          "r5_examples_worst": 0.86,
+          "r5_synthetic_mean": 1.0,
+          "r5_synthetic_worst": 1.0,
+          "recommendation": "bueno (default pgvector)"
+        },
+        {
+          "config": "ef_search=80",
+          "recall@5_mean": 0.9933,
+          "recall@5_worst": 0.98,
+          "recall@5_min": 0.4,
+          "recall@10_mean": 0.9844,
+          "recall@10_worst": 0.9767,
+          "recall@10_min": 0.7,
+          "p50_ms": 4.378,
+          "p95_ms": 5.938,
+          "p99_ms": 6.687,
+          "mean_ms": 4.352,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.99,
+              "p50_ms": 4.295,
+              "p95_ms": 5.893
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9867,
+              "p50_ms": 4.252,
+              "p95_ms": 5.983
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 0.98,
+              "recall@10_mean": 0.9767,
+              "p50_ms": 4.586,
+              "p95_ms": 5.938
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                0.4
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                0.7
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 80,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 0.98,
+              "worst": 0.94,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 0.98,
+          "r5_examples_worst": 0.94,
+          "r5_synthetic_mean": 1.0,
+          "r5_synthetic_worst": 1.0,
+          "recommendation": "bueno"
+        },
+        {
+          "config": "ef_search=120",
+          "recall@5_mean": 1.0,
+          "recall@5_worst": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9878,
+          "recall@10_worst": 0.9867,
+          "recall@10_min": 0.9,
+          "p50_ms": 4.969,
+          "p95_ms": 7.207,
+          "p99_ms": 8.613,
+          "mean_ms": 5.112,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.99,
+              "p50_ms": 4.971,
+              "p95_ms": 7.073
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9867,
+              "p50_ms": 4.875,
+              "p95_ms": 7.529
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9867,
+              "p50_ms": 5.0,
+              "p95_ms": 6.971
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 120,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 1.0,
+          "r5_examples_worst": 1.0,
+          "r5_synthetic_mean": 1.0,
+          "r5_synthetic_worst": 1.0,
+          "recommendation": "★ recomendado"
+        },
+        {
+          "config": "ef_search=200",
+          "recall@5_mean": 1.0,
+          "recall@5_worst": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9911,
+          "recall@10_worst": 0.99,
+          "recall@10_min": 0.9,
+          "p50_ms": 5.229,
+          "p95_ms": 7.859,
+          "p99_ms": 9.907,
+          "mean_ms": 5.439,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9933,
+              "p50_ms": 5.319,
+              "p95_ms": 7.961
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.99,
+              "p50_ms": 5.382,
+              "p95_ms": 8.146
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.99,
+              "p50_ms": 4.985,
+              "p95_ms": 7.57
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 200,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 1.0,
+          "r5_examples_worst": 1.0,
+          "r5_synthetic_mean": 1.0,
+          "r5_synthetic_worst": 1.0,
+          "recommendation": "rendimiento decreciente"
+        },
+        {
+          "config": "ef_search=400",
+          "recall@5_mean": 1.0,
+          "recall@5_worst": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9933,
+          "recall@10_worst": 0.9933,
+          "recall@10_min": 0.9,
+          "p50_ms": 7.065,
+          "p95_ms": 10.255,
+          "p99_ms": 11.426,
+          "mean_ms": 7.216,
+          "samples": 450,
+          "builds": 3,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_build": [
+            {
+              "build": 1,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9933,
+              "p50_ms": 6.859,
+              "p95_ms": 10.477
+            },
+            {
+              "build": 2,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9933,
+              "p50_ms": 7.095,
+              "p95_ms": 10.052
+            },
+            {
+              "build": 3,
+              "recall@5_mean": 1.0,
+              "recall@10_mean": 0.9933,
+              "p50_ms": 7.11,
+              "p95_ms": 10.317
+            }
+          ],
+          "per_query": [
+            {
+              "query": "Componente directo conocido (sanity check)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Dominio distinto (no está en el corpus)",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · componente directo",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · reformulación semántica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "Enunciado · dominio distinto",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta ambigua",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "Enunciado · consulta muy específica",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #1",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #2",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #3",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #4",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #5",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #6",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #7",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #8",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #9",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #10",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #11",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #12",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                0.9,
+                0.9,
+                0.9
+              ]
+            },
+            {
+              "query": "sintética #13",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #14",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #15",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #16",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #17",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #18",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #19",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "query": "sintética #20",
+              "recall@5": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "recall@10": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "ef_search": 400,
+          "recall@5_by_family": {
+            "examples": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 10
+            },
+            "synthetic": {
+              "mean": 1.0,
+              "worst": 1.0,
+              "queries": 20
+            }
+          },
+          "r5_examples_mean": 1.0,
+          "r5_examples_worst": 1.0,
+          "r5_synthetic_mean": 1.0,
+          "r5_synthetic_worst": 1.0,
+          "recommendation": "rendimiento decreciente"
+        }
+      ],
+      "recommended_ef_search": 120,
+      "best_recall@5_worst": 1.0,
+      "reaches_0_99": true
+    }
+  }
+}

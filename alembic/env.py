@@ -29,7 +29,9 @@ def run_migrations_online() -> None:
     engine = create_engine(URL)
     with engine.connect() as connection:
         connection.dialect.ischema_names["vector"] = pgvector.sqlalchemy.Vector
-        context.configure(connection=connection, target_metadata=target_metadata)
+        # Una transacción por migración: la 0005 crea su índice con CONCURRENTLY en un bloque autocommit, que confirma lo
+        # anterior (lo recomienda ``MigrationContext.autocommit_block``).
+        context.configure(connection=connection, target_metadata=target_metadata, transaction_per_migration=True)
         with context.begin_transaction():
             context.run_migrations()
     engine.dispose()

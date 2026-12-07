@@ -89,6 +89,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `SEMANTIC_CACHE_THRESHOLD` | no | `0.92` | 0 a 1 | Similitud mínima (coseno) |
 | `EMBEDDING_MODEL` | no | `openrouter/openai/text-embedding-3-small` | nombre LiteLLM | Modelo de embeddings |
 | `EMBEDDING_DIMS` | no | `1536` | entero | Dimensiones del vector |
+| `HNSW_EF_SEARCH` | no | `120` | 1–1000 | `hnsw.ef_search` de cada búsqueda, aplicado en su transacción. Medido en `docs/tuning-pgvector.md`: cambiarlo obliga a volver a medir |
 | `APP_ENV` | no | `development` | `development`, `staging`, `production` | Entorno de Langfuse. En `production` desaparece `/estimate/preview` |
 | `APP_NAME` | no | `Estimador CAG` | texto | Nombre interno |
 | `LOG_LEVEL` | no | `DEBUG` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | Verbosidad |
@@ -321,6 +322,44 @@ uv run python scripts/compare_chunkers.py --source historical_budgets       # es
 `compare.py` llama al modelo (céntimos) y necesita `.env`; en contenedor, los mismos comandos con `docker compose run --rm <servicio>`.
 Informe: [docs/embedding-sanity-check.md](embedding-sanity-check.md). Especificación: [troceado](specs/troceado.md) y
 [embeddings](specs/embeddings.md).
+
+## Índice vectorial: monitorización y mantenimiento (sesión 8)
+
+El índice `chunks_embedding_halfvec_idx` (HNSW `halfvec`, `m = 16`, `ef_construction = 200`) y `hnsw.ef_search = 120` salen de
+[tuning-pgvector.md](tuning-pgvector.md). Consultas para tenerlas a mano (las del directo de la sesión 8):
+
+```sql
+-- ¿Se usa el índice y cuánto ocupa? idx_scan = 0 tras servir búsquedas = operador distinto de la operator class.
+SELECT indexrelname AS index_name, idx_scan AS scans, last_idx_scan AS last_used,
+       pg_size_pretty(pg_relation_size(indexrelid)) AS size
+FROM pg_stat_user_indexes WHERE relname = 'chunks' ORDER BY idx_scan DESC;
+
+-- Filas vivas y muertas, y cuándo se recalcularon las estadísticas.
+SELECT relname, n_live_tup AS live_rows, n_dead_tup AS dead_rows, last_analyze, last_autoanalyze
+FROM pg_stat_user_tables WHERE relname = 'chunks';
+
+-- Operator class de cada índice vectorial.
+SELECT i.indexrelname, op.opcname AS operator_class
+FROM pg_stat_user_indexes i
+JOIN pg_index pgi ON pgi.indexrelid = i.indexrelid
+JOIN pg_opclass op ON op.oid = ANY (pgi.indclass::oid[])
+WHERE i.relname = 'chunks' AND (op.opcname LIKE 'vector%' OR op.opcname LIKE 'halfvec%');
+```
+
+La búsqueda solo usa el índice si ordena por la misma expresión: `embedding::halfvec(1536) <=> ...`. Se comprueba con
+`EXPLAIN ANALYZE`: tiene que salir `Index Scan using chunks_embedding_halfvec_idx`. Con pocos chunks, el planificador puede preferir el
+sequential scan, y es lo correcto.
+
+Mantenimiento, fuera de una transacción (`VACUUM` y `REINDEX CONCURRENTLY` no pueden ir dentro de una):
+
+| Cuándo | Qué |
+|---|---|
+| Tras una carga grande | `ANALYZE chunks;` (autovacuum lo hace solo, más tarde) |
+| Tras un olvido | `VACUUM (ANALYZE)` de `chunks` y `documents`: lo lanza el propio olvido. Es mantenimiento, no garantía de borrado físico: ni el WAL ni las copias de seguridad cambian |
+| Semanal, en un momento de poco tráfico | `VACUUM ANALYZE chunks;` |
+| Mensual, o si el recall o la latencia empeoran | `REINDEX INDEX CONCURRENTLY chunks_embedding_halfvec_idx;` |
+
+Volver a medir: `scripts/tune_pgvector.py` (ver [tuning-pgvector.md](tuning-pgvector.md), «Cómo repetirlo»).
 
 ## Gestión del contexto
 

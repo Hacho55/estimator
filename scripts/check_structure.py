@@ -48,6 +48,8 @@ REQUIRED = [
     "app/prompts/chunking/v1/user.j2",
     "app/rag/analysis/stats.py",
     "scripts/compare_chunkers.py",
+    "scripts/tune_pgvector.py",
+    "scripts/pgvector_bench/metrics.py",
     "scripts/compare.py",
     "scripts/eval_retrieval.py",
     "scripts/session7_experiments.py",

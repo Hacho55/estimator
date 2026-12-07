@@ -18,6 +18,8 @@ logs/
 
 experiments/results/*
 !experiments/results/.gitkeep
+# Sesión 8 · ajuste de pgvector: las corridas (experiments/pgvector/<UTC>/) son evidencia y se versionan; la caché de vectores no.
+experiments/pgvector/.cache/
 
 web/node_modules/
 web/.next/

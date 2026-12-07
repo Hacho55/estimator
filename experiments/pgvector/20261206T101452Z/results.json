@@ -1,0 +1,2454 @@
+{
+  "run_id": "20261206T101452Z",
+  "embedder": "none",
+  "warning": null,
+  "environment": {
+    "postgres_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector_version": "0.8.7",
+    "database": "estimador_bench",
+    "server_settings": {
+      "shared_buffers": "128MB",
+      "effective_cache_size": "4GB",
+      "work_mem": "4MB",
+      "maintenance_work_mem": "64MB",
+      "max_parallel_maintenance_workers": "2"
+    },
+    "shared_buffers_bytes": 134217728,
+    "git_commit": "50f00cc16d3715d57a3781ebe5cfc03d4bf59dd3",
+    "git_dirty": true,
+    "platform": "macOS-15.7.9-arm64-arm-64bit",
+    "python": "3.12.5",
+    "cpu_count": 10
+  },
+  "corpus": {
+    "chunks": 1184,
+    "by_type": [
+      {
+        "document_type": "historical_budget",
+        "chunk_type": "budget_component",
+        "chunks": 1058
+      },
+      {
+        "document_type": "historical_budget",
+        "chunk_type": "project",
+        "chunks": 126
+      }
+    ],
+    "chunks_table_bytes": 11558912,
+    "real": 1184,
+    "synthetic": 0,
+    "held_out": 30
+  },
+  "queries": {
+    "spec": "holdout:30",
+    "count": 30
+  },
+  "seed": 42,
+  "args": {
+    "real": true,
+    "synthetic": 0,
+    "embedder": "openai",
+    "allow_spend": false,
+    "queries": "holdout:30",
+    "experiments": "E1,E2,E3,E4,E5,E6,E7",
+    "ef_search": "10,20,40,80,120,200",
+    "seed": 42,
+    "warmup": 1,
+    "runs": 5,
+    "no_force_index": false,
+    "server_profile": "defaults",
+    "bench_db": "estimador_bench",
+    "output_dir": "experiments/pgvector",
+    "cache_dir": "experiments/pgvector/.cache"
+  },
+  "measurement": {
+    "warmup": 1,
+    "runs": 5,
+    "k": 10,
+    "force_index": true,
+    "ef_search_values": [
+      10,
+      20,
+      40,
+      80,
+      120,
+      200
+    ]
+  },
+  "ground_truth": {
+    "depth": 20,
+    "setting": "SET LOCAL enable_indexscan = off",
+    "queries": 30,
+    "latency": {
+      "p50_ms": 3.391,
+      "p95_ms": 5.046,
+      "p99_ms": 18.511,
+      "mean_ms": 4.176,
+      "samples": 30
+    }
+  },
+  "experiments": {
+    "E1": {
+      "question": "¿Desde qué escala compensa el índice? Sequential scan frente a HNSW al tamaño cargado.",
+      "rows": [
+        {
+          "config": "sin índice (seq scan)",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 1.0,
+          "recall@10_min": 1.0,
+          "p50_ms": 4.908,
+          "p95_ms": 7.488,
+          "p99_ms": 10.673,
+          "mean_ms": 5.111,
+          "samples": 150,
+          "plan_node": "Seq Scan",
+          "plan_index": null,
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "natural_plan_node": "Seq Scan"
+        },
+        {
+          "config": "HNSW m=16 efc=128 · ef_search=40",
+          "build_s": 0.419,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 2.646,
+          "p95_ms": 3.854,
+          "p99_ms": 4.702,
+          "mean_ms": 2.754,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e1_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "natural_plan_node": "Seq Scan"
+        }
+      ],
+      "p50_speedup": 1.85
+    },
+    "E2": {
+      "question": "¿Qué ef_construction? 64, 128 y 200 con m = 16, a ef_search = 40.",
+      "rows": [
+        {
+          "config": "m=16 efc=64 · ef_search=40",
+          "build_s": 0.299,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 2.687,
+          "p95_ms": 4.262,
+          "p99_ms": 5.006,
+          "mean_ms": 2.789,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e2_efc64",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_construction": 64
+        },
+        {
+          "config": "m=16 efc=128 · ef_search=40",
+          "build_s": 0.433,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 2.96,
+          "p95_ms": 4.223,
+          "p99_ms": 4.922,
+          "mean_ms": 2.972,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e2_efc128",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_construction": 128
+        },
+        {
+          "config": "m=16 efc=200 · ef_search=40",
+          "build_s": 0.504,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 1.0,
+          "recall@10_min": 1.0,
+          "p50_ms": 2.788,
+          "p95_ms": 3.996,
+          "p99_ms": 4.323,
+          "mean_ms": 2.824,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e2_efc200",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_construction": 200
+        }
+      ]
+    },
+    "E3": {
+      "question": "¿Qué ef_search? Barrido con la regla del directo: el menor cuyo recall@5 llega a min(0.99, mejor − 0.005).",
+      "index": {
+        "index": "bench_e3_hnsw",
+        "m": 16,
+        "ef_construction": 128,
+        "build_s": 0.429,
+        "index_bytes": 9445376
+      },
+      "rows": [
+        {
+          "config": "ef_search=10",
+          "recall@5_mean": 0.9533,
+          "recall@5_min": 0.0,
+          "recall@10_mean": 0.9533,
+          "recall@10_min": 0.3,
+          "p50_ms": 3.253,
+          "p95_ms": 4.91,
+          "p99_ms": 5.791,
+          "mean_ms": 3.361,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 0.0,
+              "recall@10": 0.3
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 0.6,
+              "recall@10": 0.4
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 10,
+          "recommendation": "bueno"
+        },
+        {
+          "config": "ef_search=20",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 3.306,
+          "p95_ms": 4.687,
+          "p99_ms": 5.407,
+          "mean_ms": 3.407,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 20,
+          "recommendation": "★ recomendado"
+        },
+        {
+          "config": "ef_search=40",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 3.201,
+          "p95_ms": 5.037,
+          "p99_ms": 6.032,
+          "mean_ms": 3.405,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 40,
+          "recommendation": "rendimiento decreciente (default pgvector)"
+        },
+        {
+          "config": "ef_search=80",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 1.0,
+          "recall@10_min": 1.0,
+          "p50_ms": 3.227,
+          "p95_ms": 4.854,
+          "p99_ms": 6.634,
+          "mean_ms": 3.334,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 80,
+          "recommendation": "rendimiento decreciente"
+        },
+        {
+          "config": "ef_search=120",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 1.0,
+          "recall@10_min": 1.0,
+          "p50_ms": 3.301,
+          "p95_ms": 5.109,
+          "p99_ms": 5.903,
+          "mean_ms": 3.464,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 120,
+          "recommendation": "rendimiento decreciente"
+        },
+        {
+          "config": "ef_search=200",
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 1.0,
+          "recall@10_min": 1.0,
+          "p50_ms": 3.504,
+          "p95_ms": 5.37,
+          "p99_ms": 6.543,
+          "mean_ms": 3.653,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e3_hnsw",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ],
+          "ef_search": 200,
+          "recommendation": "rendimiento decreciente"
+        }
+      ],
+      "recommended_ef_search": 20,
+      "best_recall@5": 1.0,
+      "reaches_0_99": true
+    },
+    "E4": {
+      "question": "¿vector o halfvec? Los dos índices a la vez, cada consulta con su expresión.",
+      "rows": [
+        {
+          "config": "vector · vector_cosine_ops",
+          "build_s": 0.434,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 2.439,
+          "p95_ms": 3.758,
+          "p99_ms": 4.218,
+          "mean_ms": 2.559,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e4_vector",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ]
+        },
+        {
+          "config": "halfvec · halfvec_cosine_ops",
+          "build_s": 0.26,
+          "index_bytes": 4726784,
+          "index_mb": 4.51,
+          "recall@5_mean": 1.0,
+          "recall@5_min": 1.0,
+          "recall@10_mean": 0.9967,
+          "recall@10_min": 0.9,
+          "p50_ms": 2.588,
+          "p95_ms": 4.44,
+          "p99_ms": 4.843,
+          "mean_ms": 2.95,
+          "samples": 150,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e4_halfvec",
+          "per_query": [
+            {
+              "query": "chunk 14",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 52",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 55",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 62",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 66",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 179",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 192",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 229",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 286",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 319",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 327",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 408",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 448",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 452",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 458",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 477",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 502",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 564",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 570",
+              "recall@5": 1.0,
+              "recall@10": 0.9
+            },
+            {
+              "query": "chunk 697",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 860",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 865",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 866",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 920",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1035",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1117",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1150",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1207",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            },
+            {
+              "query": "chunk 1210",
+              "recall@5": 1.0,
+              "recall@10": 1.0
+            }
+          ]
+        }
+      ],
+      "overlap@5_mean": 1.0,
+      "overlap@10_mean": 1.0,
+      "halfvec_size_ratio": 0.5
+    },
+    "E5": {
+      "question": "¿Afectan maintenance_work_mem y max_parallel_maintenance_workers a la construcción?",
+      "rows": [
+        {
+          "config": "maintenance_work_mem=64MB · workers=0",
+          "maintenance_work_mem": "64MB",
+          "max_parallel_maintenance_workers": 0,
+          "build_s": 0.459,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "notices": "",
+          "error": null
+        },
+        {
+          "config": "maintenance_work_mem=64MB · workers=2",
+          "maintenance_work_mem": "64MB",
+          "max_parallel_maintenance_workers": 2,
+          "build_s": 0.456,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "notices": "",
+          "error": null
+        },
+        {
+          "config": "maintenance_work_mem=512MB · workers=0",
+          "maintenance_work_mem": "512MB",
+          "max_parallel_maintenance_workers": 0,
+          "build_s": 0.455,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "notices": "",
+          "error": null
+        },
+        {
+          "config": "maintenance_work_mem=512MB · workers=2",
+          "maintenance_work_mem": "512MB",
+          "max_parallel_maintenance_workers": 2,
+          "build_s": 0.467,
+          "index_bytes": 9445376,
+          "index_mb": 9.01,
+          "notices": "",
+          "error": null
+        }
+      ]
+    },
+    "E6": {
+      "question": "¿Qué parámetros de servidor? SHOW, ratio índice / shared_buffers y buffers de una consulta (comparar dos perfiles).",
+      "server_profile": "defaults",
+      "server_settings": {
+        "shared_buffers": "128MB",
+        "effective_cache_size": "4GB",
+        "work_mem": "4MB",
+        "maintenance_work_mem": "64MB",
+        "max_parallel_maintenance_workers": "2"
+      },
+      "index_bytes": 9445376,
+      "shared_buffers_bytes": 134217728,
+      "index_to_shared_buffers": 0.0704,
+      "rows": [
+        {
+          "config": "EXPLAIN ANALYZE n.º 1",
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e6_hnsw",
+          "shared_hit_blocks": 446,
+          "shared_read_blocks": 0,
+          "execution_ms": 0.379
+        },
+        {
+          "config": "EXPLAIN ANALYZE n.º 2",
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e6_hnsw",
+          "shared_hit_blocks": 446,
+          "shared_read_blocks": 0,
+          "execution_ms": 0.359
+        }
+      ],
+      "latency": {
+        "p50_ms": 2.595,
+        "p95_ms": 4.062,
+        "p99_ms": 4.745,
+        "mean_ms": 2.736,
+        "samples": 150
+      }
+    },
+    "E7": {
+      "question": "¿Se usa el índice? <=> frente a <-> contra un índice vector_cosine_ops, con idx_scan antes y después.",
+      "index": "bench_e7_hnsw",
+      "operator_class": "vector_cosine_ops",
+      "rows": [
+        {
+          "config": "<=> · planificador libre",
+          "operator": "<=>",
+          "forced_index": false,
+          "plan_node": "Seq Scan",
+          "plan_index": null,
+          "node_types": "Limit > Sort > Seq Scan",
+          "idx_scan_before": 0,
+          "idx_scan_after": 0,
+          "idx_scan_delta": 0
+        },
+        {
+          "config": "<=> · enable_seqscan=off",
+          "operator": "<=>",
+          "forced_index": true,
+          "plan_node": "Index Scan",
+          "plan_index": "bench_e7_hnsw",
+          "node_types": "Limit > Index Scan",
+          "idx_scan_before": 0,
+          "idx_scan_after": 1,
+          "idx_scan_delta": 1
+        },
+        {
+          "config": "<-> · planificador libre",
+          "operator": "<->",
+          "forced_index": false,
+          "plan_node": "Seq Scan",
+          "plan_index": null,
+          "node_types": "Limit > Sort > Seq Scan",
+          "idx_scan_before": 1,
+          "idx_scan_after": 1,
+          "idx_scan_delta": 0
+        },
+        {
+          "config": "<-> · enable_seqscan=off",
+          "operator": "<->",
+          "forced_index": true,
+          "plan_node": "Seq Scan",
+          "plan_index": null,
+          "node_types": "Limit > Sort > Seq Scan",
+          "idx_scan_before": 1,
+          "idx_scan_after": 1,
+          "idx_scan_delta": 0
+        }
+      ]
+    }
+  }
+}

@@ -177,6 +177,13 @@ def _subject(sync_engine, uid, doc, pseudonym):
     return name, h
 
 
+def _last_vacuums(sync_engine) -> dict[str, object]:
+    """``last_vacuum`` (VACUUM manual) de ``chunks`` y ``documents``, desde una conexión nueva (las estadísticas son por transacción)."""
+    with sync_engine.connect() as conn:
+        rows = conn.execute(text("SELECT relname, last_vacuum FROM pg_stat_user_tables WHERE relname IN ('chunks', 'documents')"))
+        return dict(rows.all())
+
+
 def _cleanup(sync_engine, subject_hmac, operator) -> None:
     with Session(sync_engine) as session:
         session.execute(text("DELETE FROM pseudonym_mappings WHERE value_hmac = :h"), {"h": subject_hmac})
@@ -193,9 +200,13 @@ async def test_forgetting_a_subject_removes_their_vectors_and_the_real_jsonl_end
     await _ingest(factory, bystander)  # Otro original, fuera del corpus en disco: no se toca.
     name, subject_hmac = _subject(sync_engine, uid, doc, pseudonym)
     try:
+        before = _last_vacuums(sync_engine)
         with Session(sync_engine, expire_on_commit=False) as session:
             report = forget_subject([name], store=SqlMappingStore(session), operator=operator, salt=SALT)
         assert report.mappings_deleted == 1 and report.vector_documents_removed == 1 and report.vector_chunks_removed >= 2
+        assert report.vector_tables_vacuumed is True
+        after = _last_vacuums(sync_engine)
+        assert all(after[table] is not None and after[table] != before[table] for table in ("chunks", "documents"))
         assert await _counts(factory, doc.metadata.source_id) == (0, 0)
         assert (await _counts(factory, bystander.metadata.source_id))[0] == 1
         assert pseudonym not in (documents_dir / "historical_budgets.jsonl").read_text(encoding="utf-8")
