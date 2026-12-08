@@ -1,0 +1,829 @@
+{
+  "transcript": "examples/transcripts/02_ambiguous.txt",
+  "query_limit": 2000,
+  "step1_embedding": {
+    "pii_engine": "presidio",
+    "pii_entities": [
+      "PERSON"
+    ],
+    "chars": 2854,
+    "model": "openrouter/openai/text-embedding-3-small",
+    "dimensions": 1536,
+    "norm": 1.000247,
+    "first_component": -0.007354736328125,
+    "last_component": 0.01387786865234375,
+    "input_tokens": 895,
+    "cost_usd": null
+  },
+  "mode": "en proceso (ASGITransport)",
+  "step2_search_full": {
+    "status": 422,
+    "summary": "HTTP 422 error=validation_error",
+    "body": {
+      "error": "validation_error",
+      "detail": "query: String should have at most 2000 characters"
+    }
+  },
+  "step2_search_first_chars": {
+    "status": 200,
+    "body": {
+      "query": "Reunión exploratoria — sin título claro todavía\nCliente: Rubén Castaño (gerente, Casa Castaño — tienda de productos gourmet)\nConsultor: equipo de estimación\nFecha: primera toma de contacto\n\n[00:00:08] Consultor: Buenas, Rubén. Cuéntame, ¿qué os ronda por la cabeza?\n\n[00:00:15] Rubén: Pues mira, es que llevamos dándole vueltas un tiempo y no sé muy bien por dónde\nempezar, por eso os hemos llamado. Tenemos la tienda física de toda la vida, la de mi padre, llevamos\ncon ella desde el noventa y dos. Conservas, vinos, aceite, esas cosas. Y claro, vemos que el mundo va\npor otro lado y que hay que dar el salto, pero no tenemos ni idea de tecnología, ¿eh?, te lo digo ya.\n\n[00:01:02] Consultor: Sin problema, para eso estamos. ¿Qué te gustaría conseguir?\n\n[00:01:09] Rubén: A ver, lo ideal sería vender por internet, eso seguro. Que la gente entre, vea los\nproductos y compre, ¿no? Pero también... mira, mi sobrina, que de esto sabe más que yo, me dice que\nlo importante hoy es fidelizar. Que un cliente que repite vale más que diez que vienen una vez. Y yo\npienso, pues igual algo de puntos, o un club, no sé, que la gente acumule y luego canjee. Eso me\ngustaría. Aunque tampoco quiero liarlo mucho al principio, ¿eh?\n\n[00:02:05] Consultor: Vale. ¿Y cómo te imaginas el día a día gestionándolo?\n\n[00:02:12] Rubén: Pues eso es lo otro. Yo necesito ver qué se vende. Un panel, algo donde yo entre\npor la mañana con el café y vea los pedidos del día, lo que más se mueve, el stock... que ahora lo\nllevo en un cuaderno, te lo juro. Mi mujer me dice que parezco del siglo pasado. Algo visual, con sus\ngráficas, para tomar decisiones. Eso lo veo clarísimo, lo del panel de control.\n\n[00:03:01] Rubén: Ah, y oye, una cosa importante: que la gente pueda pagar con tarjeta, claro. Eso es\nfundamental, que el pago sea fácil y seguro, que no se me vayan en el último paso. He oído que mucha\ngente llena el carrito y luego no paga, y eso no puede ser.\n\n[00:03:40] Consultor: Totalmente. ¿Tenéis volumen previsto,",
+      "k": 5,
+      "search_time_ms": 579,
+      "results": [
+        {
+          "chunk_id": 791,
+          "document_id": 84,
+          "chunk_type": "project",
+          "content": "Portal web de click and collect.\nSector: retail. Tipo de proyecto: web.\n\nCliente: Tienda online con decenas de referencias activas.\nDesarrollo de una plataforma web para click and collect. Condicionante principal: sincronización de stock con tienda. El firmante actúa con DNI 99204279N.\nTecnologías: React, Angular, Shopify.\nFase Descubrimiento: Análisis y arquitectura (backend).\nFase Diseño: Diseño de interfaz y prototipos (ux_ui).\nFase Frontend: Maquetación e interfaz de usuario (frontend).\nFase Backend: API y lógica de negocio (backend), Gestión de usuarios y permisos (fullstack).\nFase Calidad: Pruebas funcionales y de aceptación (qa).\nFase Despliegue: Entornos y despliegue continuo (devops).\nFase Gestión: Gestión del proyecto (pm).\nRiesgos: Dependencia de un tercero para la integración; Picos de carga no previstos en producción; Retrasos en la entrega de accesos y credenciales por parte del cliente; Disponibilidad limitada del equipo del cliente para validaciones.\nSuposiciones: El cliente aporta los datos iniciales en CSV; Un solo idioma (español); No incluye hosting ni licencias de terceros.",
+          "distance": 0.42348987319761444,
+          "metadata": {
+            "kind": "budget",
+            "part": 0,
+            "hours": 264.0,
+            "index": {
+              "model": "openrouter/openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "strategies": {
+                "project": "whole-v1",
+                "budget_component": "structural-v1"
+              }
+            },
+            "level": "document",
+            "split": false,
+            "title": "Portal web de click and collect",
+            "sector": "retail",
+            "chunk_id": "historical_budgets:ref-b4bd6d788eed::whole-v1::doc",
+            "strategy": "whole-v1",
+            "authority": "signed",
+            "component": null,
+            "source_id": "ref-b4bd6d788eed",
+            "budget_ref": null,
+            "exportable": true,
+            "valid_from": "2021-04-20",
+            "content_ids": [
+              "historical_budgets:ref-b4bd6d788eed:signed"
+            ],
+            "source_name": "historical_budgets",
+            "access_level": "confidential",
+            "document_ids": [
+              "historical_budgets:ref-b4bd6d788eed:signed"
+            ],
+            "project_type": "web",
+            "technologies": [
+              "React",
+              "Angular",
+              "Shopify"
+            ],
+            "catalog_version": "1.0.0",
+            "parent_chunk_id": null
+          }
+        },
+        {
+          "chunk_id": 831,
+          "document_id": 88,
+          "chunk_type": "project",
+          "content": "MVP de click and collect.\nSector: retail. Tipo de proyecto: mvp.\n\nCliente: Cadena de tiendas con decenas de locales.\nDesarrollo de un producto mínimo viable para validar click and collect. Condicionante principal: pagos con Redsys.\nTecnologías: Supabase, Stripe, Redsys.\nFase Definición: Definición del alcance mínimo (pm).\nFase Diseño: Prototipo de interfaz (ux_ui).\nFase Desarrollo: Desarrollo del núcleo (fullstack), Autenticación y cuentas (fullstack).\nFase Calidad: Pruebas básicas (qa).\nFase Despliegue: Despliegue inicial (devops).\nRiesgos: La calidad de los datos de origen es inferior a la esperada; Cambios normativos durante el proyecto; Picos de carga no previstos en producción; Dependencia de un tercero para la integración.\nSuposiciones: Las validaciones del cliente se resuelven en un máximo de 3 días laborables; El cliente aporta los datos iniciales en CSV; Las dudas funcionales se envían a cabezasregina17@example.test.",
+          "distance": 0.4330887474447114,
+          "metadata": {
+            "kind": "budget",
+            "part": 0,
+            "hours": 884.0,
+            "index": {
+              "model": "openrouter/openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "strategies": {
+                "project": "whole-v1",
+                "budget_component": "structural-v1"
+              }
+            },
+            "level": "document",
+            "split": false,
+            "title": "MVP de click and collect",
+            "sector": "retail",
+            "chunk_id": "historical_budgets:ref-b9df30358e0e::whole-v1::doc",
+            "strategy": "whole-v1",
+            "authority": "signed",
+            "component": null,
+            "source_id": "ref-b9df30358e0e",
+            "budget_ref": null,
+            "exportable": true,
+            "valid_from": "2023-04-03",
+            "content_ids": [
+              "historical_budgets:ref-b9df30358e0e:signed"
+            ],
+            "source_name": "historical_budgets",
+            "access_level": "confidential",
+            "document_ids": [
+              "historical_budgets:ref-b9df30358e0e:signed"
+            ],
+            "project_type": "mvp",
+            "technologies": [
+              "Supabase",
+              "Stripe",
+              "Redsys"
+            ],
+            "catalog_version": "1.0.0",
+            "parent_chunk_id": null
+          }
+        },
+        {
+          "chunk_id": 1007,
+          "document_id": 106,
+          "chunk_type": "project",
+          "content": "Cuadro de mando de gestor de contenidos.\nSector: medios. Tipo de proyecto: datos_bi.\n\nCliente: Profesional autónomo del sector medios de comunicación con 8 clientes recurrentes.\nDesarrollo de un cuadro de mando para analizar gestor de contenidos. Condicionante principal: picos de tráfico en eventos.\nTecnologías: dbt, Snowflake, Stripe.\nFase Datos: Modelado del almacén de datos (backend), Pipelines de carga (ETL) (backend), Carga histórica (backend).\nFase Visualización: Cuadros de mando (frontend).\nFase Diseño: Diseño de visualizaciones (ux_ui).\nFase Calidad: Validación de datos (qa).\nFase Infraestructura: Infraestructura de datos (devops).\nFase Gestión: Gestión del proyecto (pm).\nRiesgos: Cambios normativos durante el proyecto; Retrasos en la entrega de accesos y credenciales por parte del cliente.\nSuposiciones: Un solo idioma (español); Una única divisa (EUR); Las validaciones del cliente se resuelven en un máximo de 3 días laborables.",
+          "distance": 0.4405167776089377,
+          "metadata": {
+            "kind": "budget",
+            "part": 0,
+            "hours": 272.0,
+            "index": {
+              "model": "openrouter/openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "strategies": {
+                "project": "whole-v1",
+                "budget_component": "structural-v1"
+              }
+            },
+            "level": "document",
+            "split": false,
+            "title": "Cuadro de mando de gestor de contenidos",
+            "sector": "medios",
+            "chunk_id": "historical_budgets:ref-d25f488650f9::whole-v1::doc",
+            "strategy": "whole-v1",
+            "authority": "signed",
+            "component": null,
+            "source_id": "ref-d25f488650f9",
+            "budget_ref": null,
+            "exportable": true,
+            "valid_from": "2024-08-05",
+            "content_ids": [
+              "historical_budgets:ref-d25f488650f9:signed"
+            ],
+            "source_name": "historical_budgets",
+            "access_level": "confidential",
+            "document_ids": [
+              "historical_budgets:ref-d25f488650f9:signed"
+            ],
+            "project_type": "datos_bi",
+            "technologies": [
+              "dbt",
+              "Snowflake",
+              "Stripe"
+            ],
+            "catalog_version": "1.0.0",
+            "parent_chunk_id": null
+          }
+        },
+        {
+          "chunk_id": 839,
+          "document_id": 88,
+          "chunk_type": "budget_component",
+          "content": "MVP de click and collect.\nSector: retail. Tipo de proyecto: mvp.\n\nSuposiciones: Las validaciones del cliente se resuelven en un máximo de 3 días laborables; El cliente aporta los datos iniciales en CSV; Las dudas funcionales se envían a cabezasregina17@example.test.",
+          "distance": 0.44151139381290494,
+          "metadata": {
+            "kind": "budget",
+            "part": 7,
+            "hours": 884.0,
+            "index": {
+              "model": "openrouter/openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "strategies": {
+                "project": "whole-v1",
+                "budget_component": "structural-v1"
+              }
+            },
+            "level": "part",
+            "split": false,
+            "title": "MVP de click and collect",
+            "sector": "retail",
+            "chunk_id": "historical_budgets:ref-b9df30358e0e::structural-v1::b7",
+            "strategy": "structural-v1",
+            "authority": "signed",
+            "component": "Suposiciones",
+            "source_id": "ref-b9df30358e0e",
+            "budget_ref": null,
+            "exportable": true,
+            "valid_from": "2023-04-03",
+            "content_ids": [
+              "historical_budgets:ref-b9df30358e0e:signed"
+            ],
+            "source_name": "historical_budgets",
+            "access_level": "confidential",
+            "document_ids": [
+              "historical_budgets:ref-b9df30358e0e:signed"
+            ],
+            "project_type": "mvp",
+            "technologies": [
+              "Supabase",
+              "Stripe",
+              "Redsys"
+            ],
+            "catalog_version": "1.0.0",
+            "parent_chunk_id": null
+          }
+        },
+        {
+          "chunk_id": 1055,
+          "document_id": 111,
+          "chunk_type": "project",
+          "content": "MVP de gestor de contenidos.\nSector: medios. Tipo de proyecto: mvp.\n\nCliente: Grupo editorial con decenas de cabeceras.\nDesarrollo de un producto mínimo viable para validar gestor de contenidos. Condicionante principal: picos de tráfico en eventos. Reunión inicial con Adriana Aroca Barco, responsable de sistemas.\nTecnologías: Vercel, TypeScript, Stripe.\nFase Definición: Definición del alcance mínimo (pm).\nFase Diseño: Prototipo de interfaz (ux_ui).\nFase Desarrollo: Autenticación y cuentas (fullstack).\nFase Calidad: Pruebas básicas (qa).\nRiesgos: Cambios normativos durante el proyecto; Dependencia de un tercero para la integración.\nSuposiciones: Un solo idioma (español); Las validaciones del cliente se resuelven en un máximo de 3 días laborables; El cliente aporta los datos iniciales en CSV.",
+          "distance": 0.45021524643505295,
+          "metadata": {
+            "kind": "budget",
+            "part": 0,
+            "hours": 80.0,
+            "index": {
+              "model": "openrouter/openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "strategies": {
+                "project": "whole-v1",
+                "budget_component": "structural-v1"
+              }
+            },
+            "level": "document",
+            "split": false,
+            "title": "MVP de gestor de contenidos",
+            "sector": "medios",
+            "chunk_id": "historical_budgets:ref-dd3f05f2d7fc::whole-v1::doc",
+            "strategy": "whole-v1",
+            "authority": "signed",
+            "component": null,
+            "source_id": "ref-dd3f05f2d7fc",
+            "budget_ref": null,
+            "exportable": true,
+            "valid_from": "2023-09-25",
+            "content_ids": [
+              "historical_budgets:ref-dd3f05f2d7fc:signed"
+            ],
+            "source_name": "historical_budgets",
+            "access_level": "confidential",
+            "document_ids": [
+              "historical_budgets:ref-dd3f05f2d7fc:signed"
+            ],
+            "project_type": "mvp",
+            "technologies": [
+              "Vercel",
+              "TypeScript",
+              "Stripe"
+            ],
+            "catalog_version": "1.0.0",
+            "parent_chunk_id": null
+          }
+        }
+      ]
+    }
+  },
+  "probe_top50": [
+    {
+      "rank": 1,
+      "chunk_id": 791,
+      "document_id": 84,
+      "chunk_type": "project",
+      "distance": 0.4234,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": null,
+      "hours": 264.0
+    },
+    {
+      "rank": 2,
+      "chunk_id": 831,
+      "document_id": 88,
+      "chunk_type": "project",
+      "distance": 0.433,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": null,
+      "hours": 884.0
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1007,
+      "document_id": 106,
+      "chunk_type": "project",
+      "distance": 0.4406,
+      "title": "Cuadro de mando de gestor de contenidos",
+      "sector": "medios",
+      "component": null,
+      "hours": 272.0
+    },
+    {
+      "rank": 4,
+      "chunk_id": 839,
+      "document_id": 88,
+      "chunk_type": "budget_component",
+      "distance": 0.4416,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Suposiciones",
+      "hours": 884.0
+    },
+    {
+      "rank": 5,
+      "chunk_id": 1055,
+      "document_id": 111,
+      "chunk_type": "project",
+      "distance": 0.4502,
+      "title": "MVP de gestor de contenidos",
+      "sector": "medios",
+      "component": null,
+      "hours": 80.0
+    },
+    {
+      "rank": 6,
+      "chunk_id": 525,
+      "document_id": 56,
+      "chunk_type": "project",
+      "distance": 0.4525,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": null,
+      "hours": 384.0
+    },
+    {
+      "rank": 7,
+      "chunk_id": 533,
+      "document_id": 56,
+      "chunk_type": "budget_component",
+      "distance": 0.458,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Suposiciones",
+      "hours": 384.0
+    },
+    {
+      "rank": 8,
+      "chunk_id": 801,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.4602,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Suposiciones",
+      "hours": 264.0
+    },
+    {
+      "rank": 9,
+      "chunk_id": 369,
+      "document_id": 40,
+      "chunk_type": "project",
+      "distance": 0.4656,
+      "title": "MVP de reservas de hotel",
+      "sector": "turismo",
+      "component": null,
+      "hours": 76.0
+    },
+    {
+      "rank": 10,
+      "chunk_id": 1056,
+      "document_id": 111,
+      "chunk_type": "budget_component",
+      "distance": 0.4662,
+      "title": "MVP de gestor de contenidos",
+      "sector": "medios",
+      "component": "Resumen",
+      "hours": 80.0
+    },
+    {
+      "rank": 11,
+      "chunk_id": 266,
+      "document_id": 29,
+      "chunk_type": "project",
+      "distance": 0.4677,
+      "title": "Cuadro de mando de riego inteligente",
+      "sector": "agro",
+      "component": null,
+      "hours": 1400.0
+    },
+    {
+      "rank": 12,
+      "chunk_id": 305,
+      "document_id": 33,
+      "chunk_type": "project",
+      "distance": 0.4691,
+      "title": "App móvil de catálogo omnicanal",
+      "sector": "retail",
+      "component": null,
+      "hours": 396.0
+    },
+    {
+      "rank": 13,
+      "chunk_id": 793,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.4698,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Descubrimiento",
+      "hours": 20.0
+    },
+    {
+      "rank": 14,
+      "chunk_id": 498,
+      "document_id": 53,
+      "chunk_type": "project",
+      "distance": 0.4711,
+      "title": "Modelo predictivo para click and collect",
+      "sector": "retail",
+      "component": null,
+      "hours": 956.0
+    },
+    {
+      "rank": 15,
+      "chunk_id": 658,
+      "document_id": 70,
+      "chunk_type": "project",
+      "distance": 0.4725,
+      "title": "Cuadro de mando de sede electrónica",
+      "sector": "administracion_publica",
+      "component": null,
+      "hours": 688.0
+    },
+    {
+      "rank": 16,
+      "chunk_id": 455,
+      "document_id": 48,
+      "chunk_type": "budget_component",
+      "distance": 0.4765,
+      "title": "MVP de inventario multi-almacén",
+      "sector": "logistica",
+      "component": "Suposiciones",
+      "hours": 460.0
+    },
+    {
+      "rank": 17,
+      "chunk_id": 832,
+      "document_id": 88,
+      "chunk_type": "budget_component",
+      "distance": 0.4793,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Resumen",
+      "hours": 884.0
+    },
+    {
+      "rank": 18,
+      "chunk_id": 834,
+      "document_id": 88,
+      "chunk_type": "budget_component",
+      "distance": 0.4809,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Diseño",
+      "hours": 120.0
+    },
+    {
+      "rank": 19,
+      "chunk_id": 792,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.481,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Resumen",
+      "hours": 264.0
+    },
+    {
+      "rank": 20,
+      "chunk_id": 528,
+      "document_id": 56,
+      "chunk_type": "budget_component",
+      "distance": 0.481,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Diseño",
+      "hours": 56.0
+    },
+    {
+      "rank": 21,
+      "chunk_id": 218,
+      "document_id": 24,
+      "chunk_type": "project",
+      "distance": 0.4812,
+      "title": "MVP de gestor de contenidos",
+      "sector": "medios",
+      "component": null,
+      "hours": 992.0
+    },
+    {
+      "rank": 22,
+      "chunk_id": 526,
+      "document_id": 56,
+      "chunk_type": "budget_component",
+      "distance": 0.4821,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Resumen",
+      "hours": 384.0
+    },
+    {
+      "rank": 23,
+      "chunk_id": 1112,
+      "document_id": 117,
+      "chunk_type": "project",
+      "distance": 0.4839,
+      "title": "Cuadro de mando de campus virtual",
+      "sector": "educacion",
+      "component": null,
+      "hours": 3980.0
+    },
+    {
+      "rank": 24,
+      "chunk_id": 447,
+      "document_id": 48,
+      "chunk_type": "project",
+      "distance": 0.4853,
+      "title": "MVP de inventario multi-almacén",
+      "sector": "logistica",
+      "component": null,
+      "hours": 460.0
+    },
+    {
+      "rank": 25,
+      "chunk_id": 227,
+      "document_id": 25,
+      "chunk_type": "project",
+      "distance": 0.4853,
+      "title": "Portal web de seguimiento de envíos",
+      "sector": "logistica",
+      "component": null,
+      "hours": 956.0
+    },
+    {
+      "rank": 26,
+      "chunk_id": 370,
+      "document_id": 40,
+      "chunk_type": "budget_component",
+      "distance": 0.4859,
+      "title": "MVP de reservas de hotel",
+      "sector": "turismo",
+      "component": "Resumen",
+      "hours": 76.0
+    },
+    {
+      "rank": 27,
+      "chunk_id": 456,
+      "document_id": 49,
+      "chunk_type": "project",
+      "distance": 0.4861,
+      "title": "App móvil de planificación de rutas",
+      "sector": "logistica",
+      "component": null,
+      "hours": 692.0
+    },
+    {
+      "rank": 28,
+      "chunk_id": 1177,
+      "document_id": 124,
+      "chunk_type": "project",
+      "distance": 0.4863,
+      "title": "Cuadro de mando de seguimiento de envíos",
+      "sector": "logistica",
+      "component": null,
+      "hours": 828.0
+    },
+    {
+      "rank": 29,
+      "chunk_id": 1008,
+      "document_id": 106,
+      "chunk_type": "budget_component",
+      "distance": 0.4866,
+      "title": "Cuadro de mando de gestor de contenidos",
+      "sector": "medios",
+      "component": "Resumen",
+      "hours": 272.0
+    },
+    {
+      "rank": 30,
+      "chunk_id": 518,
+      "document_id": 55,
+      "chunk_type": "project",
+      "distance": 0.4867,
+      "title": "MVP de planificación de rutas",
+      "sector": "logistica",
+      "component": null,
+      "hours": 88.0
+    },
+    {
+      "rank": 31,
+      "chunk_id": 695,
+      "document_id": 74,
+      "chunk_type": "project",
+      "distance": 0.4871,
+      "title": "MVP de planificación de rutas",
+      "sector": "logistica",
+      "component": null,
+      "hours": 212.0
+    },
+    {
+      "rank": 32,
+      "chunk_id": 508,
+      "document_id": 53,
+      "chunk_type": "budget_component",
+      "distance": 0.4878,
+      "title": "Modelo predictivo para click and collect",
+      "sector": "retail",
+      "component": "Suposiciones",
+      "hours": 956.0
+    },
+    {
+      "rank": 33,
+      "chunk_id": 487,
+      "document_id": 52,
+      "chunk_type": "project",
+      "distance": 0.4887,
+      "title": "Portal web de gestión de cooperativa",
+      "sector": "agro",
+      "component": null,
+      "hours": 224.0
+    },
+    {
+      "rank": 34,
+      "chunk_id": 1187,
+      "document_id": 125,
+      "chunk_type": "project",
+      "distance": 0.4893,
+      "title": "App móvil de trazabilidad de piezas",
+      "sector": "industria",
+      "component": null,
+      "hours": 288.0
+    },
+    {
+      "rank": 35,
+      "chunk_id": 306,
+      "document_id": 33,
+      "chunk_type": "budget_component",
+      "distance": 0.49,
+      "title": "App móvil de catálogo omnicanal",
+      "sector": "retail",
+      "component": "Resumen",
+      "hours": 396.0
+    },
+    {
+      "rank": 36,
+      "chunk_id": 795,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.4901,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Frontend",
+      "hours": 68.0
+    },
+    {
+      "rank": 37,
+      "chunk_id": 65,
+      "document_id": 8,
+      "chunk_type": "project",
+      "distance": 0.4906,
+      "title": "MVP de cita previa",
+      "sector": "administracion_publica",
+      "component": null,
+      "hours": 60.0
+    },
+    {
+      "rank": 38,
+      "chunk_id": 799,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.4912,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Gestión",
+      "hours": 16.0
+    },
+    {
+      "rank": 39,
+      "chunk_id": 796,
+      "document_id": 84,
+      "chunk_type": "budget_component",
+      "distance": 0.4914,
+      "title": "Portal web de click and collect",
+      "sector": "retail",
+      "component": "Backend",
+      "hours": 76.0
+    },
+    {
+      "rank": 40,
+      "chunk_id": 1102,
+      "document_id": 116,
+      "chunk_type": "project",
+      "distance": 0.4916,
+      "title": "Cuadro de mando de autoconsumo solar",
+      "sector": "energia",
+      "component": null,
+      "hours": 1232.0
+    },
+    {
+      "rank": 41,
+      "chunk_id": 503,
+      "document_id": 53,
+      "chunk_type": "budget_component",
+      "distance": 0.4921,
+      "title": "Modelo predictivo para click and collect",
+      "sector": "retail",
+      "component": "Frontend",
+      "hours": 128.0
+    },
+    {
+      "rank": 42,
+      "chunk_id": 1197,
+      "document_id": 126,
+      "chunk_type": "project",
+      "distance": 0.4923,
+      "title": "MVP de gestión de expedientes",
+      "sector": "legal",
+      "component": null,
+      "hours": 200.0
+    },
+    {
+      "rank": 43,
+      "chunk_id": 918,
+      "document_id": 97,
+      "chunk_type": "project",
+      "distance": 0.4927,
+      "title": "App móvil de control de producción",
+      "sector": "industria",
+      "component": null,
+      "hours": 988.0
+    },
+    {
+      "rank": 44,
+      "chunk_id": 532,
+      "document_id": 56,
+      "chunk_type": "budget_component",
+      "distance": 0.4943,
+      "title": "MVP de click and collect",
+      "sector": "retail",
+      "component": "Riesgos",
+      "hours": 384.0
+    },
+    {
+      "rank": 45,
+      "chunk_id": 1129,
+      "document_id": 119,
+      "chunk_type": "project",
+      "distance": 0.4959,
+      "title": "MVP de cita previa",
+      "sector": "administracion_publica",
+      "component": null,
+      "hours": 104.0
+    },
+    {
+      "rank": 46,
+      "chunk_id": 436,
+      "document_id": 47,
+      "chunk_type": "project",
+      "distance": 0.4965,
+      "title": "Portal web de cita previa",
+      "sector": "administracion_publica",
+      "component": null,
+      "hours": 3980.0
+    },
+    {
+      "rank": 47,
+      "chunk_id": 534,
+      "document_id": 57,
+      "chunk_type": "project",
+      "distance": 0.497,
+      "title": "Migración a la nube de click and collect",
+      "sector": "retail",
+      "component": null,
+      "hours": 756.0
+    },
+    {
+      "rank": 48,
+      "chunk_id": 122,
+      "document_id": 14,
+      "chunk_type": "project",
+      "distance": 0.4971,
+      "title": "MVP de voluntariado",
+      "sector": "ong",
+      "component": null,
+      "hours": 100.0
+    },
+    {
+      "rank": 49,
+      "chunk_id": 966,
+      "document_id": 101,
+      "chunk_type": "budget_component",
+      "distance": 0.4971,
+      "title": "Mantenimiento evolutivo de catálogo omnicanal",
+      "sector": "retail",
+      "component": "Suposiciones",
+      "hours": 48.0
+    },
+    {
+      "rank": 50,
+      "chunk_id": 10,
+      "document_id": 2,
+      "chunk_type": "project",
+      "distance": 0.4975,
+      "title": "Portal web de portal de mediadores",
+      "sector": "seguros",
+      "component": null,
+      "hours": 360.0
+    }
+  ]
+}
