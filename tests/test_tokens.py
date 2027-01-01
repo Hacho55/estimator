@@ -4,7 +4,7 @@ from app.tokens import build_token_budget, count_exact, count_tokens
 def test_count_tokens_is_positive_and_openai_is_exact():
     assert count_tokens("hola mundo") > 0
     assert count_tokens("") == 0
-    assert count_exact("openrouter/openai/gpt-4o-mini")
+    assert count_exact("openai/gpt-4o-mini")
     assert not count_exact("openrouter/anthropic/claude-haiku-4.5")
 
 

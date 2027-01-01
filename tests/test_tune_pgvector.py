@@ -337,7 +337,7 @@ def test_allow_spend_needs_a_cap(monkeypatch, capsys) -> None:
 
 
 def test_real_vectors_must_share_the_embedding_identity(tmp_path) -> None:
-    index = {"model": "openrouter/openai/text-embedding-3-small", "dimensions": 1536, "strategies": {"project": "whole-v1"}}
+    index = {"model": "openai/text-embedding-3-small", "dimensions": 1536, "strategies": {"project": "whole-v1"}}
     chunks = [{"metadata": {"index": index}}, {"metadata": {"index": dict(index)}}]
     assert tune.real_fingerprint(chunks) == index
     with pytest.raises(tune.UsageError):
@@ -346,7 +346,7 @@ def test_real_vectors_must_share_the_embedding_identity(tmp_path) -> None:
         tune.real_fingerprint([{"metadata": {}}])
     same = PaidEmbedder(model=index["model"], dimensions=1536, cache_dir=tmp_path, allow_spend=False)
     tune.check_identity(index, same)
-    for model, dims in (("openrouter/openai/text-embedding-3-large", 1536), (index["model"], 256)):
+    for model, dims in (("openai/text-embedding-3-large", 1536), (index["model"], 256)):
         with pytest.raises(tune.UsageError):
             tune.check_identity(index, PaidEmbedder(model=model, dimensions=dims, cache_dir=tmp_path, allow_spend=False))
 

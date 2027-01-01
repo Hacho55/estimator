@@ -276,7 +276,7 @@ def _session_llm(monkeypatch, scripts: list[str]):
             content = scripts[min(len(calls) - 1, len(scripts) - 1)]
         return LLMResult(
             content=content,
-            model="openrouter/openai/gpt-4o-mini",
+            model="openai/gpt-4o-mini",
             finish_reason="stop",
             input_tokens=20,
             output_tokens=10,

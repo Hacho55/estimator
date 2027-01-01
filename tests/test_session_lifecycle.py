@@ -28,7 +28,7 @@ def _store(clock: dict, max_active: int = 5) -> InMemorySessionStore:
 def _result(content: str) -> LLMResult:
     return LLMResult(
         content=content,
-        model="openrouter/openai/gpt-4o-mini",
+        model="openai/gpt-4o-mini",
         finish_reason="stop",
         input_tokens=20,
         output_tokens=10,

@@ -31,7 +31,7 @@ jobs:
         env:
           LITELLM_API_KEY: dummy
           LITELLM_BASE_URL: https://example.invalid
-          LLM_MODEL: openrouter/openai/gpt-4o-mini
+          LLM_MODEL: openai/gpt-4o-mini
           APP_ENV: development
           LANGFUSE_PUBLIC_KEY: ""
           LANGFUSE_SECRET_KEY: ""
@@ -39,7 +39,7 @@ jobs:
         env:
           LITELLM_API_KEY: dummy
           LITELLM_BASE_URL: https://example.invalid
-          LLM_MODEL: openrouter/openai/gpt-4o-mini
+          LLM_MODEL: openai/gpt-4o-mini
           APP_ENV: development
         run: |
           uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 &
@@ -68,7 +68,7 @@ jobs:
     env:
       LITELLM_API_KEY: dummy
       LITELLM_BASE_URL: https://example.invalid
-      LLM_MODEL: openrouter/openai/gpt-4o-mini
+      LLM_MODEL: openai/gpt-4o-mini
       APP_ENV: development
       LANGFUSE_PUBLIC_KEY: ""
       LANGFUSE_SECRET_KEY: ""
@@ -109,7 +109,7 @@ jobs:
     env:
       LITELLM_API_KEY: dummy
       LITELLM_BASE_URL: https://example.invalid
-      LLM_MODEL: openrouter/openai/gpt-4o-mini
+      LLM_MODEL: openai/gpt-4o-mini
       APP_ENV: development
       DATABASE_URL: postgresql+psycopg://estimador:estimador@127.0.0.1:5433/estimador
       LANGFUSE_PUBLIC_KEY: ""
@@ -199,7 +199,7 @@ jobs:
         env:
           LITELLM_API_KEY: dummy
           LITELLM_BASE_URL: https://example.invalid
-          LLM_MODEL: openrouter/openai/gpt-4o-mini
+          LLM_MODEL: openai/gpt-4o-mini
           APP_ENV: development
           REDIS_URL: redis://127.0.0.1:6379
           SEMANTIC_CACHE_MODE: on

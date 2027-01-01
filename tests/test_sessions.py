@@ -51,7 +51,7 @@ def _pdf(text: str) -> bytes:
 def _result(content: str) -> LLMResult:
     return LLMResult(
         content=content,
-        model="openrouter/openai/gpt-4o-mini",
+        model="openai/gpt-4o-mini",
         finish_reason="stop",
         input_tokens=20,
         output_tokens=10,
@@ -191,7 +191,7 @@ def test_session_window_drops_pairs_instead_of_keeping_anchors(monkeypatch) -> N
         get_context_block(),
         history,
         ContextOverrides(session_window=True, prompt_version="v1"),
-        "openrouter/openai/gpt-4o-mini",
+        "openai/gpt-4o-mini",
     )
     assert dropped == 2
     assert kept == []
@@ -267,7 +267,7 @@ def test_budget_counts_project_metadata(monkeypatch) -> None:
 
     def total(memory: dict | None) -> int:
         messages = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=DynamicContext(memory=memory))
-        return _budget(messages, block, TRANSCRIPT, [], "openrouter/openai/gpt-4o-mini").total_input
+        return _budget(messages, block, TRANSCRIPT, [], "openai/gpt-4o-mini").total_input
 
     long_scope = {"agreed_scope": "alcance acordado " * 100}
     assert total(long_scope) > total(None) + 200
@@ -369,7 +369,7 @@ def test_failed_extraction_keeps_memory_and_counts_its_latency(client, monkeypat
 
 
 def test_metadata_extractor_uses_its_own_model(client, monkeypatch) -> None:
-    monkeypatch.setenv("METADATA_MODEL", "openrouter/openai/gpt-4.1-nano")
+    monkeypatch.setenv("METADATA_MODEL", "openai/gpt-4.1-nano")
     get_settings.cache_clear()
     models: dict[str, str | None] = {}
 
@@ -382,7 +382,7 @@ def test_metadata_extractor_uses_its_own_model(client, monkeypatch) -> None:
     _install(monkeypatch, complete)
     session_id = client.post("/sessions").json()["session_id"]
     client.post(f"/sessions/{session_id}/estimate", data={"transcript": TRANSCRIPT, **FORM})
-    assert models["extract-metadata"] == "openrouter/openai/gpt-4.1-nano"
+    assert models["extract-metadata"] == "openai/gpt-4.1-nano"
 
 
 def test_audit_turn_keeps_counting_past_the_window(client, monkeypatch) -> None:
@@ -422,7 +422,7 @@ def test_budget_counts_rendered_dynamic_context() -> None:
     attachment = {"name": "spec.pdf", "text": "requisito " * 300, "truncated": False}
     plain = build_messages(TRANSCRIPT, block, prompt_label="v4")
     rich = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=DynamicContext(attachments=[attachment]))
-    model = "openrouter/openai/gpt-4o-mini"
+    model = "openai/gpt-4o-mini"
     assert _budget(rich, block, TRANSCRIPT, [], model).total_input > _budget(plain, block, TRANSCRIPT, [], model).total_input + 250
 
 
@@ -517,7 +517,7 @@ def test_budget_has_a_block_per_dynamic_source() -> None:
     block = get_context_block()
     dynamic = DynamicContext(attachments=[{"name": "a.pdf", "text": "requisito " * 50, "truncated": False}])
     messages = build_messages(TRANSCRIPT, block, prompt_label="v4", dynamic=dynamic)
-    budget = _budget(messages, block, TRANSCRIPT, [], "openrouter/openai/gpt-4o-mini", dynamic)
+    budget = _budget(messages, block, TRANSCRIPT, [], "openai/gpt-4o-mini", dynamic)
     names = {item.name: item.tokens for item in budget.blocks}
     assert names["attachments"] > 40
     assert "turn_framing" in names
@@ -556,15 +556,15 @@ def test_queued_turn_on_a_reset_session_is_rejected(client, monkeypatch) -> None
 
 def test_long_attachment_routes_to_the_strong_model(monkeypatch) -> None:
     monkeypatch.setenv("LLM_ROUTING", "complexity")
-    monkeypatch.setenv("LLM_FALLBACK_MODEL", "openrouter/openai/gpt-4.1-nano")
+    monkeypatch.setenv("LLM_FALLBACK_MODEL", "openai/gpt-4.1-nano")
     get_settings.cache_clear()
     from app.services.llm_service import _routing_text, choose_model
     from app.services.prompt_builder import DynamicContext
 
     short = "Ver adjunto."
     overrides = ContextOverrides(dynamic=DynamicContext(attachments=[{"name": "a", "text": "requisito " * 800}]))
-    assert choose_model(short, has_history=False) == "openrouter/openai/gpt-4.1-nano"
-    assert choose_model(_routing_text(short, overrides), has_history=False) != "openrouter/openai/gpt-4.1-nano"
+    assert choose_model(short, has_history=False) == "openai/gpt-4.1-nano"
+    assert choose_model(_routing_text(short, overrides), has_history=False) != "openai/gpt-4.1-nano"
 
 
 def test_exhausted_budget_reports_later_attachments_as_truncated(client, monkeypatch) -> None:

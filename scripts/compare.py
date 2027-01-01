@@ -32,10 +32,10 @@ REPORT = ROOT / "docs" / "embedding-sanity-check.md"
 COMMENT_MARK = "## Comentario"
 CONFIGURED = "configurado"
 MODELS: dict[str, tuple[str, int | None]] = {
-    "small": ("openrouter/openai/text-embedding-3-small", None),
-    "small-768": ("openrouter/openai/text-embedding-3-small", 768),
-    "small-256": ("openrouter/openai/text-embedding-3-small", 256),
-    "large": ("openrouter/openai/text-embedding-3-large", None),
+    "small": ("openai/text-embedding-3-small", None),
+    "small-768": ("openai/text-embedding-3-small", 768),
+    "small-256": ("openai/text-embedding-3-small", 256),
+    "large": ("openai/text-embedding-3-large", None),
     "bge-m3": ("openrouter/baai/bge-m3", None),
     "qwen3-8b": ("openrouter/qwen/qwen3-embedding-8b", None),
     "gemini-001": ("openrouter/google/gemini-embedding-001", None),

@@ -18,7 +18,7 @@ from app.services import llm_client
 from tests.llm_fakes import estimation_turn
 from tests.test_estimate import TRANSCRIPTION
 
-PRIMARY = "openrouter/openai/gpt-4o-mini"
+PRIMARY = "openai/gpt-4o-mini"
 RESERVE = "openrouter/anthropic/claude-haiku-4.5"
 MESSAGES = [{"role": "user", "content": "hola"}]
 RESPONSE_FORMAT = {"type": "json_object"}

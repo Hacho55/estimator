@@ -72,7 +72,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | --- | --- | --- | --- | --- |
 | `LITELLM_API_KEY` | sí | — | clave del proxy | Autenticación. Si falta, el proceso no arranca |
 | `LITELLM_BASE_URL` | sí | — | URL sin barra final | Tu proxy LiteLLM: dónde se envían las llamadas |
-| `LLM_MODEL` | no | `openrouter/openai/gpt-4o-mini` | nombre que entienda LiteLLM | Modelo. El proveedor sale del nombre |
+| `LLM_MODEL` | no | `openai/gpt-4.1-mini` | nombre que entienda LiteLLM | Modelo. El proveedor sale del nombre. Evita `openai/gpt-4.1`: con `json_schema` escribe mal las tildes |
 | `LLM_FALLBACK_MODEL` | no | vacío | otro nombre de LiteLLM | Un solo reintento con ese modelo si el principal agota los reintentos por timeout, corte, 429, 5xx o un 400 de formato. También es el modelo barato si `LLM_ROUTING=complexity` |
 | `LLM_ROUTING` | no | `off` | `off` o `complexity` | `complexity` manda al modelo barato solo una transcripción corta y con un requisito técnico como mucho. Ante la duda se queda en `LLM_MODEL` |
 | `LLM_TEMPERATURE` | no | `0.2` | `0` a `2` | Variación de la respuesta |
@@ -87,7 +87,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `REDIS_URL` | no | vacío | URL Redis | Activa redisvl para la caché semántica |
 | `SEMANTIC_CACHE_MODE` | no | `log` | `off`, `log`, `on` | `log` mide vecinos sin servirlos; `on` sirve aciertos |
 | `SEMANTIC_CACHE_THRESHOLD` | no | `0.92` | 0 a 1 | Similitud mínima (coseno) |
-| `EMBEDDING_MODEL` | no | `openrouter/openai/text-embedding-3-small` | nombre LiteLLM | Modelo de embeddings |
+| `EMBEDDING_MODEL` | no | `openai/text-embedding-3-small` | nombre LiteLLM | Modelo de embeddings. El índice guarda este nombre: cambiarlo da 409 en `/search` hasta rehacerlo (vacía `documents` y repite `query_examples.py`) |
 | `EMBEDDING_DIMS` | no | `1536` | entero | Dimensiones del vector |
 | `HNSW_EF_SEARCH` | no | `120` | 1–1000 | `hnsw.ef_search` de cada búsqueda, aplicado en su transacción. Medido en `docs/tuning-pgvector.md`: cambiarlo obliga a volver a medir |
 | `RAG_TOP_K` | no | `5` | 1–20 | Presupuestos que busca `/estimate/from-transcript` |
@@ -123,7 +123,7 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `LANGFUSE_SECRET_KEY` | no | vacío | clave secreta del proyecto | No la pegues en el chat ni en el repositorio |
 | `LANGFUSE_BASE_URL` | no | `https://cloud.langfuse.com` | URL de la región | Cloud EU. En US es `https://us.cloud.langfuse.com` |
 
-El proveedor no tiene variable propia. `openrouter/openai/...` es OpenAI, `openrouter/anthropic/...` es Anthropic y `gemini` se trata como Google.
+El proveedor no tiene variable propia. `openai/...` es OpenAI, `anthropic/...` es Anthropic (también con el prefijo `openrouter/`) y `gemini` se trata como Google.
 
 ## Langfuse
 

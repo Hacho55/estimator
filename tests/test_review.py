@@ -23,7 +23,7 @@ def _issue(severity: str, source: str = "critic", category: str = "missing_compo
 def _result(content: str, ms: float = 5) -> LLMResult:
     return LLMResult(
         content=content,
-        model="openrouter/openai/gpt-4o-mini",
+        model="openai/gpt-4o-mini",
         finish_reason="stop",
         input_tokens=20,
         output_tokens=10,

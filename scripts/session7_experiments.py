@@ -39,12 +39,12 @@ from scripts.compare_chunkers import load_documents  # noqa: E402
 from scripts.eval_retrieval import BUDGETS, bm25_retriever, corpus_revision, vector_retriever  # noqa: E402
 
 OUTPUT = ROOT / "experiments" / "results" / "session7.json"
-SMALL = "openrouter/openai/text-embedding-3-small"
+SMALL = "openai/text-embedding-3-small"
 MODELS = {
     "small-1536": (EmbeddingIdentity(model=SMALL, dimensions=1536), None),
     "small-256": (EmbeddingIdentity(model=SMALL, dimensions=256), 256),
-    "large-3072": (EmbeddingIdentity(model="openrouter/openai/text-embedding-3-large", dimensions=3072), None),
-    "large-1536": (EmbeddingIdentity(model="openrouter/openai/text-embedding-3-large", dimensions=1536), 1536),
+    "large-3072": (EmbeddingIdentity(model="openai/text-embedding-3-large", dimensions=3072), None),
+    "large-1536": (EmbeddingIdentity(model="openai/text-embedding-3-large", dimensions=1536), 1536),
     "bge-m3": (EmbeddingIdentity(model="openrouter/baai/bge-m3", dimensions=1024), None),
 }
 

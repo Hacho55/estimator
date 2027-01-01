@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from app.schemas.embedding import EmbeddingBatch, EmbeddingIdentity
 from app.schemas.ingestion import Document, DocumentMetadata
 
-IDENTITY = EmbeddingIdentity(model="openrouter/openai/text-embedding-3-small", dimensions=1536)
+IDENTITY = EmbeddingIdentity(model="openai/text-embedding-3-small", dimensions=1536)
 
 _CONTENT = (
     "App móvil de gestión de citas.\n"

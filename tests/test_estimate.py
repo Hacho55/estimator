@@ -31,7 +31,7 @@ def test_estimate_returns_markdown_and_metadata(client, fake_llm):
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["estimation"].startswith("## Estimación:")
-    assert body["model"] == "openrouter/openai/gpt-4o-mini"
+    assert body["model"] == "openai/gpt-4o-mini"
     assert body["provider"] == "openai"
     assert body["gateway"] == "litellm"
     assert body["estimation_structured"]["total_hours"] == 100

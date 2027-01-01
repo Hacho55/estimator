@@ -35,7 +35,7 @@ uv run pytest evals -m "eval and slow and not judge"
 ```
 
 ```bash
-EVAL_JUDGE_MODEL=openrouter/openai/gpt-4.1 uv run pytest evals -m judge
+EVAL_JUDGE_MODEL=openai/gpt-4.1 uv run pytest evals -m judge
 ```
 
 Sin `LITELLM_API_KEY` todo se salta. La suite apaga las cachés (una respuesta guardada no

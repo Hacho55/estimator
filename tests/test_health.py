@@ -9,7 +9,7 @@ def test_health(client):
     body = response.json()
     assert body["status"] == "healthy"
     assert body["version"] == APP_VERSION
-    assert body["model"] == "openrouter/openai/gpt-4o-mini"
+    assert body["model"] == "openai/gpt-4o-mini"
 
 
 @pytest.mark.parametrize("path", ["/estimate/stream", "/sessions"])

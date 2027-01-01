@@ -5,7 +5,7 @@ humano y muestra el acuerdo para varios umbrales. El umbral elegido se anota en 
 y se usa con EVAL_JUDGE_THRESHOLD.
 
     uv run python scripts/calibrate_judge.py
-    EVAL_JUDGE_MODEL=openrouter/openai/gpt-4.1 uv run python scripts/calibrate_judge.py
+    EVAL_JUDGE_MODEL=openai/gpt-4.1 uv run python scripts/calibrate_judge.py
 """
 
 from __future__ import annotations

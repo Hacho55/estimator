@@ -9,7 +9,7 @@ os.environ["PSEUDONYM_HASH_SALT"] = "sal-solo-para-tests-0123456789-abcdef"
 os.environ["LANGFUSE_PUBLIC_KEY"] = ""
 os.environ["LANGFUSE_SECRET_KEY"] = ""
 os.environ["LANGFUSE_TRACING_ENABLED"] = "false"
-os.environ["LLM_MODEL"] = "openrouter/openai/gpt-4o-mini"
+os.environ["LLM_MODEL"] = "openai/gpt-4o-mini"
 os.environ["LLM_FALLBACK_MODEL"] = ""
 os.environ["LLM_ROUTING"] = "off"
 os.environ["LOG_LEVEL"] = "WARNING"
@@ -66,7 +66,7 @@ def fake_llm(monkeypatch):
         script = scripts[min(len(calls) - 1, len(scripts) - 1)]
         return LLMResult(
             content=script["content"],
-            model=model or "openrouter/openai/gpt-4o-mini",
+            model=model or "openai/gpt-4o-mini",
             finish_reason=script.get("finish_reason", "stop"),
             input_tokens=script.get("input_tokens", 1200),
             output_tokens=script.get("output_tokens", 400),

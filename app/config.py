@@ -74,9 +74,9 @@ class Settings(DatabaseSettings):
 
     LITELLM_API_KEY: SecretStr
     LITELLM_BASE_URL: str  # URL de tu proxy LiteLLM, en .env: sin valor por defecto para no publicar ninguna.
-    LLM_MODEL: str = "openrouter/openai/gpt-4o-mini"
+    LLM_MODEL: str = "openai/gpt-4.1-mini"  # No gpt-4.1: con json_schema rompe las tildes (app/services/structured.py).
     # Sesión 3 · fallback: vacío no reserva otro modelo. Un ejemplo es
-    # openrouter/anthropic/claude-haiku-4.5, distinto del principal.
+    # openai/gpt-4o-mini, distinto del principal.
     LLM_FALLBACK_MODEL: str = ""
     # Sesión 3 · routing: off no elige. complexity puede bajar un texto corto al reserva.
     LLM_ROUTING: Literal["off", "complexity"] = "off"
@@ -110,7 +110,7 @@ class Settings(DatabaseSettings):
     REDIS_URL: str = ""
     SEMANTIC_CACHE_MODE: Literal["off", "log", "on"] = "log"
     SEMANTIC_CACHE_THRESHOLD: float = Field(0.92, ge=0, le=1)
-    EMBEDDING_MODEL: str = "openrouter/openai/text-embedding-3-small"
+    EMBEDDING_MODEL: str = "openai/text-embedding-3-small"
     EMBEDDING_DIMS: int = Field(1536, gt=0)
     # Sesión 8 · hnsw.ef_search de la búsqueda (/search), fijado solo en su transacción. 1-1000 es el rango de pgvector.
     HNSW_EF_SEARCH: int = Field(DEFAULT_HNSW_EF_SEARCH, ge=1, le=1000)
@@ -130,7 +130,7 @@ class Settings(DatabaseSettings):
     # Extractor de memoria: modelo barato. Vacío = LLM_MODEL.
     METADATA_MODEL: str = ""
     # Troceado con LLM (sesión 7, F5): una llamada por unidad. Barato a propósito: nunca cae en LLM_MODEL por omisión.
-    CHUNKING_MODEL: str = Field("openrouter/openai/gpt-4o-mini", min_length=1)
+    CHUNKING_MODEL: str = Field("openai/gpt-4o-mini", min_length=1)
     # Backend de negocio: la ingesta lee de él los presupuestos (GET /api/internal/budgets).
     BUSINESS_BACKEND_URL: str = ""
     BUSINESS_BACKEND_TOKEN: SecretStr = SecretStr("")  # = BUSINESS_INTERNAL_TOKEN del backend.

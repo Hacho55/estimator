@@ -3,7 +3,7 @@
 from app.config import get_settings
 from app.services.llm_service import choose_model
 
-PRIMARY = "openrouter/openai/gpt-4o-mini"
+PRIMARY = "openai/gpt-4o-mini"
 RESERVE = "openrouter/anthropic/claude-haiku-4.5"
 SHORT = "Queremos una página sencilla con un panel para presentar el estudio. El texto ya está escrito."
 SEVERAL = "Necesitamos login, pagos por API y un panel de usuarios para el equipo interno."

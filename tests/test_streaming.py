@@ -12,7 +12,7 @@ from tests.llm_fakes import estimation_turn
 from tests.test_estimate import TRANSCRIPTION
 from tests.test_fallback import RESERVE, _request
 
-PRIMARY = "openrouter/openai/gpt-4o-mini"
+PRIMARY = "openai/gpt-4o-mini"
 MESSAGES = [{"role": "user", "content": "hola"}]
 RESPONSE_FORMAT = {"type": "json_object"}
 

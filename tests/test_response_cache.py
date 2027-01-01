@@ -31,7 +31,7 @@ def test_another_transcription_misses(client, fake_llm):
 def test_history_changes_the_key():
     shared = {
         "transcription": TRANSCRIPTION,
-        "model": "openrouter/openai/gpt-4o-mini",
+        "model": "openai/gpt-4o-mini",
         "temperature": 0.2,
         "prompt_version": "v1-test",
     }
@@ -54,12 +54,12 @@ def test_expired_entry_is_a_miss(monkeypatch):
     monkeypatch.setattr("app.state.response_cache.time.monotonic", lambda: clock["now"])
     key = cache_key(
         transcription=TRANSCRIPTION,
-        model="openrouter/openai/gpt-4o-mini",
+        model="openai/gpt-4o-mini",
         temperature=0.2,
         prompt_version="v1-test",
         history=[],
     )
-    store(key, content="{}", model="openrouter/openai/gpt-4o-mini", finish_reason="stop")
+    store(key, content="{}", model="openai/gpt-4o-mini", finish_reason="stop")
     assert lookup(key) is not None
     clock["now"] = 1_000.0 + TTL_SECONDS + 1
     assert lookup(key) is None

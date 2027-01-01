@@ -105,7 +105,7 @@ def _real_in_bench() -> dict[str, int]:
 def app_db_with_real_chunks():
     """Dos documentos y 20 chunks con vector en la base de la app de los tests (``*_test``), como un histórico ingerido."""
     engine = create_engine(sync_database_url(get_settings().DATABASE_URL))
-    index = {"model": "openrouter/openai/text-embedding-3-small", "dimensions": 1536, "strategies": {"project": "whole-v1"}}
+    index = {"model": "openai/text-embedding-3-small", "dimensions": 1536, "strategies": {"project": "whole-v1"}}
     rng = np.random.default_rng(11)
     try:
         with engine.begin() as conn:
