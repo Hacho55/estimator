@@ -115,6 +115,11 @@ class Settings(DatabaseSettings):
     # Sesión 8 · hnsw.ef_search de la búsqueda (/search), fijado solo en su transacción. 1-1000 es el rango de pgvector.
     HNSW_EF_SEARCH: int = Field(DEFAULT_HNSW_EF_SEARCH, ge=1, le=1000)
 
+    # Sesión 9 · estimación con histórico (ADR 0014). Umbral medido en experiments/s09-rag/; cambia con el corpus o el embedding.
+    RAG_TOP_K: int = Field(5, ge=1, le=20)
+    RAG_MAX_DISTANCE: float = Field(0.48, gt=0, le=2)
+    RAG_MAX_CONTEXT_TOKENS: int = Field(6_000, gt=0)  # Presupuestos enteros: el que no cabe se deja fuera.
+
     MODEL_CONTEXT_WINDOW: int = Field(128_000, gt=0)
     CONTEXT_SAFETY_MARGIN_TOKENS: int = Field(5_000, ge=0)
     TRANSCRIPTION_MAX_CHARS: int = Field(40_000, gt=50)

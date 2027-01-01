@@ -11,6 +11,8 @@ para buscar proyectos parecidos.
 - **Conversa con memoria.** Las sesiones recuerdan los hechos del proyecto entre turnos, aceptan PDF y Word, adaptan la respuesta
   al perfil (`developer`, `pm`, `executive`) y, en los dos últimos, un segundo modelo revisa la estimación.
 - **Prepara el histórico.** Un catálogo declara las fuentes; la ingesta limpia, valida y seudonimiza, y se puede olvidar a una persona.
+- **Estima con precedentes.** `POST /estimate/from-transcript` convierte la reunión en una ficha, busca presupuestos parecidos y los cita
+  en cada tarea. Si ninguno se parece lo suficiente, lo dice y no estima.
 - **Busca por significado.** Los presupuestos se trocean, se vectorizan y se guardan en Postgres + pgvector; `POST /search` devuelve
   los más parecidos a una consulta.
 

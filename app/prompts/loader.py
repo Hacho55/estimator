@@ -74,7 +74,7 @@ _BLOCK_TAG = re.compile(
     r"<(/?)(project_description|user_message|attachments|attachment|tool_results|result|"
     r"project_metadata|critic_feedback|constraints|scope|reminder|"
     r"current_memory|user_turn|assistant_turn|transcript|estimation|tier|previous_turns|"
-    r"chunk_document|chunk_header|chunk_fragment)\b",
+    r"chunk_document|chunk_header|chunk_fragment|project_brief|sources|source)\b",
     re.IGNORECASE,
 )
 
@@ -185,6 +185,25 @@ def render_chunking_prompt(kind: str, *, document: str, header: str, fragment: s
         document=as_data(document) if document else "", header=as_data(header) if header else "", fragment=as_data(fragment)
     )
     return system, user.strip()
+
+
+RAG_PROMPT_VERSION = "v1"
+
+
+def render_reformulation_prompt(transcript: str, *, sectors: list[str], project_types: list[str]) -> tuple[str, str]:
+    """Transcripción → ficha (sesión 9)."""
+    folder = f"rag/{RAG_PROMPT_VERSION}"
+    system = _env.get_template(f"{folder}/reformulate_system.j2").render(sectors=sectors, project_types=project_types)
+    return system.strip(), _env.get_template(f"{folder}/reformulate_user.j2").render(transcript=as_data(transcript)).strip()
+
+
+def render_grounded_prompt(query, budgets, *, roles: list[str], correction: str = "") -> tuple[str, str]:
+    """Ficha y presupuestos recuperados → estimación con citas (sesión 9). El histórico viaja como dato, delimitado por fuente."""
+    folder = f"rag/{RAG_PROMPT_VERSION}"
+    sources = [as_data(budget.model_dump()) for budget in budgets]
+    brief = {key: as_data(value) for key, value in query.model_dump(exclude_defaults=True).items()}
+    system = _env.get_template(f"{folder}/estimate_system.j2").render(roles=roles)
+    return system.strip(), _env.get_template(f"{folder}/estimate_user.j2").render(brief=brief, sources=sources, correction=correction).strip()
 
 
 def render_repair(version: str = "v1", *, error: str) -> str:

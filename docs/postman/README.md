@@ -1,6 +1,6 @@
 # Colección de Postman
 
-El flujo de la [guía de uso](../guia-uso.md) en 32 peticiones. Importa `estimador-cag.postman_collection.json` (Postman → Import). No hace falta crear un entorno.
+El flujo de la [guía de uso](../guia-uso.md) en 35 peticiones. Importa `estimador-cag.postman_collection.json` (Postman → Import). No hace falta crear un entorno.
 El nombre de cada carpeta o petición dice si es gratis o de pago. Las estimaciones y búsquedas se leen mejor en la pestaña **Visualize**.
 
 | Carpeta | Qué enseña | Necesita |
@@ -11,6 +11,7 @@ El nombre de cada carpeta o petición dice si es gratis o de pago. Las estimacio
 | 4 Perfiles (opcional) | El perfil sale del JWT. En orden | Backend de negocio |
 | 5 Ingesta protegida | Qué no puede entrar en el índice | Postgres y token de ingesta |
 | 6 Búsqueda | Distancias con consultas fáciles y difíciles | Índice lleno (paso 9 de la guía) |
+| 7 Estimar con histórico | Ficha, precedentes, citas y cuándo no estima | Índice lleno y `LITELLM_API_KEY` |
 
 Con **Run collection**, elige carpetas: entera, llama al modelo de pago.
 

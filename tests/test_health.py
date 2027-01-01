@@ -34,6 +34,7 @@ EXPECTED_ROUTES = {
     ("POST", "/estimate"),
     ("POST", "/estimate/stream"),
     ("POST", "/estimate/preview"),
+    ("POST", "/estimate/from-transcript"),
     ("POST", "/sessions"),
     ("GET", "/sessions/{session_id}"),
     ("POST", "/sessions/{session_id}/estimate"),

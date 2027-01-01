@@ -84,10 +84,12 @@ def fake_llm(monkeypatch):
 @pytest.fixture
 def presidio_ready(monkeypatch):
     """Búsqueda con el detector disponible, sin cargar spaCy: el tachado real por regex, declarado como Presidio."""
+    import app.services.rag_estimator as rag_estimator
     import app.services.vector_search as vector_search
     from app.privacy.detector import _regex_redact
 
-    monkeypatch.setattr(vector_search, "redact_pii", lambda text: (*_regex_redact(text), "presidio"))
+    for module in (vector_search, rag_estimator):
+        monkeypatch.setattr(module, "redact_pii", lambda text: (*_regex_redact(text), "presidio"))
 
 
 TEST_TABLES = "ingestion_jobs, pseudonym_mappings, forget_audit_log, chunks, documents, vector_forget_pending"

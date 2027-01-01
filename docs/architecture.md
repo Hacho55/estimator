@@ -102,6 +102,13 @@ ordena por `cosine_distance`. El olvido toma el bloqueo exclusivo y borra `docum
 dejando marca en `vector_forget_pending` hasta que borra la correspondencia.
 `services/` recibe el almacén como `Protocol`; `persistence/vector_store.py` lo implementa. ADR 0010.
 
+## Estimación con histórico (sesión 9)
+
+`POST /estimate/from-transcript`: tachado (sin Presidio, 503) → ficha del proyecto (una llamada al modelo) → `find_budgets`, que busca
+presupuestos enteros con filtro de sector y umbral y lee las horas de cada fase → si no hay ninguno, `insufficient` sin generar →
+contexto delimitado por fuente → borrador del modelo, con una corrección como mucho → citas comprobadas, costes y totales por código.
+No pasa por sesiones, perfiles ni cachés. El texto del histórico no llega a Langfuse. ADR 0014.
+
 ## Pipeline offline de ingesta (sesión 6)
 
 Separado del turno online: no comparte petición ni latencia. Lo dispara el backend de negocio

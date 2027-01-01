@@ -1306,7 +1306,7 @@
     },
     {
       "name": "6 · Búsqueda semántica (pago: milésimas)",
-      "description": "Guía, paso 9. Compara la distancia del primer resultado entre consultas: menor = más parecido. La estimación aún no usa esta búsqueda.",
+      "description": "Guía, paso 9. Compara la distancia del primer resultado entre consultas: menor = más parecido. La carpeta 7 estima con esta búsqueda.",
       "item": [
         {
           "name": "6.1 Conocido",
@@ -1564,6 +1564,157 @@
                   "pm.test('HTTP 422', () => pm.expect(pm.response.code).to.be.oneOf([422]));",
                   "const r = pm.response.json();",
                   "pm.test('error = validation_error', () => pm.expect(r.error).to.eql('validation_error'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 · Estimar con histórico (pago)",
+      "description": "Guía, sesión 9. La estimación se apoya en presupuestos anteriores y los cita.",
+      "item": [
+        {
+          "name": "7.1 Reunión ambigua: tienda gourmet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate/from-transcript",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate",
+                "from-transcript"
+              ]
+            },
+            "description": "Mira en Visualize la ficha, los precedentes y qué tareas llevan fuente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcript\": \"Reunión exploratoria — sin título claro todavía\\nCliente: Rubén Castaño (gerente, Casa Castaño — tienda de productos gourmet)\\nConsultor: equipo de estimación\\nFecha: primera toma de contacto\\n\\n[00:00:08] Consultor: Buenas, Rubén. Cuéntame, ¿qué os ronda por la cabeza?\\n\\n[00:00:15] Rubén: Pues mira, es que llevamos dándole vueltas un tiempo y no sé muy bien por dónde\\nempezar, por eso os hemos llamado. Tenemos la tienda física de toda la vida, la de mi padre, llevamos\\ncon ella desde el noventa y dos. Conservas, vinos, aceite, esas cosas. Y claro, vemos que el mundo va\\npor otro lado y que hay que dar el salto, pero no tenemos ni idea de tecnología, ¿eh?, te lo digo ya.\\n\\n[00:01:02] Consultor: Sin problema, para eso estamos. ¿Qué te gustaría conseguir?\\n\\n[00:01:09] Rubén: A ver, lo ideal sería vender por internet, eso seguro. Que la gente entre, vea los\\nproductos y compre, ¿no? Pero también... mira, mi sobrina, que de esto sabe más que yo, me dice que\\nlo importante hoy es fidelizar. Que un cliente que repite vale más que diez que vienen una vez. Y yo\\npienso, pues igual algo de puntos, o un club, no sé, que la gente acumule y luego canjee. Eso me\\ngustaría. Aunque tampoco quiero liarlo mucho al principio, ¿eh?\\n\\n[00:02:05] Consultor: Vale. ¿Y cómo te imaginas el día a día gestionándolo?\\n\\n[00:02:12] Rubén: Pues eso es lo otro. Yo necesito ver qué se vende. Un panel, algo donde yo entre\\npor la mañana con el café y vea los pedidos del día, lo que más se mueve, el stock... que ahora lo\\nllevo en un cuaderno, te lo juro. Mi mujer me dice que parezco del siglo pasado. Algo visual, con sus\\ngráficas, para tomar decisiones. Eso lo veo clarísimo, lo del panel de control.\\n\\n[00:03:01] Rubén: Ah, y oye, una cosa importante: que la gente pueda pagar con tarjeta, claro. Eso es\\nfundamental, que el pago sea fácil y seguro, que no se me vayan en el último paso. He oído que mucha\\ngente llena el carrito y luego no paga, y eso no puede ser.\\n\\n[00:03:40] Consultor: Totalmente. ¿Tenéis volumen previsto, mercados, algo de eso?\\n\\n[00:03:47] Rubén: Uf, pues no sabría decirte. España de momento, supongo. Aunque un primo en Francia\\nme dice que allí los productos españoles se venden solos, así que quién sabe, igual más adelante.\\nPero no me hagas mucho caso con eso. Y mira, también pensaba... no sé si es mucho pedir, pero estaría\\nbien mandar un correo cuando alguien compra, para que sepa que va su pedido. Detalles, ¿sabes? Que el\\ncliente se sienta atendido como en la tienda de siempre.\\n\\n[00:04:35] Rubén: En fin, que tampoco quiero marearos. Que sé que esto es un mundo. Lo que necesito\\nes que me digáis vosotros, que sois los que sabéis, qué se puede hacer y más o menos cuánto cuesta.\\nYo de presupuestos de software ni idea, ¿eh? Decidme un número y vemos.\\n\\n[00:05:02] Consultor: Tranquilo, Rubén, lo recogemos y te volvemos con una propuesta. Gracias.\\n\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json(), e = r.estimate;",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(['FICHA', r.search_text, '', 'PRECEDENTES', ...r.retrieved.map(x => '#' + x.source_id + '  ' + x.distance.toFixed(3) + '  ' + x.hours + ' h  ' + x.title), '', 'ESTIMACIÓN  confianza: ' + e.confidence + '  ' + (e.total_hours ?? '-') + ' h  ' + (e.total_cost_eur ?? '-') + ' €', ...e.tasks.map(t => t.phase + ' · ' + t.name + '  ' + t.hours + ' h  fuentes: ' + (t.sources.join(', ') || 'ninguna')), '', e.insufficient_context_explanation ?? e.reasoning, ...r.warnings].join('\\n')));",
+                  "const known = new Set(r.retrieved.map(x => x.source_id));",
+                  "pm.test('Toda cita es de un presupuesto recuperado', () => pm.expect([...e.sources.map(s => s.source_id), ...e.tasks.flatMap(t => t.sources)].every(id => known.has(id))).to.eql(true));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7.2 Sin precedentes en el histórico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate/from-transcript",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate",
+                "from-transcript"
+              ]
+            },
+            "description": "El histórico de ejemplo no tiene presupuestos de defensa: responde `insufficient`, sin cifras.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcript\": \"[00:00:10] Cliente: Somos una empresa de defensa. Necesitamos un simulador de vuelo para entrenar pilotos de helicóptero, con cabina física y física de vuelo en tiempo real.\\n[00:01:05] Consultor: ¿Hay plazo?\\n[00:01:12] Cliente: Tiene que certificarse antes de fin de año.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "if (pm.response.code === 200) {",
+                  "const r = pm.response.json(), e = r.estimate;",
+                  "const pre = t => '<pre style=\"white-space:pre-wrap;font:13px/1.5 monospace\">' + String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</pre>';",
+                  "pm.visualizer.set(pre(['FICHA', r.search_text, '', 'PRECEDENTES', ...r.retrieved.map(x => '#' + x.source_id + '  ' + x.distance.toFixed(3) + '  ' + x.hours + ' h  ' + x.title), '', 'ESTIMACIÓN  confianza: ' + e.confidence + '  ' + (e.total_hours ?? '-') + ' h  ' + (e.total_cost_eur ?? '-') + ' €', ...e.tasks.map(t => t.phase + ' · ' + t.name + '  ' + t.hours + ' h  fuentes: ' + (t.sources.join(', ') || 'ninguna')), '', e.insufficient_context_explanation ?? e.reasoning, ...r.warnings].join('\\n')));",
+                  "pm.test('Sin precedentes: no estima ni da cifras', () => { pm.expect(e.confidence).to.eql('insufficient'); pm.expect(r.retrieved).to.eql([]); pm.expect(e.tasks).to.eql([]); pm.expect(e.total_hours).to.eql(null); pm.expect(e.total_cost_eur).to.eql(null); });",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7.3 Transcripción demasiado corta → 422 (gratis)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/estimate/from-transcript",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "estimate",
+                "from-transcript"
+              ]
+            },
+            "description": "Mínimo 100 caracteres.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transcript\": \"Queremos una app.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 422', () => pm.expect(pm.response.code).to.be.oneOf([422]));"
                 ]
               }
             }

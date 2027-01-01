@@ -49,7 +49,24 @@ def ranking_statement(vector: Sequence[float], k: int) -> Select[Any]:
     )
 
 
+def budget_ranking_statement(vector: Sequence[float], k: int, *, sector: str | None = None) -> Select[Any]:
+    """Como ``ranking_statement``, pero solo presupuestos enteros (uno por documento) que pueden ir a un modelo externo.
+
+    Los filtros van en el SQL, antes del límite: aplicados después, un presupuesto del sector en el puesto k+1 se perdería."""
+    metadata = VectorChunk.metadata_
+    statement = ranking_statement(vector, k).where(
+        VectorChunk.chunk_type == "project", metadata["level"].astext == "document", metadata["exportable"].astext == "true"
+    )
+    return statement if sector is None else statement.where(metadata["sector"].astext == sector)
+
+
 _SET_EF_SEARCH = "SELECT set_config('hnsw.ef_search', :value, true)"
+# Con filtros, HNSW puede quedarse corto: sigue recorriendo hasta reunir k filas. En pgvector 0.8 viene apagado.
+_SET_ITERATIVE_SCAN = "SELECT set_config('hnsw.iterative_scan', 'strict_order', true)"
+_PHASE_HOURS = """
+    SELECT document_id, metadata->>'component', (metadata->>'hours')::float
+    FROM chunks WHERE document_id = ANY(:ids) AND metadata->>'level' = 'component' ORDER BY id
+"""
 
 
 class _SqlSnapshot:
@@ -66,9 +83,23 @@ class _SqlSnapshot:
         return [row[0] for row in await self._session.execute(text(_FINGERPRINTS_WITH_VECTOR))]
 
     async def nearest(self, vector: Sequence[float], k: int) -> list[SearchResult]:
+        return await self._rank(ranking_statement(vector, k), k)
+
+    async def nearest_budgets(self, vector: Sequence[float], k: int, *, sector: str | None = None) -> list[SearchResult]:
+        await self._session.execute(text(_SET_ITERATIVE_SCAN))
+        return await self._rank(budget_ranking_statement(vector, k, sector=sector), k)
+
+    async def phase_hours(self, document_ids: Sequence[int]) -> dict[int, dict[str, float]]:
+        """Horas de cada fase por documento. Una fase troceada repite sus horas en cada trozo: cuenta una vez."""
+        phases: dict[int, dict[str, float]] = {i: {} for i in document_ids}
+        for document_id, name, hours in await self._session.execute(text(_PHASE_HOURS), {"ids": list(document_ids)}):
+            phases[document_id].setdefault(name, hours)
+        return phases
+
+    async def _rank(self, statement: Select[Any], k: int) -> list[SearchResult]:
         if k > self._ef_search:
             await self._session.execute(text(_SET_EF_SEARCH), {"value": str(k)})
-        rows = await self._session.execute(ranking_statement(vector, k))
+        rows = await self._session.execute(statement)
         return [
             SearchResult(chunk_id=r[0], document_id=r[1], chunk_type=r[2], content=r[3], metadata=r[4], distance=float(r[5]))
             for r in rows

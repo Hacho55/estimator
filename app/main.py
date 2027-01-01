@@ -12,7 +12,7 @@ from app.config import APP_VERSION, get_settings
 from app.errors import ServiceError
 from app.observability import flush_langfuse, setup_observability
 from app.privacy.detector import pii_engine_status, warm_up_pii
-from app.routers import estimations, ingestion, sessions, vector_search
+from app.routers import estimations, ingestion, rag_estimation, sessions, vector_search
 from app.schemas.estimation import ErrorResponse
 
 VERSION = APP_VERSION
@@ -75,6 +75,7 @@ app.add_middleware(
     allow_headers=["content-type", "authorization"],
 )
 app.include_router(estimations.router)
+app.include_router(rag_estimation.router)
 app.include_router(sessions.router)
 app.include_router(ingestion.router)
 app.include_router(vector_search.router)

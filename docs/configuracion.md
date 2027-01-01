@@ -90,6 +90,9 @@ Cada cambio en `.env` exige reiniciar uvicorn. La configuración se lee una vez 
 | `EMBEDDING_MODEL` | no | `openrouter/openai/text-embedding-3-small` | nombre LiteLLM | Modelo de embeddings |
 | `EMBEDDING_DIMS` | no | `1536` | entero | Dimensiones del vector |
 | `HNSW_EF_SEARCH` | no | `120` | 1–1000 | `hnsw.ef_search` de cada búsqueda, aplicado en su transacción. Medido en `docs/tuning-pgvector.md`: cambiarlo obliga a volver a medir |
+| `RAG_TOP_K` | no | `5` | 1–20 | Presupuestos que busca `/estimate/from-transcript` |
+| `RAG_MAX_DISTANCE` | no | `0.48` | 0–2 | Distancia máxima para que un presupuesto cuente como precedente. Si ninguno pasa, no se estima. Medido en `experiments/s09-rag/`; otro corpus u otro modelo de embeddings obliga a repetir `scripts/calibrate_rag.py` |
+| `RAG_MAX_CONTEXT_TOKENS` | no | `6000` | > 0 | Tope de los presupuestos que se envían; se quitan enteros los menos parecidos |
 | `APP_ENV` | no | `development` | `development`, `staging`, `production` | Entorno de Langfuse. En `production` desaparece `/estimate/preview` |
 | `APP_NAME` | no | `Estimador CAG` | texto | Nombre interno |
 | `LOG_LEVEL` | no | `DEBUG` | `DEBUG`, `INFO`, `WARNING`, `ERROR` | Verbosidad |
@@ -133,7 +136,7 @@ El SDK instalado es Langfuse Python 5, el vigente para Langfuse Cloud v4. `APP_E
 
 ## API
 
-Once rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola. `GET /context` se retiró con el ADR 0012.
+Doce rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola. `GET /context` se retiró con el ADR 0012.
 
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
@@ -141,6 +144,7 @@ Once rutas, sin versión en la ruta (ADR 0011). Cada función tiene una sola. `G
 | POST | `/estimate` | Una descripción, una estimación |
 | POST | `/estimate/stream` | La misma petición, en eventos `token` y `estimate` |
 | POST | `/estimate/preview` | Prompt completo, sin llamar al modelo. Solo con `APP_ENV=development` |
+| POST | `/estimate/from-transcript` | Una transcripción, una estimación que cita presupuestos históricos; sin precedentes, no estima |
 | POST | `/sessions` | Abre una conversación con memoria (ver [Sesiones](#sesiones)) |
 | GET | `/sessions/{id}` | Estado, memoria y registro de cambios |
 | POST | `/sessions/{id}/estimate` | Un turno: estimación, ajuste o pregunta, con adjuntos |
@@ -414,4 +418,4 @@ GitHub Actions las lanza en PR a `main` (`evals-hard`, si hay `LITELLM_API_KEY` 
 
 ## Evolución
 
-Cuando la estimación use la búsqueda (sesión 9), los proyectos parecidos llegarán por RAG en un bloque aparte; los ejemplos fijos seguirán en el prefijo cacheable. Los embeddings ya pasan por `llm_client.embed`. `app/models/` queda reservado para los modelos de base de datos; Pydantic vive en `app/schemas/`.
+La estimación con histórico (sesión 9) vive en su propia ruta; `/estimate` y `/sessions` siguen con los ejemplos fijos en el prefijo cacheable. Los embeddings ya pasan por `llm_client.embed`. `app/models/` queda reservado para los modelos de base de datos; Pydantic vive en `app/schemas/`.

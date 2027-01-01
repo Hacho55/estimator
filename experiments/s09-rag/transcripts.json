@@ -1,0 +1,611 @@
+{
+  "01_clear": {
+    "search_text": "Backend para aplicación de banca móvil con autenticación y cumplimiento PSD2.\nSector: banca. Tipo de proyecto: web.\nFuncionalidades: OAuth 2.0 con authorization code flow, refresh tokens con JWT, multi-tenant con aislamiento de tokens, rate limiting por cliente, endpoints conformes PSD2 y Berlin Group, autenticación reforzada de cliente SCA, módulo de gestión de consentimientos.\nCondicionante principal: entrega de estimación en una semana; inicio a final de mes; PSD2; Berlin Group.\nTecnologías: Ruby on Rails, PostgreSQL, Redis, OAuth 2.0, JWT.",
+    "query": {
+      "function": "Backend para aplicación de banca móvil con autenticación y cumplimiento PSD2",
+      "features": [
+        "OAuth 2.0 con authorization code flow",
+        "refresh tokens con JWT",
+        "multi-tenant con aislamiento de tokens",
+        "rate limiting por cliente",
+        "endpoints conformes PSD2 y Berlin Group",
+        "autenticación reforzada de cliente SCA",
+        "módulo de gestión de consentimientos"
+      ],
+      "technologies": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Redis",
+        "OAuth 2.0",
+        "JWT"
+      ],
+      "sector": "banca",
+      "project_type": "web",
+      "scale": "medium",
+      "country": null,
+      "regulations": [
+        "PSD2",
+        "Berlin Group"
+      ],
+      "constraints": [
+        "entrega de estimación en una semana",
+        "inicio a final de mes"
+      ]
+    },
+    "retrieved": [
+      {
+        "source_id": 170,
+        "title": "App móvil de scoring de riesgo",
+        "sector": "banca",
+        "project_type": "movil",
+        "year": 2023,
+        "hours": 316.0,
+        "distance": 0.2993135382943123
+      },
+      {
+        "source_id": 199,
+        "title": "Mantenimiento evolutivo de gestión de tarjetas",
+        "sector": "banca",
+        "project_type": "mantenimiento_evolutivo",
+        "year": 2024,
+        "hours": 84.0,
+        "distance": 0.3454291909803313
+      },
+      {
+        "source_id": 229,
+        "title": "Integración de onboarding digital con ERP y CRM",
+        "sector": "banca",
+        "project_type": "integracion_erp_crm",
+        "year": 2022,
+        "hours": 796.0,
+        "distance": 0.35197583705613567
+      },
+      {
+        "source_id": 204,
+        "title": "Migración a la nube de onboarding digital",
+        "sector": "banca",
+        "project_type": "migracion_cloud",
+        "year": 2021,
+        "hours": 264.0,
+        "distance": 0.3539122059860631
+      },
+      {
+        "source_id": 136,
+        "title": "Cuadro de mando de scoring de riesgo",
+        "sector": "banca",
+        "project_type": "datos_bi",
+        "year": 2025,
+        "hours": 1468.0,
+        "distance": 0.3929572145495853
+      }
+    ],
+    "low_confidence": false,
+    "estimate": {
+      "confidence": "high",
+      "total_hours": 376.0,
+      "total_cost_eur": 22020.0,
+      "tasks": [
+        {
+          "phase": "Diseño",
+          "name": "Diseño de arquitectura y flujos de autenticación y consentimiento",
+          "role": "backend",
+          "hours": 40.0,
+          "sources": [
+            170,
+            229
+          ],
+          "cost_eur": 2400.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Desarrollo de OAuth 2.0 con authorization code flow y refresh tokens con JWT",
+          "role": "backend",
+          "hours": 80.0,
+          "sources": [
+            170,
+            229
+          ],
+          "cost_eur": 4800.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Implementación de multi-tenant con aislamiento de tokens y rate limiting por cliente",
+          "role": "backend",
+          "hours": 40.0,
+          "sources": [
+            170,
+            229
+          ],
+          "cost_eur": 2400.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Desarrollo de endpoints conformes PSD2 y Berlin Group",
+          "role": "backend",
+          "hours": 60.0,
+          "sources": [
+            229
+          ],
+          "cost_eur": 3600.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Implementación de autenticación reforzada de cliente (SCA)",
+          "role": "backend",
+          "hours": 40.0,
+          "sources": [
+            229
+          ],
+          "cost_eur": 2400.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Desarrollo del módulo de gestión de consentimientos",
+          "role": "backend",
+          "hours": 40.0,
+          "sources": [
+            229
+          ],
+          "cost_eur": 2400.0
+        },
+        {
+          "phase": "Calidad",
+          "name": "Pruebas funcionales y de seguridad",
+          "role": "qa",
+          "hours": 36.0,
+          "sources": [
+            170,
+            229
+          ],
+          "cost_eur": 1620.0
+        },
+        {
+          "phase": "Gestión",
+          "name": "Gestión del proyecto y coordinación",
+          "role": "pm",
+          "hours": 40.0,
+          "sources": [
+            170,
+            229
+          ],
+          "cost_eur": 2400.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": 170,
+          "relevance": "primary",
+          "used_for": "Horas base para backend y QA en proyecto banca móvil similar"
+        },
+        {
+          "source_id": 229,
+          "relevance": "primary",
+          "used_for": "Horas para backend, gestión y funcionalidades específicas PSD2 y OAuth"
+        },
+        {
+          "source_id": 199,
+          "relevance": "supporting",
+          "used_for": "Referencia para gestión y mantenimiento evolutivo"
+        },
+        {
+          "source_id": 204,
+          "relevance": "supporting",
+          "used_for": "Referencia para planificación y despliegue en entorno bancario"
+        }
+      ],
+      "assumptions": [
+        {
+          "description": "El equipo tiene experiencia previa en Ruby on Rails y tecnologías OAuth 2.0 y JWT, lo que permite estimar tiempos ajustados.",
+          "impact": "medium",
+          "rationale": "La experiencia reduce tiempos de desarrollo y pruebas."
+        },
+        {
+          "description": "No se incluyen tiempos para desarrollo frontend ni integración con apps móviles, solo backend y gestión.",
+          "impact": "high",
+          "rationale": "El proyecto especifica backend, por lo que frontend queda fuera del alcance."
+        }
+      ],
+      "reasoning": "El proyecto es un backend para banca móvil con cumplimiento PSD2, similar en sector y tipo a los proyectos de banca móvil y backend en las fuentes 170 y 229. Se ajustan las horas de backend y gestión de estos proyectos para cubrir las funcionalidades específicas de OAuth 2.0, JWT, multi-tenant, rate limiting y PSD2. Se añade tiempo para diseño y QA basado en proporciones de proyectos similares. La estimación se basa en fuentes del mismo sector y tipo de proyecto con alcance parecido.",
+      "insufficient_context_explanation": null
+    },
+    "warnings": [],
+    "model": "openai/gpt-4.1-mini",
+    "usage": {
+      "input_tokens": 3723,
+      "output_tokens": 732,
+      "total_tokens": 4455,
+      "cached_tokens": 1152,
+      "cache_creation_tokens": null
+    },
+    "cost_usd": 0.0023147999999999997,
+    "latency_ms": 11046.7
+  },
+  "02_ambiguous": {
+    "search_text": "Tienda online con programa de fidelización y panel de control.\nSector: retail. Tipo de proyecto: web.\nFuncionalidades: venta por internet, programa de puntos, panel de control visual, gestión de stock, notificaciones por correo, pago con tarjeta seguro.",
+    "query": {
+      "function": "Tienda online con programa de fidelización y panel de control",
+      "features": [
+        "venta por internet",
+        "programa de puntos",
+        "panel de control visual",
+        "gestión de stock",
+        "notificaciones por correo",
+        "pago con tarjeta seguro"
+      ],
+      "technologies": [],
+      "sector": "retail",
+      "project_type": "web",
+      "scale": "small",
+      "country": "España",
+      "regulations": [],
+      "constraints": []
+    },
+    "retrieved": [
+      {
+        "source_id": 211,
+        "title": "Portal web de click and collect",
+        "sector": "retail",
+        "project_type": "web",
+        "year": 2021,
+        "hours": 264.0,
+        "distance": 0.3265463857119224
+      },
+      {
+        "source_id": 236,
+        "title": "Integración de fidelización de clientes con ERP y CRM",
+        "sector": "retail",
+        "project_type": "integracion_erp_crm",
+        "year": 2023,
+        "hours": 616.0,
+        "distance": 0.39291458492271203
+      },
+      {
+        "source_id": 160,
+        "title": "App móvil de catálogo omnicanal",
+        "sector": "retail",
+        "project_type": "movil",
+        "year": 2023,
+        "hours": 396.0,
+        "distance": 0.39863309551158554
+      },
+      {
+        "source_id": 215,
+        "title": "MVP de click and collect",
+        "sector": "retail",
+        "project_type": "mvp",
+        "year": 2023,
+        "hours": 884.0,
+        "distance": 0.4163819475581586
+      },
+      {
+        "source_id": 183,
+        "title": "MVP de click and collect",
+        "sector": "retail",
+        "project_type": "mvp",
+        "year": 2021,
+        "hours": 384.0,
+        "distance": 0.41938728541889914
+      }
+    ],
+    "low_confidence": false,
+    "estimate": {
+      "confidence": "high",
+      "total_hours": 348.0,
+      "total_cost_eur": 19825.0,
+      "tasks": [
+        {
+          "phase": "Descubrimiento",
+          "name": "Análisis y arquitectura del sistema",
+          "role": "backend",
+          "hours": 18.0,
+          "sources": [
+            211
+          ],
+          "cost_eur": 1080.0
+        },
+        {
+          "phase": "Diseño",
+          "name": "Diseño de interfaz y prototipos para tienda y panel de control",
+          "role": "ux_ui",
+          "hours": 40.0,
+          "sources": [
+            211
+          ],
+          "cost_eur": 2000.0
+        },
+        {
+          "phase": "Frontend",
+          "name": "Desarrollo de interfaz de usuario para tienda online y panel de control",
+          "role": "frontend",
+          "hours": 70.0,
+          "sources": [
+            211
+          ],
+          "cost_eur": 3850.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Desarrollo de API, lógica de negocio, gestión de usuarios, programa de puntos y gestión de stock",
+          "role": "backend",
+          "hours": 110.0,
+          "sources": [
+            211,
+            236
+          ],
+          "cost_eur": 6600.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Integración de pagos con tarjeta seguro (Redsys)",
+          "role": "backend",
+          "hours": 20.0,
+          "sources": [],
+          "cost_eur": 1200.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Implementación de notificaciones por correo",
+          "role": "backend",
+          "hours": 15.0,
+          "sources": [],
+          "cost_eur": 900.0
+        },
+        {
+          "phase": "Calidad",
+          "name": "Pruebas funcionales y de aceptación",
+          "role": "qa",
+          "hours": 35.0,
+          "sources": [
+            211,
+            236
+          ],
+          "cost_eur": 1575.0
+        },
+        {
+          "phase": "Despliegue",
+          "name": "Configuración de entornos y despliegue continuo",
+          "role": "devops",
+          "hours": 22.0,
+          "sources": [
+            211
+          ],
+          "cost_eur": 1540.0
+        },
+        {
+          "phase": "Gestión",
+          "name": "Gestión del proyecto",
+          "role": "pm",
+          "hours": 18.0,
+          "sources": [
+            211,
+            236
+          ],
+          "cost_eur": 1080.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": 211,
+          "relevance": "primary",
+          "used_for": "Base para tienda online retail con gestión de stock, diseño, frontend, backend y despliegue."
+        },
+        {
+          "source_id": 236,
+          "relevance": "primary",
+          "used_for": "Base para integración de programa de fidelización y pagos seguros."
+        }
+      ],
+      "assumptions": [
+        {
+          "description": "El pago con tarjeta seguro se implementa con Redsys, similar a proyectos previos.",
+          "impact": "medium",
+          "rationale": "No se detalla en fuentes, pero es estándar en retail España y se estima con experiencia previa."
+        },
+        {
+          "description": "Las notificaciones por correo se desarrollan internamente sin integración compleja con terceros.",
+          "impact": "low",
+          "rationale": "No cubierto en fuentes, se estima como funcionalidad estándar de backend."
+        }
+      ],
+      "reasoning": "El proyecto es una tienda online con programa de fidelización y panel de control en el sector retail, tipo web, escala pequeña, muy similar al proyecto 211 (portal web retail con gestión de stock y sincronización) y al proyecto 236 (integración de fidelización con ERP y CRM). Se combinan las horas de ambos para cubrir todas las funcionalidades, ajustando a la escala pequeña y al alcance pedido. Se añade tiempo para notificaciones por correo y pago seguro con tarjeta, basados en supuestos razonables.",
+      "insufficient_context_explanation": null
+    },
+    "warnings": [
+      "Tareas sin respaldo en el histórico: Integración de pagos con tarjeta seguro (Redsys), Implementación de notificaciones por correo."
+    ],
+    "model": "openai/gpt-4.1-mini",
+    "usage": {
+      "input_tokens": 4038,
+      "output_tokens": 649,
+      "total_tokens": 4687,
+      "cached_tokens": 1408,
+      "cache_creation_tokens": null
+    },
+    "cost_usd": 0.0022312,
+    "latency_ms": 9912.1
+  },
+  "03_hard": {
+    "search_text": "Plataforma de gestión de citas médicas con posible integración clínica y videoconsulta.\nSector: salud.\nFuncionalidades: agenda de citas online, visualización de huecos médicos, reserva de citas, recordatorio de citas, integración con historial clínico, videoconsulta con sala de espera virtual, notas durante consulta.\nTecnologías: FHIR, HL7.",
+    "query": {
+      "function": "Plataforma de gestión de citas médicas con posible integración clínica y videoconsulta",
+      "features": [
+        "agenda de citas online",
+        "visualización de huecos médicos",
+        "reserva de citas",
+        "recordatorio de citas",
+        "integración con historial clínico",
+        "videoconsulta con sala de espera virtual",
+        "notas durante consulta"
+      ],
+      "technologies": [
+        "FHIR",
+        "HL7"
+      ],
+      "sector": "salud",
+      "project_type": null,
+      "scale": "medium",
+      "country": null,
+      "regulations": [],
+      "constraints": []
+    },
+    "retrieved": [
+      {
+        "source_id": 212,
+        "title": "App móvil de gestión de citas",
+        "sector": "salud",
+        "project_type": "movil",
+        "year": 2022,
+        "hours": 296.0,
+        "distance": 0.28361652118454395
+      },
+      {
+        "source_id": 148,
+        "title": "Mantenimiento evolutivo de gestión de citas",
+        "sector": "salud",
+        "project_type": "mantenimiento_evolutivo",
+        "year": 2023,
+        "hours": 200.0,
+        "distance": 0.34247420500659087
+      },
+      {
+        "source_id": 196,
+        "title": "App móvil de historia clínica",
+        "sector": "salud",
+        "project_type": "movil",
+        "year": 2021,
+        "hours": 2716.0,
+        "distance": 0.3425508524432703
+      },
+      {
+        "source_id": 208,
+        "title": "Integración de historia clínica con ERP y CRM",
+        "sector": "salud",
+        "project_type": "integracion_erp_crm",
+        "year": 2021,
+        "hours": 456.0,
+        "distance": 0.3549928643371242
+      },
+      {
+        "source_id": 181,
+        "title": "MVP de historia clínica",
+        "sector": "salud",
+        "project_type": "mvp",
+        "year": 2021,
+        "hours": 200.0,
+        "distance": 0.39744492789896413
+      }
+    ],
+    "low_confidence": false,
+    "estimate": {
+      "confidence": "high",
+      "total_hours": 350.0,
+      "total_cost_eur": 19675.0,
+      "tasks": [
+        {
+          "phase": "Diseño",
+          "name": "Diseño de flujos y prototipos de la plataforma web y móvil",
+          "role": "ux_ui",
+          "hours": 50.0,
+          "sources": [
+            212,
+            196
+          ],
+          "cost_eur": 2500.0
+        },
+        {
+          "phase": "Frontend",
+          "name": "Desarrollo frontend de la plataforma web y app móvil para gestión de citas y videoconsulta",
+          "role": "frontend",
+          "hours": 100.0,
+          "sources": [
+            212,
+            196
+          ],
+          "cost_eur": 5500.0
+        },
+        {
+          "phase": "Backend",
+          "name": "Desarrollo backend para gestión de citas, integración con historial clínico (FHIR, HL7) y videoconsulta",
+          "role": "backend",
+          "hours": 120.0,
+          "sources": [
+            212,
+            196,
+            208
+          ],
+          "cost_eur": 7200.0
+        },
+        {
+          "phase": "Calidad",
+          "name": "Pruebas funcionales, integración y de regresión",
+          "role": "qa",
+          "hours": 35.0,
+          "sources": [
+            212,
+            196
+          ],
+          "cost_eur": 1575.0
+        },
+        {
+          "phase": "Despliegue",
+          "name": "Despliegue y configuración de entornos, publicación y monitorización",
+          "role": "devops",
+          "hours": 20.0,
+          "sources": [
+            212,
+            196
+          ],
+          "cost_eur": 1400.0
+        },
+        {
+          "phase": "Gestión",
+          "name": "Gestión del proyecto y coordinación con cliente",
+          "role": "pm",
+          "hours": 25.0,
+          "sources": [
+            212,
+            196
+          ],
+          "cost_eur": 1500.0
+        }
+      ],
+      "sources": [
+        {
+          "source_id": 212,
+          "relevance": "primary",
+          "used_for": "Horas base para gestión de citas médicas con HL7 FHIR en salud, diseño, frontend, backend, calidad, despliegue y gestión."
+        },
+        {
+          "source_id": 196,
+          "relevance": "supporting",
+          "used_for": "Ajuste de horas para proyecto móvil en salud con HL7 FHIR y mayor escala."
+        },
+        {
+          "source_id": 208,
+          "relevance": "supporting",
+          "used_for": "Horas para integración con historial clínico y sistemas externos."
+        }
+      ],
+      "assumptions": [
+        {
+          "description": "La funcionalidad de videoconsulta con sala de espera virtual y notas durante consulta no está cubierta en las fuentes, se estima un incremento del 15% en backend y frontend para cubrir estas funcionalidades.",
+          "impact": "medium",
+          "rationale": "Estas funcionalidades requieren desarrollo adicional específico no contemplado en las fuentes, pero no suponen un cambio radical en la arquitectura."
+        }
+      ],
+      "reasoning": "El proyecto es una plataforma de gestión de citas médicas con integración clínica y videoconsulta, en el sector salud y con tecnologías HL7 y FHIR, similar a los proyectos de gestión de citas y apps móviles en salud de las fuentes 212 y 196. Se ajustan las horas de diseño, frontend, backend, calidad, despliegue y gestión de la fuente 212, que es un proyecto móvil de gestión de citas en salud con HL7 FHIR, añadiendo horas para la videoconsulta y notas durante consulta, que no están en las fuentes.",
+      "insufficient_context_explanation": null
+    },
+    "warnings": [],
+    "model": "openai/gpt-4.1-mini",
+    "usage": {
+      "input_tokens": 3863,
+      "output_tokens": 657,
+      "total_tokens": 4520,
+      "cached_tokens": 0,
+      "cache_creation_tokens": null
+    },
+    "cost_usd": 0.0025963999999999996,
+    "latency_ms": 10837.7
+  }
+}

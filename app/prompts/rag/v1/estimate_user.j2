@@ -1,0 +1,19 @@
+<project_brief>
+{% for field, value in brief.items() %}
+{{ field }}: {{ value | join("; ") if value is sequence and value is not string else value }}
+{% endfor %}
+</project_brief>
+
+<sources>
+{% for source in sources %}
+<source id="{{ source.source_id }}" sector="{{ source.sector or "" }}" project_type="{{ source.project_type or "" }}" year="{{ source.year or "" }}" total_hours="{{ "%g" | format(source.hours) }}">
+{{ source.content }}
+Horas por fase: {% for phase in source.phases %}{{ phase.name }} {{ "%g" | format(phase.hours) }} h{{ "" if loop.last else ", " }}{% endfor %}
+
+</source>
+{% endfor %}
+</sources>
+{% if correction %}
+
+Tu respuesta anterior no era válida. Corrige esto y devuelve el JSON completo: {{ correction }}
+{% endif %}

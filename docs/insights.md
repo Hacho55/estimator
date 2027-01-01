@@ -194,6 +194,17 @@ la sesión de la que sale («vídeo N»: la clase grabada; «medido»: comprobad
 - **Separa el pipeline offline (indexar) del online (consultar)** (6). Por qué: mezclarlos bloquea
   al usuario durante la ingesta. Cuándo no: pocos documentos cargados al arrancar.
 
+- **Una transcripción no es una consulta: extrae antes una ficha** (9). Por qué: el vector de un texto largo es la media de sus
+  temas y de la charla; la ficha da un texto corto para buscar y campos para filtrar. Cuándo no: preguntas ya cortas y claras.
+- **Escribe la consulta con la forma y el vocabulario de lo que hay en el índice** (9). Por qué: el embedding compara textos, y dos
+  con la misma estructura se acercan. Cuándo no: usuarios que ya escriben con los términos del corpus.
+- **Top-K sin umbral siempre devuelve K** (9). Por qué: aunque nada se parezca, entrega ruido como si fuera evidencia. El umbral se
+  calibra con el corpus propio, no se copia. Cuándo no: búsqueda para explorar, donde decide una persona.
+- **Sin evidencia, no llames al generador** (9). Por qué: con el contexto vacío el modelo inventa; «no tengo precedentes» es una
+  respuesta válida. Cuándo no: tareas creativas, donde el contexto solo inspira.
+- **Una cita es un id que el código comprueba** (9). Por qué: el modelo puede inventar fuentes con aspecto correcto. Que el id exista
+  no prueba que la fuente diga eso. Cuándo no: si no se enseñan fuentes a nadie.
+
 ## Fuentes y catálogo
 
 - **Audita las fuentes antes de elegir embeddings** (6). Por qué: ningún reranker arregla ruido ni

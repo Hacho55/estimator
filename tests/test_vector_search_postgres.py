@@ -193,3 +193,61 @@ async def test_the_router_sets_the_configured_ef_search_inside_the_ranking_trans
     searcher._embed_many = QueryEmbedder(axis(0))
     response = await searcher.search(SearchRequest(query="x", k=2))
     assert seen == ["77"] and [r.content for r in response.results] == ["uno", "dos"]
+
+
+async def _add_budget(factory, doc_id, vector, *, sector="retail", **extra):
+    """Un presupuesto como lo deja la ingesta: el documento entero, sus fases y una parte de plantilla."""
+    base = {"index": FINGERPRINT, "exportable": True, "title": f"p{doc_id}", "sector": sector, "hours": 100.0} | extra
+    rows = [
+        ("project", {"level": "document"}), ("budget_component", {"level": "component", "component": "Diseño", "hours": 30.0}),
+        ("budget_component", {"level": "component", "component": "Backend", "hours": 70.0}),
+        ("budget_component", {"level": "part", "component": "Suposiciones"}),
+    ]
+    async with factory() as session:
+        session.add_all(
+            [VectorChunk(document_id=doc_id, chunk_type=t, content=t, embedding=vector, metadata_=base | m) for t, m in rows]
+        )
+        await session.commit()
+
+
+@pytest.fixture
+async def docs(factory, doc):
+    """El documento de ``doc`` y dos más, que se borran al terminar."""
+    async with factory() as session:
+        extra = [VectorDocument(source_path=f"historical_budgets:test-{uuid.uuid4().hex[:12]}", document_type="historical_budget") for _ in "ab"]
+        session.add_all(extra)
+        await session.commit()
+        ids = [row.id for row in extra]
+    yield [doc, *ids]
+    async with factory() as session:
+        await session.execute(text("DELETE FROM documents WHERE id = ANY(:ids)"), {"ids": ids})
+        await session.commit()
+
+
+async def test_budgets_come_once_each_with_their_phase_hours_and_within_the_threshold(factory, docs):
+    near = axis(0)
+    near[1] = 0.5
+    for doc_id, vector in zip(docs, [axis(0), near, axis(2)], strict=True):
+        await _add_budget(factory, doc_id, vector)
+    found = await _searcher(factory, axis(0)).find_budgets("tienda", k=5, max_distance=0.5)
+    assert [b.source_id for b in found.budgets] == docs[:2] and found.candidates == 3 and not found.low_confidence
+    assert {p.name: p.hours for p in found.budgets[0].phases} == {"Diseño": 30.0, "Backend": 70.0}
+    assert (await _searcher(factory, axis(3)).find_budgets("otra cosa", k=5, max_distance=0.5)).low_confidence
+    assert len((await _searcher(factory, axis(3)).find_budgets("otra cosa", k=5, max_distance=1)).budgets) == 3  # Justo en el umbral, entra.
+
+
+async def test_the_sector_filter_applies_before_the_limit_and_non_exportable_never_appears(factory, docs):
+    far = axis(0)
+    far[1] = 1.0
+    await _add_budget(factory, docs[0], axis(0), sector="medios")
+    await _add_budget(factory, docs[1], far)
+    await _add_budget(factory, docs[2], axis(0), exportable=False)
+    decoy = {"index": FINGERPRINT, "exportable": True, "title": "x", "sector": "retail", "hours": 1.0}
+    async with factory() as session:  # Más cercanos, pero no son un presupuesto entero: uno por nivel y otro por tipo.
+        session.add_all([
+            VectorChunk(document_id=docs[2], chunk_type="project", content="x", embedding=axis(0), metadata_=decoy | {"level": "part"}),
+            VectorChunk(document_id=docs[2], chunk_type="budget_component", content="x", embedding=axis(0), metadata_=decoy | {"level": "document"}),
+        ])
+        await session.commit()
+    found = await _searcher(factory, axis(0)).find_budgets("tienda", k=1, max_distance=1, sector="retail")
+    assert [b.source_id for b in found.budgets] == [docs[1]] and found.sector == "retail"

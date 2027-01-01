@@ -239,7 +239,32 @@ altas, pero devuelve tres resultados igual: no hay umbral. `chunk_type` dice si 
 (`budget_component`). Repetir `query_examples.py` no duplica nada.
 **Postman:** carpeta 6, las búsquedas (cambia `query` y `k` en Body). De 5.2 a 5.4, lo que no puede entrar al índice; antes pega el token
 de tu `.env` en la variable `ingestion_token` ([postman/README.md](postman/README.md), «Carpeta 5»).
-**Código:** indexar [app/services/vector_index.py:88](../app/services/vector_index.py#L88) · buscar [app/services/vector_search.py:50](../app/services/vector_search.py#L50) · consulta SQL [app/persistence/vector_store.py:27](../app/persistence/vector_store.py#L27) · tablas [app/persistence/models.py:69](../app/persistence/models.py#L69) · rutas [app/routers/vector_search.py:62](../app/routers/vector_search.py#L62)
+**Código:** indexar [app/services/vector_index.py:88](../app/services/vector_index.py#L88) · buscar [app/services/vector_search.py:76](../app/services/vector_search.py#L76) · consulta SQL [app/persistence/vector_store.py:32](../app/persistence/vector_store.py#L32) · tablas [app/persistence/models.py:69](../app/persistence/models.py#L69) · rutas [app/routers/vector_search.py:62](../app/routers/vector_search.py#L62)
+
+## Sesión 9 · De la búsqueda a la estimación con fuentes
+
+**Objetivo de la sesión:** cerrar el RAG: que la estimación se apoye en presupuestos anteriores y diga en cuáles.
+
+**Lo que aprendes:**
+- Una transcripción no es una consulta: antes se extrae una **ficha** con lo que pide el cliente, y se busca con ella.
+- Buscar no basta con los k primeros: un **umbral** de distancia y un filtro por sector dejan fuera lo que no se parece.
+- El modelo **cita** los presupuestos que usa y el código comprueba que existen. Si ningún presupuesto queda bastante cerca, no estima.
+
+**Pruébalo** (pago: céntimos), con el índice de la sesión 8 cargado:
+
+```bash
+jq -Rs '{transcript: .}' examples/transcripts/02_ambiguous.txt | curl -s localhost:8000/estimate/from-transcript -H 'Content-Type: application/json' -d @- > /tmp/rag.json
+jq '.query' /tmp/rag.json
+jq '.retrieved[] | {source_id, title, sector, hours, distance}' /tmp/rag.json
+jq '.estimate | {confidence, total_hours, total_cost_eur, tasks: [.tasks[] | {name, hours, sources}], assumptions}' /tmp/rag.json
+```
+
+**Qué mirar:** la ficha (`query`) recoge lo que pide el cliente sin la charla. En `retrieved` están los presupuestos que recibió el modelo, con su distancia.
+Cada tarea lleva en `sources` el `source_id` en que se apoya; las que no tienen precedente salen con la lista vacía y un aviso en `warnings`.
+La `confidence` la pone el modelo: júzgala tú mirando títulos y distancias de `retrieved`. Las horas cambian algo entre ejecuciones.
+Compáralo con `POST /estimate` y el mismo texto en `description`: estima sin mirar el histórico y no cita nada.
+**Postman:** carpeta 7.
+**Código:** flujo [app/services/rag_estimator.py](../app/services/rag_estimator.py) · ficha [app/services/query_reformulator.py](../app/services/query_reformulator.py) · prompts [app/prompts/rag/v1/](../app/prompts/rag/v1/) · ruta [app/routers/rag_estimation.py](../app/routers/rag_estimation.py)
 
 ## Comprobar que todo sigue bien
 

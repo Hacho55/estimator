@@ -1,0 +1,4847 @@
+{
+ "model": "openai/gpt-4.1-mini",
+ "embedding": "openai/text-embedding-3-small",
+ "budgets_indexed": 127,
+ "golden_usable": 107,
+ "top_k": 5,
+ "meetings": 45,
+ "known_cost_usd": 0.02354,
+ "calls_without_cost": 0,
+ "brief_sector_matches": 0.978,
+ "sweep": {
+  "all": [
+   {
+    "threshold": 0.2,
+    "covered_with_a_relevant": 0.925,
+    "covered_refused": 0.075,
+    "sources_per_covered": 1.4,
+    "uncovered_refused": 0.8
+   },
+   {
+    "threshold": 0.22,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 1.82,
+    "uncovered_refused": 0.8
+   },
+   {
+    "threshold": 0.24,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 2.25,
+    "uncovered_refused": 0.8
+   },
+   {
+    "threshold": 0.26,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 3.2,
+    "uncovered_refused": 0.6
+   },
+   {
+    "threshold": 0.28,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 3.77,
+    "uncovered_refused": 0.2
+   },
+   {
+    "threshold": 0.3,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.35,
+    "uncovered_refused": 0.2
+   },
+   {
+    "threshold": 0.32,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.7,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.34,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.9,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.36,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.38,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.4,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.42,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.44,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.46,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.48,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.5,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.52,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.54,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.56,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.58,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   },
+   {
+    "threshold": 0.6,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 0.0
+   }
+  ],
+  "by_sector": [
+   {
+    "threshold": 0.2,
+    "covered_with_a_relevant": 0.925,
+    "covered_refused": 0.075,
+    "sources_per_covered": 1.32,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.22,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 1.7,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.24,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 1.98,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.26,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 2.48,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.28,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 2.83,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.3,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 3.25,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.32,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 3.7,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.34,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.36,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.28,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.38,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.47,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.4,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.72,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.42,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 4.97,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.44,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.46,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.48,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.5,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.52,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.54,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.56,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.58,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   },
+   {
+    "threshold": 0.6,
+    "covered_with_a_relevant": 1.0,
+    "covered_refused": 0.0,
+    "sources_per_covered": 5,
+    "uncovered_refused": 1.0
+   }
+  ]
+ },
+ "out_of_domain": [
+  {
+   "function": "Videojuego multijugador de estrategia para consolas",
+   "nearest": 0.6714362033050186
+  },
+  {
+   "function": "Firmware para un dron agrícola",
+   "nearest": 0.5480782053683186
+  },
+  {
+   "function": "Compilador para un lenguaje propio",
+   "nearest": 0.6525291544618164
+  },
+  {
+   "function": "Reforma de una cocina",
+   "nearest": 0.562774429058569
+  },
+  {
+   "function": "Película de animación en 3D",
+   "nearest": 0.628275338053236
+  },
+  {
+   "function": "Robot industrial de soldadura",
+   "nearest": 0.5648479167904239
+  },
+  {
+   "function": "Red de sensores sísmicos",
+   "nearest": 0.5732325204604427
+  },
+  {
+   "function": "Traducción de una novela",
+   "nearest": 0.5712043870912955
+  }
+ ],
+ "rows": [
+  {
+   "id": "TR-2021-0002",
+   "sector": "salud",
+   "brief_sector": "salud",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.0005436,
+   "all": [
+    {
+     "distance": 0.10157473531056316,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19169493027935625,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.23305295062613118,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25147882052820003,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2603013904145237,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2647127201420296,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2688207914924349,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2708789400072096,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2722450650696858,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2726608611239584,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10157473531056316,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23305295062613118,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.310010282217867,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37918038238791185,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.39640800480294325,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4011912263808052,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40544480026404794,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0004",
+   "sector": "banca",
+   "brief_sector": "banca",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005503999999999999,
+   "all": [
+    {
+     "distance": 0.08787105511832205,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23542437462678611,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.23554872466722487,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24216336883306333,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24960902104880311,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2511486225757854,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26962047177257165,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2706265133973287,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2730688405452598,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27781771867143323,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.08787105511832205,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2991863640872259,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3780974270687657,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38888940613368406,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3901440687318034,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0009",
+   "sector": "administracion_publica",
+   "brief_sector": "administracion_publica",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.00054,
+   "all": [
+    {
+     "distance": 0.12284551496147189,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.13892879877108855,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23043437224490548,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23902694897101873,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26502797266656175,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27401462161476786,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27953488491817535,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.279928500077952,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28131865664956357,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29412697701518775,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.12284551496147189,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.13892879877108855,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23043437224490548,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23902694897101873,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26502797266656175,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27401462161476786,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33237274092546065,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34338632621426624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3454508849823049,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3559399236492744,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0012",
+   "sector": "agro",
+   "brief_sector": "agro",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0005552,
+   "all": [
+    {
+     "distance": 0.10450429085222412,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23659948741216075,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2737298708136209,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2898439861271025,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2942015580426509,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29720830563606027,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3063978344645527,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32000467521848375,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32602840807476785,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3311005431274594,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10450429085222412,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23659948741216075,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.29720830563606027,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.39112630259321113,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40717531485958847,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0016",
+   "sector": "salud",
+   "brief_sector": "salud",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0004864,
+   "all": [
+    {
+     "distance": 0.21251733965868025,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23210195741446382,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2717885468347361,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2951950183230664,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3054199836904371,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3323684359042607,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33920231227423236,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3400834148639189,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3450141884860082,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34620878577373015,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.21251733965868025,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23210195741446382,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2717885468347361,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2951950183230664,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3054199836904371,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3323684359042607,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3400834148639189,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0021",
+   "sector": "industria",
+   "brief_sector": "industria",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0005415999999999999,
+   "all": [
+    {
+     "distance": 0.10628632007684191,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24435069846749735,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2458898552247316,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2532827910945703,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.259664567740583,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26263756614465084,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2627856194350372,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30125342542323696,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3092974325328314,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3151208708315194,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10628632007684191,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24435069846749735,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.259664567740583,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26263756614465084,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2627856194350372,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30125342542323696,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36066095974245405,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3703412232211598,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3914715994818828,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40105999792014313,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2024-0025",
+   "sector": "legal",
+   "brief_sector": "legal",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0005488,
+   "all": [
+    {
+     "distance": 0.11605486081117133,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.147800814123334,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.257963566178541,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25982453440092357,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26902508461647223,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2757820179171726,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28107064461733333,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2852245457505357,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28634181430044636,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2925333417705148,
+     "relevant": false,
+     "same_sector": true
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11605486081117133,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.147800814123334,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26902508461647223,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2852245457505357,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28634181430044636,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2925333417705148,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30653219017510647,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3184011718159343,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32591558838330703,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34199310017043083,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0029",
+   "sector": "logistica",
+   "brief_sector": "logistica",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005628,
+   "all": [
+    {
+     "distance": 0.11591095578670874,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21888458217298146,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22777916397132647,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2596825822847312,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26463038079733925,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2727549145627851,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2782325819721332,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28620844095248754,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28835458313057394,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29579936989239153,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11591095578670874,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21888458217298146,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22777916397132647,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30235513246253876,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30474319351703016,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.308567661069851,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3411636521118717,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.342200624698346,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3509955120518723,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35677779032131796,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0032",
+   "sector": "banca",
+   "brief_sector": "banca",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.000498,
+   "all": [
+    {
+     "distance": 0.11472720453902685,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22847805119596198,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2286135551723253,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24272893914999616,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2480428263927037,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25185196232539564,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25509721078456815,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2583151054961087,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25931455007524595,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26196514096833023,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11472720453902685,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27822131509554693,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3502684313155271,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3898020842784736,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40797176865110263,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0035",
+   "sector": "industria",
+   "brief_sector": "industria",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.00056,
+   "all": [
+    {
+     "distance": 0.11395367316864324,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15265138631224873,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15640004571518096,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22764912906319135,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24221678396077995,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2569628119123548,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2579166647727309,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2624132874556685,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27563350878406256,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2758907564295652,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11395367316864324,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15265138631224873,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15640004571518096,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22764912906319135,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2579166647727309,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27563350878406256,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.308324192064511,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3312825406886617,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33234488995512157,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3646515677767669,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0038",
+   "sector": "turismo",
+   "brief_sector": "turismo",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.0005332,
+   "all": [
+    {
+     "distance": 0.1798653613968495,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21583253468769026,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2999808723113636,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31356408640124456,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34814794127661297,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35377100710658504,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.356123845502922,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36217984114142776,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3622958424371463,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36761717613269296,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.1798653613968495,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21583253468769026,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2999808723113636,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31356408640124456,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34814794127661297,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35377100710658504,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.356123845502922,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3622958424371463,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3767825675137999,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2024-0042",
+   "sector": "ong",
+   "brief_sector": "ong",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005552,
+   "all": [
+    {
+     "distance": 0.09562833604399368,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.11689267880983223,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.14420126982686388,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2129838155203332,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27150228924423203,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29310820944654936,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30985371217735214,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3106937649189837,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31607098489802676,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3170265029141236,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.09565872647950657,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.11692128176762762,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.14422870587219294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2129994640813907,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3967417816054277,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4171426408769624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.42725616019669355,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4292387213920542,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0045",
+   "sector": "educacion",
+   "brief_sector": "educacion",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005608,
+   "all": [
+    {
+     "distance": 0.07262620930859642,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.10834466260195774,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21015795534779624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.23615879157299335,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24517312089632137,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2479538193465579,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2541250170802729,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2609420625797225,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2753911774695954,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2919636566007272,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.07262620930859642,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.10834466260195774,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21015795534779624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3552465965363294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35705527825966965,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37951975706034713,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38259071898929486,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4184408747640622,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.41932514622313244,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0051",
+   "sector": "administracion_publica",
+   "brief_sector": "administracion_publica",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005411999999999999,
+   "all": [
+    {
+     "distance": 0.10788271202722954,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19514023552651638,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24445410454797334,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.259791398090337,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26685454815437004,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2673841913774613,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2713808455701028,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27781361955885553,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2884706319413429,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.299985312853407,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10788271202722954,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24445410454797334,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.259791398090337,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26685454815437004,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2884706319413429,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3134608561745166,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34573704248313675,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34683489199649986,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3842307486600508,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4072967968403932,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2024-0055",
+   "sector": "medios",
+   "brief_sector": "medios",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005556000000000001,
+   "all": [
+    {
+     "distance": 0.11910147728010789,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.253206066165514,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2583292246475585,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25978441369714866,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27631317942536604,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28753863672846847,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2978335579297473,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30832767637576486,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3099967101134855,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3125683858103028,
+     "relevant": false,
+     "same_sector": true
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11910147728010789,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3099967101134855,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3125683858103028,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3236424167863914,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3252876263132376,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32829173725949046,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33189092350108695,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3561424115236729,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37256599394714507,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4216197910837268,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0058",
+   "sector": "salud",
+   "brief_sector": "salud",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0004888,
+   "all": [
+    {
+     "distance": 0.10193540109909904,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17462286217309586,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2546453647217589,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.25517658230138995,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2645722644959969,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26828505103262223,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28138947345830967,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28310137019364656,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2864907379534041,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28816205621509383,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10193540109909904,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17462286217309586,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28310137019364656,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2864907379534041,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3060364124466508,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31380092272356797,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35679803372751984,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0060",
+   "sector": "banca",
+   "brief_sector": "banca",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0004852,
+   "all": [
+    {
+     "distance": 0.0947091302869133,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2547440390077942,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2633797739143816,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2648087115511216,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2656536728593747,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2675951628895237,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2678622164122946,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.268675944783346,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2698136219306012,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2710665423254033,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.0947091302869133,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.359910134206588,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.39364420916370124,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.41627142928748073,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4174898482814394,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0064",
+   "sector": "energia",
+   "brief_sector": "energia",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005512,
+   "all": [
+    {
+     "distance": 0.09683475849154433,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22803215176863512,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2845931659557869,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29351057528813373,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2976151626364002,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31008523543355393,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31214581730110413,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3155992519357852,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32842055918108737,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3352329642822409,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.09683475849154433,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22803215176863512,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35240012867888215,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37076491321650973,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3709299957415849,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37248564392252037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37661235896015266,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.384257481260473,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3915456455308637,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4071798056129703,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0069",
+   "sector": "medios",
+   "brief_sector": "medios",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005432,
+   "all": [
+    {
+     "distance": 0.14960854839687387,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3030260297563111,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32870115668510824,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3379090484057192,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3413367361851176,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3476574478760759,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3482913764610852,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3559272088046972,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.36292289791492593,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3686698967817691,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.14960854839687387,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3030260297563111,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32870115668510824,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36292289791492593,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38541158325148517,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3924467294409747,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4094761309882001,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4168264592901635,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.42870936396886805,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4413481163880971,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0071",
+   "sector": "educacion",
+   "brief_sector": "educacion",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.000496,
+   "all": [
+    {
+     "distance": 0.13483187070883407,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24329715930749451,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2906332522505277,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2970009961080916,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.302189118507758,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30740505424199327,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3083580212562155,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32561800896806636,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33104043355196955,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.33110925736914754,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.13483187070883407,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24329715930749451,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3083580212562155,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32561800896806636,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3391670615572625,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3523285311339649,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35682804485939223,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3643045151396005,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3777155263798143,
+     "relevant": true,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0074",
+   "sector": "turismo",
+   "brief_sector": "turismo",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005575999999999999,
+   "all": [
+    {
+     "distance": 0.11527419162440977,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2369627621890562,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2481369960999037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25294185994244145,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28377885406868575,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2884594781270815,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29560363088555286,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2992399222045937,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3131805239973262,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3190153151898183,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.11527419162440977,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2369627621890562,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2481369960999037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25294185994244145,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28377885406868575,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32918402098597743,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3313910578947019,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3363192700779388,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3373096411225627,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0077",
+   "sector": "turismo",
+   "brief_sector": "turismo",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.00047599999999999997,
+   "all": [
+    {
+     "distance": 0.10407570158984625,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.11349680529431716,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21694108784610044,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25917575766304757,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28542150684050616,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2855331961478469,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28770651885698484,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2878801363582667,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2939618166741079,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2963349838919006,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10407570158984625,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.11349680529431716,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21694108784610044,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25917575766304757,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2878801363582667,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35757379934471756,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38573839862329307,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40117566587679443,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40202458778985406,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2024-0082",
+   "sector": "logistica",
+   "brief_sector": "logistica",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.0005359999999999999,
+   "all": [
+    {
+     "distance": 0.15096874261350168,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17631436267881506,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28521446750737045,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.29506031825155266,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30401766445074585,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30897409701400347,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31293207747296037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3221884472668066,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3327799979789603,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33984860202654,
+     "relevant": false,
+     "same_sector": true
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.15096874261350168,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17631436267881506,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28521446750737045,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.29506031825155266,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31293207747296037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3327799979789603,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33984860202654,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4046359235632784,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4138434894701336,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4154097690211649,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0086",
+   "sector": "legal",
+   "brief_sector": "legal",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.000498,
+   "all": [
+    {
+     "distance": 0.1066194119762407,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.13121284286731472,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20108173734670443,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22899030897840844,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24002388912733919,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24226387020990958,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2533416357313334,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2744136412155883,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2787088619403588,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2803353606029244,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.1066194119762407,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.13121284286731472,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20108173734670443,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24226387020990958,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2818773759612144,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.29025336841129123,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2918956840241179,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3042838995169319,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3165547991375316,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3482629684283116,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0091",
+   "sector": "banca",
+   "brief_sector": "banca",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0004932,
+   "all": [
+    {
+     "distance": 0.08659812896171726,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2697882440958186,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27197497064363063,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2887837447817233,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29143716854986745,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29258028174496964,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29435437929357033,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2958682787840391,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29682411567031475,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30012861835563953,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.08659812896171726,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30129914767797805,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40520438885876675,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.41386115346732033,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4173596548610533,
+     "relevant": true,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0093",
+   "sector": "educacion",
+   "brief_sector": "educacion",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.00047559999999999996,
+   "all": [
+    {
+     "distance": 0.1604047298184864,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2713882269940482,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32464251926770527,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3429088240378716,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3436581563428551,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3475526688740497,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.35286615686731226,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3533568370572344,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3564207114246404,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3599862034635455,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.1604047298184864,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2713882269940482,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32464251926770527,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3429088240378716,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35286615686731226,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3775457166290862,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38233705615072877,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4096456566647121,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4296295785662434,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0100",
+   "sector": "administracion_publica",
+   "brief_sector": "administracion_publica",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.0004908,
+   "all": [
+    {
+     "distance": 0.21022904476692927,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2195436672047626,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2336129797068287,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2606336791816948,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3106313742196518,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.316283367532055,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32082546086580055,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.331177373280062,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.33268481792899895,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34492024669761734,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.21022904476692927,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2195436672047626,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2336129797068287,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2606336791816948,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.316283367532055,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33268481792899895,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36901542435432766,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3804460593068879,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3848783348252349,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4037258220433386,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0105",
+   "sector": "agro",
+   "brief_sector": "agro",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0005008,
+   "all": [
+    {
+     "distance": 0.13016691633285682,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3081816746207233,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3121604244961961,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32536688078971854,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32868854221494326,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32957077089256526,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3383529527621937,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34413969996844485,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3515961677613524,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3747675194524679,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.13016691633285682,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3081816746207233,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3878323933999951,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4091510940573838,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4122608504966069,
+     "relevant": true,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0107",
+   "sector": "medios",
+   "brief_sector": null,
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0004744,
+   "all": [
+    {
+     "distance": 0.20727206213295013,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24622839500935234,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2965918896026778,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3111742275887336,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3350022436455786,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3435354085883662,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3467644397840912,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3545765029719944,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3609198114384752,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3632762533158316,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.2073116670155012,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24630696798055252,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2966556444865768,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3112308672845824,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3350532871133747,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3435615924458817,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3468114050091211,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.35465196733806026,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3609580947410367,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3633227048012141,
+     "relevant": false,
+     "same_sector": false
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0111",
+   "sector": "administracion_publica",
+   "brief_sector": "administracion_publica",
+   "relevant": 3,
+   "attempts": 1,
+   "cost_usd": 0.0005568,
+   "all": [
+    {
+     "distance": 0.12297610322212671,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17585997546698218,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.21596612647315028,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24466909979526152,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24951034055749044,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26047585201532353,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2657163309240692,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26970794664643105,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27802382298375405,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27933190521397255,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.12297610322212671,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.17585997546698218,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24951034055749044,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26970794664643105,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2877398371651332,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31317464606779055,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3537657445496186,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3622404706843044,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36978339687657447,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3830153512953305,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0116",
+   "sector": "energia",
+   "brief_sector": "energia",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005544,
+   "all": [
+    {
+     "distance": 0.10702880817832994,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2547413161525114,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27335084800180187,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28058300030768735,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3155782929653632,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3181019100353889,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3270511080043641,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3348902592276669,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3393231376004835,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34423187037449354,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10702880817832994,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2547413161525114,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3155782929653632,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3270511080043641,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40495635608252833,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.41596985852516477,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.45085561429916876,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4658964607942524,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.46597302247923245,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.47677783046213573,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0119",
+   "sector": "turismo",
+   "brief_sector": "turismo",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0004996,
+   "all": [
+    {
+     "distance": 0.10516713642786746,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19415797876178542,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20634313056185294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25652423002077707,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2597344324543037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2681934837763793,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27309613422668055,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2937879234054199,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2988776920341659,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3004709427834503,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10516713642786746,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19415797876178542,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20634313056185294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25652423002077707,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2597344324543037,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2681934837763793,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27309613422668055,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3167503844072609,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3481053895389552,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0124",
+   "sector": "seguros",
+   "brief_sector": "seguros",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.00048679999999999996,
+   "all": [
+    {
+     "distance": 0.1067530809270919,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30116091260623956,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3111142298535744,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32068759799848046,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3237065917834774,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3253320698824781,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.328361711087503,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3290014320967066,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.33659290516690454,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.34069157309262077,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.1067530809270919,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33659290516690454,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3633029195825659,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3964366376308853,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4274479866264236,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.433989947455774,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4545776017026216,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4595882507270189,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0127",
+   "sector": "logistica",
+   "brief_sector": "logistica",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0004944,
+   "all": [
+    {
+     "distance": 0.10085625577592638,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20374602987050294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25761311083787697,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2646349401016427,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26528132792019,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27551930875706676,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27933671787959247,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28191496571082164,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.28490942746937253,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28575392823363077,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10085625577592638,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20374602987050294,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25761311083787697,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27933671787959247,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28490942746937253,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28578140254086826,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28753694134014185,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3011746430988189,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.33546001179291807,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.36719466040617654,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0130",
+   "sector": "retail",
+   "brief_sector": "retail",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.0005463999999999999,
+   "all": [
+    {
+     "distance": 0.09008145767286424,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24033293076315054,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27979915073944595,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2815030853036544,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29911323834072623,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2991292984070574,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30341109297905344,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.305969438783676,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3082641864983724,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3097160924401299,
+     "relevant": false,
+     "same_sector": true
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.09008145767286424,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27979915073944595,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3097160924401299,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3338549144644838,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3719908211499343,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3754195175538967,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3864594600868405,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.41369437175315615,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2021-0134",
+   "sector": "industria",
+   "brief_sector": "industria",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005376,
+   "all": [
+    {
+     "distance": 0.09427062718957036,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2053606454085547,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24471736573423164,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25445673301254523,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25946114628181605,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2595895348486661,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2647411517423284,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26893825314299646,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2782957858747067,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2904699781925062,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.09427062718957036,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2053606454085547,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24471736573423164,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25445673301254523,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.25946114628181605,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.30525516406201325,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3164295412884627,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3179990269957341,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.32129108907956716,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.389723407287776,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2024-0138",
+   "sector": "legal",
+   "brief_sector": "legal",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005463999999999999,
+   "all": [
+    {
+     "distance": 0.10268290999412888,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15864305114937272,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.20125289583192907,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20442004501130406,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.214305297941624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.2420088809070866,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.24351081074641756,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24705502113354383,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.26828586069386984,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2694128048058174,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10268290999412888,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.20125289583192907,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.214305297941624,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.24351081074641756,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27670369938957706,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3013034749070681,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.35287213283855123,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.360058317019304,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3622780765325464,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3780020481213072,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0140",
+   "sector": "medios",
+   "brief_sector": "medios",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005584,
+   "all": [
+    {
+     "distance": 0.10229872086728986,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15478286810440045,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27619292952645147,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.29608629168036116,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3037664846021152,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30378035454128016,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32064327764716205,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32190934622017264,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32717338862338996,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3275361314710302,
+     "relevant": false,
+     "same_sector": true
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10229872086728986,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.15478286810440045,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.27619292952645147,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3275361314710302,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.37715732577126004,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3904757816699036,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.39664807123042634,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.43255088685170306,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4609475507542916,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.49137995774649734,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2025-0143",
+   "sector": "ong",
+   "brief_sector": "ong",
+   "relevant": 1,
+   "attempts": 1,
+   "cost_usd": 0.0005424,
+   "all": [
+    {
+     "distance": 0.10108164926195018,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.18789422594572935,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19823629605664184,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22305956170968755,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.28958411647644244,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2908186239275623,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2938527441805414,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29459856923632055,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30692952991878963,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30861078498097916,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.10108164926195018,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.18789422594572935,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.19823629605664184,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.22305956170968755,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3227610716509207,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3240758028744477,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.38902044767873556,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.4376913628130469,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2023-0147",
+   "sector": "salud",
+   "brief_sector": "salud",
+   "relevant": 2,
+   "attempts": 1,
+   "cost_usd": 0.000494,
+   "all": [
+    {
+     "distance": 0.09299722437844749,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.26260239055379286,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2888285689478882,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29049478616685587,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30188955522973804,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30376662624118655,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3082567509086367,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31170919131246644,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3147513312609558,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.31499575016392445,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": [
+    {
+     "distance": 0.09299722437844749,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3147513312609558,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3401472174132434,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3407108509486634,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3459351792079204,
+     "relevant": true,
+     "same_sector": true
+    },
+    {
+     "distance": 0.3982508144447645,
+     "relevant": false,
+     "same_sector": true
+    },
+    {
+     "distance": 0.40113046164974586,
+     "relevant": false,
+     "same_sector": true
+    }
+   ]
+  },
+  {
+   "id": "TR-2022-0151",
+   "sector": "aeroespacial",
+   "brief_sector": "aeroespacial",
+   "relevant": 0,
+   "attempts": 1,
+   "cost_usd": 0.00048359999999999994,
+   "all": [
+    {
+     "distance": 0.3133818696318622,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3147551213863533,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3183770816000955,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3346541357721641,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34026437481623084,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3418278163492423,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34253044723942905,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3446953729866391,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.35332110213488144,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.35653551695673324,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": []
+  },
+  {
+   "id": "TR-2022-0152",
+   "sector": "aeroespacial",
+   "brief_sector": "aeroespacial",
+   "relevant": 0,
+   "attempts": 1,
+   "cost_usd": 0.000496,
+   "all": [
+    {
+     "distance": 0.19392366601499045,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2725945458940552,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30132377014940925,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31832343494583104,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32275142869115925,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32350196163943434,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34123660898564623,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34307399681581097,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34446390196083554,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3468584158749207,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": []
+  },
+  {
+   "id": "TR-2022-0153",
+   "sector": "aeroespacial",
+   "brief_sector": "aeroespacial",
+   "relevant": 0,
+   "attempts": 1,
+   "cost_usd": 0.0005088,
+   "all": [
+    {
+     "distance": 0.24194641894397495,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2520350752444823,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2832959298044877,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2842103282946459,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29347231919119976,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2981420748895487,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.29872913539629653,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30620341387047,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.30915977046907317,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.31048605551353037,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": []
+  },
+  {
+   "id": "TR-2022-0154",
+   "sector": "defensa",
+   "brief_sector": "defensa",
+   "relevant": 0,
+   "attempts": 1,
+   "cost_usd": 0.0004904,
+   "all": [
+    {
+     "distance": 0.26670462967288044,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3120465094738717,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3166504564071627,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32477170279049583,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3371670774759645,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.339220350917368,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3422511739283962,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34268164662368494,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3471389693802349,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.353905904294914,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": []
+  },
+  {
+   "id": "TR-2025-0155",
+   "sector": "defensa",
+   "brief_sector": "defensa",
+   "relevant": 0,
+   "attempts": 1,
+   "cost_usd": 0.0005444,
+   "all": [
+    {
+     "distance": 0.26458781769551754,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2772670580786557,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.27762219901840646,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2782427781419142,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.2993420643903505,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3154329708808231,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.32998185775384714,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.337951359114556,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.34251872048798526,
+     "relevant": false,
+     "same_sector": false
+    },
+    {
+     "distance": 0.3490307464046849,
+     "relevant": false,
+     "same_sector": false
+    }
+   ],
+   "by_sector": []
+  }
+ ]
+}
