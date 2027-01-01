@@ -29,7 +29,7 @@ def compose(services: dict | None = None) -> str:
     if services is None:
         services = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))["services"]
     postgres, ai = services["estimator-postgres"], services["ai_service"]
-    if not postgres["image"].startswith("pgvector/pgvector:pg16"):
+    if not re.fullmatch(r"pgvector/pgvector:\d+\.\d+\.\d+-pg16", postgres["image"]):  # Con versión: `pg16` a secas se mueve.
         raise ValueError(f"imagen inesperada: {postgres['image']}")
     if not (postgres.get("healthcheck") or {}).get("test"):
         raise ValueError("estimator-postgres no tiene healthcheck.test")

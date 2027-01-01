@@ -12,7 +12,7 @@ Material de enseñanza en `../lidr-ai-engineering` (clon local, junto a este rep
 - Exploración, interpretación, código y tareas operativas se delegan a modelos menos capaces, con un brief cerrado (archivos, criterio de hecho, comandos de verificación). El director revisa lo que vuelve.
 - El trabajo de la sesión N queda en la rama `session-N`.
 - `docs/insights.md` recoge lo que se aprende en la formación, como buenas prácticas reutilizables (principio · por qué · cuándo no, en dos líneas). No van ahí las reglas de trabajo ni las instrucciones del usuario (esas van en este archivo) ni las notas de un fallo concreto del código (van al commit o al CHANGELOG).
-- `memory/` (fuera de git) guarda el conocimiento genérico del curso, un archivo por tema. Consúltalo (`memory/README.md`) antes de decidir arquitectura de contexto, datos, memoria, evals u orquestación.
+- El conocimiento genérico del curso vive en `../../ai-eng-memory` (otro repositorio, privado), un archivo por tema. Consúltalo (su `README.md`) antes de decidir arquitectura de contexto, datos, RAG, memoria, evals u orquestación, y guarda ahí el contenido del curso ya procesado o actualizado, con sus convenciones. La carpeta `memory/` de este proyecto es una copia antigua: no se escribe en ella.
 
 ## Qué archivo se toca
 

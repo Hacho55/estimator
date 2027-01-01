@@ -27,7 +27,9 @@ services:
 
   # Persistencia de la ingesta (sesión 6): Postgres con pgvector.
   estimator-postgres:
-    image: pgvector/pgvector:pg16
+    # Versión fija: con ella se midió el índice (docs/tuning-pgvector.md). `pg16` a secas pasó sola a pgvector 1.0, que cambia
+    # el recorrido por defecto de HNSW. Subirla es una decisión: se mide otra vez. La misma, en .github/workflows/ci.yml.
+    image: pgvector/pgvector:0.8.7-pg16
     # Perfil de desarrollo del directo (sesión 8), medido en docs/tuning-pgvector.md: sin 1 GB de memoria compartida,
     # la construcción en paralelo del índice HNSW falla («No space left on device»).
     shm_size: 1gb

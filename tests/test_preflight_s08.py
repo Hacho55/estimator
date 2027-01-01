@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("preflight_s08", ROOT / "scripts" / "preflight_s08.py")
@@ -47,7 +48,7 @@ PROFILE = (
 
 
 def _services(**postgres):
-    base = {"image": "pgvector/pgvector:pg16", "healthcheck": {"test": ["CMD-SHELL", "pg_isready"]}, "shm_size": "1gb", "command": PROFILE}
+    base = {"image": "pgvector/pgvector:0.8.7-pg16", "healthcheck": {"test": ["CMD-SHELL", "pg_isready"]}, "shm_size": "1gb", "command": PROFILE}
     return {
         "estimator-postgres": {**base, **postgres},
         "ai_service": {
@@ -62,6 +63,14 @@ def test_compose_requires_a_non_empty_healthcheck():
     for broken in ({"healthcheck": {}}, {"healthcheck": {"test": []}}, {"healthcheck": None}):
         with pytest.raises(ValueError, match="healthcheck"):
             pf.compose(_services(**broken))
+
+
+def test_the_pgvector_version_is_pinned_and_the_same_in_ci():
+    with pytest.raises(ValueError, match="imagen inesperada"):
+        pf.compose(_services(image="pgvector/pgvector:pg16"))
+    local = yaml.safe_load((pf.ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+    ci = yaml.safe_load((pf.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    assert ci["jobs"]["postgres"]["services"]["postgres"]["image"] == local["services"]["estimator-postgres"]["image"]
 
 
 def test_compose_requires_the_measured_postgres_profile():

@@ -96,7 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:0.8.7-pg16  # La de docker-compose.yml (tests/test_preflight_s08.py lo comprueba).
         env:
           POSTGRES_USER: estimador
           POSTGRES_PASSWORD: estimador
